@@ -31,7 +31,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${playfair.variable} ${jakarta.variable} scroll-smooth`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${cormorant.variable} ${playfair.variable} ${jakarta.variable} scroll-smooth`}>
       <body className="font-sans antialiased bg-[#faf5ea] text-[#222e23] selection:bg-[#c58b4a] selection:text-white">
         {children}
       </body>

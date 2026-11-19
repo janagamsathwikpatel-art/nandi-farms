@@ -1,0 +1,1111 @@
+.nandi-motion {
+  font-family: var(--font-motion-sans), sans-serif;
+  color: #283b27;
+  background: #f4eddf;
+  font-synthesis: none;
+  font-weight: 400;
+  --ink: #283b27;
+  --cream: #f4eddf;
+}
+.nandi-motion * {
+  box-sizing: border-box;
+}
+.nandi-motion {
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+.nandi-motion button,
+.nandi-motion a {
+  -webkit-tap-highlight-color: transparent;
+}
+.nandi-motion button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+}
+.nandi-motion button:focus-visible,
+.nandi-motion a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+.nandi-motion h1,
+.nandi-motion h2,
+.nandi-motion h3,
+.nandi-motion p {
+  margin: 0;
+}
+.nandi-motion button span[aria-hidden] {
+  display: inline-block;
+  transition: transform 0.2s;
+}
+.nandi-motion button:hover span[aria-hidden] {
+  transform: translate(2px, -2px);
+}
+.nandi-motion h1,
+.nandi-motion h2,
+.nandi-motion h3 {
+  font-family: var(--font-motion-serif), Georgia, serif;
+  font-weight: 400;
+}
+.nandi-motion h1,
+.nandi-motion h2 {
+  letter-spacing: -0.045em;
+  line-height: 1.02;
+}
+.nandi-motion em {
+  font-weight: 400;
+}
+.nandi-motion img {
+  max-width: 100%;
+}
+.nandi-motion .story-scroll {
+  height: 1700svh;
+  pointer-events: none;
+}
+.nandi-motion .story-stage {
+  position: fixed;
+  inset: 0;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #f4eddf;
+}
+.nandi-motion .world {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+}
+.nandi-motion .world canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.nandi-motion .site-header {
+  height: 130px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 6.5%;
+  z-index: 35;
+}
+.nandi-motion .brand {
+  width: 91px;
+  height: 91px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.nandi-motion .brand img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.nandi-motion .site-header nav {
+  display: flex;
+  gap: 32px;
+}
+.nandi-motion .site-header nav button {
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  padding: 10px 0;
+  border-bottom: 1px solid transparent;
+}
+.nandi-motion .site-header nav button:hover {
+  border-color: currentColor;
+}
+.nandi-motion .basket-button {
+  font-size: 12px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+.nandi-motion .basket-button span {
+  height: 29px;
+  min-width: 29px;
+  border: 1px solid #283b2740;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+}
+.nandi-motion .scene-word {
+  position: absolute;
+  top: 32%;
+  left: 43%;
+  font:
+    clamp(100px, 21vw, 380px)/1 var(--font-motion-serif),
+    serif;
+  color: #a9ad7850;
+  letter-spacing: -0.055em;
+  z-index: 1;
+  pointer-events: none;
+}
+.nandi-motion .ingredient-word {
+  position: absolute;
+  left: 0;
+  top: 42%;
+  width: max-content;
+  font:
+    clamp(60px, 10vw, 190px)/1 var(--font-motion-serif),
+    serif;
+  letter-spacing: -0.035em;
+  color: #48692d;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+}
+.nandi-motion .story-panel {
+  position: absolute;
+  top: 25%;
+  left: 7%;
+  width: 43%;
+  max-width: 640px;
+  z-index: 6;
+  transform: none;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.nandi-motion .story-panel.is-active {
+  pointer-events: auto;
+}
+.nandi-motion .panel-hero {
+  visibility: visible;
+  opacity: 1;
+}
+.nandi-motion .eyebrow {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.23em;
+  margin-bottom: 24px;
+  line-height: 1.65;
+}
+.nandi-motion .story-panel h1 {
+  font-size: clamp(55px, 6.2vw, 108px);
+}
+.nandi-motion .story-panel h2 {
+  font-size: clamp(48px, 5.4vw, 88px);
+}
+.nandi-motion .panel-hero h1 em {
+  font-size: 0.87em;
+}
+.nandi-motion .panel-description {
+  font-size: clamp(14px, 1.2vw, 18px);
+  line-height: 1.8;
+  margin-top: 28px;
+  max-width: 410px;
+  color: #42513d;
+}
+.nandi-motion .primary-button {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 36px;
+  background: #283b27;
+  color: #fff8e9;
+  border-radius: 99px;
+  padding: 15px 24px;
+  font-size: 12px;
+  min-height: 48px;
+}
+.nandi-motion .story-panel .primary-button {
+  margin-top: 30px;
+}
+.nandi-motion .primary-button span {
+  font-size: 20px;
+  line-height: 1;
+}
+.nandi-motion .hero-location {
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  margin-top: 28px;
+  opacity: 0.65;
+}
+.nandi-motion .pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 27px 0 23px;
+}
+.nandi-motion .pills span {
+  border: 1px solid #3b4f3540;
+  border-radius: 40px;
+  padding: 7px 11px;
+  font-size: 10px;
+}
+.nandi-motion .text-button {
+  font-size: 12px;
+  display: inline-flex;
+  gap: 25px;
+  align-items: center;
+  border-bottom: 1px solid currentColor;
+  padding: 9px 0;
+}
+.nandi-motion .text-button span {
+  font-size: 21px;
+}
+.nandi-motion .split-char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+.nandi-motion .split-word {
+  white-space: nowrap;
+  display: inline-block;
+}
+.nandi-motion .bottle-note,
+.nandi-motion .harvest-note {
+  position: absolute;
+  z-index: 6;
+  right: 8%;
+  bottom: 18%;
+  text-align: right;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.nandi-motion .bottle-note span,
+.nandi-motion .harvest-note span {
+  font-size: 9px;
+  letter-spacing: 0.23em;
+  line-height: 1.7;
+}
+.nandi-motion .bottle-note p,
+.nandi-motion .harvest-note p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin-top: 12px;
+  color: #4e5a47;
+}
+.nandi-motion .egg-process {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+}
+.nandi-motion .egg-path {
+  position: absolute;
+  width: 120%;
+  height: 40%;
+  object-fit: fill;
+  bottom: -18%;
+  left: -10%;
+  opacity: 0;
+}
+.nandi-motion .farm-hen {
+  position: absolute;
+  height: 34%;
+  width: auto;
+  bottom: 20%;
+  left: 70%;
+  transform-origin: 50% 100%;
+  opacity: 0;
+}
+.nandi-motion .flying-egg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 140px;
+  will-change: transform;
+  opacity: 0;
+  filter: drop-shadow(10px 14px 7px #50392130);
+  transform-origin: 50% 50%;
+  z-index: 8;
+}
+.nandi-motion .flying-egg img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.nandi-motion .tray-scene {
+  position: absolute;
+  inset: 0;
+  padding: 150px 7% 90px;
+  z-index: 5;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.nandi-motion .tray-scene.is-active {
+  pointer-events: auto;
+}
+.nandi-motion .tray-heading {
+  text-align: center;
+}
+.nandi-motion .tray-heading .eyebrow {
+  margin-bottom: 10px;
+}
+.nandi-motion .tray-heading h2 {
+  font-size: clamp(36px, 4.5vw, 70px);
+}
+.nandi-motion .tray-grid {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 42.5%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 11%;
+}
+.nandi-motion .tray-card {
+  position: relative;
+  min-width: 0;
+}
+.nandi-motion .tray-art {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.5;
+}
+.nandi-motion .tray-back,
+.nandi-motion .tray-rim {
+  width: 100%;
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: fill;
+}
+.nandi-motion .tray-back {
+  z-index: 1;
+}
+.nandi-motion .tray-rim {
+  z-index: 12;
+  pointer-events: none;
+}
+.nandi-motion .brown-tray .tray-rim {
+  clip-path: polygon(
+    31.25% 70.12%,
+    34.5% 66.5%,
+    36.85% 67.38%,
+    39.71% 73.24%,
+    42.38% 77.15%,
+    58.53% 77.15%,
+    60.87% 73.54%,
+    62.63% 67.58%,
+    65.1% 66.7%,
+    67.97% 71.78%,
+    67.97% 100%,
+    31.25% 100%
+  );
+}
+.nandi-motion .white-tray .tray-rim {
+  clip-path: polygon(
+    0 76.66%,
+    29.62% 77.25%,
+    31.58% 72.46%,
+    33.53% 68.65%,
+    35.61% 67.29%,
+    37.5% 68.85%,
+    38.8% 73.24%,
+    40.36% 77.15%,
+    59.77% 77.15%,
+    61.65% 72.95%,
+    63.09% 69.34%,
+    64.78% 67.29%,
+    66.6% 68.75%,
+    68.42% 72.95%,
+    70.31% 77.05%,
+    100% 76.66%,
+    100% 100%,
+    0 100%
+  );
+}
+.nandi-motion .tray-destination {
+  position: absolute;
+  left: 36%;
+  top: 29.1%;
+  width: 28%;
+  height: 57%;
+  z-index: 2;
+}
+.nandi-motion .white-tray .tray-destination {
+  left: 36.52%;
+  top: 33.89%;
+  width: 26.95%;
+  height: 56.15%;
+}
+.nandi-motion .tray-info {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  z-index: 15;
+}
+.nandi-motion .tray-info p {
+  font-size: 8px;
+  letter-spacing: 0.17em;
+  margin-bottom: 7px;
+}
+.nandi-motion .tray-info h3 {
+  font-size: 23px;
+  letter-spacing: -0.02em;
+}
+.nandi-motion .tray-info button {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  border: 1px solid #283b2750;
+  border-radius: 40px;
+  padding: 8px 15px;
+  font-size: 11px;
+}
+.nandi-motion .tray-info button span {
+  font-size: 18px;
+}
+.nandi-motion .finale {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  text-align: center;
+  z-index: 8;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.nandi-motion .finale.is-active {
+  pointer-events: auto;
+}
+.nandi-motion .finale .eyebrow {
+  margin-bottom: 15px;
+}
+.nandi-motion .finale h2 {
+  font-size: clamp(48px, 4.8vw, 76px);
+}
+.nandi-motion .finale > p:not(.eyebrow) {
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 20px;
+}
+.nandi-motion .finale-actions {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 25px;
+}
+.nandi-motion .story-footer {
+  position: absolute;
+  bottom: 26px;
+  left: 6.5%;
+  right: 6.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 35;
+  gap: 20px;
+}
+.nandi-motion .motion-button {
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  min-width: 85px;
+  text-align: left;
+  padding: 8px 0;
+}
+.nandi-motion .chapter-rail {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+.nandi-motion .chapter-rail button {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  font-size: 9px;
+  opacity: 0.4;
+  padding: 6px 0;
+  transition: opacity 0.2s;
+}
+.nandi-motion .chapter-rail button[aria-current] {
+  opacity: 1;
+}
+.nandi-motion .chapter-index {
+  font-size: 8px;
+}
+.nandi-motion .chapter-name {
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+.nandi-motion .scroll-cue {
+  font-size: 8px;
+  letter-spacing: 0.18em;
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.nandi-motion .scroll-cue > span {
+  font-size: 18px;
+}
+.nandi-motion .progress-track {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #283b2712;
+  z-index: 40;
+}
+.nandi-motion .progress-track i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #586e3d;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+.nandi-motion .loading-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: #f4eddf;
+  z-index: 100;
+  transition:
+    opacity 0.9s,
+    visibility 0.9s;
+}
+.nandi-motion .loading-screen img {
+  width: 145px;
+  height: 145px;
+  object-fit: contain;
+  margin-bottom: 30px;
+}
+.nandi-motion .loading-screen p {
+  font:
+    22px var(--font-motion-serif),
+    serif;
+}
+.nandi-motion .loading-screen > span {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  margin-top: 13px;
+}
+.nandi-motion .loading-track {
+  width: 160px;
+  background: #293a251c;
+  height: 2px;
+  margin-top: 22px;
+  overflow: hidden;
+}
+.nandi-motion .loading-track i {
+  display: block;
+  background: #566b38;
+  width: 100%;
+  height: 100%;
+  transform-origin: left;
+  transition: transform 0.3s;
+}
+.nandi-motion .loading-screen.is-ready {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.nandi-motion .basket-notice {
+  position: absolute;
+  left: 50%;
+  bottom: 80px;
+  transform: translate(-50%, 15px);
+  padding: 13px 24px;
+  border-radius: 30px;
+  background: #283b27;
+  color: #fff7e8;
+  z-index: 45;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.25s;
+}
+.nandi-motion .basket-notice.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.nandi-motion .drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: #19271866;
+  z-index: 90;
+  display: flex;
+  justify-content: flex-end;
+}
+.nandi-motion .basket-drawer {
+  width: min(520px, 100%);
+  background: #f7f0e2;
+  padding: 80px 36px 40px;
+  position: relative;
+  overflow: auto;
+  height: 100%;
+}
+.nandi-motion .drawer-close {
+  position: absolute;
+  right: 25px;
+  top: 20px;
+  font-size: 32px;
+}
+.nandi-motion .basket-drawer h2 {
+  font-size: 55px;
+  margin-bottom: 35px;
+}
+.nandi-motion .basket-line {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #283b2725;
+  padding: 20px 0;
+  gap: 20px;
+  font-size: 14px;
+}
+.nandi-motion .basket-line > div {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+.nandi-motion .basket-line button {
+  width: 24px;
+  height: 24px;
+  border: 1px solid #283b2740;
+  border-radius: 50%;
+}
+.nandi-motion .basket-drawer .primary-button {
+  margin-top: 35px;
+}
+.nandi-motion .empty-basket {
+  font-size: 16px;
+  line-height: 1.8;
+  margin: 40px 0;
+}
+.nandi-motion .basket-caption {
+  font-size: 11px;
+  line-height: 1.8;
+  margin-top: 25px;
+  opacity: 0.6;
+}
+@media (min-width: 1600px) {
+  .nandi-motion .site-header {
+    height: 160px;
+  }
+  .nandi-motion .brand {
+    width: 110px;
+    height: 110px;
+  }
+  .nandi-motion .story-panel {
+    max-width: 720px;
+  }
+  .nandi-motion .panel-description {
+    max-width: 500px;
+  }
+  .nandi-motion .eyebrow {
+    font-size: 11px;
+  }
+}
+@media (max-width: 760px) {
+  .nandi-motion .site-header {
+    height: 90px;
+    padding: 10px 6%;
+  }
+  .nandi-motion .brand {
+    width: 65px;
+    height: 65px;
+  }
+  .nandi-motion .site-header nav {
+    gap: 16px;
+  }
+  .nandi-motion .site-header nav button {
+    font-size: 10px;
+  }
+  .nandi-motion .basket-button {
+    font-size: 0;
+    gap: 0;
+  }
+  .nandi-motion .basket-button span {
+    font-size: 10px;
+  }
+  .nandi-motion .story-panel {
+    top: 24%;
+    left: 7%;
+    width: 87%;
+    max-width: none;
+    transform: none;
+  }
+  .nandi-motion .story-panel h1 {
+    font-size: clamp(45px, 9.9vw, 65px);
+    max-width: 360px;
+  }
+  .nandi-motion .panel-hero h1 em {
+    font-size: 0.94em;
+  }
+  .nandi-motion .story-panel h2 {
+    font-size: clamp(43px, 10vw, 65px);
+  }
+  .nandi-motion .eyebrow {
+    font-size: 8px;
+    letter-spacing: 0.17em;
+    margin-bottom: 15px;
+  }
+  .nandi-motion .panel-description {
+    font-size: 12px;
+    line-height: 1.7;
+    margin-top: 17px;
+  }
+  .nandi-motion .story-panel .primary-button {
+    margin-top: 19px;
+    padding: 11px 18px;
+    min-height: 42px;
+    font-size: 10px;
+  }
+  .nandi-motion .hero-location {
+    display: none;
+  }
+  .nandi-motion .pills {
+    gap: 5px;
+    margin: 17px 0 9px;
+  }
+  .nandi-motion .pills span {
+    font-size: 8px;
+    padding: 5px 8px;
+  }
+  .nandi-motion .text-button {
+    font-size: 10px;
+    padding: 6px 0;
+    gap: 14px;
+  }
+  .nandi-motion .scene-word {
+    font-size: 35vw;
+    left: 5%;
+    top: 58%;
+  }
+  .nandi-motion .ingredient-word {
+    font-size: 17vw;
+    top: 53%;
+  }
+  .nandi-motion .bottle-note,
+  .nandi-motion .harvest-note {
+    right: 7%;
+    bottom: 10%;
+    max-width: 130px;
+  }
+  .nandi-motion .bottle-note span,
+  .nandi-motion .harvest-note span {
+    font-size: 7px;
+  }
+  .nandi-motion .bottle-note p,
+  .nandi-motion .harvest-note p {
+    font-size: 11px;
+  }
+  .nandi-motion .panel-origin {
+    top: 23%;
+  }
+  .nandi-motion .panel-origin .quote-heading {
+    font-size: 13vw;
+  }
+  .nandi-motion .panel-origin .panel-description {
+    max-width: 220px;
+  }
+  .nandi-motion .panel-harvest,
+  .nandi-motion .panel-milk,
+  .nandi-motion .panel-eggs {
+    top: 19%;
+  }
+  .nandi-motion .panel-harvest .panel-description br {
+    display: none;
+  }
+  .nandi-motion .panel-harvest .panel-description {
+    max-width: 290px;
+  }
+  .nandi-motion .farm-hen {
+    height: 24%;
+    bottom: 16%;
+  }
+  .nandi-motion .tray-scene {
+    padding: 115px 6% 70px;
+  }
+  .nandi-motion .tray-heading h2 {
+    font-size: 40px;
+  }
+  .nandi-motion .tray-grid {
+    left: 4%;
+    right: 4%;
+    top: 51%;
+    gap: 4%;
+  }
+  .nandi-motion .tray-info {
+    align-items: flex-start;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+  }
+  .nandi-motion .tray-info p {
+    font-size: 6px;
+  }
+  .nandi-motion .tray-info h3 {
+    font-size: 18px;
+  }
+  .nandi-motion .tray-info button {
+    font-size: 9px;
+    padding: 5px 10px;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .nandi-motion .finale {
+    top: 56%;
+    padding: 0 6%;
+  }
+  .nandi-motion .finale h2 {
+    font-size: 10.5vw;
+  }
+  .nandi-motion .finale > p:not(.eyebrow) {
+    font-size: 11px;
+    margin-top: 14px;
+  }
+  .nandi-motion .finale-actions {
+    gap: 15px;
+    margin-top: 18px;
+    align-items: center;
+  }
+  .nandi-motion .finale .primary-button {
+    padding: 11px 16px;
+    font-size: 10px;
+    gap: 15px;
+    min-height: 40px;
+  }
+  .nandi-motion .finale .text-button {
+    font-size: 9px;
+    max-width: 110px;
+    text-align: left;
+  }
+  .nandi-motion .story-footer {
+    bottom: 19px;
+    left: 6%;
+    right: 6%;
+    gap: 12px;
+  }
+  .nandi-motion .motion-button {
+    font-size: 8px;
+    min-width: 64px;
+  }
+  .nandi-motion .chapter-rail {
+    gap: 14px;
+  }
+  .nandi-motion .chapter-name {
+    display: none;
+  }
+  .nandi-motion .chapter-index {
+    font-size: 10px;
+  }
+  .nandi-motion .chapter-rail button[aria-current] .chapter-index {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .nandi-motion .scroll-cue {
+    font-size: 7px;
+    letter-spacing: 0.11em;
+    gap: 9px;
+  }
+  .nandi-motion .scroll-cue > span {
+    font-size: 14px;
+  }
+  .nandi-motion .basket-notice {
+    font-size: 10px;
+    max-width: 90%;
+    white-space: nowrap;
+  }
+  .nandi-motion .loading-screen p {
+    font-size: 20px;
+  }
+  .nandi-motion .basket-drawer {
+    padding: 80px 25px 30px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nandi-motion .split-char {
+    will-change: auto;
+  }
+  .nandi-motion .loading-screen {
+    transition: none;
+  }
+  .nandi-motion .story-scroll {
+    height: 700svh;
+  }
+  .nandi-motion .basket-notice {
+    transition: none;
+  }
+}
+
+.nandi-motion .asset-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.nandi-motion .flying-egg {
+  width: 140px;
+  height: 195px;
+  overflow: hidden;
+  filter: url(#clean-alpha) drop-shadow(8px 12px 6px #50392130);
+}
+.nandi-motion .flying-egg img {
+  position: absolute;
+  width: 120.36%;
+  height: 118.84%;
+  max-width: none;
+  left: -8.66%;
+  top: -10.35%;
+}
+.nandi-motion .white-egg {
+  width: 129px;
+  height: 180px;
+}
+.nandi-motion .white-egg img {
+  width: 119.82%;
+  height: 118.45%;
+  left: -8.29%;
+  top: -10.07%;
+}
+.nandi-motion .tray-back,
+.nandi-motion .tray-rim,
+.nandi-motion .floating-tray-rim {
+  filter: url(#clean-alpha);
+}
+.nandi-motion .farm-hen {
+  width: 300px;
+  height: 340px;
+  left: 0;
+  top: 0;
+  bottom: auto;
+  opacity: 0;
+  transform-origin: 0 0;
+  filter: drop-shadow(3px 6px 4px #62341e24);
+}
+.nandi-motion .hen-body {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 300px;
+  height: 294px;
+  overflow: hidden;
+  z-index: 5;
+  transform-origin: 150px 280px;
+}
+.nandi-motion .hen-body img {
+  position: absolute;
+  width: 348.08px;
+  height: 464.1px;
+  max-width: none;
+  left: -18.91px;
+  top: -59.94px;
+  filter: url(#clean-alpha);
+}
+.nandi-motion .hen-bone {
+  position: absolute;
+  width: 7px;
+  overflow: hidden;
+  transform-origin: 3.5px 0;
+  z-index: 2;
+}
+.nandi-motion .hen-bone img {
+  position: absolute;
+  max-width: none;
+  filter: url(#clean-alpha);
+  width: 18.29px;
+  height: 42.59px;
+  left: -5.58px;
+  top: -4.9px;
+}
+.nandi-motion .hen-upper-0,
+.nandi-motion .hen-upper-1 {
+  height: 34px;
+}
+.nandi-motion .hen-lower-0,
+.nandi-motion .hen-lower-1 {
+  height: 36px;
+}
+.nandi-motion .hen-foot {
+  position: absolute;
+  width: 30px;
+  height: 13px;
+  overflow: hidden;
+  transform-origin: 8.14px 0.86px;
+  z-index: 3;
+}
+.nandi-motion .hen-foot .foot-art {
+  width: 30px;
+  height: 13px;
+  transform: scaleX(-1);
+}
+.nandi-motion .hen-foot img {
+  position: absolute;
+  width: 38.45px;
+  height: 19.23px;
+  max-width: none;
+  left: -4.18px;
+  top: -3.28px;
+  filter: url(#clean-alpha);
+}
+
+@media (max-width: 760px) {
+  .nandi-motion .chapter-rail {
+    gap: 6px;
+  }
+  .nandi-motion .chapter-rail button {
+    min-width: 28px;
+    min-height: 36px;
+    justify-content: center;
+  }
+  .nandi-motion .scroll-cue {
+    font-size: 0;
+    gap: 0;
+  }
+  .nandi-motion .scroll-cue > span {
+    font-size: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nandi-motion .ingredient-word,
+  .nandi-motion .farm-hen {
+    display: none !important;
+  }
+}
+
+.nandi-motion .story-stage {
+  overflow: clip;
+}
+.nandi-motion .photo-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: clip;
+}
+.nandi-motion .photo-layer-back {
+  z-index: 1;
+}
+.nandi-motion .photo-layer-front {
+  z-index: 3;
+}
+.nandi-motion .photo-actor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  transform-origin: 0 0;
+  will-change: transform;
+  pointer-events: none;
+}
+.nandi-motion .floating-tray-rim {
+  position: absolute;
+  max-width: none;
+  z-index: 9;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.nandi-motion a {
+  text-decoration: none;
+}
+.nandi-motion .basket-caption a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

@@ -23,9 +23,9 @@ export default function ShopLayout({ children }: { children: ReactNode }) {
             Shop
           </Link>
           <a href={milkPlansUrl}>Milk plans</a>
-          <Link href="/#explore-harvest">Our farm</Link>
+          <Link href="/about">Our farm</Link>
         </nav>
-        <Link className="shop-home-link" href="/#categories">
+        <Link className="shop-home-link" href="/shop">
           Shop by category <span aria-hidden="true">↗</span>
         </Link>
       </header>
@@ -38,8 +38,8 @@ export default function ShopLayout({ children }: { children: ReactNode }) {
           <span>From our family to yours.</span>
         </p>
         <nav aria-label="Footer navigation">
-          <Link href="/#explore-harvest">Our farm</Link>
-          <Link href="/#categories">Shop by category</Link>
+          <Link href="/about">Our farm</Link>
+          <Link href="/shop">Shop by category</Link>
           <a href={milkPlansUrl}>Milk plans</a>
         </nav>
       </footer>
