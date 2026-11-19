@@ -33,7 +33,7 @@
 
 .shop-header {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: 1fr auto;
   align-items: center;
   min-height: 80px;
   padding-inline: var(--farm-gutter);
@@ -65,6 +65,14 @@
 
 .shop-home-link {
   justify-self: end;
+}
+.shop-go-back {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.875rem;
+  font-weight: 700;
 }
 
 .shop-main {
@@ -784,4 +792,17 @@
   .shop-card-info h3 {
     font-size: 0.875rem;
   }
+}
+.shop-checkout-link {
+  position: fixed;
+  z-index: 40;
+  bottom: 24px;
+  right: 24px;
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: #1f4b25;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 6px 24px #162e1e33;
 }

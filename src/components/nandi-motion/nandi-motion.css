@@ -82,6 +82,79 @@
   width: 100%;
   height: 100%;
 }
+.nandi-motion[data-egg-reveal="true"] .site-header {
+  visibility: hidden;
+  pointer-events: none;
+}
+.nandi-motion .egg-reveal {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  overflow: hidden;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  background: #f4e9d8;
+}
+.nandi-motion .egg-reveal-landscape {
+  position: absolute;
+  inset: 0;
+  background: #f4e9d8 url('/nandi-motion/photos/egg-landscape.png?v=1') center bottom / cover no-repeat;
+}
+.nandi-motion .egg-reveal-word {
+  position: absolute;
+  top: 17%;
+  left: 50%;
+  width: max-content;
+  transform: translateX(-50%);
+  font-family: var(--font-motion-serif), Georgia, serif;
+  font-size: clamp(5rem, 16vw, 17rem);
+  line-height: 1;
+  color: #b2a37a66;
+  opacity: 0;
+}
+.nandi-motion .egg-reveal-whole,
+.nandi-motion .egg-reveal-shell,
+.nandi-motion .egg-reveal-small {
+  position: absolute;
+  object-fit: contain;
+  opacity: 0;
+}
+.nandi-motion .egg-reveal-whole {
+  height: 45%;
+  width: 32%;
+  left: 34%;
+  top: 28%;
+}
+.nandi-motion .egg-reveal-shell {
+  width: min(36vw, 460px);
+  height: 28%;
+  left: 50%;
+  margin-left: max(-18vw, -230px);
+}
+.nandi-motion .egg-reveal-shell-top { top: 32%; }
+.nandi-motion .egg-reveal-shell-bottom { top: 49%; }
+.nandi-motion .egg-reveal-small {
+  width: clamp(58px, 8vw, 115px);
+  height: 16%;
+  left: calc(50% - clamp(29px, 4vw, 57px));
+  top: 42%;
+}
+.nandi-motion .egg-reveal-title {
+  position: absolute;
+  top: 44%;
+  left: 15%;
+  width: 70%;
+  text-align: center;
+  font-size: clamp(2.5rem, 5vw, 5.5rem);
+  color: #283b27;
+  opacity: 0;
+}
+@media (max-width: 760px) {
+  .nandi-motion .egg-reveal-shell { width: 64vw; margin-left: -32vw; }
+  .nandi-motion .egg-reveal-whole { width: 64%; left: 18%; }
+  .nandi-motion .egg-reveal-title { left: 17%; width: 66%; font-size: clamp(1.65rem, 6vw, 3rem); }
+}
 .nandi-motion .site-header {
   height: 130px;
   position: absolute;
@@ -110,13 +183,17 @@
   display: flex;
   gap: 32px;
 }
-.nandi-motion .site-header nav button {
+.nandi-motion .site-header nav button,
+.nandi-motion .site-header nav a {
   font-size: 12px;
   letter-spacing: 0.01em;
   padding: 10px 0;
   border-bottom: 1px solid transparent;
+  color: inherit;
+  text-decoration: none;
 }
-.nandi-motion .site-header nav button:hover {
+.nandi-motion .site-header nav button:hover,
+.nandi-motion .site-header nav a:hover {
   border-color: currentColor;
 }
 .nandi-motion .basket-button {
@@ -146,17 +223,40 @@
   z-index: 1;
   pointer-events: none;
 }
+.nandi-motion .ingredient-accent {
+  position: absolute;
+  left: 0;
+  top: 39%;
+  width: 100%;
+  height: clamp(60px, 13vw, 210px);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.nandi-motion .ingredient-accent img {
+  position: absolute;
+  width: clamp(60px, 9vw, 160px);
+  height: clamp(60px, 9vw, 160px);
+  object-fit: contain;
+}
+.nandi-motion .ingredient-accent img:nth-child(1) { left: 5%; top: -70%; transform: rotate(14deg); }
+.nandi-motion .ingredient-accent img:nth-child(2) { left: 23%; top: 5%; transform: rotate(-10deg) scale(.78); }
+.nandi-motion .ingredient-accent img:nth-child(3) { left: 40%; top: -85%; transform: rotate(18deg) scale(1.12); }
+.nandi-motion .ingredient-accent img:nth-child(4) { left: 59%; top: 45%; transform: rotate(-12deg) scale(.85); }
+.nandi-motion .ingredient-accent img:nth-child(5) { left: 76%; top: -65%; transform: rotate(8deg); }
+.nandi-motion .ingredient-accent img:nth-child(6) { left: 91%; top: 10%; transform: rotate(-15deg) scale(.8); }
 .nandi-motion .ingredient-word {
   position: absolute;
   left: 0;
-  top: 42%;
-  width: max-content;
+  top: 39%;
+  width: 100%;
+  text-align: center;
   font:
-    clamp(60px, 10vw, 190px)/1 var(--font-motion-serif),
+    clamp(60px, 13vw, 210px)/1 var(--font-motion-serif),
     serif;
   letter-spacing: -0.035em;
   color: #48692d;
-  z-index: 4;
+  z-index: 1;
   pointer-events: none;
   opacity: 0;
 }
@@ -714,7 +814,8 @@
   .nandi-motion .site-header nav {
     gap: 16px;
   }
-  .nandi-motion .site-header nav button {
+  .nandi-motion .site-header nav button,
+  .nandi-motion .site-header nav a {
     font-size: 10px;
   }
   .nandi-motion .basket-button {
@@ -779,8 +880,12 @@
     top: 58%;
   }
   .nandi-motion .ingredient-word {
-    font-size: 17vw;
-    top: 53%;
+    font-size: 16vw;
+    top: 45%;
+  }
+  .nandi-motion .ingredient-accent {
+    top: 45%;
+    height: 16vw;
   }
   .nandi-motion .bottle-note,
   .nandi-motion .harvest-note {
@@ -971,6 +1076,7 @@
   filter: url(#clean-alpha);
 }
 .nandi-motion .farm-hen {
+  display: none;
   width: 300px;
   height: 340px;
   left: 0;
@@ -1064,7 +1170,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .nandi-motion .ingredient-word,
   .nandi-motion .farm-hen {
     display: none !important;
   }

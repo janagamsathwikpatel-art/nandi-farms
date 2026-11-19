@@ -59,6 +59,7 @@ export default function ShopCatalog({
   );
 
   useEffect(() => {
+    const timer = window.setTimeout(() => {
     try {
       const saved = localStorage.getItem("nandi_cart_items");
       if (saved) {
@@ -72,7 +73,9 @@ export default function ShopCatalog({
         });
         setCart(map);
       }
-    } catch (e) {}
+    } catch {}
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const updateQty = (productId: number, delta: number) => {
@@ -118,7 +121,7 @@ export default function ShopCatalog({
               category: category?.label || "Farm Produce",
               farmer: "Nandi Organic Farms",
               price: targetProd.price,
-              unit: "1 pack",
+              unit: getProductUnit(targetProd.name, targetProd.category),
               image: targetProd.image,
             },
             quantity: newQty,
@@ -126,7 +129,7 @@ export default function ShopCatalog({
         }
         localStorage.setItem("nandi_cart_items", JSON.stringify(existing));
         window.dispatchEvent(new Event("nandi_cart_updated"));
-      } catch (e) {}
+      } catch {}
     }
   };
   const currentBanner = (category ? CATEGORY_BANNERS[category.key] : null) ?? {
@@ -136,6 +139,11 @@ export default function ShopCatalog({
 
   return (
     <section className="shop-inventory" aria-labelledby="inventory-heading">
+      {Object.values(cart).some((quantity) => quantity > 0) && (
+        <Link href="/checkout" className="shop-checkout-link">
+          View basket · {Object.values(cart).reduce((sum, quantity) => sum + quantity, 0)} items →
+        </Link>
+      )}
       <div className="shop-layout">
         {/* ========================================================= */}
         {/* LEFT SIDEBAR FILTER (Search & Category Filters)           */}

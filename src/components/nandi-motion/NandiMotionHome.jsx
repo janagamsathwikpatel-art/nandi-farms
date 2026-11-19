@@ -110,7 +110,8 @@ export default function NandiMotionHome() {
           <nav aria-label="Farm story">
             <button onClick={() => go(0.27)}>The milk</button>
             <button onClick={() => go(0.5)}>The harvest</button>
-            <button onClick={() => go(0.785)}>The eggs</button>
+            <button onClick={() => go(0.75)}>The eggs</button>
+            <Link href="/categories">Shop</Link>
           </nav>
           <button className="basket-button" onClick={() => setOpen(true)}>
             Your basket <span>{count.toString().padStart(2, "0")}</span>
@@ -119,6 +120,13 @@ export default function NandiMotionHome() {
         <div className="scene-word" aria-hidden="true">
           MILK
         </div>
+        {["tomato", "carrot", "broccoli", "pepper"].map((item) => (
+          <div className={`ingredient-accent ingredient-accent-${item}`} aria-hidden="true" key={item}>
+            {Array.from({ length: 6 }, (_, index) => (
+              <img key={index} src={`${A}photos/${item}.png`} alt="" />
+            ))}
+          </div>
+        ))}
         <div className="ingredient-word" aria-hidden="true">
           TOMATOES
         </div>
@@ -230,23 +238,18 @@ export default function NandiMotionHome() {
             One lovely basket.
           </p>
         </aside>
-        <section
-          className="story-panel panel-eggs"
-          aria-labelledby="eggs-title"
-        >
-          <p className="eyebrow">03 / LITTLE EGGS. BIG BEGINNINGS.</p>
-          <h2 id="eggs-title" className="split-heading">
-            Two shells.
-            <br />
-            <em>One good morning.</em>
-          </h2>
-          <p className="panel-description">
-            The brown one. The white one.
-            <br />A little variety for your breakfast table.
-          </p>
-          <button className="text-button" onClick={() => go(0.885)}>
-            Follow them to the tray <Arrow />
-          </button>
+        <section className="egg-reveal" aria-labelledby="eggs-title">
+          <div className="egg-reveal-landscape" aria-hidden="true" />
+          <div className="egg-reveal-word" aria-hidden="true">FRESH EGGS</div>
+          <img className="egg-reveal-whole" src={`${A}egg-white-body.png`} alt="" />
+          <img className="egg-reveal-shell egg-reveal-shell-top" src={`${A}photos/egg-shell-top.png`} alt="" />
+          <img className="egg-reveal-shell egg-reveal-shell-bottom" src={`${A}photos/egg-shell-bottom.png`} alt="" />
+          <div className="egg-reveal-flock" aria-hidden="true">
+            {["white", "brown", "white", "brown", "white", "brown"].map((colour, index) => (
+              <img className={`egg-reveal-small egg-reveal-small-${index}`} src={`${A}egg-${colour}-body.png`} alt="" key={index} />
+            ))}
+          </div>
+          <h2 id="eggs-title" className="egg-reveal-title">Farm-Fresh Eggs<br /><em>from Nandi Farms</em></h2>
         </section>
         <div className="egg-process" aria-hidden="true">
           <img className="egg-path" src={`${A}ground-path.png`} alt="" />

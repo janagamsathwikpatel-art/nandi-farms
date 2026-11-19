@@ -1,0 +1,10 @@
+.everyday-reference-image {
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/collections/everyday-goodness-reference.png?v=1');
+  background-repeat: no-repeat;
+  border-radius: inherit;
+}
+.everyday-reference-milk { background-size: 289.4% 140.6%; background-position: 3.5% 84.4%; }
+.everyday-reference-vegetables { background-size: 167.5% 288%; background-position: 94.3% 37.8%; }
+.everyday-reference-fruits { background-size: 167.5% 293.7%; background-position: 94.3% 93.2%; }

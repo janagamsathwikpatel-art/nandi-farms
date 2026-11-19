@@ -1,14 +1,13 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import Link from "next/link";
-import { CheckCircle2, Copy, Check } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
   fruitHarvestSteps,
   fruitHarvestJourney,
-  FruitHarvestStep,
 } from "@/data/fruitHarvest";
 
 // Re-export the data for consumers
@@ -31,35 +30,6 @@ export default function ScrollFruitJourney({ onShopFresh }: ScrollFruitJourneyPr
   const videoDesktopRef = useRef<HTMLVideoElement>(null);
   const videoMobileRef = useRef<HTMLVideoElement>(null);
 
-  // Active state for click-to-copy tactile feedback
-  const [copiedNumber, setCopiedNumber] = useState<string | null>(null);
-  const [copiedHeader, setCopiedHeader] = useState<boolean>(false);
-
-  // Click-to-copy handler for individual steps
-  const handleCopyStep = (step: FruitHarvestStep) => {
-    const formattedText = `${step.number} ${step.title}\n${step.subtitle}\n\n${step.text}\n\nTags: ${step.tags.join(", ")}\nTimeline: ${step.time} • ${step.timeline}`;
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(formattedText).then(() => {
-        setCopiedNumber(step.number);
-        setTimeout(() => setCopiedNumber(null), 2400);
-      }).catch(() => {
-        // Fallback
-      });
-    }
-  };
-
-  // Click-to-copy handler for header
-  const handleCopyHeader = () => {
-    const headerText = `${fruitHarvestJourney.badge}\n${fruitHarvestJourney.title}\n\n${fruitHarvestJourney.description}`;
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(headerText).then(() => {
-        setCopiedHeader(true);
-        setTimeout(() => setCopiedHeader(false), 2400);
-      }).catch(() => {
-        // Fallback
-      });
-    }
-  };
 
   // Ensure all steps are visibly presented with zero cut-off
   useEffect(() => {
@@ -88,17 +58,8 @@ export default function ScrollFruitJourney({ onShopFresh }: ScrollFruitJourneyPr
         {/* 1. SECTION HEADING (Click-to-Copy with Motion)            */}
         {/* ========================================================= */}
         <div
-          onClick={handleCopyHeader}
-          title="Click to copy header text"
-          className="group relative text-center max-w-2xl mx-auto mb-14 sm:mb-20 lg:mb-24 cursor-pointer select-text transition-transform duration-300 transform hover:-translate-y-1 active:translate-y-0"
+          className="group relative text-center max-w-2xl mx-auto mb-14 sm:mb-20 lg:mb-24 select-text"
         >
-          {/* Floating Copied Motion Notification Pill */}
-          {copiedHeader && (
-            <div className="absolute -top-7 left-1/2 -translate-x-1/2 z-30 flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#193E2D] text-white text-[11px] font-semibold shadow-lg animate-bounce">
-              <Check className="w-3.5 h-3.5 text-emerald-300" />
-              <span>Copied to Clipboard!</span>
-            </div>
-          )}
 
           <p className="text-[11px] sm:text-xs font-bold tracking-[0.2em] uppercase text-[#193E2D] mb-3">
             {fruitHarvestJourney.badge}
@@ -163,26 +124,11 @@ export default function ScrollFruitJourney({ onShopFresh }: ScrollFruitJourneyPr
             {fruitHarvestSteps.map((step, idx) => {
               const isLeft = idx % 2 === 0;
               const cardAnimClass = `fruit-step-card-${step.number}-${isLeft ? "left" : "right"}`;
-              const isCopied = copiedNumber === step.number;
 
               const cardContent = (
                 <div
-                  onClick={() => handleCopyStep(step)}
-                  title="Click to copy milestone text"
-                  className={`group relative text-left p-4 sm:p-7 rounded-2xl bg-white/90 backdrop-blur-xs border transition-all duration-300 cursor-pointer select-text
-                    transform hover:-translate-y-1.5 active:scale-[0.98] active:translate-y-0.5
-                    ${isCopied
-                      ? "border-[#193E2D] shadow-[0_12px_28px_-6px_rgba(25,62,45,0.20)] ring-2 ring-[#193E2D]/20"
-                      : "border-[#193E2D]/[0.08] shadow-[0_4px_20px_-4px_rgba(25,62,45,0.04)] hover:bg-white hover:shadow-[0_12px_28px_-6px_rgba(25,62,45,0.12)]"
-                    }`}
+                  className="group relative text-left p-4 sm:p-7 rounded-2xl bg-white/90 backdrop-blur-xs border border-[#193E2D]/[0.08] shadow-[0_4px_20px_-4px_rgba(25,62,45,0.04)] select-text"
                 >
-                  {/* Floating Copied Motion Pill */}
-                  {isCopied && (
-                    <div className="absolute -top-3.5 right-5 z-20 flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#193E2D] text-white text-[11px] font-semibold shadow-lg animate-bounce">
-                      <Check className="w-3.5 h-3.5 text-emerald-300" />
-                      <span>Copied to Clipboard!</span>
-                    </div>
-                  )}
 
                   {/* Step Number, Title & Copy Icon */}
                   <div className="flex items-center justify-between mb-2.5">
@@ -193,13 +139,6 @@ export default function ScrollFruitJourney({ onShopFresh }: ScrollFruitJourneyPr
                       <h3 className="font-playfair text-xl sm:text-2xl font-normal text-[#193E2D] tracking-tight select-text">
                         {step.title}
                       </h3>
-                    </div>
-                    <div className="text-[#193E2D]/40 group-hover:text-[#193E2D] transition-colors p-1 rounded-md hover:bg-[#193E2D]/5">
-                      {isCopied ? (
-                        <Check className="w-4 h-4 text-[#193E2D]" />
-                      ) : (
-                        <Copy className="w-4 h-4" />
-                      )}
                     </div>
                   </div>
 

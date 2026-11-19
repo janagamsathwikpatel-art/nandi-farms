@@ -1,0 +1,47 @@
+.checkout-page { min-height: 100vh; background: #fbf2e6; color: #201711; font-family: var(--nandi-body), sans-serif; }
+.checkout-hero { position: relative; height: 393px; background: url('/nandi-farm/living-farm-poster.jpg') center / 100% 140% no-repeat; }
+.checkout-header { position: absolute; inset: 0 0 auto; height: 84px; padding: 0 4.5%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; color: #15130f; font-size: 17px; font-weight: 600; }
+.checkout-logo { width: 75px; align-self: start; }
+.checkout-logo img { width: 100%; height: auto; }
+.checkout-header nav, .checkout-header-actions { display: flex; align-items: center; gap: 54px; }
+.checkout-header-actions { justify-self: end; gap: 22px; }
+.checkout-cart-link { display: inline-flex; align-items: center; gap: 8px; padding: 9px 17px; border-radius: 999px; background: rgba(255,255,255,.78); }
+.checkout-hero h1 { position: absolute; top: 111px; width: 100%; padding: 0 20px; text-align: center; font: 500 clamp(38px, 3.4vw, 51px)/1.15 Georgia, serif; color: #42291d; }
+.checkout-content { max-width: 1356px; margin: 0 auto; padding: 34px 10px 0; display: grid; grid-template-columns: minmax(0, 1.64fr) minmax(0, 1fr); }
+.checkout-details { padding: 0 44px 18px 8px; }
+.checkout-summary { border-left: 1px solid #d9c9b7; padding: 0 0 20px 50px; }
+.checkout-page h2 { margin: 0; color: #412419; font: 500 36px/1.05 Georgia, serif; }
+.checkout-intro { margin: 8px 0 0; color: #51443b; font-size: 18px; line-height: 1.35; }
+.checkout-fields { display: grid; grid-template-columns: 1fr 1.25fr; gap: 21px 30px; margin-top: 24px; }
+.checkout-fields label, .checkout-slot-fields label { display: flex; min-width: 0; flex-direction: column; gap: 8px; color: #171714; font-size: 16px; font-weight: 600; }
+.checkout-name { grid-column: 1 / -1; }
+.checkout-page input, .checkout-page textarea, .checkout-page select { width: 100%; border: 1px solid #b8ad9f; border-radius: 7px; background: transparent; color: #332a25; font: 400 16px/1.3 var(--nandi-body), sans-serif; outline: none; }
+.checkout-page input { height: 42px; padding: 0 14px; }
+.checkout-page textarea { height: 80px; padding: 9px 14px; resize: vertical; }
+.checkout-page input:focus, .checkout-page textarea:focus, .checkout-page select:focus { border-color: #264f2b; box-shadow: 0 0 0 2px #264f2b33; }
+.checkout-page input::placeholder, .checkout-page textarea::placeholder { color: #74716d; opacity: 1; }
+.checkout-slots { margin-top: 30px; padding-top: 25px; border-top: 1px solid #d9c9b7; }
+.checkout-slots h2 { font-size: 34px; }
+.checkout-slot-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 46px; margin-top: 20px; }
+.checkout-select { position: relative; display: flex; align-items: center; }
+.checkout-select select { appearance: none; height: 47px; padding: 0 40px 0 54px; cursor: pointer; }
+.checkout-select svg { position: absolute; left: 17px; width: 20px; height: 20px; stroke-width: 1.8; pointer-events: none; }
+.checkout-select svg:last-child { left: auto; right: 16px; width: 18px; }
+.checkout-items { list-style: none; padding: 0; margin: 17px 0 0; }
+.checkout-items li { min-height: 96px; display: grid; grid-template-columns: 110px minmax(0,1fr) auto; align-items: center; gap: 20px; border-bottom: 1px solid #d8cbbb; }
+.checkout-item-image { width: 100px; height: 82px; display: flex; align-items: center; justify-content: center; }
+.checkout-item-image img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.checkout-item-copy h3 { margin: 0; font: 700 20px/1.1 Georgia, serif; color: #171613; }
+.checkout-item-copy p { margin: 3px 0 0; color: #6b6864; font-size: 16px; }
+.checkout-price { font-size: 20px; font-weight: 600; }
+.checkout-total { display: flex; justify-content: space-between; margin-top: 14px; font: 700 30px/1.1 Georgia, serif; color: #171613; }
+.checkout-submit { width: 100%; min-height: 61px; margin-top: 38px; border: 0; border-radius: 19px; background: #1f4b25; color: white; display: flex; align-items: center; justify-content: center; gap: 20px; font: 700 28px/1 Georgia, serif; cursor: pointer; }
+.checkout-submit:hover { background: #173d1d; }
+.checkout-submit svg { width: 24px; }
+.checkout-notice { margin-top: 14px; font-size: 14px; line-height: 1.5; color: #35543a; }
+.checkout-empty { margin-top: 30px; padding: 24px 0; border-top: 1px solid #d8cbbb; color: #51443b; }
+.checkout-empty a { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; color: #1f4b25; font-weight: 700; }
+.checkout-decoration { position: relative; max-width: 1356px; height: 95px; margin: 10px auto 0; overflow: hidden; border-bottom: 1px solid #ccbba9; }
+.checkout-decoration img { position: absolute; width: 520px; height: auto; max-width: none; left: 50%; bottom: -5px; transform: translateX(-50%); opacity: .55; mix-blend-mode: multiply; }
+@media (max-width: 900px) { .checkout-content { padding: 30px 5% 0; grid-template-columns: 1fr; } .checkout-details { padding: 0; } .checkout-summary { margin-top: 36px; padding: 28px 0 0; border-left: 0; border-top: 1px solid #d9c9b7; } .checkout-header nav { gap: 20px; } .checkout-header-actions { gap: 12px; } .checkout-header { font-size: 14px; } }
+@media (max-width: 600px) { .checkout-hero { height: 280px; background-size: cover; background-position: 48% center; } .checkout-header { height: 70px; grid-template-columns: 1fr auto; padding: 0 5%; } .checkout-logo { width: 62px; } .checkout-header nav { display: none; } .checkout-header-actions > a:last-child { display: none; } .checkout-hero h1 { top: 100px; font-size: 34px; text-shadow: 0 1px 8px #fff9e8, 0 0 16px #fff9e8; } .checkout-page h2 { font-size: 30px; } .checkout-intro { font-size: 16px; } .checkout-fields, .checkout-slot-fields { grid-template-columns: 1fr; gap: 18px; } .checkout-name { grid-column: auto; } .checkout-fields { margin-top: 22px; } .checkout-items li { grid-template-columns: 85px minmax(0,1fr) auto; gap: 10px; } .checkout-item-image { width: 80px; } .checkout-item-copy h3 { font-size: 20px; } .checkout-price { font-size: 17px; } .checkout-decoration { margin-inline: 5%; } }

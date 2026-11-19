@@ -18,15 +18,8 @@ export default function ShopLayout({ children }: { children: ReactNode }) {
             loading="eager"
           />
         </Link>
-        <nav aria-label="Primary navigation">
-          <Link href="/shop" aria-current="page">
-            Shop
-          </Link>
-          <Link href={milkPlansUrl}>Milk plans</Link>
-          <Link href="/about">Our farm</Link>
-        </nav>
-        <Link className="shop-home-link" href="/shop">
-          Shop by category <span aria-hidden="true">↗</span>
+        <Link className="shop-go-back" href="/categories">
+          Go Back
         </Link>
       </header>
       <main className="shop-main" id="shop-main">
