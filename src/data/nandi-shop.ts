@@ -1,5 +1,5 @@
 export const farmAssets = "/nandi-farm";
-export const milkPlansUrl = "/#plans";
+export const milkPlansUrl = "/classic-home#milk-plans";
 
 export const harvestCategories = [
   {
