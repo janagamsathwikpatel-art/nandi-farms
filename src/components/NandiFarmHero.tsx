@@ -3,17 +3,24 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ShoppingBag } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { farmAssets } from "@/data/nandi-shop";
 import { nandiFarmFonts } from "./nandiFarmFonts";
 import "./NandiFarmHero.css";
 
+interface NandiFarmHeroProps {
+  onOpenSubscription: () => void;
+  cartCount?: number;
+  onOpenCart?: () => void;
+}
+
 export default function NandiFarmHero({
   onOpenSubscription,
-}: {
-  onOpenSubscription: () => void;
-}) {
+  cartCount = 0,
+  onOpenCart,
+}: NandiFarmHeroProps) {
   const headerRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
   const heroRef = useRef<HTMLDivElement>(null);
@@ -51,38 +58,54 @@ export default function NandiFarmHero({
 
     gsap.registerPlugin(ScrollTrigger);
     const motion = gsap.matchMedia();
-    motion.add("(prefers-reduced-motion: no-preference)", () => {
-      const revealDistance = () =>
-        Math.round(gsap.utils.clamp(140, 480, hero.clientHeight * 0.55));
 
-      gsap.set(crate, { visibility: "visible" });
-      const reveal = gsap.timeline({
-        defaults: { ease: "none" },
-        scrollTrigger: {
-          trigger: hero,
-          start: "top top",
-          end: () => `+=${revealDistance()}`,
-          pin: true,
-          scrub: true,
-          invalidateOnRefresh: true,
-        },
-      });
-      reveal.fromTo(
-        crate,
-        {
-          y: () => (hero.clientHeight + crate.offsetHeight) / 2 + 16,
-        },
-        { y: 0, duration: 1 },
-        0,
-      );
-      // Counteract scroll while the scene is pinned so the header stays visible.
-      reveal.fromTo(
-        header,
-        { y: 0 },
-        { y: revealDistance, duration: 1.12 },
-        0,
-      );
-    });
+    // ── Desktop: pin + crate slide-up ──────────────────────────────────────
+    motion.add(
+      "(min-width: 821px) and (prefers-reduced-motion: no-preference)",
+      () => {
+        const revealDistance = () =>
+          Math.round(gsap.utils.clamp(140, 480, hero.clientHeight * 0.55));
+
+        gsap.set(crate, { visibility: "visible" });
+        const reveal = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: {
+            trigger: hero,
+            start: "top top",
+            end: () => `+=${revealDistance()}`,
+            pin: true,
+            scrub: true,
+            invalidateOnRefresh: true,
+          },
+        });
+        reveal.fromTo(
+          crate,
+          { y: () => (hero.clientHeight + crate.offsetHeight) / 2 + 16 },
+          { y: 0, duration: 1 },
+          0,
+        );
+        // Counteract scroll while pinned so the header stays visible.
+        reveal.fromTo(
+          header,
+          { y: 0 },
+          { y: revealDistance, duration: 1.12 },
+          0,
+        );
+      },
+    );
+
+    // ── Mobile: NO pin — just fade crate in on load (zero spacer gap) ──────
+    motion.add(
+      "(max-width: 820px) and (prefers-reduced-motion: no-preference)",
+      () => {
+        gsap.set(crate, { visibility: "visible", y: 0 });
+        gsap.fromTo(
+          crate,
+          { opacity: 0, scale: 0.92 },
+          { opacity: 1, scale: 1, duration: 0.7, ease: "power2.out", delay: 0.15 },
+        );
+      },
+    );
 
     return () => {
       motion.revert();
@@ -132,10 +155,34 @@ export default function NandiFarmHero({
           <a href="#explore-harvest" onClick={() => setMenuOpen(false)}>
             Our farm
           </a>
+          <button
+            type="button"
+            className="farm-nav-cart-link"
+            onClick={() => {
+              setMenuOpen(false);
+              onOpenCart?.();
+            }}
+          >
+            Cart {cartCount > 0 ? `(${cartCount})` : ""}
+          </button>
         </nav>
-        <Link className="farm-store-link" href="/shop">
-          Shop online
-        </Link>
+        <div className="farm-header-actions">
+          <button
+            type="button"
+            className="farm-cart-btn"
+            onClick={onOpenCart}
+            aria-label={`View Farm Basket (${cartCount} items)`}
+          >
+            <ShoppingBag className="farm-cart-icon" aria-hidden="true" />
+            <span className="farm-cart-label">Cart</span>
+            {cartCount > 0 && (
+              <span className="farm-cart-badge">{cartCount}</span>
+            )}
+          </button>
+          <Link className="farm-store-link" href="/shop">
+            Shop online
+          </Link>
+        </div>
       </header>
       <section
         className="living-farm"

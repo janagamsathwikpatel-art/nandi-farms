@@ -11,7 +11,7 @@ export const chapters = [
   { name: "Beginnings", progress: 0 },
   { name: "Milk", progress: 0.27 },
   { name: "Harvest", progress: 0.5 },
-  { name: "Eggs", progress: 0.785 },
+  { name: "Eggs", progress: 0.75 },
   { name: "Together", progress: 1 },
 ];
 const clamp = THREE.MathUtils.clamp;
@@ -184,7 +184,6 @@ export function createFarmStory(root, callbacks) {
       show(".panel-origin", 10, 16, tl);
       show(".panel-milk", 25, 34, tl);
       show(".panel-harvest", 47, 57, tl);
-      show(".panel-eggs", 76, 84.5, tl);
       show(".tray-scene", 85, 94, tl);
       show(".finale", 96, 101, tl);
       tl.fromTo(
@@ -193,12 +192,12 @@ export function createFarmStory(root, callbacks) {
         { autoAlpha: 1, y: 0, duration: 1.5 },
         35,
       ).to(".bottle-note", { autoAlpha: 0, duration: 1 }, 41);
-      tl.fromTo(
+      tl.set(".harvest-note", { autoAlpha: 0 }, 0).fromTo(
         ".harvest-note",
         { autoAlpha: 0, y: 18 },
-        { autoAlpha: 1, y: 0, duration: 1.5 },
-        58,
-      ).to(".harvest-note", { autoAlpha: 0, duration: 1 }, 68);
+        { autoAlpha: 1, y: 0, duration: 0.5, immediateRender: false },
+        69.5,
+      ).to(".harvest-note", { autoAlpha: 0, duration: 0.7 }, 71.5);
       tl.set(".scene-word", { opacity: 1 }, 0)
         .to(".scene-word", { opacity: 0, duration: 1.5 }, 41)
         .set(
@@ -211,10 +210,8 @@ export function createFarmStory(root, callbacks) {
           44,
         )
         .to(".scene-word", { opacity: 1, duration: 2 }, 46)
-        .to(".scene-word", { opacity: 0, duration: 2 }, 70)
-        .set(".scene-word", { textContent: "EGGS", color: "#ad83552b" }, 74)
-        .to(".scene-word", { opacity: 0.8, duration: 1.5 }, 76)
-        .to(".scene-word", { opacity: 0, duration: 1.5 }, 84);
+        .to(".scene-word", { opacity: 0, duration: 0.5 }, 56.7)
+        .set(".scene-word", { opacity: 0 }, 74);
       const word = q(".ingredient-word");
       [
         ["TOMATOES", 58],
@@ -222,46 +219,57 @@ export function createFarmStory(root, callbacks) {
         ["GREENS", 63],
         ["PEPPERS", 65.5],
       ].forEach(([text, t], i) => {
+        const accent = q(`.ingredient-accent-${["tomato", "carrot", "broccoli", "pepper"][i]}`);
+        tl.set(accent, { opacity: 0, rotation: -14, x: innerWidth * 0.55, y: small ? 35 : 30 }, 0)
+          .to(accent, { opacity: 1, duration: 0.3 }, t)
+          .to(accent, { x: -innerWidth * 0.45, duration: 2.4, ease: "none" }, t)
+          .to(accent, { opacity: 0, duration: 0.35, ease: "none" }, t + 2.05);
         tl.set(
           word,
           {
             textContent: text,
             rotation: -14,
             opacity: 0,
-            x: innerWidth * 1.1,
-            y: small ? 0 : -50,
-            color: ["#a64c32", "#ae5c25", "#45652d", "#707e22"][i],
+            x: innerWidth * 0.55,
+            y: small ? 35 : 30,
+            color: ["#a80c08", "#b85a1f", "#45652d", "#707e22"][i],
           },
           t,
         )
+          .to(word, { opacity: 1, duration: 0.3 }, t)
           .to(
             word,
             {
-              opacity: 1,
-              x: innerWidth * 0.15,
-              duration: 0.8,
-              ease: "power1.out",
+              x: -innerWidth * 0.45,
+              duration: 2.4,
+              ease: "none",
             },
             t,
           )
           .to(
             word,
             {
-              x: -innerWidth * 0.9,
-              y: small ? 80 : 140,
               opacity: 0,
-              duration: 1.6,
+              duration: 0.35,
               ease: "none",
             },
-            t + 0.8,
+            t + 2.05,
           );
       });
-      tl.fromTo(
-        ".egg-path",
-        { opacity: 0, y: 80 },
-        { opacity: 0.8, y: 0, duration: 2 },
-        74,
-      ).to(".egg-path", { opacity: 0, y: 120, duration: 2 }, 83);
+      tl.set(".egg-reveal", { autoAlpha: 0 }, 0)
+        .to(".egg-reveal", { autoAlpha: 1, duration: 0.7 }, 74)
+        .fromTo(".egg-reveal-whole", { autoAlpha: 0, scale: 0.8, yPercent: 10 }, { autoAlpha: 1, scale: 1, yPercent: 0, duration: 1.1 }, 75)
+        .to(".egg-reveal-whole", { autoAlpha: 0, duration: 0.15 }, 77.2)
+        .set(".egg-reveal-shell", { autoAlpha: 1 }, 77.2)
+        .fromTo(".egg-reveal-shell-top", { yPercent: 0 }, { yPercent: -75, duration: 1.5, ease: "power1.inOut" }, 77.2)
+        .fromTo(".egg-reveal-shell-bottom", { yPercent: 0 }, { yPercent: 32, duration: 1.5, ease: "power1.inOut" }, 77.2)
+        .fromTo(".egg-reveal-word, .egg-reveal-title", { autoAlpha: 0 }, { autoAlpha: 1, duration: 1 }, 78.4)
+        .fromTo(".egg-reveal-small", { autoAlpha: 0, x: 0, y: 0, scale: 0.3 }, {
+          autoAlpha: 1, x: (i) => [-280, 260, -350, 355, -280, 280][i] * (small ? Math.min(0.8, (innerWidth / 2 - 45) / 355) : 1),
+          y: (i) => [-140, -140, -15, -15, 125, 125][i] * (small ? 0.55 : 1),
+          scale: 1, duration: 1.5, stagger: 0.12, ease: "power1.out",
+        }, 78.5)
+        .to(".egg-reveal", { autoAlpha: 0, duration: 0.8 }, 84.2);
 
       master = tl;
       trigger = ScrollTrigger.create({
@@ -284,7 +292,6 @@ export function createFarmStory(root, callbacks) {
             [".panel-origin", 10, 16],
             [".panel-milk", 25, 34],
             [".panel-harvest", 47, 57],
-            [".panel-eggs", 76, 84.5],
             [".tray-scene", 85, 94],
             [".finale", 96, 101],
           ];
@@ -293,6 +300,7 @@ export function createFarmStory(root, callbacks) {
           );
           root.dataset.scene =
             p < 43 ? "milk" : p < 74 ? "harvest" : p < 95 ? "eggs" : "together";
+          root.dataset.eggReveal = String(p >= 74 && p < 85);
           root.dataset.progress = self.progress.toFixed(3);
         },
       });
@@ -591,7 +599,7 @@ export function createFarmStory(root, callbacks) {
       groups.finalEgg.scale.setScalar(finale * (small ? 0.75 : 1));
       groups.finalEgg.rotation.z = 0.16;
     }
-    const departure = smooth(norm(p, 70, 74));
+    basket.updateMatrixWorld(true);
     const veggieCenter = track(
       [
         [0, xRight],
@@ -606,34 +614,42 @@ export function createFarmStory(root, callbacks) {
       ],
       p,
     );
-    const phase = clamp(Math.floor((p - 58) / 2.5), 0, 3);
-    produce.forEach((item, i) => {
-      item.object.visible = p > 10 && p < 74;
+    produce.forEach((item) => {
+      const i = item.typeIndex * 5 + item.variantIndex;
+      item.object.visible = p > 10 && p < 74 && item.variantIndex < 5;
       if (!item.object.visible) return;
       const angle =
         item.seed + p * 0.08 + (paused || reduced.matches ? 0 : time * 0.08);
       const r = (small ? 1.8 : 3.5) + (i % 3) * 0.3;
       const enter = smooth(norm(p, 10 + i * 0.15, 17 + i * 0.1));
-      const landing = smooth(norm(p, 68 + i * 0.03, 71.8 + i * 0.03));
+      const landing = smooth(norm(p, 67.8 + i * 0.025, 70.4 + i * 0.025));
+      item.object.userData.basketLanding = landing;
       let x = veggieCenter + Math.sin(angle) * r,
         y = Math.cos(angle * 1.39 + i) * 2.9 + (1 - enter) * 8,
         z = Math.cos(angle) * 1.7;
       if (small) y = -1.8 + Math.cos(angle * 1.39 + i) * 1.2 + (1 - enter) * 8;
-      const targetX = basket.position.x + ((i % 4) - 1.5) * 0.33,
-        targetY = basket.position.y + 0.38 + (Math.floor(i / 4) % 2) * 0.3;
-      x = mix(x, targetX, landing);
-      y = mix(y, targetY, landing);
-      z = mix(z, ((i % 3) - 1) * 0.3, landing);
-      item.object.position.set(x, y - departure * 7, z);
-      const selected = p > 58 && p < 68 && item.typeIndex === phase;
-      const size = item.base * (selected ? 1.35 : 1) * (1 - departure * 0.7);
+      const basketPosition = basket.localToWorld(new THREE.Vector3(
+        (item.typeIndex - 1.5) * 0.55 + (item.variantIndex - 2) * 0.14,
+        0.10 + (item.variantIndex % 3) * 0.16,
+        -0.30 + (item.variantIndex % 3) * 0.22,
+      ));
+      x = mix(x, basketPosition.x, landing);
+      y = mix(y, basketPosition.y, landing);
+      z = mix(z, basketPosition.z, landing);
+      item.object.position.set(x, y, z);
+      const size = mix(item.base, item.base * 0.75 * basket.scale.x, landing);
       item.object.scale.setScalar(size);
-      item.object.rotation.set(0, 0, Math.sin(angle * 0.7) * 0.65);
+      item.object.rotation.set(0, 0, mix(Math.sin(angle * 0.7) * 0.65, (item.variantIndex - 2) * 0.08, landing));
+      // Once the vegetables reach the basket, render them in the 3D scene so
+      // its actual front and back weave can occlude them naturally.
+      const prop = item.object.children[0];
+      prop.material.visible = landing > 0.9;
+      prop.material.depthWrite = landing > 0.9;
     });
     if (groups.finalHarvest) groups.finalHarvest.visible = p > 94;
     if (groups.ground) groups.ground.visible = false;
     groups.ambientEggs?.forEach((egg, i) => {
-      egg.visible = p > 75 && p < 85;
+      egg.visible = false;
       egg.position.set(
         (small ? 1.2 : 3) + Math.sin(p * 0.25 + i * 2) * (small ? 1.1 : 2),
         Math.cos(p * 0.2 + i) * 2,
@@ -644,7 +660,7 @@ export function createFarmStory(root, callbacks) {
     camera.position.x += (pointer.x * 0.1 - camera.position.x) * 0.035;
     camera.position.y += (pointer.y * 0.06 - camera.position.y) * 0.035;
     camera.lookAt(0, 0, 0);
-    if (p > 73 && p < 96) paintEggs(p);
+    if (p >= 85 && p < 96) paintEggs(p);
     else {
       qa(".flying-egg").forEach((e) => (e.style.opacity = "0"));
       rimClones.forEach((e) => (e.style.opacity = "0"));
@@ -674,8 +690,8 @@ export function createFarmStory(root, callbacks) {
     camera.updateMatrixWorld(true);
     const point = new THREE.Vector3(),
       worldPos = new THREE.Vector3();
-    const screen = (mesh, x, y) => {
-      point.set(x, y, 0);
+    const screen = (mesh, x, y, z = 0) => {
+      point.set(x, y, z);
       mesh.localToWorld(point);
       point.project(camera);
       return {
@@ -693,6 +709,7 @@ export function createFarmStory(root, callbacks) {
         }
         parent = parent.parent;
       }
+      if (mesh.material.visible) visible = false;
       node.style.display = visible ? "block" : "none";
       if (!visible) return;
       const w = mesh.geometry.parameters.width,
@@ -704,7 +721,8 @@ export function createFarmStory(root, callbacks) {
       node.style.transform = `matrix(${(tr.x - tl.x) / im.width},${(tr.y - tl.y) / im.width},${(bl.x - tl.x) / im.height},${(bl.y - tl.y) / im.height},${tl.x},${tl.y})`;
       mesh.getWorldPosition(worldPos);
       const bottlePart = name.startsWith("milk-");
-      const front = bottlePart || worldPos.z > 0.12;
+      const landing = mesh.parent?.userData.basketLanding || 0;
+      const front = bottlePart || landing > 0.75 || worldPos.z > 0.12;
       const layer = front ? photoFront : photoBack;
       if (node.parentElement !== layer) layer.append(node);
       node.style.zIndex = String(
@@ -717,6 +735,13 @@ export function createFarmStory(root, callbacks) {
         : `blur(${Math.max(0, Math.abs(worldPos.z) - 1.1) * 0.9}px)`;
       if (name === "milk-full")
         node.style.clipPath = `inset(${(1 - photoFillUniform.value) * 100}% 0 0 0)`;
+      else if (landing > 0.75) {
+        // Keep the basket's front weave in front of the produce while the
+        // upper portions remain visible inside the opening.
+        const rim = screen(groups.basket, 0, -0.20, 0.75);
+        const clipped = Math.max(0, Math.min(100, ((bl.y - rim.y) / (bl.y - tl.y)) * 100));
+        node.style.clipPath = `inset(0 0 ${clipped * smooth(norm(landing, 0.75, 1))}% 0)`;
+      } else node.style.clipPath = "";
     });
   }
   async function init() {
@@ -793,7 +818,7 @@ export function createFarmStory(root, callbacks) {
       const photoNames = [
         "milk-empty",
         "milk-full",
-        "milk-cap",
+        "milk-cap-gold-fitted",
         "milk-stream",
         "tomato",
         "carrot",
@@ -869,11 +894,11 @@ export function createFarmStory(root, callbacks) {
           );
       };
       bottle.add(fullPhoto);
-      const realCap = photo("milk-cap", 1.05);
+      const realCap = photo("milk-cap-gold-fitted", 0.42);
       realCap.renderOrder = 5;
       realCap.position.z = 0.02;
       groups.cap = realCap;
-      capBase = 2.08;
+      capBase = 1.98;
       bottle.add(realCap);
       if (groups.stream) scene.remove(groups.stream);
       const realStream = photo("milk-stream", 3.6);
@@ -891,6 +916,7 @@ export function createFarmStory(root, callbacks) {
           produce.push({
             object: anchor,
             typeIndex: index,
+            variantIndex: n,
             base: 0.8 + (n % 3) * 0.15,
             seed: n * 2.3 + index * 1.7,
           });
@@ -903,10 +929,14 @@ export function createFarmStory(root, callbacks) {
           prop = photo(name, type === 1 ? 1.4 : 1.05);
         prop.position.set(
           ((i % 3) - 1) * 0.75,
-          0.65 + Math.floor(i / 3) * 0.23,
-          (Math.floor(i / 3) - 1) * 0.35,
+          0.34 + Math.floor(i / 3) * 0.08,
+          -0.30 + Math.floor(i / 3) * 0.22,
         );
         prop.rotation.z = (i % 2 ? 1 : -1) * 0.25;
+        if (type === 1) prop.scale.setScalar(0.75);
+        // Render inside the 3D basket so its front rim overlaps the produce.
+        prop.material.visible = true;
+        prop.material.depthWrite = true;
         groups.finalHarvest.add(prop);
       }
       groups.ambientEggs.forEach((e) => scene.remove(e));
@@ -957,8 +987,10 @@ export function createFarmStory(root, callbacks) {
                   ? 27
                   : rawP < 57
                     ? 50
-                    : rawP < 73
-                      ? 69
+                  : rawP < 68
+                      ? rawP
+                      : rawP < 73
+                        ? 69
                       : rawP < 85
                         ? 79
                         : rawP < 95

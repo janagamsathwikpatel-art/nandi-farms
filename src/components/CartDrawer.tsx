@@ -1,46 +1,56 @@
 "use client";
 
 import React, { useState } from "react";
-import { X, Plus, Minus, Trash2, ArrowRight, Zap, CheckCircle, ShieldCheck } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { X, Plus, Minus, ArrowRight, Zap, CheckCircle, ShieldCheck } from "lucide-react";
 import { HARVEST_PRODUCTS } from "./ZeptoHarvestSection";
+import type { CartItem } from "@/types";
 
 interface CartDrawerProps {
   isOpen: boolean;
   onClose: () => void;
-  cart: { [productId: string]: number };
-  onAddToCart: (id: string) => void;
-  onRemoveFromCart: (id: string) => void;
-  onClearCart: () => void;
+  cart?: { [productId: string]: number };
+  items?: CartItem[];
+  onAddToCart?: (id: string) => void;
+  onRemoveFromCart?: (id: string) => void;
+  onClearCart?: () => void;
 }
 
 export default function CartDrawer({
   isOpen,
   onClose,
   cart,
+  items,
   onAddToCart,
   onRemoveFromCart,
-  onClearCart,
 }: CartDrawerProps) {
+  const router = useRouter();
   const [orderPlaced, setOrderPlaced] = useState(false);
 
   if (!isOpen) return null;
 
-  const cartItems = Object.entries(cart)
-    .map(([id, qty]) => {
-      const product = HARVEST_PRODUCTS.find((p) => p.id === id);
-      return product ? { ...product, quantity: qty } : null;
-    })
-    .filter(Boolean) as (typeof HARVEST_PRODUCTS[0] & { quantity: number })[];
+  const cartItems = items
+    ? items.map((ci) => ({
+        id: ci.product.id,
+        name: ci.product.name,
+        price: ci.product.price,
+        weight: ci.product.unit,
+        image: ci.product.image,
+        quantity: ci.quantity,
+      }))
+    : Object.entries(cart || {})
+        .map(([id, qty]) => {
+          const product = HARVEST_PRODUCTS.find((p) => p.id === id);
+          return product ? { ...product, quantity: qty } : null;
+        })
+        .filter(Boolean) as (typeof HARVEST_PRODUCTS[0] & { quantity: number })[];
 
   const itemTotal = cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
   const deliveryFee = itemTotal >= 199 || itemTotal === 0 ? 0 : 29;
   const grandTotal = itemTotal + deliveryFee;
 
   const handleCheckout = () => {
-    setOrderPlaced(true);
-    setTimeout(() => {
-      onClearCart();
-    }, 2000);
+    router.push("/checkout");
   };
 
   return (
@@ -150,7 +160,7 @@ export default function CartDrawer({
                   {/* Quantity Stepper */}
                   <div className="flex items-center bg-[#1c4028] text-white rounded-lg px-1.5 py-1">
                     <button
-                      onClick={() => onRemoveFromCart(item.id)}
+                      onClick={() => onRemoveFromCart?.(item.id)}
                       className="p-1 hover:bg-[#2b5a3a] rounded"
                       aria-label="Decrease"
                     >
@@ -160,7 +170,7 @@ export default function CartDrawer({
                       {item.quantity}
                     </span>
                     <button
-                      onClick={() => onAddToCart(item.id)}
+                      onClick={() => onAddToCart?.(item.id)}
                       className="p-1 hover:bg-[#2b5a3a] rounded"
                       aria-label="Increase"
                     >
@@ -191,7 +201,7 @@ export default function CartDrawer({
                 onClick={handleCheckout}
                 className="w-full mt-3 py-3 rounded-xl bg-[#b87a38] hover:bg-[#cb883f] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-98 cursor-pointer"
               >
-                <span>Place Express Harvest Order (₹{grandTotal})</span>
+                <span>Continue to checkout (₹{grandTotal})</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 

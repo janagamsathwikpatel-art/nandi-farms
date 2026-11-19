@@ -46,7 +46,40 @@ export default function NandiFarmsFooter({
       </div>
 
       <div className="nandi-footer-content">
-        {/* Brand Mascot Logo - Positioned Above Brand Column */}
+        {/* Mobile Top Split Header (Visible on mobile <= 820px: Produce on Left, Logo & Story on Right) */}
+        <div className="footer-mobile-header-row">
+          <div className="footer-mobile-produce-box" aria-hidden="true">
+            <picture>
+              <source srcSet="/images/footer/nandi-farms-footer-produce-cutout.webp?v=12" type="image/webp" />
+              <img
+                src="/images/footer/nandi-farms-footer-produce-cutout.png?v=12"
+                alt="Nandi Farms Fresh Produce"
+                className="footer-mobile-produce-img"
+                width={475}
+                height={974}
+                loading="lazy"
+                decoding="async"
+              />
+            </picture>
+          </div>
+          <div className="footer-mobile-brand-box">
+            <img
+              src="/images/footer/nandi-farms-calf-logo-v3.png"
+              alt="Nandi Farms"
+              className="footer-mobile-brand-logo"
+              width={140}
+              height={135}
+              loading="eager"
+            />
+            <h2>It started at home.</h2>
+            <p>One cow, one buffalo, and a simple promise to our family.</p>
+            <Link className="story-link" href="/about">
+              Read our story &rarr;
+            </Link>
+          </div>
+        </div>
+
+        {/* Brand Mascot Logo - Positioned Above Brand Column (Desktop) */}
         <div className="footer-brand-logo-wrap">
           <img
             src="/images/footer/nandi-farms-calf-logo-v3.png"
@@ -60,7 +93,7 @@ export default function NandiFarmsFooter({
 
         {/* Main 4-Column Horizontal Row (Starts beside 'It started at home.') */}
         <div className="footer-columns-row">
-          {/* Brand Column with Story */}
+          {/* Brand Column with Story (Desktop) */}
           <section className="footer-brand-section">
             <h2>It started at home.</h2>
             <p>One cow, one buffalo, and a simple promise to our family.</p>
@@ -70,7 +103,7 @@ export default function NandiFarmsFooter({
           </section>
 
           {/* Farm Shop Column */}
-          <section className="footer-nav-col">
+          <section className="footer-nav-col farm-shop-col">
             <h3>FARM SHOP</h3>
             <Link href="/shop/milk" className="footer-nav-link">Milk &amp; Dairy</Link>
             <Link href="/shop/vegetables" className="footer-nav-link">Vegetables &amp; Fruit</Link>
@@ -78,16 +111,24 @@ export default function NandiFarmsFooter({
           </section>
 
           {/* Milk Plans Column */}
-          <section className="footer-nav-col">
+          <section className="footer-nav-col milk-plans-col">
             <h3>MILK PLANS</h3>
-            <a
-              href="https://eveggie.in/subscriptions"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-nav-link solid-underline"
-            >
-              Explore Milk Plans
-            </a>
+            {onOpenSubscription ? (
+              <button
+                type="button"
+                className="footer-link-btn solid-underline"
+                onClick={onOpenSubscription}
+              >
+                Explore Milk Plans
+              </button>
+            ) : (
+              <Link
+                href="/#plans"
+                className="footer-nav-link solid-underline"
+              >
+                Explore Milk Plans
+              </Link>
+            )}
             <button
               type="button"
               className="footer-link-btn solid-underline"
@@ -100,38 +141,40 @@ export default function NandiFarmsFooter({
           {/* Customer Care Column */}
           <section className="footer-nav-col customer-care-col">
             <h3>CUSTOMER CARE</h3>
-            <Link href="/shop" className="footer-nav-link">Delivery Areas</Link>
-            <button
-              type="button"
-              className="footer-link-btn"
-              onClick={onOpenContact}
-            >
-              Contact Us
-            </button>
-            <button
-              type="button"
-              className="footer-link-btn"
-              onClick={() =>
-                openInfoModal(
-                  "Privacy Policy",
-                  "At Nandi Farms, we uphold rigorous customer data security. We protect all user details, payment interactions, and delivery records with end-to-end encryption."
-                )
-              }
-            >
-              Privacy Policy
-            </button>
-            <button
-              type="button"
-              className="footer-link-btn"
-              onClick={() =>
-                openInfoModal(
-                  "Terms & Conditions",
-                  "Subscription memberships may be paused or customized with zero penalty anytime through your daily dashboard or customer care line."
-                )
-              }
-            >
-              Terms &amp; Conditions
-            </button>
+            <div className="footer-customer-care-links">
+              <Link href="/shop" className="footer-nav-link">Delivery Areas</Link>
+              <button
+                type="button"
+                className="footer-link-btn"
+                onClick={onOpenContact}
+              >
+                Contact Us
+              </button>
+              <button
+                type="button"
+                className="footer-link-btn"
+                onClick={() =>
+                  openInfoModal(
+                    "Privacy Policy",
+                    "At Nandi Farms, we uphold rigorous customer data security. We protect all user details, payment interactions, and delivery records with end-to-end encryption."
+                  )
+                }
+              >
+                Privacy Policy
+              </button>
+              <button
+                type="button"
+                className="footer-link-btn"
+                onClick={() =>
+                  openInfoModal(
+                    "Terms & Conditions",
+                    "Subscription memberships may be paused or customized with zero penalty anytime through your daily dashboard or customer care line."
+                  )
+                }
+              >
+                Terms &amp; Conditions
+              </button>
+            </div>
           </section>
         </div>
       </div>

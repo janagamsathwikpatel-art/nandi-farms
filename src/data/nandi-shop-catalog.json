@@ -424,30 +424,6 @@
     "category": "fruits"
   },
   {
-    "id": 901,
-    "name": "Fresh Tender Chicken Breast (500g)",
-    "image": "/chicken-breast.png",
-    "price": 160,
-    "originalPrice": 190,
-    "category": "meat-fish"
-  },
-  {
-    "id": 902,
-    "name": "Farm Fresh Country Chicken - Natu Kodi (1kg)",
-    "image": "/licious-chicken.png",
-    "price": 340,
-    "originalPrice": 390,
-    "category": "meat-fish"
-  },
-  {
-    "id": 903,
-    "name": "Farm Fresh Whole Chicken Curry Cut (1kg)",
-    "image": "/licious-chicken.png",
-    "price": 230,
-    "originalPrice": 270,
-    "category": "meat-fish"
-  },
-  {
     "id": 904,
     "name": "Farm Fresh River Fish Cut - Rohu (1kg)",
     "image": "/images/shop_categories/meat-fish.png",

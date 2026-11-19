@@ -12,18 +12,18 @@ import {
   ArrowRight,
   CheckCircle2,
   Leaf,
-  Check,
-  Copy,
 } from "lucide-react";
 import MilkSubscriptionModal from "./MilkSubscriptionModal";
 import ScrollMilkJourney from "./ScrollMilkJourney";
 import ScrollFruitJourney from "./ScrollFruitJourney";
 import ScrollVegetableJourney from "./ScrollVegetableJourney";
 import ContinuousStackedJourneys from "./ContinuousStackedJourneys";
+import OnePlacePinnedJourneys from "./OnePlacePinnedJourneys";
 import { ProductModal } from "./ProductModal";
 import { PRODUCTS } from "@/data/products";
 import { Product, CartItem } from "@/types";
 import { everydayGoodness } from "@/data/everydayGoodness";
+import "./EverydayGoodness.css";
 
 export interface HarvestItem {
   id: string;
@@ -1018,28 +1018,6 @@ export default function HarvestCategoryGrid() {
   const [isMilkModalOpen, setIsMilkModalOpen] = useState(false);
   const [activeModalProduct, setActiveModalProduct] = useState<TodaysHarvestFeatured | null>(null);
   const [showAllCollections, setShowAllCollections] = useState(false);
-  const [copiedGoodness, setCopiedGoodness] = useState<string | null>(null);
-
-  const handleCopyGoodness = (e: React.MouseEvent, text: string, id: string) => {
-    e.preventDefault();
-    e.stopPropagation();
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(text).then(() => {
-        setCopiedGoodness(id);
-        setTimeout(() => setCopiedGoodness(null), 2400);
-      });
-    }
-  };
-
-  const handleCopyGoodnessHeader = () => {
-    const text = `${everydayGoodness.title}\n${everydayGoodness.description}`;
-    if (typeof navigator !== "undefined" && navigator.clipboard) {
-      navigator.clipboard.writeText(text).then(() => {
-        setCopiedGoodness("header");
-        setTimeout(() => setCopiedGoodness(null), 2400);
-      });
-    }
-  };
   const freshPageRef = useRef<HTMLDivElement>(null);
   const allCollectionsRef = useRef<HTMLDivElement>(null);
   const categoryProductsAnchorRef = useRef<HTMLDivElement>(null);
@@ -1144,17 +1122,7 @@ export default function HarvestCategoryGrid() {
             <div className="animate-in fade-in duration-500">
               {/* Header Bar: Everyday Goodness with "View all 9 collections ->" button */}
               <div className="flex flex-col sm:flex-row sm:items-start justify-between pb-6 sm:pb-8 gap-4 border-b border-[#ece3d5]/80 mb-6 sm:mb-8">
-                <div
-                  onClick={handleCopyGoodnessHeader}
-                  title="Click to copy section header"
-                  className="relative cursor-pointer group"
-                >
-                  {copiedGoodness === "header" && (
-                    <div className="absolute -top-7 left-0 z-30 flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#16301d] text-white text-[11px] font-semibold shadow-lg animate-bounce">
-                      <Check className="w-3.5 h-3.5 text-emerald-300" />
-                      <span>Copied Header!</span>
-                    </div>
-                  )}
+                <div className="relative group">
                   <h2 className="font-playfair text-3xl sm:text-4xl lg:text-[44px] text-[#16301d] font-normal tracking-tight leading-none select-text transition-transform duration-300 group-hover:translate-x-0.5">
                     {everydayGoodness.title}
                   </h2>
@@ -1192,18 +1160,10 @@ export default function HarvestCategoryGrid() {
                       key={collection.title}
                     >
                       {/* Decoupled Clean Photography (Zero text baked in; Veg leaves pop out outside card boundary) */}
-                      <picture>
-                        <source srcSet={collection.image.replace(/\.png$/, '.webp')} type="image/webp" />
-                        <img
-                          src={collection.image}
-                          alt={collection.title}
-                          className={`w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.01] ${
-                            isVeg ? "" : "rounded-2xl sm:rounded-3xl"
-                          }`}
-                          loading="eager"
-                          decoding="async"
-                        />
-                      </picture>
+                      <div
+                        aria-hidden="true"
+                        className={`everyday-reference-image ${isMilk ? "everyday-reference-milk" : isVeg ? "everyday-reference-vegetables" : "everyday-reference-fruits"}`}
+                      />
 
                       {/* Live HTML Text from Code: <span>{collection.title} →</span> */}
                       <span
@@ -1307,15 +1267,15 @@ export default function HarvestCategoryGrid() {
       </div>
 
 
-      {/* 2. DEDICATED "FRESH PAGE" CATEGORY EXPERIENCE (Replaces Screenshot 4 Section) */}
+      {/* 2. DEDICATED "FRESH PAGE" CATEGORY EXPERIENCE */}
       <div
         id="category-fresh-page"
         ref={freshPageRef}
-        className="w-full bg-[#faf5ea] border-t border-[#ded7c8] transition-all duration-500"
+        className="w-full bg-[#FAF6ED] transition-all duration-500"
       >
-        {/* Seamless 3-Stage Continuous Stacked Journeys (Milk -> Fruits -> Vegetables in-place layer reveal) */}
+        {/* Continuous GSAP Pinned Journeys Stack (Milk -> Fruits -> Vegetables in One Stationary Viewport) */}
         <div ref={catalogRef} className="w-full">
-          <ContinuousStackedJourneys onShopFresh={scrollToCatalog} />
+          <ContinuousStackedJourneys onShopFresh={handleCardClick} />
         </div>
       </div>
 
