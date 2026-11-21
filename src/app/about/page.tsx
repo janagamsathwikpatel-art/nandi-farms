@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import NandiFarmsFooter from "@/components/NandiFarmsFooter";
 import ContactModal from "@/components/ContactModal";
 import MilkSubscriptionModal from "@/components/MilkSubscriptionModal";
 import "./about.css";
+import NandiHeader from "@/components/NandiHeader";
 
 const chapters = [
   { id: "intro", number: "01", label: "Intro" },
@@ -39,19 +39,7 @@ export default function AboutPage() {
 
   return (
     <div className="about-page">
-      <header className="about-header">
-        <Link href="/" aria-label="Nandi Farms home" className="about-brand">
-          <Image src="/nandi-motion/nandi-logo.png" width={130} height={130} alt="Nandi Farms" priority />
-        </Link>
-        <nav aria-label="Main navigation" className="about-main-nav">
-          <Link href="/categories">Shop</Link>
-          <Link href="/categories">Category</Link>
-          <Link href="/about" aria-current="page">About Us</Link>
-          <button type="button" onClick={() => setIsContactOpen(true)}>Contact Us</button>
-          <a href="#nandi-footer">Privacy Policy</a>
-        </nav>
-        <Link href="/checkout" className="about-basket">Your basket <span>View</span></Link>
-      </header>
+      <div className="about-header-shell"><NandiHeader /></div>
 
       <main>
         <section className="about-chapter about-intro" id="intro" aria-labelledby="about-title">

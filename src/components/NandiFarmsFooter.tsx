@@ -10,7 +10,6 @@ interface NandiFarmsFooterProps {
 }
 
 export default function NandiFarmsFooter({
-  onOpenContact,
   onOpenSubscription,
 }: NandiFarmsFooterProps) {
   const [activeModal, setActiveModal] = useState<{
@@ -143,13 +142,9 @@ export default function NandiFarmsFooter({
             <h3>CUSTOMER CARE</h3>
             <div className="footer-customer-care-links">
               <Link href="/shop" className="footer-nav-link">Delivery Areas</Link>
-              <button
-                type="button"
-                className="footer-link-btn"
-                onClick={onOpenContact}
-              >
+              <Link href="/contact" className="footer-nav-link">
                 Contact Us
-              </button>
+              </Link>
               <button
                 type="button"
                 className="footer-link-btn"

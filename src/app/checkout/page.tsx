@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, ChevronDown, Clock3, ShoppingBag } from "lucide-react";
+import { ArrowRight, CalendarDays, ChevronDown, Clock3 } from "lucide-react";
+import NandiHeader from "@/components/NandiHeader";
 import { nandiFarmFonts } from "@/components/nandiFarmFonts";
 import type { CartItem } from "@/types";
 import "./checkout.css";
@@ -40,12 +41,8 @@ export default function CheckoutPage() {
 
   return (
     <main className={`checkout-page ${nandiFarmFonts}`}>
+      <NandiHeader count={count} />
       <section className="checkout-hero">
-        <header className="checkout-header">
-          <Link href="/" className="checkout-logo" aria-label="Nandi Farms home"><img src="/nandi-farm/nandi-farms-logo.png" alt="Nandi Farms" /></Link>
-          <nav aria-label="Main navigation"><Link href="/shop">Shop</Link><Link href="/classic-home#milk-plans">Milk plans</Link><Link href="/classic-home#explore-harvest">Our farm</Link></nav>
-          <div className="checkout-header-actions"><a className="checkout-cart-link" href="#your-items"><ShoppingBag size={19} /> Cart{count > 0 && <span> ({count})</span>}</a><Link href="/shop">Shop online</Link></div>
-        </header>
         <h1>Your basket, freshly gathered.</h1>
       </section>
 

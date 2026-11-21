@@ -74,6 +74,7 @@
   font-size: 0.875rem;
   font-weight: 700;
 }
+.shop-back-row { display: flex; justify-content: flex-end; padding: 0 var(--farm-gutter); }
 
 .shop-main {
   width: 100%;

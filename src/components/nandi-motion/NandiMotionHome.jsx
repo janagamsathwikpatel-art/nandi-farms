@@ -5,6 +5,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import Link from "next/link";
+import NandiHeader from "@/components/NandiHeader";
 import "./nandi-motion.css";
 import { useEffect, useRef, useState } from "react";
 import { createFarmStory, chapters } from "./farm-story.js";
@@ -99,24 +100,7 @@ export default function NandiMotionHome() {
       </div>
       <div className="story-stage">
         <div className="world" aria-hidden="true" />
-        <header className="site-header">
-          <button
-            className="brand"
-            onClick={() => go(0)}
-            aria-label="Nandi Farms home"
-          >
-            <img src={`${A}nandi-logo.png`} alt="Nandi Farms" />
-          </button>
-          <nav aria-label="Farm story">
-            <button onClick={() => go(0.27)}>The milk</button>
-            <button onClick={() => go(0.5)}>The harvest</button>
-            <button onClick={() => go(0.75)}>The eggs</button>
-            <Link href="/categories">Shop</Link>
-          </nav>
-          <button className="basket-button" onClick={() => setOpen(true)}>
-            Your basket <span>{count.toString().padStart(2, "0")}</span>
-          </button>
-        </header>
+        <NandiHeader story onHomeClick={() => go(0)} onBasketClick={() => setOpen(true)} count={count} />
         <div className="scene-word" aria-hidden="true">
           MILK
         </div>
