@@ -45,11 +45,10 @@ export default function MilkSubscriptionBanner({ onOpenModal }: MilkSubscription
         <div className="milk-plans-image-col">
           <div className="milk-plans-card">
             <Image
-              src="/images/milk-subscription-editorial-plate.jpg"
-              alt="Fresh Farm Milk Bottle, Glass and Pasture Heritage"
-              width={535}
-              height={512}
-              priority
+              src="/images/milk-subscription-crate.png"
+              alt="Three milk bottles in a wooden farm crate, labelled for 7, 15 and 30 day plans"
+              width={1254}
+              height={1254}
               className="milk-plans-plate-img"
             />
           </div>

@@ -187,54 +187,6 @@ export default function NandiMotionHome() {
             to the last little drop.
           </p>
         </aside>
-        <section
-          className="story-panel panel-harvest"
-          aria-labelledby="harvest-title"
-        >
-          <p className="eyebrow">02 / THE COLOUR OF THE FARM</p>
-          <h2 id="harvest-title" className="split-heading">
-            Good earth.
-            <br />
-            <em>Great things.</em>
-          </h2>
-          <p className="panel-description">
-            A whole spectrum of everyday favourites. <br />
-            Follow the vegetables from our harvest <br />
-            into your basket.
-          </p>
-          <div className="pills">
-            <span>Vegetables</span>
-            <span>Seasonal colour</span>
-            <span>A basket of good</span>
-          </div>
-          <button
-            className="text-button"
-            onClick={() => add("vegetables", "Seasonal vegetable basket")}
-          >
-            Add a harvest basket <Arrow />
-          </button>
-        </section>
-        <aside className="harvest-note">
-          <span>A CLOSER LOOK AT THE HARVEST</span>
-          <p>
-            Different colours.
-            <br />
-            One lovely basket.
-          </p>
-        </aside>
-        <section className="egg-reveal" aria-labelledby="eggs-title">
-          <div className="egg-reveal-landscape" aria-hidden="true" />
-          <div className="egg-reveal-word" aria-hidden="true">FRESH EGGS</div>
-          <img className="egg-reveal-whole" src={`${A}egg-white-body.png`} alt="" />
-          <img className="egg-reveal-shell egg-reveal-shell-top" src={`${A}photos/egg-shell-top.png`} alt="" />
-          <img className="egg-reveal-shell egg-reveal-shell-bottom" src={`${A}photos/egg-shell-bottom.png`} alt="" />
-          <div className="egg-reveal-flock" aria-hidden="true">
-            {["white", "brown", "white", "brown", "white", "brown"].map((colour, index) => (
-              <img className={`egg-reveal-small egg-reveal-small-${index}`} src={`${A}egg-${colour}-body.png`} alt="" key={index} />
-            ))}
-          </div>
-          <h2 id="eggs-title" className="egg-reveal-title">Farm-Fresh Eggs<br /><em>from Nandi Farms</em></h2>
-        </section>
         <div className="egg-process" aria-hidden="true">
           <img className="egg-path" src={`${A}ground-path.png`} alt="" />
           <div className="farm-hen">
@@ -264,51 +216,6 @@ export default function NandiMotionHome() {
             <img src={`${A}egg-white-body.png`} alt="" />
           </div>
         </div>
-        <section className="tray-scene" aria-labelledby="tray-title">
-          <div className="tray-heading">
-            <p className="eyebrow">FIND YOUR FAVOURITE</p>
-            <h2 id="tray-title" className="split-heading">
-              Good mornings,
-              <br />
-              <em>by the tray.</em>
-            </h2>
-          </div>
-          <div className="tray-grid">
-            {[
-              ["brown", "Brown shell eggs", "shop-dark-tray.png"],
-              ["white", "White shell eggs", "shop-white-tray.png"],
-            ].map(([id, name, img]) => (
-              <article className={`tray-card ${id}-tray`} key={id}>
-                <div className="tray-art">
-                  <img
-                    className="tray-back"
-                    src={`${A}${img}`}
-                    alt={`${name}, with one empty space`}
-                  />
-                  <div className="tray-destination" data-colour={id} />
-                  <img
-                    className="tray-rim"
-                    src={`${A}${img}`}
-                    alt=""
-                    aria-hidden="true"
-                  />
-                </div>
-                <div className="tray-info">
-                  <div>
-                    <p>NANDI FARMS</p>
-                    <h3>{name}</h3>
-                  </div>
-                  <button
-                    aria-label={`Add ${name} to your basket`}
-                    onClick={() => add(id, name)}
-                  >
-                    Add <span aria-hidden="true">+</span>
-                  </button>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
         <section className="finale" aria-labelledby="final-title">
           <p className="eyebrow">FROM OUR FARM, WITH CARE</p>
           <h2 id="final-title" className="split-heading">

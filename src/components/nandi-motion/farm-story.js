@@ -9,9 +9,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 export const chapters = [
   { name: "Beginnings", progress: 0 },
-  { name: "Milk", progress: 0.27 },
-  { name: "Harvest", progress: 0.5 },
-  { name: "Eggs", progress: 0.75 },
+  { name: "Milk", progress: 0.57 },
   { name: "Together", progress: 1 },
 ];
 const clamp = THREE.MathUtils.clamp;
@@ -100,6 +98,9 @@ export function createFarmStory(root, callbacks) {
     lastChapter = -1,
     small = innerWidth <= 760;
   const state = { p: 0 };
+  const milkAnimation = { fill: 0 };
+  let milkTween;
+  let milkStarted = false;
   const q = (s) => root.querySelector(s),
     qa = (s) => [...root.querySelectorAll(s)];
   const groups = {},
@@ -114,10 +115,11 @@ export function createFarmStory(root, callbacks) {
   let capBase = 1.6;
   const stage = q(".story-stage");
   function go(p) {
-    const max = ScrollTrigger.maxScroll(window);
+    const start = trigger?.start ?? 0;
+    const end = trigger?.end ?? ScrollTrigger.maxScroll(window);
     gsap.to(window, { duration: 0 });
     window.scrollTo({
-      top: clamp(p, 0, 1) * max,
+      top: start + clamp(p, 0, 1) * (end - start),
       behavior: reduced.matches ? "instant" : "smooth",
     });
   }
@@ -179,98 +181,21 @@ export function createFarmStory(root, callbacks) {
     ctx?.revert();
     ctx = gsap.context(() => {
       const tl = gsap.timeline({ paused: true });
-      tl.to(state, { p: 100, duration: 100, ease: "none" }, 0);
+      tl.to(state, { p: 41, duration: 41, ease: "none" }, 0)
+        .set(state, { p: 94 }, 41)
+        .to(state, { p: 100, duration: 6, ease: "none" }, 41);
       show(".panel-hero", 0, 8, tl);
       show(".panel-origin", 10, 16, tl);
       show(".panel-milk", 25, 34, tl);
-      show(".panel-harvest", 47, 57, tl);
-      show(".tray-scene", 85, 94, tl);
-      show(".finale", 96, 101, tl);
+      show(".finale", 42, 101, tl);
       tl.fromTo(
         ".bottle-note",
         { autoAlpha: 0, y: 18 },
         { autoAlpha: 1, y: 0, duration: 1.5 },
         35,
       ).to(".bottle-note", { autoAlpha: 0, duration: 1 }, 41);
-      tl.set(".harvest-note", { autoAlpha: 0 }, 0).fromTo(
-        ".harvest-note",
-        { autoAlpha: 0, y: 18 },
-        { autoAlpha: 1, y: 0, duration: 0.5, immediateRender: false },
-        69.5,
-      ).to(".harvest-note", { autoAlpha: 0, duration: 0.7 }, 71.5);
       tl.set(".scene-word", { opacity: 1 }, 0)
-        .to(".scene-word", { opacity: 0, duration: 1.5 }, 41)
-        .set(
-          ".scene-word",
-          {
-            textContent: "HARVEST",
-            color: "#58724525",
-            fontSize: small ? "30vw" : "17vw",
-          },
-          44,
-        )
-        .to(".scene-word", { opacity: 1, duration: 2 }, 46)
-        .to(".scene-word", { opacity: 0, duration: 0.5 }, 56.7)
-        .set(".scene-word", { opacity: 0 }, 74);
-      const word = q(".ingredient-word");
-      [
-        ["TOMATOES", 58],
-        ["CARROTS", 60.5],
-        ["GREENS", 63],
-        ["PEPPERS", 65.5],
-      ].forEach(([text, t], i) => {
-        const accent = q(`.ingredient-accent-${["tomato", "carrot", "broccoli", "pepper"][i]}`);
-        tl.set(accent, { opacity: 0, rotation: -14, x: innerWidth * 0.55, y: small ? 35 : 30 }, 0)
-          .to(accent, { opacity: 1, duration: 0.3 }, t)
-          .to(accent, { x: -innerWidth * 0.45, duration: 2.4, ease: "none" }, t)
-          .to(accent, { opacity: 0, duration: 0.35, ease: "none" }, t + 2.05);
-        tl.set(
-          word,
-          {
-            textContent: text,
-            rotation: -14,
-            opacity: 0,
-            x: innerWidth * 0.55,
-            y: small ? 35 : 30,
-            color: ["#a80c08", "#b85a1f", "#45652d", "#707e22"][i],
-          },
-          t,
-        )
-          .to(word, { opacity: 1, duration: 0.3 }, t)
-          .to(
-            word,
-            {
-              x: -innerWidth * 0.45,
-              duration: 2.4,
-              ease: "none",
-            },
-            t,
-          )
-          .to(
-            word,
-            {
-              opacity: 0,
-              duration: 0.35,
-              ease: "none",
-            },
-            t + 2.05,
-          );
-      });
-      tl.set(".egg-reveal", { autoAlpha: 0 }, 0)
-        .to(".egg-reveal", { autoAlpha: 1, duration: 0.7 }, 74)
-        .fromTo(".egg-reveal-whole", { autoAlpha: 0, scale: 0.8, yPercent: 10 }, { autoAlpha: 1, scale: 1, yPercent: 0, duration: 1.1 }, 75)
-        .to(".egg-reveal-whole", { autoAlpha: 0, duration: 0.15 }, 77.2)
-        .set(".egg-reveal-shell", { autoAlpha: 1 }, 77.2)
-        .fromTo(".egg-reveal-shell-top", { yPercent: 0 }, { yPercent: -75, duration: 1.5, ease: "power1.inOut" }, 77.2)
-        .fromTo(".egg-reveal-shell-bottom", { yPercent: 0 }, { yPercent: 32, duration: 1.5, ease: "power1.inOut" }, 77.2)
-        .fromTo(".egg-reveal-word, .egg-reveal-title", { autoAlpha: 0 }, { autoAlpha: 1, duration: 1 }, 78.4)
-        .fromTo(".egg-reveal-small", { autoAlpha: 0, x: 0, y: 0, scale: 0.3 }, {
-          autoAlpha: 1, x: (i) => [-280, 260, -350, 355, -280, 280][i] * (small ? Math.min(0.8, (innerWidth / 2 - 45) / 355) : 1),
-          y: (i) => [-140, -140, -15, -15, 125, 125][i] * (small ? 0.55 : 1),
-          scale: 1, duration: 1.5, stagger: 0.12, ease: "power1.out",
-        }, 78.5)
-        .to(".egg-reveal", { autoAlpha: 0, duration: 0.8 }, 84.2);
-
+        .to(".scene-word", { opacity: 0, duration: 1.5 }, 39.5);
       master = tl;
       trigger = ScrollTrigger.create({
         trigger: q(".story-scroll"),
@@ -280,8 +205,8 @@ export function createFarmStory(root, callbacks) {
         scrub: reduced.matches ? true : 0.7,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
-          const p = self.progress * 100;
-          const idx = p < 18 ? 0 : p < 43 ? 1 : p < 74 ? 2 : p < 95 ? 3 : 4;
+          const p = self.progress * 47;
+          const idx = p < 18 ? 0 : p < 41 ? 1 : 2;
           if (idx !== lastChapter) {
             lastChapter = idx;
             callbacks.onChapter(idx);
@@ -291,16 +216,13 @@ export function createFarmStory(root, callbacks) {
             [".panel-hero", 0, 8],
             [".panel-origin", 10, 16],
             [".panel-milk", 25, 34],
-            [".panel-harvest", 47, 57],
-            [".tray-scene", 85, 94],
-            [".finale", 96, 101],
+            [".finale", 42, 101],
           ];
           visibility.forEach(([sel, a, b]) =>
             q(sel).classList.toggle("is-active", p >= a && p < b),
           );
-          root.dataset.scene =
-            p < 43 ? "milk" : p < 74 ? "harvest" : p < 95 ? "eggs" : "together";
-          root.dataset.eggReveal = String(p >= 74 && p < 85);
+          root.dataset.scene = p < 41 ? "milk" : "together";
+          root.dataset.eggReveal = "false";
           root.dataset.progress = self.progress.toFixed(3);
         },
       });
@@ -379,9 +301,12 @@ export function createFarmStory(root, callbacks) {
         y: h * (small ? 0.56 : 0.52),
         s: small ? 0.95 : 1.35,
       };
-      const rect = q(
+      const destination = q(
         `.tray-destination[data-colour="${i === 0 ? "brown" : "white"}"]`,
-      ).getBoundingClientRect();
+      );
+      const rect = destination?.getBoundingClientRect() ?? {
+        left: mid.x, bottom: mid.y, width: 0, height: 0,
+      };
       const target = {
         x: rect.left + rect.width / 2,
         y:
@@ -408,13 +333,13 @@ export function createFarmStory(root, callbacks) {
         y: y - height / 2 + (1 - appear) * 100,
         scale: s,
         rotation: roll,
-        opacity: appear * (1 - exit),
+        opacity: appear * (1 - smooth(norm(p, 83, 85))) * (1 - exit),
         filter: `drop-shadow(${mix(10, 1, dock)}px ${mix(14, 2, dock)}px ${mix(7, 1, dock)}px #50392135)`,
       });
       const rim = q(`.${i === 0 ? "brown" : "white"}-tray .tray-rim`),
-        r = rim.getBoundingClientRect(),
         clone = rimClones[i];
-      if (clone) {
+      if (clone && rim) {
+        const r = rim.getBoundingClientRect();
         Object.assign(clone.style, {
           left: `${r.left}px`,
           top: `${r.top}px`,
@@ -510,32 +435,26 @@ export function createFarmStory(root, callbacks) {
           p,
         ),
     );
-    const capLift = track(
-      [
-        [0, 0],
-        [14, 0],
-        [17, 0.88],
-        [22, 0.88],
-        [25, 0],
-        [100, 0],
-      ],
-      p,
-    );
+    if (p >= 10 && !milkStarted) {
+      milkStarted = true;
+      milkTween = gsap.to(milkAnimation, {
+        fill: 1, duration: reduced.matches ? 0 : 1.5, ease: "power1.inOut",
+      });
+    } else if (p < 8 && milkStarted) {
+      milkTween?.kill();
+      milkAnimation.fill = 0;
+      milkStarted = false;
+    }
+    const fill = milkAnimation.fill;
+    const capLift = p < 43 && milkStarted
+      ? 0.88 * smooth(norm(fill, 0, 0.12)) * (1 - smooth(norm(fill, 0.8, 1)))
+      : 0;
     groups.cap.position.y = capBase + capLift;
     groups.cap.position.x = capLift * -0.8;
     groups.cap.rotation.z = capLift * -0.65;
-    const fill = track(
-      [
-        [0, 0.03],
-        [16, 0.03],
-        [23, 0.96],
-        [100, 0.96],
-      ],
-      p,
-    );
     photoFillUniform.value = mix(0.04, 0.84, fill);
-    groups.stream.visible = p > 16 && p < 23.3 && !reduced.matches;
-    groups.stream.scale.set(0.8 + Math.sin(p * 7) * 0.15, 1, 1);
+    groups.stream.visible = p >= 10 && p < 43 && fill > 0.05 && fill < 0.95 && !reduced.matches;
+    groups.stream.scale.set(0.8 + Math.sin(time * 7) * 0.15, 1, 1);
     groups.stream.position.copy(bottle.position);
     groups.stream.position.y += 3.9 * mobileScale;
     groups.stream.scale.multiplyScalar(mobileScale);
@@ -599,54 +518,8 @@ export function createFarmStory(root, callbacks) {
       groups.finalEgg.scale.setScalar(finale * (small ? 0.75 : 1));
       groups.finalEgg.rotation.z = 0.16;
     }
-    basket.updateMatrixWorld(true);
-    const veggieCenter = track(
-      [
-        [0, xRight],
-        [33, xRight],
-        [38, 0],
-        [43, xRight],
-        [56, xRight],
-        [60, 0],
-        [68, 0],
-        [73, 0],
-        [95, 0],
-      ],
-      p,
-    );
-    produce.forEach((item) => {
-      const i = item.typeIndex * 5 + item.variantIndex;
-      item.object.visible = p > 10 && p < 74 && item.variantIndex < 5;
-      if (!item.object.visible) return;
-      const angle =
-        item.seed + p * 0.08 + (paused || reduced.matches ? 0 : time * 0.08);
-      const r = (small ? 1.8 : 3.5) + (i % 3) * 0.3;
-      const enter = smooth(norm(p, 10 + i * 0.15, 17 + i * 0.1));
-      const landing = smooth(norm(p, 67.8 + i * 0.025, 70.4 + i * 0.025));
-      item.object.userData.basketLanding = landing;
-      let x = veggieCenter + Math.sin(angle) * r,
-        y = Math.cos(angle * 1.39 + i) * 2.9 + (1 - enter) * 8,
-        z = Math.cos(angle) * 1.7;
-      if (small) y = -1.8 + Math.cos(angle * 1.39 + i) * 1.2 + (1 - enter) * 8;
-      const basketPosition = basket.localToWorld(new THREE.Vector3(
-        (item.typeIndex - 1.5) * 0.55 + (item.variantIndex - 2) * 0.14,
-        0.10 + (item.variantIndex % 3) * 0.16,
-        -0.30 + (item.variantIndex % 3) * 0.22,
-      ));
-      x = mix(x, basketPosition.x, landing);
-      y = mix(y, basketPosition.y, landing);
-      z = mix(z, basketPosition.z, landing);
-      item.object.position.set(x, y, z);
-      const size = mix(item.base, item.base * 0.75 * basket.scale.x, landing);
-      item.object.scale.setScalar(size);
-      item.object.rotation.set(0, 0, mix(Math.sin(angle * 0.7) * 0.65, (item.variantIndex - 2) * 0.08, landing));
-      // Once the vegetables reach the basket, render them in the 3D scene so
-      // its actual front and back weave can occlude them naturally.
-      const prop = item.object.children[0];
-      prop.material.visible = landing > 0.9;
-      prop.material.depthWrite = landing > 0.9;
-    });
-    if (groups.finalHarvest) groups.finalHarvest.visible = p > 94;
+    produce.forEach((item) => { item.object.visible = false; });
+    if (groups.finalHarvest) groups.finalHarvest.visible = (p > 43 && p < 74) || p > 94;
     if (groups.ground) groups.ground.visible = false;
     groups.ambientEggs?.forEach((egg, i) => {
       egg.visible = false;
@@ -660,12 +533,9 @@ export function createFarmStory(root, callbacks) {
     camera.position.x += (pointer.x * 0.1 - camera.position.x) * 0.035;
     camera.position.y += (pointer.y * 0.06 - camera.position.y) * 0.035;
     camera.lookAt(0, 0, 0);
-    if (p >= 85 && p < 96) paintEggs(p);
-    else {
-      qa(".flying-egg").forEach((e) => (e.style.opacity = "0"));
-      rimClones.forEach((e) => (e.style.opacity = "0"));
-      q(".farm-hen").style.opacity = "0";
-    }
+    qa(".flying-egg").forEach((e) => (e.style.opacity = "0"));
+    rimClones.forEach((e) => (e.style.opacity = "0"));
+    q(".farm-hen").style.opacity = "0";
     if (p > 94) {
       const f = smooth(norm(p, 94, 98));
       qa(".flying-egg").forEach((egg, i) => {
@@ -977,26 +847,7 @@ export function createFarmStory(root, callbacks) {
         if (!paused && !reduced.matches)
           clock += Math.min((now - lastTime) / 1000, 0.05);
         lastTime = now;
-        const rawP = state.p,
-          p = reduced.matches
-            ? rawP < 8
-              ? 0
-              : rawP < 16
-                ? 12
-                : rawP < 43
-                  ? 27
-                  : rawP < 57
-                    ? 50
-                  : rawP < 68
-                      ? rawP
-                      : rawP < 73
-                        ? 69
-                      : rawP < 85
-                        ? 79
-                        : rawP < 95
-                          ? 92
-                          : 100
-            : rawP;
+        const p = state.p;
         update(p, clock);
         paintPhotos();
         composer.render();
@@ -1037,6 +888,7 @@ export function createFarmStory(root, callbacks) {
     },
     destroy() {
       disposed = true;
+      milkTween?.kill();
       cancelAnimationFrame(frame);
       observer?.disconnect();
       window.removeEventListener("pointermove", pointerMove);
