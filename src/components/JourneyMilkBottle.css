@@ -39,134 +39,9 @@
   animation: journeyFillBottle 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-/* Layer 3: Smooth creamy milk falling from above the mouth into the bottle (1:1 co-registered) */
-.journey-milk-stream-track {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 3;
-  overflow: hidden;
-  pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 4%, black 96%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, black 4%, black 96%, transparent 100%);
-}
-
-.journey-milk-stream {
-  animation: journeyPourStream 7s cubic-bezier(0.32, 0, 0.25, 1) infinite;
-  will-change: clip-path, transform, opacity;
-}
-
-.journey-milk-stream-flow {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  -webkit-mask-image: url('/nandi-motion/photos/milk-stream.png?v=cream6');
-  mask-image: url('/nandi-motion/photos/milk-stream.png?v=cream6');
-  -webkit-mask-size: contain;
-  mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: center;
-  mask-position: center;
-  pointer-events: none;
-  animation: journeyStreamFlowVisibility 7s ease-in-out infinite;
-  will-change: opacity;
-}
-
-.journey-milk-stream-flow::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 28%;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(255, 253, 248, 0.65) 50%,
-    transparent 100%
-  );
-  filter: blur(4px);
-  animation: journeyStreamFlowDown 0.85s linear infinite;
-  will-change: transform;
-}
-
-/* Layer 4: Front glass screw threads, lip & water droplets ON TOP of stream so stream is visibly INSIDE */
+/* Layer 3: Front glass screw threads, lip & water droplets */
 .journey-milk-front-glass {
-  z-index: 4;
-}
-
-/* Layer 5: Opaque paper label sits in front of stream so stream pours behind label down into base */
-.journey-milk-label-mask {
-  z-index: 5;
-  clip-path: inset(42% 24% 24% 24%);
-}
-
-/* 3-phase falling stream: tip falls into bottle -> continuous pour -> tail drops into milk */
-@keyframes journeyPourStream {
-  0%, 5% {
-    opacity: 0;
-    clip-path: inset(0 0 100% 0);
-    transform: translateY(-6%) scaleX(0.96);
-  }
-  8% {
-    opacity: 1;
-    clip-path: inset(0 0 84% 0);
-    transform: translateY(-2%) scaleX(0.98);
-  }
-  20% {
-    opacity: 1;
-    clip-path: inset(0 0 0% 0);
-    transform: translateY(0%) scaleX(1.02);
-  }
-  42% {
-    opacity: 1;
-    clip-path: inset(0 0 0% 0);
-    transform: translateY(1%) scaleX(0.97);
-  }
-  65% {
-    opacity: 1;
-    clip-path: inset(0 0 0% 0);
-    transform: translateY(0%) scaleX(1.03);
-  }
-  74% {
-    opacity: 1;
-    clip-path: inset(0 0 0% 0);
-    transform: translateY(0%) scaleX(1.0);
-  }
-  84% {
-    opacity: 1;
-    clip-path: inset(92% 0 0% 0);
-    transform: translateY(4%) scaleX(0.96);
-  }
-  88%, 100% {
-    opacity: 0;
-    clip-path: inset(100% 0 0% 0);
-    transform: translateY(6%) scaleX(0.95);
-  }
-}
-
-@keyframes journeyStreamFlowDown {
-  0% {
-    transform: translateY(-100%);
-  }
-  100% {
-    transform: translateY(280%);
-  }
-}
-
-@keyframes journeyStreamFlowVisibility {
-  0%, 10% {
-    opacity: 0;
-  }
-  18%, 74% {
-    opacity: 1;
-  }
-  82%, 100% {
-    opacity: 0;
-  }
+  z-index: 3;
 }
 
 /* Milk liquid level rises inside the glass bottle */
@@ -187,8 +62,5 @@
   .journey-milk-fill {
     animation: none;
     clip-path: inset(18% 0 0 0);
-  }
-  .journey-milk-stream-track {
-    display: none;
   }
 }
