@@ -104,9 +104,6 @@ export default function AboutLedgerTrioSheets() {
             pin: true,
             scrub: 0.8,
             anticipatePin: 1,
-            onUpdate: (self) => {
-              const _ = self.progress; // progress tracked for future use
-            },
           },
         });
 
@@ -189,7 +186,16 @@ export default function AboutLedgerTrioSheets() {
             style={{ zIndex: 10 + idx }}
             aria-labelledby={`sheet-title-${p.id}`}
           >
-
+            {/* Sheet Header Bar */}
+            <div className="sheet-top-bar">
+              <div className="sheet-pill-tag">
+                <span className="sheet-pill-bar" />
+                <span>Chapter {p.stepNum} Profile</span>
+              </div>
+              <div className="sheet-scroll-cue">
+                {idx < 2 ? "Scroll down for next profile ↓" : "Scroll to continue story ↓"}
+              </div>
+            </div>
 
             {/* Sheet Body: Split Stage with large portrait & detailed story */}
             <div className="sheet-main-body">
