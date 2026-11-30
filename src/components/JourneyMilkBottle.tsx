@@ -5,9 +5,9 @@ import "./JourneyMilkBottle.css";
 /**
  * 4-Layer Photographic Depth Composite (Open Bottle, No Cap):
  * Layer 1: Empty glass bottle with reflections & Nandi Farms label
- * Layer 2: Rising milk liquid filling up inside the bottle
- * Layer 3: Pouring milk stream entering inside the bottle
- * Layer 4: Glass front neck rim (ensures stream passes behind the front glass and straight inside)
+ * Layer 2: Rising creamy milk liquid filling up inside the bottle
+ * Layer 3: Smooth creamy milk stream pouring from above directly inside
+ * Layer 4: Front glass screw threads, rim & condensation droplets overlay (ensures stream is visibly INSIDE glass)
  */
 export default function JourneyMilkBottle() {
   return (
@@ -31,18 +31,18 @@ export default function JourneyMilkBottle() {
           className="journey-milk-layer journey-milk-fill"
         />
 
-        {/* Layer 3: Pouring milk stream entering inside */}
+        {/* Layer 3: Smooth creamy pouring milk stream entering inside */}
         <img
-          src="/nandi-motion/photos/milk-stream.png"
+          src="/nandi-motion/photos/milk-stream.png?v=cream5"
           alt=""
           className="journey-milk-layer journey-milk-stream"
         />
 
-        {/* Layer 4: Front glass neck rim (stream passes behind front glass rim and inside) */}
+        {/* Layer 4: Front glass screw threads, lip & condensation droplets ON TOP of stream */}
         <img
-          src="/nandi-motion/photos/milk-empty.png"
+          src="/nandi-motion/photos/milk-front-glass.png?v=cream5"
           alt=""
-          className="journey-milk-layer journey-milk-front-rim"
+          className="journey-milk-layer journey-milk-front-glass"
         />
       </div>
     </div>
