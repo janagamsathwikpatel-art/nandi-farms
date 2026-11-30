@@ -670,7 +670,7 @@ export function createFarmStory(root, callbacks) {
       const photoNames = [
         "milk-empty",
         "milk-full",
-        "milk-cap-gold-fitted",
+        "milk-front-glass",
         "milk-stream",
         "tomato",
         "carrot",
@@ -679,7 +679,7 @@ export function createFarmStory(root, callbacks) {
       ];
       const photoTextures = await Promise.all(
         photoNames.map((name) =>
-          textureLoader.loadAsync(`/nandi-motion/photos/${name}.png`),
+          textureLoader.loadAsync(`/nandi-motion/photos/${name}.png?v=cream5`),
         ),
       );
       if (disposed) return;
@@ -746,11 +746,15 @@ export function createFarmStory(root, callbacks) {
           );
       };
       bottle.add(fullPhoto);
+      const frontGlass = photo("milk-front-glass", 4.3);
+      frontGlass.position.z = 0.025;
+      frontGlass.renderOrder = 6;
+      bottle.add(frontGlass);
       groups.cap = new THREE.Object3D();
       capBase = 1.98;
       if (groups.stream) scene.remove(groups.stream);
       const realStream = photo("milk-stream", 3.6);
-      realStream.renderOrder = 5;
+      realStream.renderOrder = 4;
       scene.add(realStream);
       groups.stream = realStream;
       produce.forEach((item) => scene.remove(item.object));
