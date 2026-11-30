@@ -1,6 +1,9 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Image from "next/image";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 interface ProfileData {
   id: "ceo" | "laxmi" | "cofounder";
@@ -75,15 +78,91 @@ const PROFILES: ProfileData[] = [
 ];
 
 export default function AboutLedgerTrioSheets() {
-  const scrollToProfile = (id: ProfileData["id"]) => {
-    const el = document.getElementById(`profile-${id}`);
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+  const containerRef = useRef<HTMLDivElement>(null);
+  const timelineRef = useRef<gsap.core.Timeline | null>(null);
+  const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
+  const sheetsRef = useRef<HTMLElement[]>([]);
+
+  const openProfileSheet = (idx: number) => {
+    const st = scrollTriggerRef.current;
+    const tl = timelineRef.current;
+    const sheet = sheetsRef.current[idx];
+    if (!st || !tl || !sheet) return;
+
+    const targetProgress = [0.26, 0.58, 0.92][idx] ?? 0.26;
+    const targetY = st.start + (st.end - st.start) * targetProgress;
+
+    window.scrollTo({ top: targetY, behavior: "instant" as ScrollBehavior });
+    tl.progress(targetProgress);
+    ScrollTrigger.update();
+
+    gsap.fromTo(
+      sheet,
+      { yPercent: 100 },
+      { yPercent: 0, duration: 0.45, ease: "power2.out", overwrite: "auto" }
+    );
   };
 
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+
+    const ctx = gsap.context(() => {
+      const sheets = gsap.utils.toArray<HTMLElement>(".ledger-sheet-takeover");
+      if (!sheets.length || !containerRef.current) return;
+      sheetsRef.current = sheets;
+
+      // Desktop GSAP ScrollTrigger Sequence
+      const mm = gsap.matchMedia();
+
+      mm.add("(min-width: 901px) and (prefers-reduced-motion: no-preference)", () => {
+        // Initial setup: sheets positioned below view, fully opaque so background never bleeds through
+        gsap.set(sheets, { yPercent: 100, opacity: 1 });
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: "top top",
+            end: "+=3200",
+            pin: true,
+            scrub: 0.8,
+            anticipatePin: 1,
+          },
+        });
+
+        timelineRef.current = tl;
+        scrollTriggerRef.current = tl.scrollTrigger ?? null;
+
+        // Step 1: Sheet 0 (CEO) moves up like a new page
+        tl.to(sheets[0], {
+          yPercent: 0,
+          ease: "power2.out",
+          duration: 1,
+        })
+        .to({}, { duration: 0.6 }) // pause to read CEO profile
+
+        // Step 2: Sheet 1 (Laxmi) moves up over Sheet 0 like a new page
+        .to(sheets[1], {
+          yPercent: 0,
+          ease: "power2.out",
+          duration: 1,
+        })
+        .to({}, { duration: 0.6 }) // pause to read Laxmi profile
+
+        // Step 3: Sheet 2 (Co-Founder) moves up over Sheet 1 like a new page
+        .to(sheets[2], {
+          yPercent: 0,
+          ease: "power2.out",
+          duration: 1,
+        })
+        .to({}, { duration: 0.8 }); // hold at end before unpin
+      });
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="ledger-trio-wrapper" aria-label="Nandi Farms Leadership & Origin">
+    <section ref={containerRef} className="ledger-trio-wrapper" aria-label="Nandi Farms Leadership & Origin">
       {/* Background Architectural Trio Grid (Overview Base) */}
       <div className="ledger-trio-base">
         <header className="ledger-trio-masthead">
@@ -101,7 +180,14 @@ export default function AboutLedgerTrioSheets() {
             <article
               key={p.id}
               className="ledger-trio-col"
-              onClick={() => scrollToProfile(p.id)}
+              onClick={() => openProfileSheet(idx)}
+              onWheel={(e) => {
+                const st = scrollTriggerRef.current;
+                if (idx > 0 && st && st.progress < 0.04 && e.deltaY > 8) {
+                  e.preventDefault();
+                  openProfileSheet(idx);
+                }
+              }}
             >
               <div className="ledger-trio-col-arch">
                 <Image
@@ -117,20 +203,19 @@ export default function AboutLedgerTrioSheets() {
                 <span className="ledger-trio-col-role">{p.role}</span>
                 <h3 className="ledger-trio-col-name">{p.name}</h3>
                 <p className="ledger-trio-col-desc">{p.quote}</p>
-                <span className="ledger-trio-col-cue">0{idx + 1} • Scroll to open</span>
               </div>
             </article>
           ))}
         </div>
       </div>
 
-      {/* Layer 2: Full-Screen Profile Sections (No Overlap) */}
+      {/* Layer 2: Slide-Up Full Page Takeover Sheets */}
       <div className="ledger-sheets-stack">
         {PROFILES.map((p, idx) => (
           <article
             key={`sheet-${p.id}`}
-            id={`profile-${p.id}`}
             className={`ledger-sheet-takeover sheet-${p.id}`}
+            style={{ zIndex: 10 + idx }}
             aria-labelledby={`sheet-title-${p.id}`}
           >
             {/* Sheet Header Bar */}
