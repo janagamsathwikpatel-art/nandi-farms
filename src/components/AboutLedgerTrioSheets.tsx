@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { type ReactNode, useEffect, useRef } from "react";
 import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -16,6 +16,8 @@ interface ProfileData {
   kicker: string;
   headline: string;
   lead: string;
+  paragraphs?: ReactNode[];
+  closingParagraphs?: ReactNode[];
   quote: string;
   stats: { label: string; sub: string }[];
 }
@@ -30,9 +32,26 @@ const PROFILES: ProfileData[] = [
     imageWidth: 1254,
     imageHeight: 1254,
     kicker: "Chapter 01 • The Founder's Journey",
-    headline: "It started at home — with Laxmi.",
-    lead: "We had a simple thought — if it is for our own family, we should know exactly where every drop comes from. So we brought home our very first cow, named her Laxmi along with a buffalo, and began our own little farm. Tending to her every dawn and tasting pure cream-top milk changed how we saw food. Soon neighbours asked for that same purity.",
-    quote: "“If we are doing this for our family with Laxmi, why not share this trust with more families?”",
+    headline: "It started at home.",
+    lead: "We had a simple thought — if it is for our family, we should know where it comes from.",
+    paragraphs: [
+      "We had a simple thought — if it is for our family, we should know where it comes from.",
+      "So we brought home a cow and a buffalo and started our own little farm.",
+      "We took care of them ourselves, watched what they were fed, how the milk was handled, and most importantly, we knew exactly what was going into our family's home.",
+      <>
+        There was no business behind it. It was simply{" "}
+        <strong>our way of taking care of our own.</strong>
+      </>,
+      "Slowly, people around us noticed. Our relatives, friends and neighbours started asking if they could get the same milk for their families too. And that question stayed with us.",
+    ],
+    quote: "“If we are doing this for our family, why not share it with more families?”",
+    closingParagraphs: [
+      <>
+        That small thought became <strong>NANDI FARMS</strong>.
+      </>,
+      "From a cow and a buffalo at home, to a farm built with the same belief — that what reaches your family should be something you can trust.",
+      "We are growing, but the reason remains simple.",
+    ],
     stats: [
       { label: "Family First", sub: "Backyard honesty origin" },
       { label: "4:30 AM", sub: "Dawn care & milking" },
@@ -254,8 +273,27 @@ export default function AboutLedgerTrioSheets() {
                   <h3 id={`sheet-title-${p.id}`} className="sheet-heading">
                     {p.headline}
                   </h3>
-                  <p className="sheet-lead">{p.lead}</p>
+                  {p.paragraphs ? (
+                    <div className="sheet-lead-paragraphs">
+                      {p.paragraphs.map((para, pIdx) => (
+                        <p key={pIdx} className="sheet-lead">
+                          {para}
+                        </p>
+                      ))}
+                    </div>
+                  ) : (
+                    <p className="sheet-lead">{p.lead}</p>
+                  )}
                   <blockquote className="sheet-quote">{p.quote}</blockquote>
+                  {p.closingParagraphs && (
+                    <div className="sheet-lead-paragraphs">
+                      {p.closingParagraphs.map((para, cIdx) => (
+                        <p key={cIdx} className="sheet-lead">
+                          {para}
+                        </p>
+                      ))}
+                    </div>
+                  )}
                 </div>
 
                 <div className="sheet-stats-grid">
