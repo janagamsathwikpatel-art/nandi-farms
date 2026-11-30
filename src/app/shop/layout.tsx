@@ -1,27 +1,19 @@
 import type { ReactNode } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { nandiFarmFonts } from "@/components/nandiFarmFonts";
-import { farmAssets, milkPlansUrl } from "@/data/nandi-shop";
+import { milkPlansUrl } from "@/data/nandi-shop";
+import NandiHeader from "@/components/NandiHeader";
 import "./shop.css";
 
 export default function ShopLayout({ children }: { children: ReactNode }) {
   return (
     <div className={`shop-page ${nandiFarmFonts}`}>
-      <header className="shop-header">
-        <Link href="/" className="shop-brand">
-          <Image
-            src={`${farmAssets}/nandi-farms-logo.png`}
-            width={260}
-            height={260}
-            alt="Nandi Farms home"
-            loading="eager"
-          />
-        </Link>
+      <NandiHeader />
+      <div className="shop-back-row">
         <Link className="shop-go-back" href="/categories">
           Go Back
         </Link>
-      </header>
+      </div>
       <main className="shop-main" id="shop-main">
         {children}
       </main>

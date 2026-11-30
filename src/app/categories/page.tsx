@@ -3,6 +3,7 @@ import Link from "next/link";
 import { shopCategories } from "@/data/shopCategories";
 import CategoryContinuation from "@/components/CategoryContinuation";
 import "./categories.css";
+import NandiHeader from "@/components/NandiHeader";
 
 export const metadata: Metadata = {
   title: "Shop by Category | Nandi Farms",
@@ -13,18 +14,7 @@ export default function CategoriesPage() {
   return (
     <>
     <main className="category-page">
-      <header className="category-page-header">
-        <Link href="/" className="category-page-logo" aria-label="Nandi Farms home">
-          {/* Existing brand artwork and category images are from the farm site. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/nandi-motion/nandi-logo.png" alt="Nandi Farms" />
-        </Link>
-        <nav aria-label="Main navigation">
-          <Link href="/">Our farm</Link>
-          <Link href="/shop">Shop all</Link>
-          <Link href="/categories" aria-current="page">Shop</Link>
-        </nav>
-      </header>
+      <NandiHeader />
       <section className="category-page-content" aria-labelledby="category-title">
         <div className="category-page-intro">
           <div>
