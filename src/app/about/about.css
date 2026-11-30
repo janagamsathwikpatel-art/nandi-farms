@@ -61,4 +61,39 @@
   .about-chapter-caption, .about-scroll-cue { display: none; }
   .about-chapter-nav { gap: 18px; font-size: 9px; }
 }
+.about-founder-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); align-items: start; gap: clamp(32px, 6vw, 100px); max-width: 1440px; margin: auto; }
+.about-founder-profile { margin: 0; }
+.about-founder-profile img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.about-founder-profile figcaption { padding: 26px 0; text-align: center; }
+.about-founder-profile h2 { font-size: clamp(24px, 2.5vw, 40px); letter-spacing: .025em; margin: 0 0 14px; line-height: 1.2; }
+.about-founder-profile .about-person-role { font-weight: 500; letter-spacing: .14em; }
+.about-founder-letter { font-size: clamp(16px, 1.25vw, 19px); line-height: 1.8; }
+.about-founder-letter h3 { font: 500 clamp(28px, 3vw, 46px)/1.2 var(--font-playfair), Georgia, serif; padding-bottom: 26px; border-bottom: 1px solid #b6b89d; margin-bottom: 30px; }
+.about-founder-letter p { margin: 0 0 20px; }
+.about-founder-letter .about-founder-opening { font: 500 clamp(32px, 3.5vw, 52px)/1.2 var(--font-playfair), Georgia, serif; margin-bottom: 28px; }
+.about-founder-letter blockquote { border: 0; padding: 12px 0; margin: 28px 0; font-size: clamp(25px, 2.5vw, 36px); line-height: 1.4; }
+@media (max-width: 800px) {
+  .about-founder-grid { display: flex; gap: 30px; }
+  .about-founder-profile { max-width: 540px; width: 100%; margin: 0 auto; }
+  .about-founder-letter { width: 100%; }
+}
+.about-cofounder-portrait { width: 100%; max-width: 490px; justify-self: center; }
+.about-cofounder-portrait img { display: block; width: 100%; height: auto; border-radius: 4px; }
+#co-founder-title { font-size: clamp(36px, 4.5vw, 70px); letter-spacing: -.025em; }
+@media (max-width: 800px) {
+  .about-person-grid-reverse .about-cofounder-portrait { order: -1; margin: 0 auto; }
+}
+.about-laxmi-grid { max-width: 1440px; margin: auto; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 5.5vw, 80px); }
+.about-laxmi-portrait img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 18px 42px rgba(35, 57, 40, 0.1); }
+.about-laxmi-copy h2 { font-size: clamp(38px, 4.4vw, 68px); letter-spacing: -.03em; line-height: 1.08; margin: 18px 0 24px; }
+.about-laxmi-copy h2 em { font-weight: 500; font-style: italic; color: #3f5a44; }
+.about-laxmi-copy .about-person-story { margin: 0 0 18px; line-height: 1.7; }
+.about-laxmi-body { font-size: clamp(16px, 1.25vw, 18.5px); line-height: 1.78; margin: 0 0 16px; color: #2e4432; }
+.about-laxmi-pillars { display: flex; flex-wrap: wrap; gap: 10px; margin: 22px 0 28px; }
+.about-laxmi-pillars span { padding: 8px 16px; border-radius: 999px; border: 1px solid #b6b89d; background: #faf5ea; font-size: 13px; font-weight: 600; color: var(--about-ink); }
+.about-laxmi blockquote { padding-top: 28px; font-size: clamp(22px, 2.2vw, 32px); }
+@media (max-width: 800px) {
+  .about-laxmi-grid { display: flex; flex-direction: column; gap: 32px; }
+  .about-laxmi blockquote { padding-top: 22px; font-size: 22px; }
+}
 @media (prefers-reduced-motion: reduce) { .about-page { scroll-behavior: auto; } }
