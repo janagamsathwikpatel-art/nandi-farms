@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import NandiFarmsFooter from "@/components/NandiFarmsFooter";
@@ -13,17 +13,15 @@ import NandiHeader from "@/components/NandiHeader";
 
 function ChapterNav({ active }: { active: string }) {
   const nextHref =
-    active === "intro"
-      ? "#founder"
-      : active === "founder"
-        ? "#co-founder"
-        : active === "co-founder"
-          ? "#laxmi"
-          : "#nandi-footer";
+    active === "founder"
+      ? "#co-founder"
+      : active === "co-founder"
+        ? "#laxmi"
+        : "#nandi-footer";
 
   return (
     <div className="about-chapter-bottom">
-      <span className="about-chapter-caption">Our story, in four chapters</span>
+      <span className="about-chapter-caption">Our story, in three chapters</span>
       <span aria-hidden="true" />
       <a className="about-scroll-cue" href={nextHref}>
         Scroll to discover <ArrowDown size={21} aria-hidden="true" />
@@ -79,20 +77,6 @@ export default function AboutPage() {
       <div className="about-header-shell"><NandiHeader /></div>
 
       <main ref={mainRef}>
-        <section className="about-chapter about-intro" id="intro" aria-labelledby="about-title">
-          <div className="about-intro-copy">
-            <p className="about-eyebrow">Grown with care. Rooted in nature.</p>
-            <h1 id="about-title">The people<br /><em>behind the farm.</em></h1>
-            <p className="about-intro-description">A story of care, family and everyday goodness.</p>
-            <a className="about-button" href="#founder">Meet the founders <ArrowUpRight size={20} aria-hidden="true" /></a>
-          </div>
-          <div className="about-intro-art" aria-hidden="true">
-            <span>OUR<br />STORY</span>
-            <Image src="/images/about-story-still-life.png" width={1536} height={1024} alt="" priority />
-          </div>
-          <ChapterNav active="intro" />
-        </section>
-
         <section className="about-split-section" id="founder" aria-labelledby="founder-title">
           {/* Layer 1: Sticky Stationary Split Background */}
           <div className="about-split-sticky-bg" aria-hidden="true">
