@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -79,7 +79,6 @@ const PROFILES: ProfileData[] = [
 
 export default function AboutLedgerTrioSheets() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [activeStep, setActiveStep] = useState<number>(0);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -106,14 +105,7 @@ export default function AboutLedgerTrioSheets() {
             scrub: 0.8,
             anticipatePin: 1,
             onUpdate: (self) => {
-              const progress = self.progress;
-              if (progress < 0.35) {
-                setActiveStep(0);
-              } else if (progress < 0.7) {
-                setActiveStep(1);
-              } else {
-                setActiveStep(2);
-              }
+              const _ = self.progress; // progress tracked for future use
             },
           },
         });
@@ -197,26 +189,7 @@ export default function AboutLedgerTrioSheets() {
             style={{ zIndex: 10 + idx }}
             aria-labelledby={`sheet-title-${p.id}`}
           >
-            {/* Sheet Header Tabs */}
-            <div className="sheet-top-bar">
-              <div className="sheet-pill-tag">
-                <span className="sheet-pill-bar" />
-                <span>Chapter {p.stepNum} Profile</span>
-              </div>
-              <div className="sheet-nav-tabs">
-                {PROFILES.map((tabP, tIdx) => (
-                  <span
-                    key={tabP.id}
-                    className={`sheet-tab-item ${activeStep === tIdx ? "active" : ""}`}
-                  >
-                    0{tIdx + 1} • {tabP.name}
-                  </span>
-                ))}
-              </div>
-              <div className="sheet-scroll-cue">
-                {idx < 2 ? "Scroll down for next profile ↓" : "Scroll to continue story ↓"}
-              </div>
-            </div>
+
 
             {/* Sheet Body: Split Stage with large portrait & detailed story */}
             <div className="sheet-main-body">
