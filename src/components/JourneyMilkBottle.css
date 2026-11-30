@@ -39,13 +39,13 @@
   animation: journeyFillBottle 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-/* Layer 3: Smooth creamy milk pouring from high above all the way into the bottle base */
+/* Layer 3: Smooth creamy milk pouring from just above rim down inside the bottle */
 .journey-milk-stream {
   z-index: 3;
-  top: -60%;
-  height: 154%;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 82%, transparent 98%);
-  mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 82%, transparent 98%);
+  top: -6%;
+  height: 100%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 76%, transparent 94%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 76%, transparent 94%);
   animation: journeyPourStream 7s ease-in-out infinite;
 }
 
