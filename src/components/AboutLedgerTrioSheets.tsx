@@ -1,9 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 interface ProfileData {
   id: "ceo" | "laxmi" | "cofounder";
@@ -78,72 +75,15 @@ const PROFILES: ProfileData[] = [
 ];
 
 export default function AboutLedgerTrioSheets() {
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
-    const ctx = gsap.context(() => {
-      const sheets = gsap.utils.toArray<HTMLElement>(".ledger-sheet-takeover");
-      if (!sheets.length || !containerRef.current) return;
-
-      // Desktop GSAP ScrollTrigger Sequence
-      const mm = gsap.matchMedia();
-
-      mm.add("(min-width: 901px) and (prefers-reduced-motion: no-preference)", () => {
-        // Initial setup: sheets positioned below view
-        gsap.set(sheets[0], { yPercent: 100, opacity: 0 });
-        gsap.set(sheets[1], { yPercent: 100, opacity: 0 });
-        gsap.set(sheets[2], { yPercent: 100, opacity: 0 });
-
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: "top top",
-            end: "+=3200",
-            pin: true,
-            scrub: 0.8,
-            anticipatePin: 1,
-            onUpdate: (self) => {
-              const _ = self.progress; // progress tracked for future use
-            },
-          },
-        });
-
-        // Step 1: Sheet 0 (CEO) moves up like a new page
-        tl.to(sheets[0], {
-          yPercent: 0,
-          opacity: 1,
-          ease: "power2.out",
-          duration: 1,
-        })
-        .to({}, { duration: 0.6 }) // pause to read CEO profile
-
-        // Step 2: Sheet 1 (Laxmi) moves up over Sheet 0 like a new page
-        .to(sheets[1], {
-          yPercent: 0,
-          opacity: 1,
-          ease: "power2.out",
-          duration: 1,
-        })
-        .to({}, { duration: 0.6 }) // pause to read Laxmi profile
-
-        // Step 3: Sheet 2 (Co-Founder) moves up over Sheet 1 like a new page
-        .to(sheets[2], {
-          yPercent: 0,
-          opacity: 1,
-          ease: "power2.out",
-          duration: 1,
-        })
-        .to({}, { duration: 0.8 }); // hold at end before unpin
-      });
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, []);
+  const openProfileSheet = (id: ProfileData["id"]) => {
+    document.getElementById(`sheet-${id}`)?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+  };
 
   return (
-    <section ref={containerRef} className="ledger-trio-wrapper" aria-label="Nandi Farms Leadership & Origin">
+    <section className="ledger-trio-wrapper" aria-label="Nandi Farms Leadership & Origin">
       {/* Background Architectural Trio Grid (Overview Base) */}
       <div className="ledger-trio-base">
         <header className="ledger-trio-masthead">
@@ -158,7 +98,11 @@ export default function AboutLedgerTrioSheets() {
 
         <div className="ledger-trio-columns">
           {PROFILES.map((p, idx) => (
-            <article key={p.id} className="ledger-trio-col">
+            <article
+              key={p.id}
+              className="ledger-trio-col"
+              onClick={() => openProfileSheet(p.id)}
+            >
               <div className="ledger-trio-col-arch">
                 <Image
                   src={p.image}
@@ -185,11 +129,20 @@ export default function AboutLedgerTrioSheets() {
         {PROFILES.map((p, idx) => (
           <article
             key={`sheet-${p.id}`}
+            id={`sheet-${p.id}`}
             className={`ledger-sheet-takeover sheet-${p.id}`}
-            style={{ zIndex: 10 + idx }}
             aria-labelledby={`sheet-title-${p.id}`}
           >
-
+            {/* Sheet Header Bar */}
+            <div className="sheet-top-bar">
+              <div className="sheet-pill-tag">
+                <span className="sheet-pill-bar" />
+                <span>Chapter {p.stepNum} Profile</span>
+              </div>
+              <div className="sheet-scroll-cue">
+                {idx < 2 ? "Scroll down for next profile ↓" : "Scroll to continue story ↓"}
+              </div>
+            </div>
 
             {/* Sheet Body: Split Stage with large portrait & detailed story */}
             <div className="sheet-main-body">
