@@ -79,6 +79,29 @@ const PROFILES: ProfileData[] = [
 
 export default function AboutLedgerTrioSheets() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const timelineRef = useRef<gsap.core.Timeline | null>(null);
+  const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
+  const sheetsRef = useRef<HTMLElement[]>([]);
+
+  const openProfileSheet = (idx: number) => {
+    const st = scrollTriggerRef.current;
+    const tl = timelineRef.current;
+    const sheet = sheetsRef.current[idx];
+    if (!st || !tl || !sheet) return;
+
+    const targetProgress = [0.26, 0.58, 0.92][idx] ?? 0.26;
+    const targetY = st.start + (st.end - st.start) * targetProgress;
+
+    window.scrollTo({ top: targetY, behavior: "instant" as ScrollBehavior });
+    tl.progress(targetProgress);
+    ScrollTrigger.update();
+
+    gsap.fromTo(
+      sheet,
+      { yPercent: 100 },
+      { yPercent: 0, duration: 0.45, ease: "power2.out", overwrite: "auto" }
+    );
+  };
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -86,15 +109,14 @@ export default function AboutLedgerTrioSheets() {
     const ctx = gsap.context(() => {
       const sheets = gsap.utils.toArray<HTMLElement>(".ledger-sheet-takeover");
       if (!sheets.length || !containerRef.current) return;
+      sheetsRef.current = sheets;
 
       // Desktop GSAP ScrollTrigger Sequence
       const mm = gsap.matchMedia();
 
       mm.add("(min-width: 901px) and (prefers-reduced-motion: no-preference)", () => {
-        // Initial setup: sheets positioned below view
-        gsap.set(sheets[0], { yPercent: 100, opacity: 0 });
-        gsap.set(sheets[1], { yPercent: 100, opacity: 0 });
-        gsap.set(sheets[2], { yPercent: 100, opacity: 0 });
+        // Initial setup: sheets positioned below view, fully opaque so background never bleeds through
+        gsap.set(sheets, { yPercent: 100, opacity: 1 });
 
         const tl = gsap.timeline({
           scrollTrigger: {
@@ -107,10 +129,12 @@ export default function AboutLedgerTrioSheets() {
           },
         });
 
+        timelineRef.current = tl;
+        scrollTriggerRef.current = tl.scrollTrigger ?? null;
+
         // Step 1: Sheet 0 (CEO) moves up like a new page
         tl.to(sheets[0], {
           yPercent: 0,
-          opacity: 1,
           ease: "power2.out",
           duration: 1,
         })
@@ -119,7 +143,6 @@ export default function AboutLedgerTrioSheets() {
         // Step 2: Sheet 1 (Laxmi) moves up over Sheet 0 like a new page
         .to(sheets[1], {
           yPercent: 0,
-          opacity: 1,
           ease: "power2.out",
           duration: 1,
         })
@@ -128,7 +151,6 @@ export default function AboutLedgerTrioSheets() {
         // Step 3: Sheet 2 (Co-Founder) moves up over Sheet 1 like a new page
         .to(sheets[2], {
           yPercent: 0,
-          opacity: 1,
           ease: "power2.out",
           duration: 1,
         })
@@ -155,7 +177,18 @@ export default function AboutLedgerTrioSheets() {
 
         <div className="ledger-trio-columns">
           {PROFILES.map((p, idx) => (
-            <article key={p.id} className="ledger-trio-col">
+            <article
+              key={p.id}
+              className="ledger-trio-col"
+              onClick={() => openProfileSheet(idx)}
+              onWheel={(e) => {
+                const st = scrollTriggerRef.current;
+                if (idx > 0 && st && st.progress < 0.04 && e.deltaY > 8) {
+                  e.preventDefault();
+                  openProfileSheet(idx);
+                }
+              }}
+            >
               <div className="ledger-trio-col-arch">
                 <Image
                   src={p.image}

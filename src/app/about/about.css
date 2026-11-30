@@ -230,6 +230,7 @@
   border-left: 1px solid rgba(27, 46, 30, 0.08);
   border-right: 1px solid rgba(27, 46, 30, 0.08);
   padding: 0 16px;
+  cursor: pointer;
 }
 
 .ledger-trio-col-arch {
