@@ -77,25 +77,64 @@
   .about-founder-profile { max-width: 540px; width: 100%; margin: 0 auto; }
   .about-founder-letter { width: 100%; }
 }
-.about-chapter-leadership { background: linear-gradient(180deg, #eae2cf 0%, #ede6d6 100%); border-top: 1px solid #cfc7b2; }
-#co-founder.about-chapter-leadership { border-top: 0; border-bottom: 1px solid #cfc7b2; }
-.about-classic-card { width: 100%; max-width: 1360px; margin: auto; background: #faf6ec; border: 1px solid #d8d0ba; border-radius: 16px; padding: clamp(24px, 3.8vw, 48px); display: grid; grid-template-columns: minmax(260px, 350px) minmax(0, 1fr); gap: clamp(28px, 4.5vw, 56px); align-items: center; box-shadow: 0 10px 30px rgba(35, 57, 40, 0.04); }
-.about-classic-card-reverse { grid-template-columns: minmax(0, 1fr) minmax(260px, 350px); }
-.about-classic-portrait-frame { margin: 0; background: #f3eddf; padding: 14px 14px 20px; border: 1px solid #ded6c1; border-radius: 10px; text-align: center; }
-.about-classic-portrait-frame img { display: block; width: 100%; height: 390px; object-fit: cover; object-position: top center; border-radius: 6px; }
-.about-classic-portrait-frame figcaption { padding: 16px 6px 0; }
-.about-classic-portrait-frame h2 { font-size: clamp(22px, 2vw, 28px); letter-spacing: .03em; margin: 0 0 8px; line-height: 1.2; }
-.about-classic-portrait-frame .about-person-role { font-size: 11px; font-weight: 700; letter-spacing: .18em; color: #7d674d; margin: 0; }
-.about-classic-chapter-tag { display: block; font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: #8c6239; font-weight: 700; margin-bottom: 10px; }
-.about-classic-letter h3 { font-size: clamp(24px, 2.4vw, 32px); padding-bottom: 16px; border-bottom: 1px solid #dcd4be; margin: 0 0 16px; }
-.about-classic-letter .about-founder-opening { font-size: clamp(26px, 2.7vw, 34px); margin: 0 0 18px; }
-.about-classic-letter p { font-size: clamp(15.5px, 1.15vw, 17px); line-height: 1.75; color: #364c3a; margin: 0 0 14px; }
-.about-classic-letter blockquote { margin: 22px 0; padding: 16px 22px; border-top: 0; border-left: 2.5px solid #9c7a4c; background: #f3eddf; border-radius: 0 8px 8px 0; font-size: clamp(18px, 1.8vw, 22px); line-height: 1.45; color: var(--about-ink); }
+/* Model 1A: Sticky Stationary Split Background + Scrolling Arched Portrait & Letter */
+.about-split-section { position: relative; min-height: 128svh; overflow-x: clip; }
+.about-split-sticky-bg { position: sticky; top: 0; height: 100vh; width: 100%; z-index: 0; pointer-events: none; overflow: hidden; }
+.about-split-bg-grid { display: grid; grid-template-columns: 33% 67%; height: 100%; width: 100%; }
+.about-split-bg-grid--reverse { grid-template-columns: 67% 33%; }
+.about-split-green { position: relative; background: linear-gradient(170deg, #243e2a 0%, #16281a 100%); padding: 126px 38px 54px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+.about-split-green--right { align-items: flex-end; text-align: right; }
+.about-split-badge { color: #d4b483; font-size: 11px; letter-spacing: .28em; text-transform: uppercase; font-weight: 700; }
+.about-split-num { position: absolute; bottom: 72px; left: 24px; font: 600 clamp(120px, 13vw, 185px)/.8 var(--font-playfair), Georgia, serif; color: rgba(212, 180, 131, .08); pointer-events: none; }
+.about-split-green--right .about-split-num { left: auto; right: 24px; }
+.about-split-caption { position: relative; z-index: 2; color: #f3eddf; }
+.about-split-name { font: 600 clamp(22px, 2vw, 28px)/1.15 var(--font-playfair), Georgia, serif; margin: 0 0 6px; letter-spacing: .02em; }
+.about-split-role { margin: 0; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #d4b483; font-weight: 600; }
+.about-split-cream { position: relative; background: radial-gradient(circle at 82% 16%, rgba(219, 198, 157, .24), transparent 52%), #faf6ed; }
+.about-split-horizon-etch { position: absolute; left: 0; right: 0; bottom: 0; height: 165px; opacity: .14; background: url('/images/cart/farm-cart-drawer-bg.jpg') bottom center / cover no-repeat; mix-blend-mode: multiply; pointer-events: none; }
+
+.about-split-foreground { position: relative; z-index: 2; margin-top: -100vh; width: 100%; padding: 150px 6% 160px 18%; display: grid; grid-template-columns: 345px minmax(0, 1fr); gap: clamp(44px, 5.5vw, 88px); align-items: start; }
+.about-split-foreground--reverse { padding: 150px 18% 160px 6%; grid-template-columns: minmax(0, 1fr) 345px; }
+.about-split-arch { position: relative; margin: 0; width: 100%; }
+.about-split-arch img { display: block; width: 100%; height: 460px; object-fit: cover; object-position: top center; border-radius: 210px 210px 14px 14px; border: 4px solid #faf6ed; box-shadow: 0 30px 64px rgba(17, 29, 20, .24); }
+.about-split-arch::before { content: ""; position: absolute; inset: -12px 14px 14px -12px; border: 1px solid rgba(212, 180, 131, .65); border-radius: 220px 220px 18px 18px; z-index: -1; }
+.about-split-arch--right::before { inset: -12px -12px 14px 14px; }
+.about-split-mobile-caption { display: none; }
+
+.about-split-letter { max-width: 590px; }
+.about-split-kicker { display: block; font-size: 11.5px; letter-spacing: .24em; text-transform: uppercase; color: #8c6239; font-weight: 700; margin-bottom: 14px; }
+.about-split-letter h3 { font: 500 clamp(32px, 3.2vw, 46px)/1.12 var(--font-playfair), Georgia, serif; margin: 0 0 24px; color: #203324; }
+.about-split-letter h3 em { font-style: italic; color: #8c6239; font-weight: 500; }
+.about-split-letter p { font-size: clamp(16px, 1.18vw, 17px); line-height: 1.82; color: #364b3a; margin: 0 0 16px; }
+.about-split-letter blockquote { margin: 24px 0; padding: 4px 0 4px 22px; border-top: 0; border-left: 2.5px solid #9c7a4c; font: italic 500 clamp(21px, 1.9vw, 26px)/1.4 var(--font-playfair), Georgia, serif; color: #203324; }
+.about-split-letter blockquote::before { content: '“'; }
+.about-split-letter blockquote::after { content: '”'; }
+.about-split-section .about-chapter-bottom { z-index: 4; }
+.about-split-section .about-chapter-caption { color: rgba(243, 237, 223, .72); }
+.about-split-section--reverse .about-chapter-caption { color: #777f70; }
+.about-split-section--reverse .about-scroll-cue { color: #f3eddf; }
+
+@media (max-width: 1100px) {
+  .about-split-foreground { padding: 140px 5% 140px 12%; grid-template-columns: 300px minmax(0, 1fr); }
+  .about-split-foreground--reverse { padding: 140px 12% 140px 5%; grid-template-columns: minmax(0, 1fr) 300px; }
+  .about-split-arch img { height: 410px; }
+}
 @media (max-width: 900px) {
-  .about-classic-card, .about-classic-card-reverse { display: flex; flex-direction: column; align-items: stretch; padding: 24px 20px; gap: 28px; }
-  .about-classic-portrait-frame { max-width: 380px; width: 100%; margin: 0 auto; }
-  .about-classic-card-reverse .about-classic-portrait-frame { order: -1; }
-  .about-classic-portrait-frame img { height: 340px; }
+  .about-split-section { min-height: auto; }
+  .about-split-sticky-bg { position: relative; height: auto; }
+  .about-split-bg-grid, .about-split-bg-grid--reverse { grid-template-columns: 1fr; }
+  .about-split-green { padding: 44px 6% 120px; text-align: center; align-items: center; }
+  .about-split-green--right { align-items: center; text-align: center; }
+  .about-split-num, .about-split-caption, .about-split-cream { display: none; }
+  .about-split-foreground, .about-split-foreground--reverse { margin-top: -96px; padding: 0 6% 96px; display: flex; flex-direction: column; align-items: center; gap: 32px; background: linear-gradient(180deg, transparent 96px, #faf6ed 96px); }
+  .about-split-arch { max-width: 300px; width: 100%; }
+  .about-split-foreground--reverse .about-split-arch { order: -1; }
+  .about-split-arch img { height: 370px; }
+  .about-split-mobile-caption { display: block; text-align: center; padding-top: 18px; }
+  .about-split-mobile-caption h2 { font: 600 24px/1.2 var(--font-playfair), Georgia, serif; margin: 0 0 6px; color: #203324; }
+  .about-split-mobile-caption p { margin: 0; font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: #8c6239; font-weight: 700; }
+  .about-split-letter { max-width: 100%; }
+  .about-split-section--reverse .about-scroll-cue { color: inherit; }
 }
 .about-laxmi-grid { max-width: 1440px; margin: auto; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 5.5vw, 80px); }
 .about-laxmi-portrait img { display: block; width: 100%; height: auto; border-radius: 18px; box-shadow: 0 18px 42px rgba(35, 57, 40, 0.1); }
