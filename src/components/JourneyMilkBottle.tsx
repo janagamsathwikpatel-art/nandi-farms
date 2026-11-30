@@ -3,19 +3,18 @@
 import "./JourneyMilkBottle.css";
 
 /**
- * 5-Layer Photographic Composite:
+ * 4-Layer Photographic Depth Composite (Open Bottle, No Cap):
  * Layer 1: Empty glass bottle with reflections & Nandi Farms label
  * Layer 2: Rising milk liquid filling up inside the bottle
  * Layer 3: Pouring milk stream entering inside the bottle
- * Layer 4: Glass front neck rim (ensures stream passes behind the front glass)
- * Layer 5: Gold crown cap that lifts & tilts while pouring, then lowers to seal
+ * Layer 4: Glass front neck rim (ensures stream passes behind the front glass and straight inside)
  */
 export default function JourneyMilkBottle() {
   return (
     <div
       className="journey-milk-scene"
       role="img"
-      aria-label="Fresh milk pouring into Nandi Farms bottle with floating gold cap"
+      aria-label="Fresh milk pouring inside Nandi Farms bottle"
     >
       <div className="journey-milk-stage">
         {/* Layer 1: Empty glass bottle */}
@@ -39,21 +38,12 @@ export default function JourneyMilkBottle() {
           className="journey-milk-layer journey-milk-stream"
         />
 
-        {/* Layer 4: Front glass neck rim (stream passes behind front glass) */}
+        {/* Layer 4: Front glass neck rim (stream passes behind front glass rim and inside) */}
         <img
           src="/nandi-motion/photos/milk-empty.png"
           alt=""
           className="journey-milk-layer journey-milk-front-rim"
         />
-
-        {/* Layer 5: Gold fitted crown cap */}
-        <div className="journey-milk-cap-wrapper">
-          <img
-            src="/nandi-motion/photos/milk-cap-gold-fitted.png"
-            alt=""
-            className="journey-milk-cap-img"
-          />
-        </div>
       </div>
     </div>
   );

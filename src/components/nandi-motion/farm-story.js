@@ -427,25 +427,15 @@ export function createFarmStory(root, callbacks) {
           p,
         ),
     );
-    if (p >= 10 && !milkStarted) {
+    if (!milkStarted) {
       milkStarted = true;
       milkTween = gsap.to(milkAnimation, {
-        fill: 1, duration: reduced.matches ? 0 : 1.5, ease: "power1.inOut",
+        fill: 1, duration: reduced.matches ? 0 : 2.5, ease: "power1.inOut",
       });
-    } else if (p < 8 && milkStarted) {
-      milkTween?.kill();
-      milkAnimation.fill = 0;
-      milkStarted = false;
     }
     const fill = milkAnimation.fill;
-    const capLift = p < 43 && milkStarted
-      ? 0.88 * smooth(norm(fill, 0, 0.12)) * (1 - smooth(norm(fill, 0.8, 1)))
-      : 0;
-    groups.cap.position.y = capBase + capLift;
-    groups.cap.position.x = capLift * -0.8;
-    groups.cap.rotation.z = capLift * -0.65;
     photoFillUniform.value = mix(0.04, 0.84, fill);
-    groups.stream.visible = p >= 10 && p < 43 && fill > 0.05 && fill < 0.95 && !reduced.matches;
+    groups.stream.visible = p < 25 && fill > 0.02 && fill < 0.98 && !reduced.matches;
     groups.stream.scale.set(0.8 + Math.sin(time * 7) * 0.15, 1, 1);
     groups.stream.position.copy(bottle.position);
     groups.stream.position.y += 3.9 * mobileScale;
@@ -756,12 +746,8 @@ export function createFarmStory(root, callbacks) {
           );
       };
       bottle.add(fullPhoto);
-      const realCap = photo("milk-cap-gold-fitted", 0.42);
-      realCap.renderOrder = 5;
-      realCap.position.z = 0.02;
-      groups.cap = realCap;
+      groups.cap = new THREE.Object3D();
       capBase = 1.98;
-      bottle.add(realCap);
       if (groups.stream) scene.remove(groups.stream);
       const realStream = photo("milk-stream", 3.6);
       realStream.renderOrder = 5;
