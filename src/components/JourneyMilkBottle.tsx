@@ -32,16 +32,15 @@ export default function JourneyMilkBottle() {
           className="journey-milk-layer journey-milk-fill"
         />
 
-        {/* Layer 3: Smooth creamy pouring milk stream extending all the way inside */}
-        <img
-          src="/nandi-motion/photos/milk-stream.png?v=cream7"
-          alt=""
-          className="journey-milk-layer journey-milk-stream"
+        {/* Layer 3: Smooth centered creamy pouring milk stream extending down inside the bottle */}
+        <div
+          aria-hidden="true"
+          className="journey-milk-stream"
         />
 
         {/* Layer 4: Front glass screw threads, lip & condensation droplets ON TOP of stream */}
         <img
-          src="/nandi-motion/photos/milk-front-glass.png?v=cream7"
+          src="/nandi-motion/photos/milk-front-glass.png?v=cream5"
           alt=""
           className="journey-milk-layer journey-milk-front-glass"
         />
