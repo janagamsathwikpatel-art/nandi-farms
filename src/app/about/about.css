@@ -77,9 +77,9 @@
   .about-founder-profile { max-width: 540px; width: 100%; margin: 0 auto; }
   .about-founder-letter { width: 100%; }
 }
-/* Model 1A: Sticky Stationary Split Background + Scrolling Arched Portrait & Letter */
-.about-split-section { position: relative; min-height: 128svh; overflow-x: clip; }
-.about-split-sticky-bg { position: sticky; top: 0; height: 100vh; width: 100%; z-index: 0; pointer-events: none; overflow: hidden; }
+/* Model 1A: GSAP Pinned Stationary Split Background + Moving Arched Portrait & Letter */
+.about-split-section { position: relative; height: 100vh; min-height: 760px; overflow: hidden; }
+.about-split-sticky-bg { position: absolute; inset: 0; height: 100%; width: 100%; z-index: 0; pointer-events: none; overflow: hidden; }
 .about-split-bg-grid { display: grid; grid-template-columns: 33% 67%; height: 100%; width: 100%; }
 .about-split-bg-grid--reverse { grid-template-columns: 67% 33%; }
 .about-split-green { position: relative; background: linear-gradient(170deg, #243e2a 0%, #16281a 100%); padding: 148px 38px 96px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
@@ -93,9 +93,9 @@
 .about-split-cream { position: relative; background: radial-gradient(circle at 82% 16%, rgba(219, 198, 157, .24), transparent 52%), #faf6ed; }
 .about-split-horizon-etch { position: absolute; left: 0; right: 0; bottom: 0; height: 165px; opacity: .14; background: url('/images/cart/farm-cart-drawer-bg.jpg') bottom center / cover no-repeat; mix-blend-mode: multiply; pointer-events: none; }
 
-.about-split-foreground { position: relative; z-index: 2; margin-top: -100vh; width: 100%; padding: 150px 6% 160px 18%; display: grid; grid-template-columns: 345px minmax(0, 1fr); gap: clamp(44px, 5.5vw, 88px); align-items: start; }
-.about-split-foreground--reverse { padding: 150px 18% 160px 6%; grid-template-columns: minmax(0, 1fr) 345px; }
-.about-split-arch { position: relative; margin: 0; width: 100%; }
+.about-split-foreground { position: relative; z-index: 2; width: 100%; padding: 145px 6% 120px 18%; display: grid; grid-template-columns: 345px minmax(0, 1fr); gap: clamp(44px, 5.5vw, 88px); align-items: start; }
+.about-split-foreground--reverse { padding: 145px 18% 120px 6%; grid-template-columns: minmax(0, 1fr) 345px; }
+.about-split-arch { position: relative; margin: 0; width: 100%; will-change: transform; }
 .about-split-arch img { display: block; width: 100%; height: 460px; object-fit: cover; object-position: top center; border-radius: 210px 210px 14px 14px; border: 4px solid #faf6ed; box-shadow: 0 30px 64px rgba(17, 29, 20, .24); }
 .about-split-arch::before { content: ""; position: absolute; inset: -12px 14px 14px -12px; border: 1px solid rgba(212, 180, 131, .65); border-radius: 220px 220px 18px 18px; z-index: -1; }
 .about-split-arch--right::before { inset: -12px -12px 14px 14px; }
@@ -120,7 +120,7 @@
   .about-split-arch img { height: 410px; }
 }
 @media (max-width: 900px) {
-  .about-split-section { min-height: auto; }
+  .about-split-section { height: auto; min-height: auto; overflow-x: clip; }
   .about-split-sticky-bg { position: relative; height: auto; }
   .about-split-bg-grid, .about-split-bg-grid--reverse { grid-template-columns: 1fr; }
   .about-split-green { padding: 44px 6% 120px; text-align: center; align-items: center; }

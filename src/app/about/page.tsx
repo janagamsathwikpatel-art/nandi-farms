@@ -1,8 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import NandiFarmsFooter from "@/components/NandiFarmsFooter";
 import ContactModal from "@/components/ContactModal";
 import MilkSubscriptionModal from "@/components/MilkSubscriptionModal";
@@ -46,12 +48,50 @@ function ChapterNav({ active }: { active: string }) {
 export default function AboutPage() {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isSubModalOpen, setIsSubModalOpen] = useState(false);
+  const mainRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 901px) and (prefers-reduced-motion: no-preference)", () => {
+      const ctx = gsap.context(() => {
+        const splitSections = gsap.utils.toArray<HTMLElement>(".about-split-section");
+        splitSections.forEach((section) => {
+          const arch = section.querySelector<HTMLElement>(".about-split-arch");
+          const letter = section.querySelector<HTMLElement>(".about-split-letter");
+
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: section,
+              start: "top top",
+              end: "+=850",
+              pin: true,
+              scrub: 1,
+              anticipatePin: 1,
+            },
+          });
+
+          if (arch) {
+            tl.fromTo(arch, { y: 40 }, { y: -90, ease: "none" }, 0);
+          }
+          if (letter) {
+            tl.fromTo(letter, { y: 70 }, { y: -130, ease: "none" }, 0);
+          }
+        });
+      }, mainRef);
+
+      return () => ctx.revert();
+    });
+
+    return () => mm.revert();
+  }, []);
 
   return (
     <div className="about-page">
       <div className="about-header-shell"><NandiHeader /></div>
 
-      <main>
+      <main ref={mainRef}>
         <section className="about-chapter about-intro" id="intro" aria-labelledby="about-title">
           <div className="about-intro-copy">
             <p className="about-eyebrow">Grown with care. Rooted in nature.</p>
