@@ -11,13 +11,6 @@ import MilkSubscriptionModal from "@/components/MilkSubscriptionModal";
 import "./about.css";
 import NandiHeader from "@/components/NandiHeader";
 
-const chapters = [
-  { id: "intro", number: "01", label: "Intro" },
-  { id: "founder", number: "02", label: "Founder" },
-  { id: "co-founder", number: "03", label: "Co-founder" },
-  { id: "laxmi", number: "04", label: "Laxmi" },
-];
-
 function ChapterNav({ active }: { active: string }) {
   const nextHref =
     active === "intro"
@@ -31,13 +24,7 @@ function ChapterNav({ active }: { active: string }) {
   return (
     <div className="about-chapter-bottom">
       <span className="about-chapter-caption">Our story, in four chapters</span>
-      <nav aria-label="About Us chapters" className="about-chapter-nav">
-        {chapters.map((chapter) => (
-          <a key={chapter.id} href={`#${chapter.id}`} aria-current={active === chapter.id ? "location" : undefined}>
-            <span>{chapter.number}</span> {chapter.label}
-          </a>
-        ))}
-      </nav>
+      <span aria-hidden="true" />
       <a className="about-scroll-cue" href={nextHref}>
         Scroll to discover <ArrowDown size={21} aria-hidden="true" />
       </a>
@@ -168,14 +155,11 @@ export default function AboutPage() {
           <ChapterNav active="founder" />
         </section>
 
-        <section className="about-split-section about-split-section--reverse" id="co-founder" aria-labelledby="co-founder-title">
-          {/* Layer 1: Sticky Stationary Split Background (Mirrored Right Green Band) */}
+        <section className="about-split-section" id="co-founder" aria-labelledby="co-founder-title">
+          {/* Layer 1: Pinned Stationary Split Background (Same Left Green Band as CEO) */}
           <div className="about-split-sticky-bg" aria-hidden="true">
-            <div className="about-split-bg-grid about-split-bg-grid--reverse">
-              <div className="about-split-cream">
-                <div className="about-split-horizon-etch" />
-              </div>
-              <div className="about-split-green about-split-green--right">
+            <div className="about-split-bg-grid">
+              <div className="about-split-green">
                 <span className="about-split-badge">Chapter 03 • Co-founder</span>
                 <span className="about-split-num">03</span>
                 <div className="about-split-caption">
@@ -183,11 +167,28 @@ export default function AboutPage() {
                   <p className="about-split-role">Co-founder &amp; Managing Director</p>
                 </div>
               </div>
+              <div className="about-split-cream">
+                <div className="about-split-horizon-etch" />
+              </div>
             </div>
           </div>
 
-          {/* Layer 2: Scrolling Foreground (Letter & Arched Portrait glide over stationary background) */}
-          <div className="about-split-foreground about-split-foreground--reverse">
+          {/* Layer 2: Scrolling Foreground (Arched Portrait & Letter glide over stationary background) */}
+          <div className="about-split-foreground">
+            <figure className="about-split-arch">
+              <Image
+                src="/images/ivr-chowdary-cofounder.jpeg"
+                width={1086}
+                height={1448}
+                sizes="(max-width: 900px) 78vw, 345px"
+                alt="IVR Chowdary, Co-founder and Managing Director of Nandi Farms"
+              />
+              <figcaption className="about-split-mobile-caption">
+                <h2 id="co-founder-title">IVR CHOWDARY</h2>
+                <p>Co-founder &amp; Managing Director</p>
+              </figcaption>
+            </figure>
+
             <div className="about-split-letter">
               <span className="about-split-kicker">A Message From The Managing Director</span>
               <h3>
@@ -211,20 +212,6 @@ export default function AboutPage() {
                 health.
               </p>
             </div>
-
-            <figure className="about-split-arch about-split-arch--right">
-              <Image
-                src="/images/ivr-chowdary-cofounder.jpeg"
-                width={1086}
-                height={1448}
-                sizes="(max-width: 900px) 78vw, 345px"
-                alt="IVR Chowdary, Co-founder and Managing Director of Nandi Farms"
-              />
-              <figcaption className="about-split-mobile-caption">
-                <h2 id="co-founder-title">IVR CHOWDARY</h2>
-                <p>Co-founder &amp; Managing Director</p>
-              </figcaption>
-            </figure>
           </div>
           <ChapterNav active="co-founder" />
         </section>
