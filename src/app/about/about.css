@@ -150,3 +150,383 @@
   .about-laxmi blockquote { padding-top: 22px; font-size: 22px; }
 }
 @media (prefers-reduced-motion: reduce) { .about-page { scroll-behavior: auto; } }
+
+/* ============================================================
+   DRIBBLE CONCEPT C: THREE-PILLAR LEDGER TRIO + SLIDE-UP SHEETS
+   ============================================================ */
+.ledger-trio-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background: #FAF5EA;
+  color: #1B2E1E;
+  overflow: hidden;
+}
+
+.ledger-trio-base {
+  width: 100%;
+  min-height: 100vh;
+  padding: 80px 5% 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+}
+
+.ledger-trio-masthead {
+  text-align: center;
+  max-width: 980px;
+  margin: 0 auto 36px;
+}
+
+.ledger-trio-kicker {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8C6239;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.ledger-trio-title {
+  font-family: var(--font-playfair), 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(34px, 4.2vw, 54px);
+  line-height: 1.1;
+  font-weight: 600;
+  color: #1B2E1E;
+  margin: 0 0 12px;
+}
+
+.ledger-trio-title em {
+  font-style: italic;
+  color: #8C6239;
+}
+
+.ledger-trio-scroll-indicator {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #607062;
+  font-weight: 600;
+  margin: 0;
+}
+
+.ledger-trio-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(24px, 3.5vw, 48px);
+  max-width: 1360px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.ledger-trio-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-left: 1px solid rgba(27, 46, 30, 0.08);
+  border-right: 1px solid rgba(27, 46, 30, 0.08);
+  padding: 0 16px;
+}
+
+.ledger-trio-col-arch {
+  width: 100%;
+  max-width: 320px;
+  height: 380px;
+  border-radius: 160px 160px 20px 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 48px rgba(27, 46, 30, 0.1);
+  background: #EBE4D5;
+  margin-bottom: 24px;
+}
+
+.ledger-trio-col-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.ledger-trio-col-role {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8C6239;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.ledger-trio-col-name {
+  font-family: var(--font-playfair), 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(24px, 2.2vw, 30px);
+  font-weight: 700;
+  color: #1B2E1E;
+  margin: 0 0 10px;
+}
+
+.ledger-trio-col-desc {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #4A5C4D;
+  margin: 0 0 14px;
+  font-style: italic;
+  max-width: 300px;
+}
+
+.ledger-trio-col-cue {
+  display: inline-block;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #FAF5EA;
+  background: #1B2E1E;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+/* ------------------------------------------------------------
+   FULL PAGE SLIDE-UP SHEETS
+   ------------------------------------------------------------ */
+.ledger-sheets-stack {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ledger-sheet-takeover {
+  position: absolute;
+  top: 48px;
+  left: clamp(16px, 3.5vw, 56px);
+  right: clamp(16px, 3.5vw, 56px);
+  bottom: 0;
+  background: #FAF7F0;
+  border-radius: 36px 36px 0 0;
+  box-shadow: 0 -25px 80px rgba(0, 0, 0, 0.42);
+  border-top: 1.5px solid rgba(212, 180, 131, 0.85);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  pointer-events: auto;
+  box-sizing: border-box;
+}
+
+.sheet-top-bar {
+  height: 68px;
+  padding: 0 clamp(20px, 3vw, 48px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(27, 46, 30, 0.1);
+  background: #FAF7F0;
+}
+
+.sheet-pill-tag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #8C6239;
+}
+
+.sheet-pill-bar {
+  width: 36px;
+  height: 4px;
+  background: #8C6239;
+  border-radius: 4px;
+}
+
+.sheet-nav-tabs {
+  display: flex;
+  gap: 12px;
+}
+
+.sheet-tab-item {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(27, 46, 30, 0.15);
+  color: #556658;
+  transition: all 0.3s ease;
+}
+
+.sheet-tab-item.active {
+  background: #1B2E1E;
+  color: #FAF7F0;
+  border-color: #1B2E1E;
+}
+
+.sheet-scroll-cue {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1B2E1E;
+  background: #EFE8DA;
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+.sheet-main-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(360px, 460px) 1fr;
+  padding: clamp(24px, 3.5vw, 44px) clamp(24px, 4vw, 56px);
+  gap: clamp(32px, 4.5vw, 56px);
+  align-items: center;
+  overflow-y: auto;
+}
+
+.sheet-portrait-pane {
+  position: relative;
+  height: 100%;
+  min-height: 440px;
+  max-height: 600px;
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(27, 46, 30, 0.14);
+  border: 1px solid rgba(212, 180, 131, 0.45);
+  background: #EAE3D2;
+}
+
+.sheet-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.sheet-portrait-badge {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  right: 20px;
+  background: rgba(26, 46, 30, 0.94);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 14px 18px;
+  color: #FAF7F0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.badge-role {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #D4B483;
+  font-weight: 700;
+  display: block;
+}
+
+.badge-name {
+  font-family: var(--font-playfair), 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(20px, 1.8vw, 24px);
+  font-weight: 700;
+  margin: 2px 0 0;
+  color: #FAF7F0;
+}
+
+.badge-num {
+  font-family: var(--font-playfair), 'Cormorant Garamond', Georgia, serif;
+  font-size: 26px;
+  color: #D4B483;
+  font-weight: 700;
+}
+
+.sheet-story-pane {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  max-height: 600px;
+  padding: 8px 0;
+}
+
+.sheet-kicker {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8C6239;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.sheet-heading {
+  font-family: var(--font-playfair), 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(32px, 3.5vw, 48px);
+  line-height: 1.08;
+  font-weight: 600;
+  color: #1B2E1E;
+  margin: 0 0 16px;
+}
+
+.sheet-lead {
+  font-size: clamp(14.5px, 1.2vw, 16px);
+  line-height: 1.7;
+  color: #3C4E3F;
+  margin: 0 0 18px;
+}
+
+.sheet-quote {
+  border-left: 3px solid #8C6239;
+  background: #F2ECE1;
+  padding: 16px 20px;
+  border-radius: 0 14px 14px 0;
+  font-family: var(--font-playfair), 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.38;
+  font-style: italic;
+  color: #1B2E1E;
+  margin: 0 0 20px;
+}
+
+.sheet-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(27, 46, 30, 0.12);
+}
+
+.sheet-stat-box .stat-label {
+  display: block;
+  font-family: var(--font-playfair), 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(20px, 1.8vw, 26px);
+  color: #1B2E1E;
+  line-height: 1;
+}
+
+.sheet-stat-box .stat-sub {
+  font-size: 11px;
+  color: #556658;
+  margin-top: 4px;
+  display: block;
+  letter-spacing: 0.04em;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 900px) {
+  .ledger-trio-wrapper { min-height: auto; height: auto; }
+  .ledger-trio-base { min-height: auto; padding: 48px 6% 36px; }
+  .ledger-trio-columns { grid-template-columns: 1fr; gap: 40px; }
+  .ledger-trio-col { border: none; border-bottom: 1px solid rgba(27,46,30,0.1); padding-bottom: 32px; }
+  .ledger-trio-col-arch { height: 320px; max-width: 260px; }
+  .ledger-sheets-stack { position: relative; inset: auto; }
+  .ledger-sheet-takeover { position: relative; top: 0; left: 0; right: 0; border-radius: 24px; margin-bottom: 32px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+  .sheet-main-body { grid-template-columns: 1fr; gap: 24px; padding: 24px; }
+  .sheet-portrait-pane { min-height: 320px; max-height: 360px; }
+  .sheet-nav-tabs, .sheet-scroll-cue { display: none; }
+  .sheet-stats-grid { grid-template-columns: 1fr; gap: 12px; }
+}
+
