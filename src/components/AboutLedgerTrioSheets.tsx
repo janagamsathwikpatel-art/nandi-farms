@@ -75,11 +75,11 @@ const PROFILES: ProfileData[] = [
 ];
 
 export default function AboutLedgerTrioSheets() {
-  const openProfileSheet = (id: ProfileData["id"]) => {
-    document.getElementById(`sheet-${id}`)?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
+  const scrollToProfile = (id: ProfileData["id"]) => {
+    const el = document.getElementById(`profile-${id}`);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   };
 
   return (
@@ -101,7 +101,7 @@ export default function AboutLedgerTrioSheets() {
             <article
               key={p.id}
               className="ledger-trio-col"
-              onClick={() => openProfileSheet(p.id)}
+              onClick={() => scrollToProfile(p.id)}
             >
               <div className="ledger-trio-col-arch">
                 <Image
@@ -124,12 +124,12 @@ export default function AboutLedgerTrioSheets() {
         </div>
       </div>
 
-      {/* Layer 2: Slide-Up Full Page Takeover Sheets */}
+      {/* Layer 2: Full-Screen Profile Sections (No Overlap) */}
       <div className="ledger-sheets-stack">
         {PROFILES.map((p, idx) => (
           <article
             key={`sheet-${p.id}`}
-            id={`sheet-${p.id}`}
+            id={`profile-${p.id}`}
             className={`ledger-sheet-takeover sheet-${p.id}`}
             aria-labelledby={`sheet-title-${p.id}`}
           >
