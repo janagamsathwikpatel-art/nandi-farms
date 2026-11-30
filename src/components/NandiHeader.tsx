@@ -34,7 +34,6 @@ export default function NandiHeader({ onBasketClick, onHomeClick, count, story =
       <nav className="nf-nav" aria-label="Main navigation">
         <Link href="/shop" aria-current={pathname === "/shop" || pathname?.startsWith("/shop/") ? "page" : undefined}>Shop</Link>
         <Link href="/categories" aria-current={pathname === "/categories" ? "page" : undefined}>Category</Link>
-        <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined}>About Us</Link>
         <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>Contact Us</Link>
       </nav>
       {onBasketClick ? <button className="nf-basket" type="button" onClick={onBasketClick}>Your basket <span>{basketLabel}</span></button> : <Link className="nf-basket" href="/checkout">Your basket <span>{basketLabel}</span></Link>}

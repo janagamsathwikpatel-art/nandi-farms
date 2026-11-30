@@ -72,9 +72,6 @@ export default function NandiFarmsFooter({
             />
             <h2>It started at home.</h2>
             <p>One cow, one buffalo, and a simple promise to our family.</p>
-            <Link className="story-link" href="/about">
-              Read our story &rarr;
-            </Link>
           </div>
         </div>
 
@@ -96,9 +93,6 @@ export default function NandiFarmsFooter({
           <section className="footer-brand-section">
             <h2>It started at home.</h2>
             <p>One cow, one buffalo, and a simple promise to our family.</p>
-            <Link className="story-link" href="/about">
-              Read our story &rarr;
-            </Link>
           </section>
 
           {/* Farm Shop Column */}

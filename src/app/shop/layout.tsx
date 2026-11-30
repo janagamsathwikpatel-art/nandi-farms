@@ -23,7 +23,6 @@ export default function ShopLayout({ children }: { children: ReactNode }) {
           <span>From our family to yours.</span>
         </p>
         <nav aria-label="Footer navigation">
-          <Link href="/about">Our farm</Link>
           <Link href="/shop">Shop by category</Link>
           <Link href={milkPlansUrl}>Milk plans</Link>
         </nav>
