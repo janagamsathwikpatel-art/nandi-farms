@@ -39,18 +39,17 @@
   animation: journeyFillBottle 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-/* Layer 3: Smooth creamy milk falling from high above all the way into the bottle base */
+/* Layer 3: Smooth creamy milk falling from above the mouth into the bottle (1:1 co-registered) */
 .journey-milk-stream-track {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: -60%;
-  height: 154%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 3;
   overflow: hidden;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 82%, transparent 98%);
-  mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 82%, transparent 98%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 4%, black 96%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 4%, black 96%, transparent 100%);
 }
 
 .journey-milk-stream {
@@ -60,22 +59,38 @@
 
 .journey-milk-stream-flow {
   position: absolute;
-  left: 42%;
-  width: 14%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  -webkit-mask-image: url('/nandi-motion/photos/milk-stream.png?v=cream6');
+  mask-image: url('/nandi-motion/photos/milk-stream.png?v=cream6');
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  pointer-events: none;
+  animation: journeyStreamFlowVisibility 7s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.journey-milk-stream-flow::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
   top: 0;
-  height: 36%;
+  height: 28%;
   background: linear-gradient(
     to bottom,
     transparent 0%,
-    rgba(255, 253, 248, 0.55) 50%,
+    rgba(255, 253, 248, 0.65) 50%,
     transparent 100%
   );
-  filter: blur(5px);
-  pointer-events: none;
-  animation:
-    journeyStreamFlowDown 0.85s linear infinite,
-    journeyStreamFlowVisibility 7s ease-in-out infinite;
-  will-change: transform, opacity;
+  filter: blur(4px);
+  animation: journeyStreamFlowDown 0.85s linear infinite;
+  will-change: transform;
 }
 
 /* Layer 4: Front glass screw threads, lip & water droplets ON TOP of stream so stream is visibly INSIDE */
