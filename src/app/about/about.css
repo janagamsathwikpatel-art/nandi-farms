@@ -1,5 +1,5 @@
-.about-page { --about-ink: #233928; background: #f3eddf; color: var(--about-ink); }
-.about-header-shell { position: sticky; z-index: 35; top: 0; margin-bottom: -130px; background: #f3eddf; }
+.about-page { --about-ink: #233928; background: #faf6ed; color: var(--about-ink); }
+.about-header-shell { position: relative; z-index: 35; background: #faf6ed; }
 .about-header { position: sticky; z-index: 5; top: 0; width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 24px 5.5%; margin-bottom: -168px; background: #f3eddf; font-size: 13px; }
 .about-brand { justify-self: start; width: 120px; }
 .about-brand img { width: 100%; height: auto; }
