@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { milkJourney } from "@/data/milkJourney";
 import { fruitHarvestJourney } from "@/data/fruitHarvest";
 import { livingSoilJourney } from "@/data/livingSoilJourney";
+import JourneyMilkBottle from "./JourneyMilkBottle";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger);
@@ -20,7 +21,6 @@ interface OnePlacePinnedJourneysProps {
 export default function OnePlacePinnedJourneys({ onShopFresh }: OnePlacePinnedJourneysProps) {
   const outerTrackRef = useRef<HTMLDivElement>(null);
   const pinnedStageRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
 
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
@@ -153,18 +153,6 @@ export default function OnePlacePinnedJourneys({ onShopFresh }: OnePlacePinnedJo
     return () => ctx.revert();
   }, []);
 
-  // Ensure looping playback for milk video
-  useEffect(() => {
-    const vid = videoRef.current;
-    if (!vid) return;
-    const handleEnded = () => {
-      vid.currentTime = 0;
-      vid.play().catch(() => {});
-    };
-    vid.addEventListener("ended", handleEnded);
-    return () => vid.removeEventListener("ended", handleEnded);
-  }, []);
-
   return (
     <div
       ref={outerTrackRef}
@@ -204,18 +192,8 @@ export default function OnePlacePinnedJourneys({ onShopFresh }: OnePlacePinnedJo
               <div className="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 pointer-events-none select-none z-10 flex flex-col items-center justify-center w-[300px] sm:w-[340px] lg:w-[380px]">
                 <div className="milk-moving-asset relative w-full flex flex-col items-center justify-center will-change-transform">
                   <div className="absolute -bottom-2 w-56 h-6 rounded-[100%] bg-black/15 blur-lg pointer-events-none" />
-                  <div className="relative w-full aspect-[4/5] flex items-center justify-center">
-                    <video
-                      ref={videoRef}
-                      src="/videos/milk-pouring-bottle-pure-v3.mp4"
-                      poster="/images/milk-video-poster-pure-v3.jpg"
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      preload="auto"
-                      className="w-full h-full object-contain pointer-events-none select-none"
-                    />
+                  <div className="relative w-full aspect-[4/5] flex items-center justify-center overflow-visible">
+                    <JourneyMilkBottle />
                   </div>
                 </div>
               </div>

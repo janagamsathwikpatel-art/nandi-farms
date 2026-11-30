@@ -9,7 +9,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 gsap.registerPlugin(ScrollTrigger);
 export const chapters = [
   { name: "Beginnings", progress: 0 },
-  { name: "Milk", progress: 0.57 },
+  { name: "Milk", progress: 0.42 },
   { name: "Together", progress: 1 },
 ];
 const clamp = THREE.MathUtils.clamp;
@@ -181,21 +181,14 @@ export function createFarmStory(root, callbacks) {
     ctx?.revert();
     ctx = gsap.context(() => {
       const tl = gsap.timeline({ paused: true });
-      tl.to(state, { p: 41, duration: 41, ease: "none" }, 0)
-        .set(state, { p: 94 }, 41)
-        .to(state, { p: 100, duration: 6, ease: "none" }, 41);
+      tl.to(state, { p: 25, duration: 25, ease: "none" }, 0)
+        .set(state, { p: 94 }, 25)
+        .to(state, { p: 100, duration: 6, ease: "none" }, 25);
       show(".panel-hero", 0, 8, tl);
-      show(".panel-origin", 10, 16, tl);
-      show(".panel-milk", 25, 34, tl);
-      show(".finale", 42, 101, tl);
-      tl.fromTo(
-        ".bottle-note",
-        { autoAlpha: 0, y: 18 },
-        { autoAlpha: 1, y: 0, duration: 1.5 },
-        35,
-      ).to(".bottle-note", { autoAlpha: 0, duration: 1 }, 41);
+      show(".panel-origin", 7, 26, tl);
+      show(".finale", 25, 101, tl);
       tl.set(".scene-word", { opacity: 1 }, 0)
-        .to(".scene-word", { opacity: 0, duration: 1.5 }, 39.5);
+        .to(".scene-word", { opacity: 0, duration: 1 }, 24);
       master = tl;
       trigger = ScrollTrigger.create({
         trigger: q(".story-scroll"),
@@ -205,8 +198,8 @@ export function createFarmStory(root, callbacks) {
         scrub: reduced.matches ? true : 0.7,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
-          const p = self.progress * 47;
-          const idx = p < 18 ? 0 : p < 41 ? 1 : 2;
+          const p = self.progress * 31;
+          const idx = p < 7 ? 0 : p < 25 ? 1 : 2;
           if (idx !== lastChapter) {
             lastChapter = idx;
             callbacks.onChapter(idx);
@@ -214,14 +207,13 @@ export function createFarmStory(root, callbacks) {
           q(".progress-track i").style.transform = `scaleX(${self.progress})`;
           const visibility = [
             [".panel-hero", 0, 8],
-            [".panel-origin", 10, 16],
-            [".panel-milk", 25, 34],
-            [".finale", 42, 101],
+            [".panel-origin", 7, 26],
+            [".finale", 25, 101],
           ];
           visibility.forEach(([sel, a, b]) =>
             q(sel).classList.toggle("is-active", p >= a && p < b),
           );
-          root.dataset.scene = p < 41 ? "milk" : "together";
+          root.dataset.scene = p < 25 ? "milk" : "together";
           root.dataset.eggReveal = "false";
           root.dataset.progress = self.progress.toFixed(3);
         },

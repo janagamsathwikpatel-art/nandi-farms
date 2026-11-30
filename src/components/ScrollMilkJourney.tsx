@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { CheckCircle2 } from "lucide-react";
+import JourneyMilkBottle from "./JourneyMilkBottle";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
@@ -27,8 +28,6 @@ export default function ScrollMilkJourney({ onShopFresh }: ScrollMilkJourneyProp
   const journeyContainerRef = useRef<HTMLDivElement>(null);
   const bottleDesktopRef = useRef<HTMLDivElement>(null);
   const bottleMobileRef = useRef<HTMLDivElement>(null);
-  const videoDesktopRef = useRef<HTMLVideoElement>(null);
-  const videoMobileRef = useRef<HTMLVideoElement>(null);
 
 
   // GSAP ScrollTrigger Animation for Alternating Journey & Moving Bottle
@@ -47,26 +46,6 @@ export default function ScrollMilkJourney({ onShopFresh }: ScrollMilkJourneyProp
     return () => ctx.revert();
   }, []);
 
-  // Ensure continuous looping video playback without interruption on both desktop and mobile
-  useEffect(() => {
-    const handleLoop = (vid: HTMLVideoElement | null) => {
-      if (!vid) return () => {};
-      const onEnded = () => {
-        vid.currentTime = 0;
-        vid.play().catch(() => {});
-      };
-      vid.addEventListener("ended", onEnded);
-      return () => vid.removeEventListener("ended", onEnded);
-    };
-
-    const cleanDesktop = handleLoop(videoDesktopRef.current);
-    const cleanMobile = handleLoop(videoMobileRef.current);
-
-    return () => {
-      cleanDesktop();
-      cleanMobile();
-    };
-  }, []);
 
   return (
     <section
@@ -111,19 +90,9 @@ export default function ScrollMilkJourney({ onShopFresh }: ScrollMilkJourneyProp
               {/* Diffused Floor Shadow Under Bottle Base */}
               <div className="absolute bottom-6 w-56 h-7 rounded-[100%] bg-black/15 blur-lg pointer-events-none" />
 
-              {/* Seamless Video: 100% Background Removed on #FAF6ED */}
-              <div className="relative w-full aspect-[4/5] flex items-center justify-center pointer-events-none select-none overflow-hidden">
-                <video
-                  ref={videoDesktopRef}
-                  src="/videos/milk-pouring-bottle-pure-v3.mp4"
-                  poster="/images/milk-video-poster-pure-v3.jpg"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  preload="auto"
-                  className="w-full h-full object-contain pointer-events-none select-none"
-                />
+              {/* Seamless Photographic Bottle with Animated Pouring Stream & Floating Gold Cap */}
+              <div className="relative w-full aspect-[4/5] flex items-center justify-center pointer-events-none select-none overflow-visible">
+                <JourneyMilkBottle />
               </div>
             </div>
           </div>
@@ -132,18 +101,8 @@ export default function ScrollMilkJourney({ onShopFresh }: ScrollMilkJourneyProp
           {/* MOBILE BOTTLE DISPLAY (Top of Mobile Flow)              */}
           {/* ------------------------------------------------------- */}
           <div ref={bottleMobileRef} className="lg:hidden flex flex-col items-center justify-center mb-10">
-            <div className="relative w-full max-w-[340px] aspect-[4/5] flex items-center justify-center pointer-events-none select-none overflow-hidden">
-              <video
-                ref={videoMobileRef}
-                src="/videos/milk-pouring-bottle-pure-v3.mp4"
-                poster="/images/milk-video-poster-pure-v3.jpg"
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="auto"
-                className="w-full h-full object-contain pointer-events-none select-none"
-              />
+            <div className="relative w-full max-w-[340px] aspect-[4/5] flex items-center justify-center pointer-events-none select-none overflow-visible">
+              <JourneyMilkBottle />
             </div>
           </div>
 

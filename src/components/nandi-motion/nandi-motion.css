@@ -61,7 +61,7 @@
   max-width: 100%;
 }
 .nandi-motion .story-scroll {
-  height: 500svh;
+  height: 400svh;
   margin-top: -100svh;
   pointer-events: none;
 }

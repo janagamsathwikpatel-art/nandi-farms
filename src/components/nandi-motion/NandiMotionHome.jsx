@@ -152,41 +152,6 @@ export default function NandiMotionHome() {
             Each has a story worth following.
           </p>
         </section>
-        <section
-          className="story-panel panel-milk"
-          aria-labelledby="milk-title"
-        >
-          <p className="eyebrow">01 / THE MORNING RITUAL</p>
-          <h2 id="milk-title" className="split-heading">
-            A fresh start.
-            <br />
-            <em>Every morning.</em>
-          </h2>
-          <p className="panel-description">
-            Pour a little farm goodness into your day.
-            <br />
-            Meet the milk at the heart of Nandi Farms.
-          </p>
-          <div className="pills">
-            <span>Farm milk</span>
-            <span>Everyday goodness</span>
-            <span>Nandi Farms</span>
-          </div>
-          <button
-            className="text-button"
-            onClick={() => add("milk", "Nandi farm milk")}
-          >
-            Add milk to your basket <Arrow />
-          </button>
-        </section>
-        <aside className="bottle-note">
-          <span>THE LITTLE DETAILS</span>
-          <p>
-            From the first pour
-            <br />
-            to the last little drop.
-          </p>
-        </aside>
         <div className="egg-process" aria-hidden="true">
           <img className="egg-path" src={`${A}ground-path.png`} alt="" />
           <div className="farm-hen">
