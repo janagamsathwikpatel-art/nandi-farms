@@ -39,12 +39,14 @@
   animation: journeyFillBottle 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-/* Layer 3: Streaming milk pouring from above and entering inside the neck (stopping inside bottle above label) */
+/* Layer 3: Streaming milk pouring from above and entering inside the neck (softly merging inside bottle well above label) */
 .journey-milk-stream {
   z-index: 3;
   top: -24%;
   height: 124%;
-  clip-path: inset(0 0 46% 0);
+  clip-path: inset(0 0 52% 0);
+  -webkit-mask-image: linear-gradient(to bottom, black 78%, transparent 98%);
+  mask-image: linear-gradient(to bottom, black 78%, transparent 98%);
   animation: journeyPourStream 7s ease-in-out infinite;
 }
 
