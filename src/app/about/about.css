@@ -82,7 +82,7 @@
 .about-split-sticky-bg { position: sticky; top: 0; height: 100vh; width: 100%; z-index: 0; pointer-events: none; overflow: hidden; }
 .about-split-bg-grid { display: grid; grid-template-columns: 33% 67%; height: 100%; width: 100%; }
 .about-split-bg-grid--reverse { grid-template-columns: 67% 33%; }
-.about-split-green { position: relative; background: linear-gradient(170deg, #243e2a 0%, #16281a 100%); padding: 126px 38px 54px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+.about-split-green { position: relative; background: linear-gradient(170deg, #243e2a 0%, #16281a 100%); padding: 148px 38px 96px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
 .about-split-green--right { align-items: flex-end; text-align: right; }
 .about-split-badge { color: #d4b483; font-size: 11px; letter-spacing: .28em; text-transform: uppercase; font-weight: 700; }
 .about-split-num { position: absolute; bottom: 72px; left: 24px; font: 600 clamp(120px, 13vw, 185px)/.8 var(--font-playfair), Georgia, serif; color: rgba(212, 180, 131, .08); pointer-events: none; }
