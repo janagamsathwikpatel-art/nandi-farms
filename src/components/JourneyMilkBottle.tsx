@@ -3,19 +3,19 @@
 import "./JourneyMilkBottle.css";
 
 /**
- * 5-Layer Photographic Composite:
+ * 5-Layer Photographic Depth Composite (Open Bottle, No Cap):
  * Layer 1: Empty glass bottle with reflections & Nandi Farms label
- * Layer 2: Rising milk liquid filling up inside the bottle
- * Layer 3: Pouring milk stream entering inside the bottle
- * Layer 4: Glass front neck rim (ensures stream passes behind the front glass)
- * Layer 5: Gold crown cap that lifts & tilts while pouring, then lowers to seal
+ * Layer 2: Rising creamy milk liquid filling up inside the bottle
+ * Layer 3: Smooth continuous creamy milk stream pouring all the way down inside
+ * Layer 4: Front glass screw threads, rim & condensation droplets overlay
+ * Layer 5: Front opaque Nandi Farms label mask (ensures stream passes behind label into the base)
  */
 export default function JourneyMilkBottle() {
   return (
     <div
       className="journey-milk-scene"
       role="img"
-      aria-label="Fresh milk pouring into Nandi Farms bottle with floating gold cap"
+      aria-label="Fresh milk pouring inside Nandi Farms bottle"
     >
       <div className="journey-milk-stage">
         {/* Layer 1: Empty glass bottle */}
@@ -32,28 +32,26 @@ export default function JourneyMilkBottle() {
           className="journey-milk-layer journey-milk-fill"
         />
 
-        {/* Layer 3: Pouring milk stream entering inside */}
+        {/* Layer 3: Smooth creamy pouring milk stream extending all the way inside */}
         <img
-          src="/nandi-motion/photos/milk-stream.png"
+          src="/nandi-motion/photos/milk-stream.png?v=cream5"
           alt=""
           className="journey-milk-layer journey-milk-stream"
         />
 
-        {/* Layer 4: Front glass neck rim (stream passes behind front glass) */}
+        {/* Layer 4: Front glass screw threads, lip & condensation droplets ON TOP of stream */}
+        <img
+          src="/nandi-motion/photos/milk-front-glass.png?v=cream5"
+          alt=""
+          className="journey-milk-layer journey-milk-front-glass"
+        />
+
+        {/* Layer 5: Opaque paper label sits in front of stream so stream pours behind label */}
         <img
           src="/nandi-motion/photos/milk-empty.png"
           alt=""
-          className="journey-milk-layer journey-milk-front-rim"
+          className="journey-milk-layer journey-milk-label-mask"
         />
-
-        {/* Layer 5: Gold fitted crown cap */}
-        <div className="journey-milk-cap-wrapper">
-          <img
-            src="/nandi-motion/photos/milk-cap-gold-fitted.png"
-            alt=""
-            className="journey-milk-cap-img"
-          />
-        </div>
       </div>
     </div>
   );

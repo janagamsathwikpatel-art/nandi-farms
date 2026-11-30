@@ -33,46 +33,52 @@
   z-index: 1;
 }
 
-/* Layer 2: White milk liquid filling up from bottom to neck */
+/* Layer 2: Creamy milk liquid filling up from bottom to neck */
 .journey-milk-fill {
   z-index: 2;
   animation: journeyFillBottle 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-/* Layer 3: Streaming milk pouring from above and entering inside the neck (stopping inside bottle above label) */
+/* Layer 3: Smooth creamy milk pouring from high above all the way into the bottle base */
 .journey-milk-stream {
   z-index: 3;
-  top: -24%;
-  height: 124%;
-  clip-path: inset(0 0 46% 0);
+  top: -60%;
+  height: 154%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 82%, transparent 98%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 82%, transparent 98%);
   animation: journeyPourStream 7s ease-in-out infinite;
 }
 
-/* Layer 4: Glass front neck rim overlay (ensures stream passes BEHIND front rim and inside) */
-.journey-milk-front-rim {
+/* Layer 4: Front glass screw threads, lip & water droplets ON TOP of stream so stream is visibly INSIDE */
+.journey-milk-front-glass {
   z-index: 4;
-  clip-path: inset(2% 34% 94.1% 34%);
 }
 
-/* Stream flows continuously while bottle fills */
+/* Layer 5: Opaque paper label sits in front of stream so stream pours behind label down into base */
+.journey-milk-label-mask {
+  z-index: 5;
+  clip-path: inset(42% 24% 24% 24%);
+}
+
+/* Stream flows continuously while bottle fills, never showing in empty bottle */
 @keyframes journeyPourStream {
-  0%, 4% {
+  0%, 10% {
     opacity: 0;
     transform: scaleX(0.96);
   }
-  8% {
+  16% {
     opacity: 1;
     transform: scaleX(1.02);
   }
-  30% {
+  38% {
     opacity: 1;
     transform: scaleX(0.97);
   }
-  55% {
+  60% {
     opacity: 1;
     transform: scaleX(1.03);
   }
-  75% {
+  74% {
     opacity: 1;
     transform: scaleX(1.0);
   }
@@ -84,14 +90,14 @@
 
 /* Milk liquid level rises inside the glass bottle */
 @keyframes journeyFillBottle {
-  0%, 7% {
-    clip-path: inset(95% 0 0 0);
+  0%, 5% {
+    clip-path: inset(86% 0 0 0);
   }
   75%, 92% {
     clip-path: inset(18% 0 0 0);
   }
   100% {
-    clip-path: inset(95% 0 0 0);
+    clip-path: inset(86% 0 0 0);
   }
 }
 
