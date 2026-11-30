@@ -66,82 +66,123 @@ export default function AboutPage() {
           <ChapterNav active="intro" />
         </section>
 
-        <section className="about-chapter about-person about-chapter-leadership" id="founder" aria-labelledby="founder-title">
-          <div className="about-classic-card">
-            <figure className="about-classic-portrait-frame">
+        <section className="about-split-section" id="founder" aria-labelledby="founder-title">
+          {/* Layer 1: Sticky Stationary Split Background */}
+          <div className="about-split-sticky-bg" aria-hidden="true">
+            <div className="about-split-bg-grid">
+              <div className="about-split-green">
+                <span className="about-split-badge">Chapter 02 • The Founder</span>
+                <span className="about-split-num">02</span>
+                <div className="about-split-caption">
+                  <p className="about-split-name">IMMANI CHAITANYA</p>
+                  <p className="about-split-role">Founder &amp; CEO • Nandi Farms</p>
+                </div>
+              </div>
+              <div className="about-split-cream">
+                <div className="about-split-horizon-etch" />
+              </div>
+            </div>
+          </div>
+
+          {/* Layer 2: Scrolling Foreground (Arched Portrait & Letter glide over stationary background) */}
+          <div className="about-split-foreground">
+            <figure className="about-split-arch">
               <Image
                 src="/images/immani-chaitanya-founder.jpeg"
                 width={1254}
                 height={1254}
-                sizes="(max-width: 800px) 84vw, 340px"
+                sizes="(max-width: 900px) 78vw, 345px"
                 alt="Immani Chaitanya, Founder and CEO of Nandi Farms"
               />
-              <figcaption>
+              <figcaption className="about-split-mobile-caption">
                 <h2 id="founder-title">IMMANI CHAITANYA</h2>
-                <p className="about-person-role">Founder &amp; CEO</p>
+                <p>Founder &amp; CEO • Nandi Farms</p>
               </figcaption>
             </figure>
-            <div className="about-founder-letter about-classic-letter">
-              <span className="about-classic-chapter-tag">02 • The Founder</span>
-              <h3>A message from the founder.</h3>
-              <p className="about-founder-opening">It started at home — with Laxmi.</p>
-              <p>We had a simple thought — if it is for our family, we should know where it comes from.</p>
+
+            <div className="about-split-letter">
+              <span className="about-split-kicker">A Message From The Founder</span>
+              <h3>
+                It started at home —<br />
+                <em>with Laxmi.</em>
+              </h3>
+              <p>We had a simple thought — if it is for our family, we should know exactly where it comes from.</p>
               <p>
                 So we brought home our very first cow — we named her <strong>Laxmi</strong> — along with a buffalo,
-                and started our own little farm.
+                and began our own little farm.
               </p>
               <p>
-                We took care of Laxmi ourselves every dawn, watched what she was fed, how the milk was handled, and
-                most importantly, we knew exactly what was going into our family&apos;s home.
-              </p>
-              <p>
-                There was no business behind it. It was simply <strong>our way of taking care of our own.</strong>
-              </p>
-              <p>
-                Slowly, relatives, friends and neighbours noticed and started asking if they could get the same milk
+                Tending to Laxmi every dawn, watching her green fodder, and tasting her pure cream-top milk changed
+                how we saw food. Relatives, friends and neighbours soon began asking for that exact same nourishment
                 for their families too.
               </p>
-              <blockquote>If we are doing this for our family with Laxmi, why not share it with more families?</blockquote>
+              <blockquote>
+                If we are doing this for our family with Laxmi, why not share this trust with more families?
+              </blockquote>
               <p>
-                That small thought became <strong>NANDI FARMS</strong> — built on the timeless belief that what
-                reaches your family should always be something you can trust.
+                That quiet conviction became <strong>NANDI FARMS</strong> — a farm built on unconditional family
+                trust.
               </p>
             </div>
           </div>
           <ChapterNav active="founder" />
         </section>
 
-        <section className="about-chapter about-person about-chapter-leadership" id="co-founder" aria-labelledby="co-founder-title">
-          <div className="about-classic-card about-classic-card-reverse">
-            <div className="about-founder-letter about-classic-letter">
-              <span className="about-classic-chapter-tag">03 • The Co-founder</span>
-              <h3>A message from the Managing Director.</h3>
-              <p className="about-founder-opening">Carrying Laxmi&apos;s promise forward.</p>
+        <section className="about-split-section about-split-section--reverse" id="co-founder" aria-labelledby="co-founder-title">
+          {/* Layer 1: Sticky Stationary Split Background (Mirrored Right Green Band) */}
+          <div className="about-split-sticky-bg" aria-hidden="true">
+            <div className="about-split-bg-grid about-split-bg-grid--reverse">
+              <div className="about-split-cream">
+                <div className="about-split-horizon-etch" />
+              </div>
+              <div className="about-split-green about-split-green--right">
+                <span className="about-split-badge">Chapter 03 • Co-founder</span>
+                <span className="about-split-num">03</span>
+                <div className="about-split-caption">
+                  <p className="about-split-name">IVR CHOWDARY</p>
+                  <p className="about-split-role">Co-founder &amp; Managing Director</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Layer 2: Scrolling Foreground (Letter & Arched Portrait glide over stationary background) */}
+          <div className="about-split-foreground about-split-foreground--reverse">
+            <div className="about-split-letter">
+              <span className="about-split-kicker">A Message From The Managing Director</span>
+              <h3>
+                Carrying <em>Laxmi&apos;s</em> promise<br />
+                forward every dawn.
+              </h3>
               <p>
-                When Chaitanya brought <strong>Laxmi</strong> home, there was no business behind it — only a deep
-                commitment to keep our own family healthy and nourished.
+                When Chaitanya brought <strong>Laxmi</strong> home, it wasn&apos;t a business plan — it was a quiet
+                family vow of pure nourishment.
               </p>
               <p>
                 As we opened our farm to families across Hyderabad, my responsibility as Managing Director became
-                protecting that exact same backyard honesty at every step: natural green fodder, ethical cattle care,
-                untouched milking, 4°C chilling within minutes, and fresh glass bottles delivered before sunrise.
+                preserving that exact backyard honesty at every step: natural green fodder, gentle cow care, untouched
+                milking, 4°C chilling within minutes, and reusable glass bottles delivered before sunrise.
               </p>
-              <blockquote>If it isn&apos;t pure enough for our own family&apos;s table, it will never leave our farm gates.</blockquote>
+              <blockquote>
+                If it isn&apos;t pure enough for our own family&apos;s table, it will never leave our farm gates.
+              </blockquote>
               <p>
-                We are growing, yet every morning bottle still carries the same care we began with Laxmi at home.
+                We don&apos;t measure success by size — we measure it by every family that trusts us with their daily
+                health.
               </p>
             </div>
-            <figure className="about-classic-portrait-frame">
+
+            <figure className="about-split-arch about-split-arch--right">
               <Image
                 src="/images/ivr-chowdary-cofounder.jpeg"
                 width={1086}
                 height={1448}
-                sizes="(max-width: 800px) 84vw, 340px"
+                sizes="(max-width: 900px) 78vw, 345px"
                 alt="IVR Chowdary, Co-founder and Managing Director of Nandi Farms"
               />
-              <figcaption>
+              <figcaption className="about-split-mobile-caption">
                 <h2 id="co-founder-title">IVR CHOWDARY</h2>
-                <p className="about-person-role">Co-founder &amp; Managing Director</p>
+                <p>Co-founder &amp; Managing Director</p>
               </figcaption>
             </figure>
           </div>
