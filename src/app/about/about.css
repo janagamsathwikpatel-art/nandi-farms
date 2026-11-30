@@ -157,13 +157,16 @@
 .ledger-trio-wrapper {
   position: relative;
   width: 100%;
+  height: 100vh;
   min-height: 100vh;
   background: #FAF5EA;
   color: #1B2E1E;
+  overflow: hidden;
 }
 
 .ledger-trio-base {
   width: 100%;
+  height: 100%;
   min-height: 100vh;
   padding: clamp(48px, 6vh, 80px) 5% clamp(24px, 4vh, 48px);
   display: flex;
@@ -277,9 +280,16 @@
 }
 
 /* ------------------------------------------------------------
-   ISOLATED FULL-SCREEN CHAPTER SHEET
+   FULL PAGE SLIDE-UP SHEETS
    ------------------------------------------------------------ */
-@keyframes sheetSlideUp {
+.ledger-sheets-stack {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: auto;
+}
+
+@keyframes ledgerSheetSlideUp {
   from {
     transform: translateY(100%);
   }
@@ -288,28 +298,25 @@
   }
 }
 
-.ledger-sheets-stack {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-}
-
 .ledger-sheet-takeover {
-  position: relative;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: 100dvh;
+  height: 100%;
   background: #FAF7F0;
   border-radius: 0;
+  box-shadow: 0 -25px 80px rgba(0, 0, 0, 0.42);
+  border-top: 1.5px solid rgba(212, 180, 131, 0.85);
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  pointer-events: auto;
   box-sizing: border-box;
-  animation: sheetSlideUp 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: ledgerSheetSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .sheet-top-bar {
   height: 68px;
-  flex-shrink: 0;
   padding: 0 clamp(20px, 3vw, 48px);
   display: flex;
   align-items: center;
@@ -336,22 +343,24 @@
   border-radius: 4px;
 }
 
-.sheet-close-btn {
+.sheet-scroll-cue {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: #FAF7F0;
-  background: #1B2E1E;
-  border: 0;
-  padding: 9px 18px;
+  color: #1B2E1E;
+  background: #EFE8DA;
+  padding: 6px 14px;
   border-radius: 999px;
-  cursor: pointer;
-  transition: opacity 0.2s ease;
 }
 
-.sheet-close-btn:hover {
-  opacity: 0.84;
+.sheet-back-btn {
+  border: 0;
+  cursor: pointer;
+}
+
+.sheet-back-btn:hover {
+  background: #E2D7C3;
 }
 
 .sheet-main-body {
@@ -518,8 +527,8 @@
   .ledger-trio-col { border: none; border-bottom: 1px solid rgba(27,46,30,0.1); padding-bottom: 32px; }
   .ledger-trio-col-arch { height: 320px; max-width: 260px; }
   .ledger-sheets-stack { position: fixed; inset: 0; z-index: 60; }
-  .ledger-sheet-takeover { position: relative; width: 100%; height: 100dvh; border-radius: 0; }
-  .sheet-main-body { grid-template-columns: 1fr; gap: 24px; padding: 24px; overflow-y: auto; align-items: start; }
+  .ledger-sheet-takeover { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; margin-bottom: 0; }
+  .sheet-main-body { grid-template-columns: 1fr; gap: 24px; padding: 24px; overflow-y: auto; }
   .sheet-portrait-pane { min-height: 320px; max-height: 360px; }
   .sheet-stats-grid { grid-template-columns: 1fr; gap: 12px; }
 }

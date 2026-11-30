@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useEffect, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 interface ProfileData {
@@ -95,31 +95,33 @@ const PROFILES: ProfileData[] = [
 ];
 
 export default function AboutLedgerTrioSheets() {
-  const [activeChapter, setActiveChapter] = useState<number | null>(null);
-  const activeProfile = activeChapter !== null ? PROFILES[activeChapter] : null;
+  const [activeSheetIdx, setActiveSheetIdx] = useState<number | null>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (activeChapter === null) return;
+    if (activeSheetIdx === null) return;
 
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    const handleKeyDown = (e: KeyboardEvent) => {
+    const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setActiveChapter(null);
+        setActiveSheetIdx(null);
       }
     };
+    window.addEventListener("keydown", onKeyDown);
 
-    window.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = prevOverflow;
-      window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("keydown", onKeyDown);
     };
-  }, [activeChapter]);
+  }, [activeSheetIdx]);
+
+  const activeProfile = activeSheetIdx !== null ? PROFILES[activeSheetIdx] : null;
 
   return (
     <section className="ledger-trio-wrapper" aria-label="Nandi Farms Leadership & Origin">
-      {/* Architectural Trio Grid (Overview Base) */}
+      {/* Background Architectural Trio Grid (Overview Base) */}
       <div className="ledger-trio-base">
         <header className="ledger-trio-masthead">
           <p className="ledger-trio-kicker">Dribbble Editorial Trio • The People &amp; First Cow</p>
@@ -127,7 +129,7 @@ export default function AboutLedgerTrioSheets() {
             Rooted in <em>family care</em>, carried forward with trust.
           </h2>
           <p className="ledger-trio-scroll-indicator">
-            Scroll or click any profile to open it in full screen ↓
+            Scroll or select a profile to open in full detail ↓
           </p>
         </header>
 
@@ -136,19 +138,11 @@ export default function AboutLedgerTrioSheets() {
             <article
               key={p.id}
               className="ledger-trio-col"
-              role="button"
-              tabIndex={0}
-              onClick={() => setActiveChapter(idx)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  setActiveChapter(idx);
-                }
-              }}
+              onClick={() => setActiveSheetIdx(idx)}
               onWheel={(e) => {
-                if (activeChapter === null && e.deltaY > 8) {
+                if (activeSheetIdx === null && e.deltaY > 8) {
                   e.preventDefault();
-                  setActiveChapter(idx);
+                  setActiveSheetIdx(idx);
                 }
               }}
             >
@@ -172,7 +166,7 @@ export default function AboutLedgerTrioSheets() {
         </div>
       </div>
 
-      {/* Layer 2: Isolated Full-Screen Chapter Sheet (only the selected chapter renders) */}
+      {/* Single Active Full-Screen Profile Sheet (no other chapters shown) */}
       {activeProfile && (
         <div className="ledger-sheets-stack" role="dialog" aria-modal="true" aria-labelledby={`sheet-title-${activeProfile.id}`}>
           <article
@@ -187,15 +181,23 @@ export default function AboutLedgerTrioSheets() {
               </div>
               <button
                 type="button"
-                className="sheet-close-btn"
-                onClick={() => setActiveChapter(null)}
+                className="sheet-scroll-cue sheet-back-btn"
+                onClick={() => setActiveSheetIdx(null)}
               >
-                ← Back to Overview
+                ← Back to profiles
               </button>
             </div>
 
             {/* Sheet Body: Split Stage with large portrait & detailed story */}
-            <div className="sheet-main-body">
+            <div
+              ref={bodyRef}
+              className="sheet-main-body"
+              onWheel={(e) => {
+                if (bodyRef.current && bodyRef.current.scrollTop <= 0 && e.deltaY < -18) {
+                  setActiveSheetIdx(null);
+                }
+              }}
+            >
               <div className="sheet-portrait-pane">
                 <Image
                   src={activeProfile.image}
