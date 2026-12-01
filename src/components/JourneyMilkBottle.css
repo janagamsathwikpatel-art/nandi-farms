@@ -39,11 +39,6 @@
   animation: journeyFillBottle 7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-/* Layer 3: Front glass screw threads, lip & water droplets */
-.journey-milk-front-glass {
-  z-index: 3;
-}
-
 /* Milk liquid level rises inside the glass bottle */
 @keyframes journeyFillBottle {
   0%, 5% {
