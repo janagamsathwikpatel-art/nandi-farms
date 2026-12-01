@@ -1,9 +1,7 @@
 "use client";
 
-import { type ReactNode, useEffect, useRef } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 interface ProfileData {
   id: "ceo" | "laxmi" | "cofounder";
@@ -97,91 +95,32 @@ const PROFILES: ProfileData[] = [
 ];
 
 export default function AboutLedgerTrioSheets() {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const timelineRef = useRef<gsap.core.Timeline | null>(null);
-  const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
-  const sheetsRef = useRef<HTMLElement[]>([]);
-
-  const openProfileSheet = (idx: number) => {
-    const st = scrollTriggerRef.current;
-    const tl = timelineRef.current;
-    const sheet = sheetsRef.current[idx];
-    if (!st || !tl || !sheet) return;
-
-    const targetProgress = [0.26, 0.58, 0.92][idx] ?? 0.26;
-    const targetY = st.start + (st.end - st.start) * targetProgress;
-
-    window.scrollTo({ top: targetY, behavior: "instant" as ScrollBehavior });
-    tl.progress(targetProgress);
-    ScrollTrigger.update();
-
-    gsap.fromTo(
-      sheet,
-      { yPercent: 100 },
-      { yPercent: 0, duration: 0.45, ease: "power2.out", overwrite: "auto" }
-    );
-  };
+  const [activeSheetIdx, setActiveSheetIdx] = useState<number | null>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
+    if (activeSheetIdx === null) return;
 
-    const ctx = gsap.context(() => {
-      const sheets = gsap.utils.toArray<HTMLElement>(".ledger-sheet-takeover");
-      if (!sheets.length || !containerRef.current) return;
-      sheetsRef.current = sheets;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
 
-      // Desktop GSAP ScrollTrigger Sequence
-      const mm = gsap.matchMedia();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setActiveSheetIdx(null);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
 
-      mm.add("(min-width: 901px) and (prefers-reduced-motion: no-preference)", () => {
-        // Initial setup: sheets positioned below view, fully opaque so background never bleeds through
-        gsap.set(sheets, { yPercent: 100, opacity: 1 });
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [activeSheetIdx]);
 
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: containerRef.current,
-            start: "top top",
-            end: "+=3200",
-            pin: true,
-            scrub: 0.8,
-            anticipatePin: 1,
-          },
-        });
-
-        timelineRef.current = tl;
-        scrollTriggerRef.current = tl.scrollTrigger ?? null;
-
-        // Step 1: Sheet 0 (CEO) moves up like a new page
-        tl.to(sheets[0], {
-          yPercent: 0,
-          ease: "power2.out",
-          duration: 1,
-        })
-        .to({}, { duration: 0.6 }) // pause to read CEO profile
-
-        // Step 2: Sheet 1 (Laxmi) moves up over Sheet 0 like a new page
-        .to(sheets[1], {
-          yPercent: 0,
-          ease: "power2.out",
-          duration: 1,
-        })
-        .to({}, { duration: 0.6 }) // pause to read Laxmi profile
-
-        // Step 3: Sheet 2 (Co-Founder) moves up over Sheet 1 like a new page
-        .to(sheets[2], {
-          yPercent: 0,
-          ease: "power2.out",
-          duration: 1,
-        })
-        .to({}, { duration: 0.8 }); // hold at end before unpin
-      });
-    }, containerRef);
-
-    return () => ctx.revert();
-  }, []);
+  const activeProfile = activeSheetIdx !== null ? PROFILES[activeSheetIdx] : null;
 
   return (
-    <section ref={containerRef} className="ledger-trio-wrapper" aria-label="Nandi Farms Leadership & Origin">
+    <section className="ledger-trio-wrapper" aria-label="Nandi Farms Leadership & Origin">
       {/* Background Architectural Trio Grid (Overview Base) */}
       <div className="ledger-trio-base">
         <header className="ledger-trio-masthead">
@@ -190,7 +129,7 @@ export default function AboutLedgerTrioSheets() {
             Rooted in <em>family care</em>, carried forward with trust.
           </h2>
           <p className="ledger-trio-scroll-indicator">
-            Scroll down to explore each profile in full detail ↓
+            Scroll or select a profile to open in full detail ↓
           </p>
         </header>
 
@@ -199,12 +138,11 @@ export default function AboutLedgerTrioSheets() {
             <article
               key={p.id}
               className="ledger-trio-col"
-              onClick={() => openProfileSheet(idx)}
+              onClick={() => setActiveSheetIdx(idx)}
               onWheel={(e) => {
-                const st = scrollTriggerRef.current;
-                if (idx > 0 && st && st.progress < 0.04 && e.deltaY > 8) {
+                if (activeSheetIdx === null && e.deltaY > 8) {
                   e.preventDefault();
-                  openProfileSheet(idx);
+                  setActiveSheetIdx(idx);
                 }
               }}
             >
@@ -228,66 +166,76 @@ export default function AboutLedgerTrioSheets() {
         </div>
       </div>
 
-      {/* Layer 2: Slide-Up Full Page Takeover Sheets */}
-      <div className="ledger-sheets-stack">
-        {PROFILES.map((p, idx) => (
+      {/* Single Active Full-Screen Profile Sheet (no other chapters shown) */}
+      {activeProfile && (
+        <div className="ledger-sheets-stack" role="dialog" aria-modal="true" aria-labelledby={`sheet-title-${activeProfile.id}`}>
           <article
-            key={`sheet-${p.id}`}
-            className={`ledger-sheet-takeover sheet-${p.id}`}
-            style={{ zIndex: 10 + idx }}
-            aria-labelledby={`sheet-title-${p.id}`}
+            key={`sheet-${activeProfile.id}`}
+            className={`ledger-sheet-takeover sheet-${activeProfile.id}`}
           >
             {/* Sheet Header Bar */}
             <div className="sheet-top-bar">
               <div className="sheet-pill-tag">
                 <span className="sheet-pill-bar" />
-                <span>Chapter {p.stepNum} Profile</span>
+                <span>Chapter {activeProfile.stepNum} Profile</span>
               </div>
-              <div className="sheet-scroll-cue">
-                {idx < 2 ? "Scroll down for next profile ↓" : "Scroll to continue story ↓"}
-              </div>
+              <button
+                type="button"
+                className="sheet-scroll-cue sheet-back-btn"
+                onClick={() => setActiveSheetIdx(null)}
+              >
+                ← Back to profiles
+              </button>
             </div>
 
             {/* Sheet Body: Split Stage with large portrait & detailed story */}
-            <div className="sheet-main-body">
+            <div
+              ref={bodyRef}
+              className="sheet-main-body"
+              onWheel={(e) => {
+                if (bodyRef.current && bodyRef.current.scrollTop <= 0 && e.deltaY < -18) {
+                  setActiveSheetIdx(null);
+                }
+              }}
+            >
               <div className="sheet-portrait-pane">
                 <Image
-                  src={p.image}
-                  alt={p.name}
-                  width={p.imageWidth}
-                  height={p.imageHeight}
+                  src={activeProfile.image}
+                  alt={activeProfile.name}
+                  width={activeProfile.imageWidth}
+                  height={activeProfile.imageHeight}
                   className="sheet-portrait-img"
                 />
                 <div className="sheet-portrait-badge">
                   <div>
-                    <span className="badge-role">{p.role}</span>
-                    <h4 className="badge-name">{p.name}</h4>
+                    <span className="badge-role">{activeProfile.role}</span>
+                    <h4 className="badge-name">{activeProfile.name}</h4>
                   </div>
-                  <span className="badge-num">{p.stepNum}</span>
+                  <span className="badge-num">{activeProfile.stepNum}</span>
                 </div>
               </div>
 
               <div className="sheet-story-pane">
                 <div className="sheet-story-content">
-                  <span className="sheet-kicker">{p.kicker}</span>
-                  <h3 id={`sheet-title-${p.id}`} className="sheet-heading">
-                    {p.headline}
+                  <span className="sheet-kicker">{activeProfile.kicker}</span>
+                  <h3 id={`sheet-title-${activeProfile.id}`} className="sheet-heading">
+                    {activeProfile.headline}
                   </h3>
-                  {p.paragraphs ? (
+                  {activeProfile.paragraphs ? (
                     <div className="sheet-lead-paragraphs">
-                      {p.paragraphs.map((para, pIdx) => (
+                      {activeProfile.paragraphs.map((para, pIdx) => (
                         <p key={pIdx} className="sheet-lead">
                           {para}
                         </p>
                       ))}
                     </div>
                   ) : (
-                    <p className="sheet-lead">{p.lead}</p>
+                    <p className="sheet-lead">{activeProfile.lead}</p>
                   )}
-                  <blockquote className="sheet-quote">{p.quote}</blockquote>
-                  {p.closingParagraphs && (
+                  <blockquote className="sheet-quote">{activeProfile.quote}</blockquote>
+                  {activeProfile.closingParagraphs && (
                     <div className="sheet-lead-paragraphs">
-                      {p.closingParagraphs.map((para, cIdx) => (
+                      {activeProfile.closingParagraphs.map((para, cIdx) => (
                         <p key={cIdx} className="sheet-lead">
                           {para}
                         </p>
@@ -297,7 +245,7 @@ export default function AboutLedgerTrioSheets() {
                 </div>
 
                 <div className="sheet-stats-grid">
-                  {p.stats.map((s) => (
+                  {activeProfile.stats.map((s) => (
                     <div key={s.label} className="sheet-stat-box">
                       <strong className="stat-label">{s.label}</strong>
                       <span className="stat-sub">{s.sub}</span>
@@ -307,8 +255,8 @@ export default function AboutLedgerTrioSheets() {
               </div>
             </div>
           </article>
-        ))}
-      </div>
+        </div>
+      )}
     </section>
   );
 }

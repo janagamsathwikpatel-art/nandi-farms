@@ -283,9 +283,19 @@
    FULL PAGE SLIDE-UP SHEETS
    ------------------------------------------------------------ */
 .ledger-sheets-stack {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  pointer-events: none;
+  z-index: 60;
+  pointer-events: auto;
+}
+
+@keyframes ledgerSheetSlideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
 }
 
 .ledger-sheet-takeover {
@@ -302,6 +312,7 @@
   overflow: hidden;
   pointer-events: auto;
   box-sizing: border-box;
+  animation: ledgerSheetSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .sheet-top-bar {
@@ -341,6 +352,15 @@
   background: #EFE8DA;
   padding: 6px 14px;
   border-radius: 999px;
+}
+
+.sheet-back-btn {
+  border: 0;
+  cursor: pointer;
+}
+
+.sheet-back-btn:hover {
+  background: #E2D7C3;
 }
 
 .sheet-main-body {
@@ -506,11 +526,10 @@
   .ledger-trio-columns { grid-template-columns: 1fr; gap: 40px; }
   .ledger-trio-col { border: none; border-bottom: 1px solid rgba(27,46,30,0.1); padding-bottom: 32px; }
   .ledger-trio-col-arch { height: 320px; max-width: 260px; }
-  .ledger-sheets-stack { position: relative; inset: auto; }
-  .ledger-sheet-takeover { position: relative; inset: auto; width: 100%; height: auto; min-height: 100svh; border-radius: 0; margin-bottom: 0; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
-  .sheet-main-body { grid-template-columns: 1fr; gap: 24px; padding: 24px; overflow-y: visible; }
+  .ledger-sheets-stack { position: fixed; inset: 0; z-index: 60; }
+  .ledger-sheet-takeover { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; margin-bottom: 0; }
+  .sheet-main-body { grid-template-columns: 1fr; gap: 24px; padding: 24px; overflow-y: auto; }
   .sheet-portrait-pane { min-height: 320px; max-height: 360px; }
-  .sheet-scroll-cue { display: none; }
   .sheet-stats-grid { grid-template-columns: 1fr; gap: 12px; }
 }
 
