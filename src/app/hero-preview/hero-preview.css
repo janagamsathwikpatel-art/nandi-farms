@@ -1,12 +1,12 @@
 .dialed-hero-page {
   min-height: 100svh;
-  color: #182b1d;
-  background: #f4ede0;
+  color: #1f1c18;
+  background: #efece4;
 }
 
 .dialed-scroll-track {
   position: relative;
-  height: 210svh;
+  height: 200svh;
 }
 
 .dialed-sticky-stage {
@@ -19,50 +19,55 @@
   transition: color 0.45s ease;
 }
 
-.dialed-sticky-stage.is-showcase {
-  color: #faf6ed;
-}
-
-.dialed-sticky-stage.is-showcase.theme-terracotta {
-  color: #233928;
-}
-
-/* Clean Matte Editorial Curtain Wipe */
+/* ColorHunt Palette Curtain Wipe */
 .dialed-curtain-wipe {
   position: absolute;
   inset: 0;
   z-index: 1;
-  transition: background 0.55s ease;
+  transition: background 0.5s ease;
   will-change: transform;
 }
 
-.dialed-curtain-wipe.theme-emerald {
-  background: linear-gradient(160deg, #1e3324 0%, #152519 100%);
-}
+/* 01 • Forest & Golden Sand (#1E3B2F, #C8B48A, #F5F0E6) */
+.dialed-curtain-wipe.ch-forest { background: #1e3b2f; }
+.dialed-sticky-stage.is-showcase.ch-forest { color: #f5f0e6; }
+.ch-forest .dialed-showcase-cta { background: #c8b48a; color: #1e3b2f; }
 
-.dialed-curtain-wipe.theme-cobalt {
-  background: linear-gradient(160deg, #272523 0%, #191817 100%);
-}
+/* 02 • Soft Pastel Teal & Terracotta (#BFE7EA, #D46743) */
+.dialed-curtain-wipe.ch-teal { background: #bfe7ea; }
+.dialed-sticky-stage.is-showcase.ch-teal { color: #232d2a; }
+.ch-teal .dialed-showcase-cta { background: #d46743; color: #ffffff; }
 
-.dialed-curtain-wipe.theme-terracotta {
-  background: linear-gradient(160deg, #efe4d6 0%, #e4d3be 100%);
-}
+/* 03 • Sage Pastel & Dusty Rose (#B8CFB3, #84A282) */
+.dialed-curtain-wipe.ch-sage { background: #b8cfb3; }
+.dialed-sticky-stage.is-showcase.ch-sage { color: #1e3022; }
+.ch-sage .dialed-showcase-cta { background: #84a282; color: #ffffff; }
+
+/* 04 • Vintage Cream & Bright Gold (#FCF0DA, #AEAC78, #4C4541) */
+.dialed-curtain-wipe.ch-cream { background: #fcf0da; }
+.dialed-sticky-stage.is-showcase.ch-cream { color: #4c4541; }
+.ch-cream .dialed-showcase-cta { background: #aeac78; color: #ffffff; }
+
+/* 05 • Retro Sage & Warm Beige (#5D866C, #E6D8C3, #F5F5F0) */
+.dialed-curtain-wipe.ch-retro { background: #5d866c; }
+.dialed-sticky-stage.is-showcase.ch-retro { color: #f5f5f0; }
+.ch-retro .dialed-showcase-cta { background: #e6d8c3; color: #1e3022; }
 
 /* Header */
 .dialed-header-shell {
   position: relative;
   z-index: 30;
-  transition: filter 0.35s ease;
+  transition: color 0.35s ease;
 }
 
 .dialed-header-shell.is-light .nf-header,
 .dialed-header-shell.is-light .nf-header a,
 .dialed-header-shell.is-light .nf-header button {
-  color: #faf6ed;
+  color: #f5f0e6;
 }
 
 .dialed-header-shell.is-light .nf-header .nf-basket span {
-  border-color: rgba(250, 246, 237, 0.42);
+  border-color: rgba(245, 240, 230, 0.45);
 }
 
 /* Depth-of-Field Floating Produce */
@@ -74,13 +79,8 @@
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.dialed-depth-bg {
-  z-index: 4;
-}
-
-.dialed-depth-fg {
-  z-index: 14;
-}
+.dialed-depth-bg { z-index: 4; }
+.dialed-depth-fg { z-index: 14; }
 
 .depth-item {
   position: absolute;
@@ -92,7 +92,7 @@
   width: clamp(90px, 9vw, 140px);
   right: 14%;
   top: 16%;
-  filter: blur(5px) drop-shadow(0 16px 24px rgba(0, 0, 0, 0.16));
+  filter: blur(5px) drop-shadow(0 16px 24px rgba(0, 0, 0, 0.14));
   animation: floatSlowA 7s ease-in-out infinite;
 }
 
@@ -100,7 +100,7 @@
   width: clamp(110px, 11vw, 165px);
   left: 9%;
   bottom: 14%;
-  filter: blur(6px) drop-shadow(0 16px 24px rgba(0, 0, 0, 0.14));
+  filter: blur(6px) drop-shadow(0 16px 24px rgba(0, 0, 0, 0.12));
   animation: floatSlowB 8.2s ease-in-out infinite;
 }
 
@@ -108,7 +108,7 @@
   width: clamp(95px, 9.5vw, 145px);
   right: 22%;
   bottom: 18%;
-  filter: blur(5px) drop-shadow(0 16px 24px rgba(0, 0, 0, 0.16));
+  filter: blur(5px) drop-shadow(0 16px 24px rgba(0, 0, 0, 0.14));
   animation: floatSlowA 6.8s ease-in-out infinite reverse;
 }
 
@@ -116,7 +116,7 @@
   width: clamp(78px, 7vw, 112px);
   left: 16%;
   top: 20%;
-  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.22));
+  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.2));
   animation: floatSlowB 5.6s ease-in-out infinite;
 }
 
@@ -124,7 +124,7 @@
   width: clamp(96px, 9vw, 136px);
   right: 9%;
   top: 38%;
-  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.24));
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.22));
   animation: floatSlowA 6.2s ease-in-out infinite;
 }
 
@@ -150,13 +150,13 @@
   text-transform: uppercase;
 }
 
-/* Scrolled Showcase Copy */
+/* Clean Scrolled Showcase Copy */
 .dialed-showcase-copy {
   position: absolute;
   left: 6%;
-  top: 24%;
+  top: 27%;
   z-index: 12;
-  max-width: 610px;
+  max-width: 580px;
   opacity: 0;
   transform: translateY(24px);
   pointer-events: none;
@@ -169,78 +169,35 @@
   pointer-events: auto;
 }
 
-.dialed-showcase-kicker {
-  font-size: 12px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  font-weight: 700;
-  color: #f2c97d;
-  margin: 0 0 14px;
-}
-
 .dialed-showcase-title {
   font-family: var(--font-playfair), Georgia, serif;
-  font-size: clamp(42px, 4.8vw, 72px);
-  line-height: 1.02;
+  font-size: clamp(44px, 5vw, 74px);
+  line-height: 1.04;
   font-weight: 600;
-  color: #faf6ed;
-  margin: 0 0 36px;
+  margin: 0 0 18px;
 }
 
-.dialed-specs-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+.dialed-showcase-sub {
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.6;
+  opacity: 0.86;
+  margin: 0 0 28px;
 }
 
-.dialed-spec-col {
-  border-top: 1px solid rgba(242, 201, 125, 0.42);
-  padding-top: 14px;
+.dialed-showcase-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 28px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
-.dialed-spec-title {
-  display: block;
-  font-family: var(--font-playfair), Georgia, serif;
-  font-size: 18px;
-  font-weight: 600;
-  color: #faf6ed;
-  margin-bottom: 6px;
-}
-
-.dialed-spec-sub {
-  display: block;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: rgba(250, 246, 237, 0.78);
-}
-
-.theme-terracotta .dialed-showcase-kicker {
-  color: #8c5a32;
-}
-
-.theme-terracotta .dialed-showcase-title,
-.theme-terracotta .dialed-spec-title {
-  color: #233928;
-}
-
-.theme-terracotta .dialed-spec-sub {
-  color: #465b4a;
-}
-
-.theme-terracotta .dialed-spec-col {
-  border-top-color: rgba(35, 57, 40, 0.2);
-}
-
-.theme-terracotta .dialed-pillar-pill {
-  background: rgba(255, 252, 245, 0.72);
-  color: #233928;
-  border-color: rgba(35, 57, 40, 0.22);
-}
-
-.theme-terracotta .dialed-pillar-pill.is-active {
-  background: #233928;
-  color: #faf6ed;
-  border-color: #233928;
+.dialed-showcase-cta:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
 }
 
 /* Centerpiece / Docked Bottle */
@@ -256,18 +213,10 @@
 }
 
 .dialed-bottle-stage.is-docked {
-  left: 73%;
-  bottom: 8%;
+  left: 72%;
+  bottom: 10%;
   width: clamp(240px, 25vw, 390px);
   margin-left: calc(clamp(240px, 25vw, 390px) / -2);
-}
-
-.dialed-bottle-glow {
-  position: absolute;
-  inset: 12%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 244, 214, 0.55) 0%, transparent 72%);
-  pointer-events: none;
 }
 
 .dialed-bottle-img {
@@ -275,130 +224,48 @@
   width: 100%;
   height: auto;
   display: block;
-  filter: drop-shadow(0 28px 45px rgba(0, 0, 0, 0.28));
+  filter: drop-shadow(0 28px 45px rgba(0, 0, 0, 0.24));
   user-select: none;
 }
 
-/* Bottom-Right Floating Trial Card */
-.dialed-corner-card {
-  position: absolute;
-  right: 4%;
-  bottom: 28px;
-  z-index: 20;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 12px 16px;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(27, 46, 30, 0.12);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
-  transition: opacity 0.35s ease, transform 0.35s ease;
-}
-
-.dialed-corner-card.is-hidden {
-  opacity: 0;
-  transform: translateY(16px);
-  pointer-events: none;
-}
-
-.dialed-card-thumb {
-  width: 52px;
-  height: 74px;
-  object-fit: contain;
-}
-
-.dialed-card-info {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.dialed-card-title {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: #182b1d;
-}
-
-.dialed-card-sub {
-  font-size: 11.5px;
-  color: #536656;
-}
-
-.dialed-card-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 4px;
-}
-
-.dialed-card-btn {
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: #182b1d;
-  color: #ffffff;
-  font-size: 11.5px;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.dialed-scroll-hint {
-  border: 1px solid rgba(24, 43, 29, 0.25);
-  background: transparent;
-  color: #182b1d;
-  padding: 5px 11px;
-  border-radius: 999px;
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-/* Bottom 3-Pillar Switcher */
+/* Bottom 5 ColorHunt Palette Switcher */
 .dialed-pillar-switcher {
   position: absolute;
   left: 50%;
-  bottom: 26px;
-  transform: translate(-50%, 20px);
+  bottom: 24px;
+  transform: translateX(-50%);
   z-index: 25;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 10px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.4s ease, transform 0.4s ease;
-}
-
-.dialed-pillar-switcher.is-visible {
-  opacity: 1;
-  transform: translate(-50%, 0);
-  pointer-events: auto;
+  gap: 8px;
+  width: max-content;
+  max-width: 92vw;
 }
 
 .dialed-pillar-pill {
-  border: 1px solid rgba(250, 246, 237, 0.35);
-  background: rgba(15, 28, 19, 0.45);
+  border: 1px solid rgba(31, 28, 24, 0.2);
+  background: rgba(255, 255, 255, 0.72);
   backdrop-filter: blur(10px);
-  color: #faf6ed;
-  font-size: 11.5px;
+  color: #1f1c18;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 9px 16px;
+  padding: 8px 14px;
   border-radius: 999px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .dialed-pillar-pill:hover {
-  background: rgba(250, 246, 237, 0.2);
+  background: #ffffff;
 }
 
 .dialed-pillar-pill.is-active {
-  background: #faf6ed;
-  color: #182b1d;
-  border-color: #faf6ed;
+  background: #1f1c18;
+  color: #ffffff;
+  border-color: #1f1c18;
 }
 
 @keyframes floatSlowA {
@@ -413,27 +280,15 @@
 
 @media (max-width: 900px) {
   .dialed-showcase-copy {
-    top: 16%;
+    top: 18%;
     left: 6%;
     right: 6%;
-  }
-  .dialed-specs-grid {
-    grid-template-columns: 1fr;
-    gap: 12px;
   }
   .dialed-bottle-stage.is-docked {
     left: 50%;
-    bottom: 12%;
+    bottom: 14%;
     width: 210px;
     margin-left: -105px;
-  }
-  .dialed-corner-card {
-    left: 6%;
-    right: 6%;
-    bottom: 18px;
-  }
-  .dialed-pillar-switcher {
-    width: 92%;
   }
 }
 
