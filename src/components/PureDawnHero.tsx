@@ -2,12 +2,39 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import NandiHeader from "@/components/NandiHeader";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { Search, User, ShoppingBasket } from "lucide-react";
 import "./PureDawnHero.css";
 
 export default function PureDawnHero() {
+  const router = useRouter();
   const [scrollProgress, setScrollProgress] = useState(0);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [searchQuery, setSearchQuery] = useState("");
+  const [basketCount, setBasketCount] = useState(0);
+
+  useEffect(() => {
+    const refreshBasket = () => {
+      try {
+        const items = JSON.parse(localStorage.getItem("nandi_cart_items") || "[]");
+        setBasketCount(
+          Array.isArray(items)
+            ? items.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0)
+            : 0,
+        );
+      } catch {
+        setBasketCount(0);
+      }
+    };
+    refreshBasket();
+    window.addEventListener("storage", refreshBasket);
+    window.addEventListener("nandi_cart_updated", refreshBasket);
+    return () => {
+      window.removeEventListener("storage", refreshBasket);
+      window.removeEventListener("nandi_cart_updated", refreshBasket);
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -21,12 +48,19 @@ export default function PureDawnHero() {
   }, []);
 
   const isShowcase = scrollProgress > 0.38;
+  const basketLabel = String(basketCount).padStart(2, "0");
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
     setTilt({ x: nx * 18, y: ny * 12 });
+  };
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = searchQuery.trim();
+    router.push(q ? `/shop?search=${encodeURIComponent(q)}` : "/shop");
   };
 
   return (
@@ -46,10 +80,62 @@ export default function PureDawnHero() {
             aria-hidden="true"
           />
 
-          {/* Shared Header */}
-          <div className="pure-dawn-header-shell">
-            <NandiHeader />
-          </div>
+          {/* Wavy Scalloped Header (Option A: #CAA789 on Page 1 -> #FDF9F0 Cream on Page 2) */}
+          <header className={`pd-wavy-header ${isShowcase ? "is-cream" : "is-sand"}`}>
+            <div className="pd-wavy-bar">
+              <Link href="/" className="pd-brand" aria-label="Nandi Farms home">
+                <Image
+                  src="/nandi-motion/nandi-logo.png"
+                  alt="Nandi Farms"
+                  width={68}
+                  height={68}
+                  priority
+                />
+              </Link>
+
+              <nav className="pd-nav" aria-label="Main navigation">
+                <Link href="/shop">Shop</Link>
+                <Link href="/categories">Category</Link>
+                <Link href="/about">About Us</Link>
+                <Link href="/contact">Contact Us</Link>
+              </nav>
+
+              <div className="pd-actions">
+                <form className="pd-search-box" onSubmit={handleSearchSubmit} role="search">
+                  <Search size={14} strokeWidth={1.8} aria-hidden="true" />
+                  <input
+                    type="search"
+                    placeholder="Search"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    aria-label="Search farm products"
+                  />
+                </form>
+
+                <Link href="/checkout" className="pd-icon-btn" aria-label="Account and orders">
+                  <User size={17} strokeWidth={1.7} />
+                </Link>
+                <span className="pd-divider" aria-hidden="true" />
+                <Link href="/checkout" className="pd-basket-btn" aria-label="View basket">
+                  <ShoppingBasket size={17} strokeWidth={1.7} aria-hidden="true" />
+                  <span>{basketLabel}</span>
+                </Link>
+              </div>
+            </div>
+
+            {/* Smooth Scalloped Wavy Bottom Edge */}
+            <svg
+              className="pd-wave-svg"
+              viewBox="0 0 1440 32"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M0,0 L1440,0 L1440,14 C1395,28 1350,28 1305,14 C1260,0 1215,0 1170,14 C1125,28 1080,28 1035,14 C990,0 945,0 900,14 C855,28 810,28 765,14 C720,0 675,0 630,14 C585,28 540,28 495,14 C450,0 405,0 360,14 C315,28 270,28 225,14 C180,0 135,0 90,14 C45,28 15,24 0,14 Z"
+                fill="currentColor"
+              />
+            </svg>
+          </header>
 
           {/* Background Blurred Depth-of-Field Produce */}
           <div
