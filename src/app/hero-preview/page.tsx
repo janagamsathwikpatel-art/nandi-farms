@@ -5,23 +5,8 @@ import Link from "next/link";
 import NandiHeader from "@/components/NandiHeader";
 import "./hero-preview.css";
 
-interface ColorTemplate {
-  id: string;
-  label: string;
-  themeClass: string;
-}
-
-const TEMPLATES: ColorTemplate[] = [
-  { id: "plum", label: "01 • Porcelain → Velvet Plum", themeClass: "tpl-plum" },
-  { id: "indigo", label: "02 • Butter → Midnight Indigo", themeClass: "tpl-indigo" },
-  { id: "burgundy", label: "03 • Rosewater → Burgundy", themeClass: "tpl-burgundy" },
-  { id: "ocean", label: "04 • Ice Mint → Ocean Teal", themeClass: "tpl-ocean" },
-  { id: "terracotta", label: "05 • Alabaster → Burnt Terracotta", themeClass: "tpl-terracotta" },
-];
-
 export default function HeroPreviewPage() {
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [activeIdx, setActiveIdx] = useState(0);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -36,7 +21,6 @@ export default function HeroPreviewPage() {
   }, []);
 
   const isShowcase = scrollProgress > 0.38;
-  const activeTemplate = TEMPLATES[activeIdx];
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -46,16 +30,16 @@ export default function HeroPreviewPage() {
   };
 
   return (
-    <div className={`dialed-hero-page ${activeTemplate.themeClass}`}>
+    <div className="dialed-hero-page">
       <div className="dialed-scroll-track">
         <div
-          className={`dialed-sticky-stage ${activeTemplate.themeClass} ${isShowcase ? "is-showcase" : ""}`}
+          className={`dialed-sticky-stage ${isShowcase ? "is-showcase" : ""}`}
           onMouseMove={handleMouseMove}
           onMouseLeave={() => setTilt({ x: 0, y: 0 })}
         >
-          {/* Second Page: Full Thick Color Curtain Wipe */}
+          {/* Second Page: Deep Velvet Teal-Slate Curtain Wipe */}
           <div
-            className={`dialed-curtain-wipe ${activeTemplate.themeClass}`}
+            className="dialed-curtain-wipe"
             style={{
               transform: `translateY(${(1 - Math.min(1, scrollProgress * 1.45)) * 100}%)`,
             }}
@@ -80,7 +64,7 @@ export default function HeroPreviewPage() {
             <img src="/nandi-motion/photos/pepper.png" alt="" className="depth-item depth-blur-3" />
           </div>
 
-          {/* FIRST PAGE (Light Color): Initial Massive Headline */}
+          {/* FIRST PAGE (Light Warm Alabaster): Initial Massive Headline */}
           <div
             className="dialed-initial-copy"
             style={{
@@ -96,7 +80,7 @@ export default function HeroPreviewPage() {
             </h1>
           </div>
 
-          {/* SECOND PAGE (Thick Color): Clean Scrolled Showcase Copy */}
+          {/* SECOND PAGE (Thick Deep Velvet Teal-Slate): Clean Scrolled Showcase */}
           <div
             className={`dialed-showcase-copy ${isShowcase ? "is-visible" : ""}`}
             aria-hidden={!isShowcase}
@@ -142,31 +126,6 @@ export default function HeroPreviewPage() {
           >
             <img src="/nandi-motion/photos/tomato.png" alt="" className="depth-item depth-fg-1" />
             <img src="/nandi-motion/photos/carrot.png" alt="" className="depth-item depth-fg-2" />
-          </div>
-
-          {/* Bottom 5 Unique Color Template Switcher */}
-          <div
-            className="dialed-pillar-switcher is-visible"
-            role="tablist"
-            aria-label="Unique Light to Thick Color Templates"
-          >
-            {TEMPLATES.map((tpl, idx) => (
-              <button
-                key={tpl.id}
-                type="button"
-                role="tab"
-                aria-selected={idx === activeIdx}
-                className={`dialed-pillar-pill ${idx === activeIdx ? "is-active" : ""}`}
-                onClick={() => {
-                  setActiveIdx(idx);
-                  if (!isShowcase) {
-                    window.scrollTo({ top: window.innerHeight * 0.85, behavior: "smooth" });
-                  }
-                }}
-              >
-                {tpl.label}
-              </button>
-            ))}
           </div>
         </div>
       </div>

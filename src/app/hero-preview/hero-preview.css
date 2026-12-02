@@ -1,6 +1,7 @@
 .dialed-hero-page {
   min-height: 100svh;
-  color: #1f1c18;
+  background: #f6f3ec;
+  color: #1d1d1b;
 }
 
 .dialed-scroll-track {
@@ -8,50 +9,30 @@
   height: 200svh;
 }
 
+/* FIRST PAGE: Warm Alabaster Light */
 .dialed-sticky-stage {
   position: sticky;
   top: 0;
   height: 100svh;
   width: 100%;
   overflow: hidden;
-  transition: background 0.45s ease, color 0.45s ease;
+  background: #f6f3ec;
+  color: #1d1d1b;
+  transition: color 0.45s ease;
 }
 
-/* FIRST PAGE: Clean Light Colors */
-.dialed-sticky-stage.tpl-plum { background: #f9f4ee; color: #2b1827; }
-.dialed-sticky-stage.tpl-indigo { background: #fdf7e7; color: #162342; }
-.dialed-sticky-stage.tpl-burgundy { background: #faf0f0; color: #4a151d; }
-.dialed-sticky-stage.tpl-ocean { background: #eff8f7; color: #0c3d42; }
-.dialed-sticky-stage.tpl-terracotta { background: #faf3ec; color: #5c2416; }
+.dialed-sticky-stage.is-showcase {
+  color: #f6f3ec;
+}
 
-/* SECOND PAGE: Thick Rich Unique Colors */
+/* SECOND PAGE: Deep Velvet Teal-Slate Thick */
 .dialed-curtain-wipe {
   position: absolute;
   inset: 0;
   z-index: 1;
-  transition: background 0.5s ease;
+  background: #122c34;
   will-change: transform;
 }
-
-.dialed-curtain-wipe.tpl-plum { background: #3b1f36; }
-.dialed-sticky-stage.is-showcase.tpl-plum { color: #faf4ef; }
-.tpl-plum .dialed-showcase-cta { background: #f4c87d; color: #2b1827; }
-
-.dialed-curtain-wipe.tpl-indigo { background: #162342; }
-.dialed-sticky-stage.is-showcase.tpl-indigo { color: #fdf7e7; }
-.tpl-indigo .dialed-showcase-cta { background: #f5b85c; color: #162342; }
-
-.dialed-curtain-wipe.tpl-burgundy { background: #5b1822; }
-.dialed-sticky-stage.is-showcase.tpl-burgundy { color: #faf0f0; }
-.tpl-burgundy .dialed-showcase-cta { background: #f7d7c4; color: #4a151d; }
-
-.dialed-curtain-wipe.tpl-ocean { background: #0c3d42; }
-.dialed-sticky-stage.is-showcase.tpl-ocean { color: #eff8f7; }
-.tpl-ocean .dialed-showcase-cta { background: #f4b860; color: #0c3d42; }
-
-.dialed-curtain-wipe.tpl-terracotta { background: #9e3920; }
-.dialed-sticky-stage.is-showcase.tpl-terracotta { color: #faf3ec; }
-.tpl-terracotta .dialed-showcase-cta { background: #fcead8; color: #5c2416; }
 
 /* Header */
 .dialed-header-shell {
@@ -63,11 +44,11 @@
 .dialed-header-shell.is-light .nf-header,
 .dialed-header-shell.is-light .nf-header a,
 .dialed-header-shell.is-light .nf-header button {
-  color: #faf6ed;
+  color: #f6f3ec;
 }
 
 .dialed-header-shell.is-light .nf-header .nf-basket span {
-  border-color: rgba(250, 246, 237, 0.45);
+  border-color: rgba(246, 243, 236, 0.45);
 }
 
 /* Depth-of-Field Floating Produce */
@@ -145,6 +126,7 @@
   line-height: 0.94;
   letter-spacing: -0.04em;
   font-weight: 500;
+  color: #1d1d1b;
   margin: 0;
   text-transform: uppercase;
 }
@@ -173,21 +155,24 @@
   font-size: clamp(44px, 5vw, 74px);
   line-height: 1.04;
   font-weight: 600;
+  color: #f6f3ec;
   margin: 0 0 18px;
 }
 
 .dialed-showcase-sub {
   font-size: clamp(16px, 1.35vw, 19px);
   line-height: 1.6;
-  opacity: 0.88;
+  color: rgba(246, 243, 236, 0.84);
   margin: 0 0 28px;
 }
 
 .dialed-showcase-cta {
   display: inline-flex;
   align-items: center;
-  padding: 14px 28px;
+  padding: 14px 30px;
   border-radius: 999px;
+  background: #e5c687;
+  color: #122c34;
   font-size: 13.5px;
   font-weight: 700;
   text-decoration: none;
@@ -227,46 +212,6 @@
   user-select: none;
 }
 
-/* Bottom 5 Unique Color Template Switcher */
-.dialed-pillar-switcher {
-  position: absolute;
-  left: 50%;
-  bottom: 24px;
-  transform: translateX(-50%);
-  z-index: 25;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  width: max-content;
-  max-width: 94vw;
-}
-
-.dialed-pillar-pill {
-  border: 1px solid rgba(31, 28, 24, 0.2);
-  background: rgba(255, 255, 255, 0.86);
-  backdrop-filter: blur(10px);
-  color: #1f1c18;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 8px 14px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.dialed-pillar-pill:hover {
-  background: #ffffff;
-}
-
-.dialed-pillar-pill.is-active {
-  background: #1f1c18;
-  color: #ffffff;
-  border-color: #1f1c18;
-}
-
 @keyframes floatSlowA {
   0%, 100% { transform: translateY(0px) rotate(-6deg); }
   50% { transform: translateY(-14px) rotate(6deg); }
@@ -285,7 +230,7 @@
   }
   .dialed-bottle-stage.is-docked {
     left: 50%;
-    bottom: 14%;
+    bottom: 12%;
     width: 210px;
     margin-left: -105px;
   }
