@@ -2,16 +2,44 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import NandiHeader from "@/components/NandiHeader";
+import Image from "next/image";
+import { useRouter } from "next/navigation";
+import { Search, ShoppingBasket } from "lucide-react";
 import "./HeroWarmSand.css";
 
 /**
  * Dialed-inspired 2-stage scroll hero in Nandi Farms' Light Cream (#F7F1E7)
- * to Warm Sand (#CAA789) palette with depth-of-field floating produce.
+ * to Warm Sand (#CAA789) palette with a scalloped wave header,
+ * scroll zoom-out typography, and depth-of-field floating produce.
  */
 export default function HeroWarmSand() {
+  const router = useRouter();
   const [scrollProgress, setScrollProgress] = useState(0);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const [basketCount, setBasketCount] = useState(0);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  useEffect(() => {
+    const refreshBasket = () => {
+      try {
+        const items = JSON.parse(localStorage.getItem("nandi_cart_items") || "[]");
+        setBasketCount(
+          Array.isArray(items)
+            ? items.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0)
+            : 0
+        );
+      } catch {
+        setBasketCount(0);
+      }
+    };
+    refreshBasket();
+    window.addEventListener("storage", refreshBasket);
+    window.addEventListener("nandi_cart_updated", refreshBasket);
+    return () => {
+      window.removeEventListener("storage", refreshBasket);
+      window.removeEventListener("nandi_cart_updated", refreshBasket);
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -25,12 +53,19 @@ export default function HeroWarmSand() {
   }, []);
 
   const isShowcase = scrollProgress > 0.38;
+  const basketLabel = String(basketCount).padStart(2, "0");
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
     setTilt({ x: nx * 18, y: ny * 12 });
+  };
+
+  const handleSearchSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const q = searchQuery.trim();
+    router.push(q ? `/shop?q=${encodeURIComponent(q)}` : "/shop");
   };
 
   return (
@@ -49,10 +84,55 @@ export default function HeroWarmSand() {
           aria-hidden="true"
         />
 
-        {/* Shared Header */}
-        <div className="warm-hero-header">
-          <NandiHeader />
-        </div>
+        {/* Scalloped Wave Header: #CAA789 on Page 1, #FCF9F2 Ivory on Page 2 */}
+        <header className={`warm-scallop-header ${isShowcase ? "is-ivory" : "is-sand"}`}>
+          <div className="warm-scallop-inner">
+            <Link className="warm-scallop-brand" href="/" aria-label="Nandi Farms home">
+              <Image
+                src="/nandi-motion/nandi-logo.png"
+                alt="Nandi Farms"
+                width={76}
+                height={76}
+                priority
+              />
+            </Link>
+
+            <nav className="warm-scallop-nav" aria-label="Main navigation">
+              <Link href="/shop">Shop</Link>
+              <Link href="/categories">Category</Link>
+              <Link href="/about">About Us</Link>
+              <Link href="/contact">Contact Us</Link>
+            </nav>
+
+            <div className="warm-scallop-actions">
+              <form className="warm-scallop-search" onSubmit={handleSearchSubmit} role="search">
+                <Search size={14} strokeWidth={1.8} aria-hidden="true" />
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search"
+                  aria-label="Search farm products"
+                />
+              </form>
+              <Link className="warm-scallop-basket" href="/checkout">
+                <ShoppingBasket size={16} strokeWidth={1.7} aria-hidden="true" />
+                <span>Basket</span>
+                <span className="warm-basket-count">{basketLabel}</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Seamless Scalloped Wave SVG Bottom Edge */}
+          <svg
+            className="warm-scallop-wave"
+            viewBox="0 0 1440 36"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path d="M0,0 L1440,0 L1440,12 C1395,36 1350,36 1305,12 C1260,-8 1215,-8 1170,12 C1125,36 1080,36 1035,12 C990,-8 945,-8 900,12 C855,36 810,36 765,12 C720,-8 675,-8 630,12 C585,36 540,36 495,12 C450,-8 405,-8 360,12 C315,36 270,36 225,12 C180,-8 135,-8 90,12 C45,36 18,36 0,12 Z" />
+          </svg>
+        </header>
 
         {/* Background Blurred Depth-of-Field Produce */}
         <div
@@ -67,12 +147,12 @@ export default function HeroWarmSand() {
           <img src="/nandi-motion/photos/pepper.png" alt="" className="warm-depth-item warm-blur-3" />
         </div>
 
-        {/* First Page: Light Cream (#F7F1E7) Massive Headline */}
+        {/* First Page: Light Cream (#F7F1E7) Headline moved slightly upwards, zooms out on scroll */}
         <div
           className="warm-initial-copy"
           style={{
-            opacity: Math.max(0, 1 - scrollProgress * 2.2),
-            transform: `translateY(${-scrollProgress * 45}px)`,
+            opacity: Math.max(0, 1 - scrollProgress * 2.1),
+            transform: `translateY(${-scrollProgress * 65}px) scale(${Math.max(0.55, 1 - scrollProgress * 0.65)})`,
             pointerEvents: isShowcase ? "none" : "auto",
           }}
         >
