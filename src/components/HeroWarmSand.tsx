@@ -302,94 +302,12 @@ export default function HeroWarmSand() {
             />
           </svg>
 
-          {/* Realistic Crystal Glass Tumbler Catching the Milk */}
-          <svg className="warm-real-glass-svg" viewBox="0 0 280 340">
-            <defs>
-              <linearGradient id="glassBodyGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="rgba(255,255,255,0.42)" />
-                <stop offset="15%" stopColor="rgba(255,255,255,0.10)" />
-                <stop offset="82%" stopColor="rgba(255,255,255,0.08)" />
-                <stop offset="100%" stopColor="rgba(255,255,255,0.38)" />
-              </linearGradient>
-              <linearGradient id="glassMilkGrad" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stopColor="#ebe1cb" />
-                <stop offset="30%" stopColor="#fbf8ef" />
-                <stop offset="75%" stopColor="#f5eedc" />
-                <stop offset="100%" stopColor="#dfd2b8" />
-              </linearGradient>
-              <clipPath id="glassInteriorClip">
-                <polygon points="28,36 252,36 224,334 56,334" />
-              </clipPath>
-            </defs>
-
-            {/* Back glass rim */}
-            <ellipse
-              cx="140"
-              cy="36"
-              rx="112"
-              ry="20"
-              fill="rgba(255,255,255,0.08)"
-              stroke="rgba(255,255,255,0.55)"
-              strokeWidth="2.5"
-            />
-
-            {/* Rising Creamy Milk Inside Glass */}
-            <g clipPath="url(#glassInteriorClip)">
-              <rect
-                x="20"
-                y="118"
-                width="240"
-                height="224"
-                fill="url(#glassMilkGrad)"
-                className="warm-glass-milk-fill"
-              />
-              {/* Creamy Foam Surface & Splash Ring */}
-              <ellipse
-                cx="140"
-                cy="118"
-                rx="102"
-                ry="16"
-                fill="#fffdf7"
-                stroke="#e5dac2"
-                strokeWidth="1.5"
-              />
-              <ellipse
-                cx="132"
-                cy="118"
-                rx="28"
-                ry="6"
-                fill="none"
-                stroke="rgba(220,206,178,0.85)"
-                strokeWidth="2"
-                className="warm-glass-splash-ring"
-              />
-            </g>
-
-            {/* Outer Glass Wall Reflections & Thick Base */}
-            <polygon
-              points="28,36 252,36 224,334 56,334"
-              fill="url(#glassBodyGrad)"
-              stroke="rgba(255,255,255,0.58)"
-              strokeWidth="2.5"
-            />
-            {/* Crisp left glass specular highlight */}
-            <polygon
-              points="44,54 58,54 78,322 66,322"
-              fill="rgba(255,255,255,0.34)"
-            />
-            {/* Crisp right glass specular highlight */}
-            <polygon
-              points="228,54 236,54 214,322 207,322"
-              fill="rgba(255,255,255,0.22)"
-            />
-            {/* Front top glass rim */}
-            <path
-              d="M 28,36 A 112,20 0 0,0 252,36"
-              fill="none"
-              stroke="rgba(255,255,255,0.85)"
-              strokeWidth="3"
-            />
-          </svg>
+          {/* Photorealistic Crystal Glass Tumbler Catching the Milk */}
+          <img
+            src="/images/real-milk-glass.png"
+            alt="Real glass of fresh Nandi Farms A2 milk"
+            className="warm-real-glass-img"
+          />
         </div>
 
         {/* Continuous Rolling Bottle across Stage 1 -> Stage 2 -> Stage 3 */}
