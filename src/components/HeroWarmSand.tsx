@@ -157,9 +157,9 @@ export default function HeroWarmSand() {
           }}
         >
           <h1 className="warm-mega-title">
-            PURE DAWN.
+            Pure Dawn.
             <br />
-            FARM TO DOOR.
+            <em>Farm to Door.</em>
           </h1>
         </div>
 
