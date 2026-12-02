@@ -6,7 +6,7 @@
 
 .pure-dawn-track {
   position: relative;
-  height: 200svh;
+  height: 320svh;
 }
 
 .pure-dawn-stage {
@@ -278,32 +278,235 @@
   opacity: 0.92;
 }
 
-/* Centerpiece / Docked Bottle */
+/* Centerpiece / Docked 3D Bottle */
 .pure-dawn-bottle-stage {
   position: absolute;
   left: 50%;
-  bottom: -6%;
+  bottom: -4%;
   z-index: 10;
-  width: clamp(270px, 28vw, 430px);
-  margin-left: calc(clamp(270px, 28vw, 430px) / -2);
+  width: clamp(290px, 30vw, 440px);
+  height: clamp(420px, 64vh, 620px);
+  margin-left: calc(clamp(290px, 30vw, 440px) / -2);
   transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform, left, bottom;
+  will-change: left, bottom, width, height;
 }
 
 .pure-dawn-bottle-stage.is-docked {
   left: 72%;
-  bottom: 10%;
-  width: clamp(240px, 25vw, 390px);
-  margin-left: calc(clamp(240px, 25vw, 390px) / -2);
+  bottom: 8%;
+  width: clamp(260px, 27vw, 400px);
+  height: clamp(380px, 60vh, 570px);
+  margin-left: calc(clamp(260px, 27vw, 400px) / -2);
 }
 
-.pure-dawn-bottle-img {
-  position: relative;
+.pure-dawn-bottle-canvas {
   width: 100%;
-  height: auto;
-  display: block;
-  filter: drop-shadow(0 28px 45px rgba(0, 0, 0, 0.24));
+  height: 100%;
+  filter: drop-shadow(0 28px 45px rgba(0, 0, 0, 0.22));
   user-select: none;
+}
+
+/* Third Page (Warm Sand #CAA789 Continuation): Real Milk Pouring Into Real Glass */
+.pure-dawn-pour-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.pd-pour-headline {
+  position: absolute;
+  left: 3.8%;
+  top: 16%;
+  z-index: 14;
+  max-width: 42vw;
+}
+
+.pd-pour-headline h2 {
+  font-family: var(--font-dm-sans), "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(28px, 3.5vw, 52px);
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #1f2a20;
+  margin: 0;
+}
+
+.pd-pour-visual-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  top: 104px;
+  width: min(44vw, 620px);
+  transform-origin: 65% 25%;
+  margin-left: calc(min(44vw, 620px) / -2 - 1.5vw);
+  z-index: 11;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.pd-pour-scene-box {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 565 / 768;
+  max-width: 100%;
+  animation: pdBottlePourFloat 5.2s ease-in-out infinite;
+}
+
+.pd-pour-visual-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 18%, black 82%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 18%, black 82%, transparent 100%);
+}
+
+/* Live falling milk stream specular motion */
+.pd-milk-stream-flow {
+  position: absolute;
+  left: 42.2%;
+  top: 32.5%;
+  width: 5.5%;
+  height: 32%;
+  transform: rotate(14.5deg);
+  transform-origin: top center;
+  overflow: hidden;
+  border-radius: 999px;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 85%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 18%, black 85%, transparent 100%);
+}
+
+.pd-pour-scene-box.is-pouring .pd-milk-stream-flow {
+  opacity: 1;
+}
+
+.pd-milk-flow-streak {
+  position: absolute;
+  left: 25%;
+  top: -65%;
+  width: 50%;
+  height: 60%;
+  border-radius: 999px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 254, 250, 0.45) 45%,
+    rgba(255, 255, 255, 0.65) 65%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  filter: blur(2px);
+  animation: pdMilkFallFlow 0.9s linear infinite;
+}
+
+.pd-milk-flow-streak.is-delayed {
+  animation-delay: -0.45s;
+  width: 34%;
+  left: 33%;
+  opacity: 0.6;
+}
+
+/* Live surface ripples inside the real glass */
+.pd-milk-ripple-ring {
+  position: absolute;
+  left: 34.5%;
+  top: 64.5%;
+  width: 24%;
+  height: 4.5%;
+  margin-left: -12%;
+  margin-top: -2.25%;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 0 5px rgba(255, 253, 245, 0.35);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pd-pour-scene-box.is-pouring .pd-milk-ripple-ring {
+  animation: pdMilkRipple 1.6s cubic-bezier(0.2, 0.6, 0.35, 1) infinite;
+}
+
+.pd-pour-scene-box.is-pouring .pd-milk-ripple-ring.is-outer {
+  animation-delay: -0.8s;
+}
+
+@keyframes pdMilkFallFlow {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(255%);
+  }
+}
+
+@keyframes pdMilkRipple {
+  0% {
+    transform: scale(0.28);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+@keyframes pdBottlePourFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.pd-pour-specs {
+  position: absolute;
+  right: 4%;
+  top: 17%;
+  bottom: 8%;
+  width: min(24vw, 330px);
+  z-index: 14;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.pd-pour-spec-item {
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(31, 42, 32, 0.28);
+}
+
+.pd-pour-spec-item:last-child {
+  border-bottom: 0;
+}
+
+.pd-pour-spec-item h3 {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(20px, 1.85vw, 27px);
+  font-weight: 500;
+  line-height: 1.15;
+  color: #1f2a20;
+  margin: 0 0 6px;
+}
+
+.pd-pour-spec-item p {
+  font-size: clamp(12.5px, 0.95vw, 14px);
+  line-height: 1.42;
+  color: rgba(31, 42, 32, 0.85);
+  margin: 0;
 }
 
 @keyframes pdFloatSlowA {
@@ -346,6 +549,42 @@
     bottom: 10%;
     width: 210px;
     margin-left: -105px;
+  }
+  .pd-pour-headline {
+    top: 15%;
+    left: 5%;
+    max-width: 90%;
+  }
+  .pd-pour-headline h2 {
+    font-size: clamp(26px, 7.5vw, 38px);
+  }
+  .pd-pour-visual-wrap {
+    top: auto;
+    bottom: 32%;
+    left: 50%;
+    width: 78vw;
+    height: 44svh;
+    margin-left: -39vw;
+  }
+  .pd-pour-specs {
+    top: auto;
+    bottom: 2%;
+    left: 5%;
+    right: 5%;
+    width: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+  }
+  .pd-pour-spec-item {
+    padding: 8px 0;
+  }
+  .pd-pour-spec-item h3 {
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+  .pd-pour-spec-item p {
+    font-size: 11px;
   }
 }
 
