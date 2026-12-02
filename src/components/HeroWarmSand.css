@@ -299,8 +299,8 @@
 /* Stage 3 Pouring Section Copy */
 .warm-pour-headline {
   position: absolute;
-  left: 5%;
-  top: 20%;
+  left: 4.5%;
+  top: 15%;
   z-index: 12;
   max-width: 420px;
   pointer-events: none;
@@ -318,8 +318,8 @@
 
 .warm-pour-specs {
   position: absolute;
-  right: 5%;
-  top: 28%;
+  right: 4.5%;
+  top: 32%;
   z-index: 12;
   width: min(390px, 34vw);
   display: flex;
@@ -356,21 +356,21 @@
 /* Stage 3 Realistic Glass & Falling Milk Stream */
 .warm-glass-pour-stage {
   position: absolute;
-  left: 26%;
+  left: 25%;
   bottom: 0;
   z-index: 9;
-  width: clamp(220px, 22vw, 310px);
-  height: 52svh;
+  width: clamp(230px, 23vw, 320px);
+  height: 54svh;
   pointer-events: none;
   transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
 .warm-milk-stream-svg {
   position: absolute;
-  left: 8%;
-  top: -12%;
+  left: 2%;
+  top: -22%;
   width: 96%;
-  height: 70%;
+  height: 78%;
   z-index: 2;
 }
 

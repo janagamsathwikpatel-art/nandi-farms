@@ -85,16 +85,16 @@ export default function HeroWarmSand() {
 
   // Continuous bottle transform across all 3 stages:
   // Stage 1: center-bottom (left 50%, top 36%, rot 0)
-  // Stage 2: right-docked (left 72%, top 26%, rot -7deg)
-  // Stage 3: rolled to top-center pouring (left 46%, top -12%, rot -108deg)
+  // Stage 2: right-docked (left 72%, top 25%, rot -7deg)
+  // Stage 3: rolled to top-center pouring (left 54%, top -10%, rot -108deg)
   const bottleLeft =
-    t23 > 0 ? lerp(72, 46, t23) : lerp(50, 72, t12);
+    t23 > 0 ? lerp(72, 54, t23) : lerp(50, 72, t12);
   const bottleTop =
-    t23 > 0 ? lerp(25, -14, t23) : lerp(36, 25, t12);
+    t23 > 0 ? lerp(25, -10, t23) : lerp(36, 25, t12);
   const bottleRot =
     t23 > 0 ? lerp(-7, -108, t23) : lerp(0, -7, t12);
   const bottleScale =
-    t23 > 0 ? lerp(0.92, 0.88, t23) : lerp(1, 0.92, t12);
+    t23 > 0 ? lerp(0.92, 0.86, t23) : lerp(1, 0.92, t12);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -284,16 +284,16 @@ export default function HeroWarmSand() {
                 <stop offset="100%" stopColor="rgba(255,255,255,0)" />
               </linearGradient>
             </defs>
-            {/* Main curved pour body */}
+            {/* Main curved pour body aligned directly from bottle mouth into glass center */}
             <path
               className="warm-stream-body"
-              d="M 196,8 Q 146,160 138,340 L 116,340 Q 124,158 178,4 Z"
+              d="M 164,0 Q 144,155 148,342 L 128,342 Q 124,155 148,0 Z"
               fill="url(#milkStreamGrad)"
             />
             {/* Animated downward highlight ribbon */}
             <path
               className="warm-stream-ripple"
-              d="M 188,6 Q 138,160 128,340"
+              d="M 156,0 Q 134,155 138,342"
               fill="none"
               stroke="url(#milkSheen)"
               strokeWidth="6"
