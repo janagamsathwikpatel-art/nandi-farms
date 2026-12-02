@@ -5,18 +5,18 @@ import Link from "next/link";
 import NandiHeader from "@/components/NandiHeader";
 import "./hero-preview.css";
 
-interface PaletteConfig {
+interface ColorTemplate {
   id: string;
   label: string;
   themeClass: string;
 }
 
-const PALETTES: PaletteConfig[] = [
-  { id: "forest", label: "01 • Cream + Forest", themeClass: "ch-forest" },
-  { id: "terracotta", label: "02 • Teal + Terracotta", themeClass: "ch-teal" },
-  { id: "emerald", label: "03 • Mint + Emerald", themeClass: "ch-sage" },
-  { id: "charcoal", label: "04 • Cream + Espresso", themeClass: "ch-cream" },
-  { id: "olive", label: "05 • Linen + Sage", themeClass: "ch-retro" },
+const TEMPLATES: ColorTemplate[] = [
+  { id: "plum", label: "01 • Porcelain → Velvet Plum", themeClass: "tpl-plum" },
+  { id: "indigo", label: "02 • Butter → Midnight Indigo", themeClass: "tpl-indigo" },
+  { id: "burgundy", label: "03 • Rosewater → Burgundy", themeClass: "tpl-burgundy" },
+  { id: "ocean", label: "04 • Ice Mint → Ocean Teal", themeClass: "tpl-ocean" },
+  { id: "terracotta", label: "05 • Alabaster → Burnt Terracotta", themeClass: "tpl-terracotta" },
 ];
 
 export default function HeroPreviewPage() {
@@ -36,7 +36,7 @@ export default function HeroPreviewPage() {
   }, []);
 
   const isShowcase = scrollProgress > 0.38;
-  const activePalette = PALETTES[activeIdx];
+  const activeTemplate = TEMPLATES[activeIdx];
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -46,24 +46,24 @@ export default function HeroPreviewPage() {
   };
 
   return (
-    <div className={`dialed-hero-page ${isShowcase ? activePalette.themeClass : "theme-initial"}`}>
+    <div className={`dialed-hero-page ${activeTemplate.themeClass}`}>
       <div className="dialed-scroll-track">
         <div
-          className={`dialed-sticky-stage ${isShowcase ? `is-showcase ${activePalette.themeClass}` : "theme-initial"}`}
+          className={`dialed-sticky-stage ${activeTemplate.themeClass} ${isShowcase ? "is-showcase" : ""}`}
           onMouseMove={handleMouseMove}
           onMouseLeave={() => setTilt({ x: 0, y: 0 })}
         >
-          {/* Light + Thick Two-Tone ColorHunt Curtain Wipe Layer */}
+          {/* Second Page: Full Thick Color Curtain Wipe */}
           <div
-            className={`dialed-curtain-wipe ${activePalette.themeClass}`}
+            className={`dialed-curtain-wipe ${activeTemplate.themeClass}`}
             style={{
               transform: `translateY(${(1 - Math.min(1, scrollProgress * 1.45)) * 100}%)`,
             }}
             aria-hidden="true"
           />
 
-          {/* Shared Header (left side is always light, right Basket sits on thick color when in showcase) */}
-          <div className={`dialed-header-shell ${isShowcase ? "is-split-header" : ""}`}>
+          {/* Shared Header */}
+          <div className={`dialed-header-shell ${isShowcase ? "is-light" : ""}`}>
             <NandiHeader />
           </div>
 
@@ -80,7 +80,7 @@ export default function HeroPreviewPage() {
             <img src="/nandi-motion/photos/pepper.png" alt="" className="depth-item depth-blur-3" />
           </div>
 
-          {/* STATE 1: Initial Massive Headline */}
+          {/* FIRST PAGE (Light Color): Initial Massive Headline */}
           <div
             className="dialed-initial-copy"
             style={{
@@ -96,7 +96,7 @@ export default function HeroPreviewPage() {
             </h1>
           </div>
 
-          {/* STATE 2: Clean Scrolled Showcase Copy on Light Side */}
+          {/* SECOND PAGE (Thick Color): Clean Scrolled Showcase Copy */}
           <div
             className={`dialed-showcase-copy ${isShowcase ? "is-visible" : ""}`}
             aria-hidden={!isShowcase}
@@ -116,7 +116,7 @@ export default function HeroPreviewPage() {
             </Link>
           </div>
 
-          {/* Centerpiece / Docked 3D Bottle on Thick Color Side */}
+          {/* Centerpiece / Docked Bottle */}
           <div
             className={`dialed-bottle-stage ${isShowcase ? "is-docked" : ""}`}
             style={{
@@ -144,15 +144,15 @@ export default function HeroPreviewPage() {
             <img src="/nandi-motion/photos/carrot.png" alt="" className="depth-item depth-fg-2" />
           </div>
 
-          {/* Bottom 5 Light + Thick ColorHunt Palette Switcher */}
+          {/* Bottom 5 Unique Color Template Switcher */}
           <div
             className="dialed-pillar-switcher is-visible"
             role="tablist"
-            aria-label="ColorHunt Light and Thick Hero Palettes"
+            aria-label="Unique Light to Thick Color Templates"
           >
-            {PALETTES.map((p, idx) => (
+            {TEMPLATES.map((tpl, idx) => (
               <button
-                key={p.id}
+                key={tpl.id}
                 type="button"
                 role="tab"
                 aria-selected={idx === activeIdx}
@@ -164,7 +164,7 @@ export default function HeroPreviewPage() {
                   }
                 }}
               >
-                {p.label}
+                {tpl.label}
               </button>
             ))}
           </div>
