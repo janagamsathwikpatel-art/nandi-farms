@@ -27,13 +27,22 @@
   will-change: transform;
 }
 
-/* Scalloped Wave Header (#CAA789 Warm Sand) */
+/* Scalloped Wave Header: #CAA789 on Page 1, #FCF9F2 Ivory on Page 2 */
 .warm-scallop-header {
   position: relative;
   z-index: 30;
   width: 100%;
+  transition: background-color 0.45s ease, color 0.45s ease;
+}
+
+.warm-scallop-header.is-sand {
   background: #caa789;
   color: #1f2b21;
+}
+
+.warm-scallop-header.is-ivory {
+  background: #fcf9f2;
+  color: #233928;
 }
 
 .warm-scallop-inner {
@@ -139,7 +148,15 @@
 }
 
 .warm-scallop-wave path {
+  transition: fill 0.45s ease;
+}
+
+.warm-scallop-header.is-sand .warm-scallop-wave path {
   fill: #caa789;
+}
+
+.warm-scallop-header.is-ivory .warm-scallop-wave path {
+  fill: #fcf9f2;
 }
 
 /* Depth-of-Field Floating Produce */
