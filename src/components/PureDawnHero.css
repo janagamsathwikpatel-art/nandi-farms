@@ -278,46 +278,21 @@
   opacity: 0.92;
 }
 
-/* Centerpiece / Docked Real Gold-Capped Bottle */
+/* Centerpiece / Docked True 3D Gold-Capped Bottle */
 .pure-dawn-bottle-stage {
   position: absolute;
   left: 50%;
   bottom: -6%;
   z-index: 10;
-  width: clamp(270px, 28vw, 430px);
-  margin-left: calc(clamp(270px, 28vw, 430px) / -2);
+  width: clamp(290px, 30vw, 440px);
+  height: clamp(430px, 65vh, 630px);
+  margin-left: calc(clamp(290px, 30vw, 440px) / -2);
   will-change: left, bottom, transform, opacity;
 }
 
-.pure-dawn-bottle-3d {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 2 / 3;
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-
-.pd-bottle-face {
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-.pd-bottle-front {
-  transform: rotateY(0deg);
-}
-
-.pd-bottle-back {
-  transform: rotateY(180deg);
-}
-
-.pure-dawn-bottle-img {
-  position: relative;
+.pure-dawn-bottle-canvas {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  display: block;
   filter: drop-shadow(0 28px 45px rgba(0, 0, 0, 0.24));
   user-select: none;
 }
