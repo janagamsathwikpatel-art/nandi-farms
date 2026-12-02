@@ -85,21 +85,23 @@ export default function PureDawnHero() {
           trigger: trackRef.current,
           start: "top top",
           end: "bottom bottom",
-          scrub: 1.15,
+          scrub: 1.0,
           onUpdate: (self) => {
             const p = self.progress;
-            setIsSandCurtainUp(p > 0.16);
-            setIsPourStage(p >= 0.58);
+            const nextCurtain = p > 0.16;
+            const nextPour = p >= 0.58;
+            setIsSandCurtainUp((prev) => (prev !== nextCurtain ? nextCurtain : prev));
+            setIsPourStage((prev) => (prev !== nextPour ? nextPour : prev));
           },
         },
       });
 
-      // Phase 1 (0 -> 0.45): Curtain wipes up, initial copy fades, real bottle glides & tilts smoothly to right
+      // Phase 1 (0 -> 0.45): Curtain wipes up, initial copy fades, real bottle glides smoothly on GPU to right dock
       tl.to(curtainRef.current, { yPercent: 0, ease: "power2.inOut", duration: 0.35 }, 0)
         .to(initialCopyRef.current, { opacity: 0, y: -45, ease: "power1.out", duration: 0.25 }, 0)
         .to(
           bottleStageRef.current,
-          { left: "72%", bottom: "10%", scale: 0.9, ease: "power2.inOut", duration: 0.45 },
+          { x: "22vw", y: "-14vh", scale: 0.88, ease: "power2.inOut", duration: 0.45 },
           0,
         )
         .to(
@@ -251,20 +253,21 @@ export default function PureDawnHero() {
             </Link>
           </div>
 
-          {/* Centerpiece / Docked 100% Real Gold-Capped Milk Bottle (GSAP Scrubbed) */}
-          <div
-            ref={bottleStageRef}
-            className="pure-dawn-bottle-stage"
-            style={{
-              transform: `translate3d(${tilt.x * 0.45}px, ${tilt.y * 0.35}px, 0)`,
-            }}
-          >
-            <div ref={bottle3dRef} className="pure-dawn-bottle-3d">
-              <img
-                src="/images/milk-full-capped.png"
-                alt="Nandi Farms chilled gold-capped glass milk bottle"
-                className="pure-dawn-bottle-img"
-              />
+          {/* Centerpiece / Docked 100% Real Gold-Capped Milk Bottle (GSAP GPU Scrubbed) */}
+          <div ref={bottleStageRef} className="pure-dawn-bottle-stage">
+            <div
+              className="pure-dawn-bottle-tilt"
+              style={{
+                transform: `translate3d(${tilt.x * 0.45}px, ${tilt.y * 0.35}px, 0)`,
+              }}
+            >
+              <div ref={bottle3dRef} className="pure-dawn-bottle-3d">
+                <img
+                  src="/images/milk-full-capped.png"
+                  alt="Nandi Farms chilled gold-capped glass milk bottle"
+                  className="pure-dawn-bottle-img"
+                />
+              </div>
             </div>
           </div>
 

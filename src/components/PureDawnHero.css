@@ -285,7 +285,18 @@
   z-index: 10;
   width: clamp(270px, 28vw, 430px);
   margin-left: calc(clamp(270px, 28vw, 430px) / -2);
-  will-change: left, bottom, transform, opacity;
+  will-change: transform, opacity;
+}
+
+.pure-dawn-bottle-tilt {
+  width: 100%;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pure-dawn-bottle-3d {
+  width: 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
 }
 
 .pure-dawn-bottle-img {
