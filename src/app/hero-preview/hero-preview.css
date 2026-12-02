@@ -19,7 +19,7 @@
   transition: color 0.45s ease;
 }
 
-/* ColorHunt Palette Curtain Wipe */
+/* Light (Left) + Thick (Right) ColorHunt Two-Tone Curtain */
 .dialed-curtain-wipe {
   position: absolute;
   inset: 0;
@@ -28,46 +28,54 @@
   will-change: transform;
 }
 
-/* 01 • Forest & Golden Sand (#1E3B2F, #C8B48A, #F5F0E6) */
-.dialed-curtain-wipe.ch-forest { background: #1e3b2f; }
-.dialed-sticky-stage.is-showcase.ch-forest { color: #f5f0e6; }
-.ch-forest .dialed-showcase-cta { background: #c8b48a; color: #1e3b2f; }
+/* 01 • Cream (Light) + Forest (Thick) */
+.dialed-curtain-wipe.ch-forest {
+  background: linear-gradient(108deg, #f5f0e6 0%, #f5f0e6 47%, #1e3b2f 47.1%, #1e3b2f 100%);
+}
+.dialed-sticky-stage.is-showcase.ch-forest { color: #1e3b2f; }
+.ch-forest .dialed-showcase-cta { background: #1e3b2f; color: #f5f0e6; }
 
-/* 02 • Soft Pastel Teal & Terracotta (#BFE7EA, #D46743) */
-.dialed-curtain-wipe.ch-teal { background: #bfe7ea; }
-.dialed-sticky-stage.is-showcase.ch-teal { color: #232d2a; }
-.ch-teal .dialed-showcase-cta { background: #d46743; color: #ffffff; }
+/* 02 • Pastel Teal (Light) + Terracotta (Thick) */
+.dialed-curtain-wipe.ch-teal {
+  background: linear-gradient(108deg, #e7f6f7 0%, #e7f6f7 47%, #c85a36 47.1%, #c85a36 100%);
+}
+.dialed-sticky-stage.is-showcase.ch-teal { color: #242f2d; }
+.ch-teal .dialed-showcase-cta { background: #c85a36; color: #ffffff; }
 
-/* 03 • Sage Pastel & Dusty Rose (#B8CFB3, #84A282) */
-.dialed-curtain-wipe.ch-sage { background: #b8cfb3; }
+/* 03 • Mint (Light) + Thick Emerald */
+.dialed-curtain-wipe.ch-sage {
+  background: linear-gradient(108deg, #eef5eb 0%, #eef5eb 47%, #386346 47.1%, #386346 100%);
+}
 .dialed-sticky-stage.is-showcase.ch-sage { color: #1e3022; }
-.ch-sage .dialed-showcase-cta { background: #84a282; color: #ffffff; }
+.ch-sage .dialed-showcase-cta { background: #386346; color: #ffffff; }
 
-/* 04 • Vintage Cream & Bright Gold (#FCF0DA, #AEAC78, #4C4541) */
-.dialed-curtain-wipe.ch-cream { background: #fcf0da; }
+/* 04 • Vintage Cream (Light) + Thick Espresso */
+.dialed-curtain-wipe.ch-cream {
+  background: linear-gradient(108deg, #fcf0da 0%, #fcf0da 47%, #4c4541 47.1%, #4c4541 100%);
+}
 .dialed-sticky-stage.is-showcase.ch-cream { color: #4c4541; }
-.ch-cream .dialed-showcase-cta { background: #aeac78; color: #ffffff; }
+.ch-cream .dialed-showcase-cta { background: #4c4541; color: #fcf0da; }
 
-/* 05 • Retro Sage & Warm Beige (#5D866C, #E6D8C3, #F5F5F0) */
-.dialed-curtain-wipe.ch-retro { background: #5d866c; }
-.dialed-sticky-stage.is-showcase.ch-retro { color: #f5f5f0; }
-.ch-retro .dialed-showcase-cta { background: #e6d8c3; color: #1e3022; }
+/* 05 • Warm Linen (Light) + Thick Sage-Olive */
+.dialed-curtain-wipe.ch-retro {
+  background: linear-gradient(108deg, #f5f5f0 0%, #f5f5f0 47%, #4e725c 47.1%, #4e725c 100%);
+}
+.dialed-sticky-stage.is-showcase.ch-retro { color: #233928; }
+.ch-retro .dialed-showcase-cta { background: #4e725c; color: #f5f5f0; }
 
 /* Header */
 .dialed-header-shell {
   position: relative;
   z-index: 30;
-  transition: color 0.35s ease;
 }
 
-.dialed-header-shell.is-light .nf-header,
-.dialed-header-shell.is-light .nf-header a,
-.dialed-header-shell.is-light .nf-header button {
-  color: #f5f0e6;
+/* Keep right-side Basket readable over thick color */
+.dialed-header-shell.is-split-header .nf-header .nf-basket {
+  color: #faf6ed;
 }
 
-.dialed-header-shell.is-light .nf-header .nf-basket span {
-  border-color: rgba(245, 240, 230, 0.45);
+.dialed-header-shell.is-split-header .nf-header .nf-basket span {
+  border-color: rgba(250, 246, 237, 0.48);
 }
 
 /* Depth-of-Field Floating Produce */
@@ -150,13 +158,13 @@
   text-transform: uppercase;
 }
 
-/* Clean Scrolled Showcase Copy */
+/* Clean Scrolled Showcase Copy on Light Left */
 .dialed-showcase-copy {
   position: absolute;
   left: 6%;
   top: 27%;
   z-index: 12;
-  max-width: 580px;
+  max-width: 520px;
   opacity: 0;
   transform: translateY(24px);
   pointer-events: none;
@@ -171,7 +179,7 @@
 
 .dialed-showcase-title {
   font-family: var(--font-playfair), Georgia, serif;
-  font-size: clamp(44px, 5vw, 74px);
+  font-size: clamp(44px, 5vw, 72px);
   line-height: 1.04;
   font-weight: 600;
   margin: 0 0 18px;
@@ -180,7 +188,7 @@
 .dialed-showcase-sub {
   font-size: clamp(16px, 1.35vw, 19px);
   line-height: 1.6;
-  opacity: 0.86;
+  opacity: 0.85;
   margin: 0 0 28px;
 }
 
@@ -200,7 +208,7 @@
   opacity: 0.92;
 }
 
-/* Centerpiece / Docked Bottle */
+/* Centerpiece / Docked Bottle on Thick Right */
 .dialed-bottle-stage {
   position: absolute;
   left: 50%;
@@ -213,7 +221,7 @@
 }
 
 .dialed-bottle-stage.is-docked {
-  left: 72%;
+  left: 73%;
   bottom: 10%;
   width: clamp(240px, 25vw, 390px);
   margin-left: calc(clamp(240px, 25vw, 390px) / -2);
@@ -224,11 +232,11 @@
   width: 100%;
   height: auto;
   display: block;
-  filter: drop-shadow(0 28px 45px rgba(0, 0, 0, 0.24));
+  filter: drop-shadow(0 28px 45px rgba(0, 0, 0, 0.28));
   user-select: none;
 }
 
-/* Bottom 5 ColorHunt Palette Switcher */
+/* Bottom 5 Light + Thick Palette Switcher */
 .dialed-pillar-switcher {
   position: absolute;
   left: 50%;
@@ -244,8 +252,8 @@
 }
 
 .dialed-pillar-pill {
-  border: 1px solid rgba(31, 28, 24, 0.2);
-  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(31, 28, 24, 0.22);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(10px);
   color: #1f1c18;
   font-size: 11px;
@@ -279,8 +287,14 @@
 }
 
 @media (max-width: 900px) {
+  .dialed-curtain-wipe.ch-forest { background: linear-gradient(180deg, #f5f0e6 0%, #f5f0e6 46%, #1e3b2f 46.1%, #1e3b2f 100%); }
+  .dialed-curtain-wipe.ch-teal { background: linear-gradient(180deg, #e7f6f7 0%, #e7f6f7 46%, #c85a36 46.1%, #c85a36 100%); }
+  .dialed-curtain-wipe.ch-sage { background: linear-gradient(180deg, #eef5eb 0%, #eef5eb 46%, #386346 46.1%, #386346 100%); }
+  .dialed-curtain-wipe.ch-cream { background: linear-gradient(180deg, #fcf0da 0%, #fcf0da 46%, #4c4541 46.1%, #4c4541 100%); }
+  .dialed-curtain-wipe.ch-retro { background: linear-gradient(180deg, #f5f5f0 0%, #f5f5f0 46%, #4e725c 46.1%, #4e725c 100%); }
+
   .dialed-showcase-copy {
-    top: 18%;
+    top: 15%;
     left: 6%;
     right: 6%;
   }

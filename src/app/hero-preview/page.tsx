@@ -9,15 +9,14 @@ interface PaletteConfig {
   id: string;
   label: string;
   themeClass: string;
-  isDarkText: boolean;
 }
 
 const PALETTES: PaletteConfig[] = [
-  { id: "forest", label: "01 • Forest & Gold", themeClass: "ch-forest", isDarkText: false },
-  { id: "teal", label: "02 • Pastel Teal", themeClass: "ch-teal", isDarkText: true },
-  { id: "sage", label: "03 • Sage Pastel", themeClass: "ch-sage", isDarkText: true },
-  { id: "cream", label: "04 • Vintage Cream", themeClass: "ch-cream", isDarkText: true },
-  { id: "retro", label: "05 • Retro Sage", themeClass: "ch-retro", isDarkText: false },
+  { id: "forest", label: "01 • Cream + Forest", themeClass: "ch-forest" },
+  { id: "terracotta", label: "02 • Teal + Terracotta", themeClass: "ch-teal" },
+  { id: "emerald", label: "03 • Mint + Emerald", themeClass: "ch-sage" },
+  { id: "charcoal", label: "04 • Cream + Espresso", themeClass: "ch-cream" },
+  { id: "olive", label: "05 • Linen + Sage", themeClass: "ch-retro" },
 ];
 
 export default function HeroPreviewPage() {
@@ -38,7 +37,6 @@ export default function HeroPreviewPage() {
 
   const isShowcase = scrollProgress > 0.38;
   const activePalette = PALETTES[activeIdx];
-  const isLightText = isShowcase && !activePalette.isDarkText;
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -55,7 +53,7 @@ export default function HeroPreviewPage() {
           onMouseMove={handleMouseMove}
           onMouseLeave={() => setTilt({ x: 0, y: 0 })}
         >
-          {/* ColorHunt Curtain Wipe Layer */}
+          {/* Light + Thick Two-Tone ColorHunt Curtain Wipe Layer */}
           <div
             className={`dialed-curtain-wipe ${activePalette.themeClass}`}
             style={{
@@ -64,8 +62,8 @@ export default function HeroPreviewPage() {
             aria-hidden="true"
           />
 
-          {/* Shared Header */}
-          <div className={`dialed-header-shell ${isLightText ? "is-light" : ""}`}>
+          {/* Shared Header (left side is always light, right Basket sits on thick color when in showcase) */}
+          <div className={`dialed-header-shell ${isShowcase ? "is-split-header" : ""}`}>
             <NandiHeader />
           </div>
 
@@ -98,7 +96,7 @@ export default function HeroPreviewPage() {
             </h1>
           </div>
 
-          {/* STATE 2: Clean Scrolled Showcase Copy (no 3-column spec strip) */}
+          {/* STATE 2: Clean Scrolled Showcase Copy on Light Side */}
           <div
             className={`dialed-showcase-copy ${isShowcase ? "is-visible" : ""}`}
             aria-hidden={!isShowcase}
@@ -118,7 +116,7 @@ export default function HeroPreviewPage() {
             </Link>
           </div>
 
-          {/* Centerpiece / Docked 3D Bottle */}
+          {/* Centerpiece / Docked 3D Bottle on Thick Color Side */}
           <div
             className={`dialed-bottle-stage ${isShowcase ? "is-docked" : ""}`}
             style={{
@@ -146,11 +144,11 @@ export default function HeroPreviewPage() {
             <img src="/nandi-motion/photos/carrot.png" alt="" className="depth-item depth-fg-2" />
           </div>
 
-          {/* Bottom 5 ColorHunt Palette Switcher (always accessible) */}
+          {/* Bottom 5 Light + Thick ColorHunt Palette Switcher */}
           <div
             className="dialed-pillar-switcher is-visible"
             role="tablist"
-            aria-label="ColorHunt Hero Palettes"
+            aria-label="ColorHunt Light and Thick Hero Palettes"
           >
             {PALETTES.map((p, idx) => (
               <button
