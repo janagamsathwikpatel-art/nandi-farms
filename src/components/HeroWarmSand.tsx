@@ -84,8 +84,8 @@ export default function HeroWarmSand() {
           aria-hidden="true"
         />
 
-        {/* Scalloped Wave Header: #CAA789 on Page 1, #FCF9F2 Ivory on Page 2 */}
-        <header className={`warm-scallop-header ${isShowcase ? "is-ivory" : "is-sand"}`}>
+        {/* Constant Scalloped Wave Header (#FCF9F2 Ivory — never changes color) */}
+        <header className="warm-scallop-header">
           <div className="warm-scallop-inner">
             <Link className="warm-scallop-brand" href="/" aria-label="Nandi Farms home">
               <Image
