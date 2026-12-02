@@ -1,6 +1,6 @@
 .warm-hero-track {
   position: relative;
-  height: 320svh;
+  height: 200svh;
   background: #f7f1e7;
 }
 
@@ -27,7 +27,7 @@
   will-change: transform;
 }
 
-/* Scalloped Wave Header: #CAA789 on Page 1, #FCF9F2 Ivory on Page 2 & 3 */
+/* Scalloped Wave Header: #CAA789 on Page 1, #FCF9F2 Ivory on Page 2 */
 .warm-scallop-header {
   position: relative;
   z-index: 30;
@@ -159,13 +159,13 @@
   fill: #fcf9f2;
 }
 
-/* Depth-of-Field Floating Pasture Leaves & Milk Droplets */
+/* Depth-of-Field Floating Produce */
 .warm-depth-bg,
 .warm-depth-fg {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .warm-depth-bg { z-index: 4; }
@@ -173,62 +173,51 @@
 
 .warm-depth-item {
   position: absolute;
+  object-fit: contain;
   user-select: none;
 }
 
 .warm-blur-1 {
-  width: clamp(74px, 7vw, 108px);
+  width: clamp(90px, 9vw, 140px);
   right: 14%;
   top: 18%;
-  filter: blur(4px) drop-shadow(0 14px 20px rgba(0, 0, 0, 0.14));
+  filter: blur(5px) drop-shadow(0 16px 24px rgba(0, 0, 0, 0.14));
   animation: warmFloatA 7s ease-in-out infinite;
 }
 
-.warm-drop-blur {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #ede0c6 85%);
-  filter: blur(3px);
-}
-
 .warm-blur-2 {
-  left: 10%;
-  bottom: 16%;
+  width: clamp(110px, 11vw, 165px);
+  left: 9%;
+  bottom: 14%;
+  filter: blur(6px) drop-shadow(0 16px 24px rgba(0, 0, 0, 0.12));
   animation: warmFloatB 8.2s ease-in-out infinite;
 }
 
 .warm-blur-3 {
-  width: clamp(78px, 7.5vw, 114px);
-  right: 20%;
+  width: clamp(95px, 9.5vw, 145px);
+  right: 22%;
   bottom: 18%;
-  filter: blur(4px) drop-shadow(0 14px 20px rgba(0, 0, 0, 0.14));
+  filter: blur(5px) drop-shadow(0 16px 24px rgba(0, 0, 0, 0.14));
   animation: warmFloatA 6.8s ease-in-out infinite reverse;
 }
 
 .warm-fg-1 {
-  width: clamp(64px, 5.8vw, 88px);
-  left: 7%;
-  top: 24%;
-  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.18));
+  width: clamp(72px, 6.5vw, 102px);
+  left: 6%;
+  top: 22%;
+  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.2));
   animation: warmFloatB 5.6s ease-in-out infinite;
 }
 
-.warm-drop-fg {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 28%, #ffffff 0%, #efe3cc 85%);
-  box-shadow: 0 8px 18px rgba(31, 43, 33, 0.18);
-}
-
 .warm-fg-2 {
-  right: 7%;
-  top: 44%;
+  width: clamp(88px, 8vw, 124px);
+  right: 5%;
+  top: 42%;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.22));
   animation: warmFloatA 6.2s ease-in-out infinite;
 }
 
-/* Stage 1 Headline */
+/* First Page Headline: neat editorial serif, moved upwards, zooms out on scroll */
 .warm-initial-copy {
   position: absolute;
   inset: 0;
@@ -236,7 +225,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 5.5% 17svh;
+  padding: 0 5.5% 15svh;
   text-align: center;
   transform-origin: center center;
   will-change: transform, opacity;
@@ -244,8 +233,8 @@
 
 .warm-mega-title {
   font-family: var(--font-playfair), Georgia, serif;
-  font-size: clamp(50px, 7.4vw, 114px);
-  line-height: 1.03;
+  font-size: clamp(54px, 8.2vw, 126px);
+  line-height: 1.02;
   letter-spacing: -0.025em;
   font-weight: 500;
   color: #233928;
@@ -258,33 +247,37 @@
   color: #36573d;
 }
 
-/* Stage 2 Showcase Copy */
+/* Second Page Showcase Copy */
 .warm-showcase-copy {
   position: absolute;
   left: 6%;
   top: 29%;
   z-index: 12;
-  max-width: 560px;
+  max-width: 580px;
+  opacity: 0;
+  transform: translateY(24px);
   pointer-events: none;
-  transition: opacity 0.35s ease, transform 0.35s ease;
+  transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .warm-showcase-copy.is-visible {
+  opacity: 1;
+  transform: translateY(0);
   pointer-events: auto;
 }
 
 .warm-showcase-title {
   font-family: var(--font-playfair), Georgia, serif;
-  font-size: clamp(42px, 4.6vw, 68px);
-  line-height: 1.05;
+  font-size: clamp(44px, 5vw, 74px);
+  line-height: 1.04;
   font-weight: 600;
   color: #1f2b21;
   margin: 0 0 18px;
 }
 
 .warm-showcase-sub {
-  font-size: clamp(16px, 1.3vw, 18.5px);
-  line-height: 1.65;
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.6;
   color: #2c382e;
   margin: 0 0 28px;
 }
@@ -307,102 +300,23 @@
   opacity: 0.92;
 }
 
-/* Stage 3: All Text Cleanly on Left Side */
-.warm-pour-left-col {
-  position: absolute;
-  left: 5%;
-  top: 17%;
-  z-index: 12;
-  width: min(440px, 38vw);
-  pointer-events: none;
-  transition: opacity 0.35s ease;
-}
-
-.warm-pour-heading {
-  font-size: clamp(26px, 2.7vw, 40px);
-  line-height: 1.08;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: #1f2b21;
-  margin: 0 0 28px;
-}
-
-.warm-pour-specs-left {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.warm-pour-spec-item {
-  padding-bottom: 14px;
-  border-bottom: 1px solid rgba(31, 43, 33, 0.22);
-}
-
-.warm-pour-spec-item:last-child {
-  border-bottom: 0;
-}
-
-.warm-pour-spec-item h3 {
-  font-family: var(--font-playfair), Georgia, serif;
-  font-size: clamp(19px, 1.8vw, 25px);
-  font-weight: 600;
-  color: #1f2b21;
-  margin: 0 0 4px;
-}
-
-.warm-pour-spec-item p {
-  font-size: 13px;
-  line-height: 1.48;
-  color: #2e3b30;
-  margin: 0;
-}
-
-/* Stage 3 Larger Photorealistic Glass & Curved Milk Stream (Right-Center) */
-.warm-glass-pour-stage {
-  position: absolute;
-  left: 46%;
-  bottom: 0;
-  z-index: 9;
-  width: clamp(270px, 28vw, 390px);
-  height: 60svh;
-  pointer-events: none;
-  transition: opacity 0.35s ease, transform 0.35s ease;
-}
-
-.warm-milk-stream-svg {
-  position: absolute;
-  left: 4%;
-  top: -16%;
-  width: 92%;
-  height: 70%;
-  z-index: 2;
-}
-
-.warm-stream-ripple {
-  animation: milkStreamFlow 0.9s linear infinite;
-}
-
-.warm-real-glass-img {
-  position: absolute;
-  left: 50%;
-  bottom: -4%;
-  transform: translateX(-50%);
-  width: auto;
-  height: 86%;
-  object-fit: contain;
-  z-index: 3;
-  filter: drop-shadow(0 18px 34px rgba(31, 43, 33, 0.24));
-  user-select: none;
-}
-
-/* Larger Continuous 360° 3D Rotating Bottle */
+/* Centerpiece / Docked Bottle */
 .warm-bottle-stage {
   position: absolute;
+  left: 50%;
+  bottom: -6%;
   z-index: 10;
-  width: clamp(290px, 30vw, 450px);
-  transform-origin: center center;
-  transform-style: preserve-3d;
-  will-change: left, top, transform;
+  width: clamp(270px, 28vw, 430px);
+  margin-left: calc(clamp(270px, 28vw, 430px) / -2);
+  transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, left, bottom;
+}
+
+.warm-bottle-stage.is-docked {
+  left: 72%;
+  bottom: 10%;
+  width: clamp(240px, 25vw, 390px);
+  margin-left: calc(clamp(240px, 25vw, 390px) / -2);
 }
 
 .warm-bottle-img {
@@ -412,17 +326,6 @@
   display: block;
   filter: drop-shadow(0 28px 45px rgba(0, 0, 0, 0.26));
   user-select: none;
-  transition: opacity 0.25s ease;
-}
-
-.warm-bottle-open {
-  position: absolute;
-  inset: 0;
-}
-
-@keyframes milkStreamFlow {
-  0% { stroke-dashoffset: 80; }
-  100% { stroke-dashoffset: 0; }
 }
 
 @keyframes warmFloatA {
@@ -458,24 +361,229 @@
     left: 6%;
     right: 6%;
   }
-  .warm-pour-left-col {
-    top: 16%;
-    left: 6%;
-    width: 88%;
-  }
-  .warm-pour-specs-left {
-    display: none;
-  }
-  .warm-glass-pour-stage {
+  .warm-bottle-stage.is-docked {
     left: 50%;
-    transform: translateX(-50%);
-    width: 240px;
+    bottom: 12%;
+    width: 210px;
+    margin-left: -105px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .warm-depth-item,
-  .warm-stream-ripple {
+  .warm-pour-stream-sheen,
+  .warm-glass-milk {
     animation: none;
+  }
+}
+
+/* ============================================================
+   STAGE 3: BOTTLE POURING INTO GLASS TUMBLER
+   ============================================================ */
+.warm-pour-section {
+  position: relative;
+  min-height: 100svh;
+  background: radial-gradient(circle at 36% 52%, #3c261d 0%, #281913 62%, #1d110d 100%);
+  color: #faf6ed;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+}
+
+.warm-pour-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(24px, 4vw, 64px);
+  padding: 0 5.5%;
+}
+
+.warm-pour-visual {
+  position: relative;
+  min-height: 100svh;
+}
+
+.warm-pour-heading {
+  position: relative;
+  z-index: 6;
+  padding-top: clamp(36px, 5vw, 64px);
+  font-size: clamp(28px, 3.1vw, 44px);
+  line-height: 1.06;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: #faf6ed;
+  max-width: 380px;
+}
+
+.warm-pour-bottle-wrap {
+  position: absolute;
+  left: 34%;
+  top: -18%;
+  width: clamp(260px, 28vw, 410px);
+  z-index: 5;
+  transform: rotate(-118deg);
+  pointer-events: none;
+}
+
+.warm-pour-bottle-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.45));
+}
+
+.warm-pour-stream {
+  position: absolute;
+  left: 39%;
+  top: 25%;
+  width: 18px;
+  height: 52%;
+  z-index: 3;
+  overflow: hidden;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    rgba(232, 224, 206, 0.92) 0%,
+    rgba(255, 252, 245, 0.98) 50%,
+    rgba(224, 214, 194, 0.9) 100%
+  );
+  transform: rotate(5deg);
+  box-shadow: 0 0 18px rgba(255, 248, 232, 0.25);
+}
+
+.warm-pour-stream-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255, 255, 255, 0.85) 50%,
+    transparent 100%
+  );
+  height: 38%;
+  animation: pourStreamFall 0.9s linear infinite;
+}
+
+.warm-pour-glass {
+  position: absolute;
+  left: 24%;
+  bottom: 0;
+  width: clamp(220px, 23vw, 310px);
+  height: 46%;
+  z-index: 4;
+  border-left: 2px solid rgba(255, 255, 255, 0.45);
+  border-right: 2px solid rgba(255, 255, 255, 0.45);
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.04) 55%,
+    rgba(255, 255, 255, 0.12) 100%
+  );
+  border-radius: 10px 10px 0 0;
+  overflow: hidden;
+}
+
+.warm-glass-rim {
+  position: absolute;
+  top: -12px;
+  left: -2px;
+  right: -2px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+}
+
+.warm-glass-milk {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 76%;
+  background: linear-gradient(180deg, #f9f4e8 0%, #ede3ce 100%);
+  animation: glassMilkRise 6s ease-in-out infinite alternate;
+}
+
+.warm-glass-foam {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 20px;
+  border-radius: 50%;
+  background: #fffcf5;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.warm-glass-highlight {
+  position: absolute;
+  left: 16px;
+  top: 18px;
+  bottom: 0;
+  width: 10px;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0.08));
+  border-radius: 999px;
+}
+
+.warm-pour-specs {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: 48px 0;
+}
+
+.warm-pour-row {
+  border-bottom: 1px solid rgba(202, 167, 137, 0.35);
+  padding-bottom: 22px;
+}
+
+.warm-pour-row h3 {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(24px, 2.3vw, 34px);
+  font-weight: 500;
+  margin: 0 0 8px;
+  color: #faf6ed;
+}
+
+.warm-pour-row p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(250, 246, 237, 0.76);
+}
+
+@keyframes pourStreamFall {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(280%); }
+}
+
+@keyframes glassMilkRise {
+  0% { height: 68%; }
+  100% { height: 80%; }
+}
+
+@media (max-width: 900px) {
+  .warm-pour-grid {
+    grid-template-columns: 1fr;
+    padding-bottom: 48px;
+  }
+  .warm-pour-visual {
+    min-height: 520px;
+  }
+  .warm-pour-bottle-wrap {
+    left: 42%;
+    top: -10%;
+    width: 210px;
+  }
+  .warm-pour-stream {
+    left: 46%;
+    top: 30%;
+  }
+  .warm-pour-glass {
+    left: 50%;
+    transform: translateX(-50%);
+    width: 190px;
+    height: 220px;
   }
 }
