@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Search, User, ShoppingBasket } from "lucide-react";
+import RealMilkPourCanvas from "@/components/RealMilkPourCanvas";
 import "./PureDawnHero.css";
 
 const PROOF_POINTS = [
@@ -214,46 +215,21 @@ export default function PureDawnHero() {
             </Link>
           </div>
 
-          {/* Centerpiece / Docked Real 360° Rotating Milk Bottle (Pages 1 & 2) */}
+          {/* Centerpiece / Docked Real Gold-Capped Milk Bottle (Pages 1 & 2) */}
           <div
             className={`pure-dawn-bottle-stage ${isSandCurtainUp ? "is-docked" : ""}`}
             style={{
               opacity: Math.max(0, 1 - pourProgress * 2.2),
+              transform: isSandCurtainUp
+                ? `perspective(1200px) translate3d(${tilt.x * 0.5}px, ${tilt.y * 0.4 - pourProgress * 30}px, 0) rotateY(${Math.sin(stage2Progress * Math.PI * 2) * 18 + tilt.x * 0.7}deg) rotateX(${-tilt.y * 0.5}deg) rotateZ(-7deg)`
+                : `perspective(1200px) translate3d(${tilt.x * 0.45}px, ${tilt.y * 0.35}px, 0) rotateY(${Math.sin(stage2Progress * Math.PI * 2) * 18 + tilt.x * 0.6}deg) rotateX(${-tilt.y * 0.4}deg) rotateZ(0deg)`,
             }}
           >
-            <div
-              className="pure-dawn-bottle-3d"
-              style={{
-                transform: `perspective(1200px) rotateY(${stage2Progress * 360 + tilt.x * 1.1}deg) rotateX(${-tilt.y * 0.7}deg) rotateZ(${isSandCurtainUp ? -7 : 0}deg)`,
-              }}
-            >
-              {/* Front Face: Real Nandi Farms Milk Bottle */}
-              <div className="pd-bottle-face pd-bottle-front">
-                <img
-                  src="/nandi-motion/photos/milk-full.png"
-                  alt="Nandi Farms chilled glass milk bottle"
-                  className="pure-dawn-bottle-img"
-                />
-              </div>
-
-              {/* Back Face (180°): Real Milk Bottle with Back Purity Label */}
-              <div className="pd-bottle-face pd-bottle-back" aria-hidden="true">
-                <img
-                  src="/nandi-motion/photos/milk-full.png"
-                  alt=""
-                  className="pure-dawn-bottle-img"
-                />
-                <div className="pd-back-label">
-                  <span className="pd-back-brand">NANDI FARMS</span>
-                  <span className="pd-back-sub">Pure A2 Gir Cow Milk</span>
-                  <div className="pd-back-facts">
-                    <span>4:30 AM Dawn Milking</span>
-                    <span>4°C Rapid Chill in 45m</span>
-                    <span>100% Grass-Fed • 500 ml</span>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <img
+              src="/images/milk-full-capped.png"
+              alt="Nandi Farms chilled gold-capped glass milk bottle"
+              className="pure-dawn-bottle-img"
+            />
           </div>
 
           {/* Third Page (Warm Sand #CAA789 Continuation): Real Milk Pouring Into Real Glass */}
@@ -267,11 +243,16 @@ export default function PureDawnHero() {
           >
             <div className="pd-pour-headline">
               <h2>
-                PURE A2 DAIRY.
-                <br />
-                NATURAL CARE.
-                <br />
-                REAL NOURISHMENT.
+                {["PURE A2 DAIRY.", "NATURAL CARE.", "REAL NOURISHMENT."].map((line, index) => (
+                  <span key={line} className="pd-mask-line">
+                    <span
+                      className="pd-mask-inner"
+                      style={{ transitionDelay: `${index * 110}ms` }}
+                    >
+                      {line}
+                    </span>
+                  </span>
+                ))}
               </h2>
             </div>
 
@@ -282,19 +263,7 @@ export default function PureDawnHero() {
               }}
             >
               <div className={`pd-pour-scene-box ${isPourStage ? "is-pouring" : ""}`}>
-                <img
-                  src="/images/hero-pour-real.png"
-                  alt="Nandi Farms glass bottle pouring fresh A2 milk into a clear drinking glass"
-                  className="pd-pour-visual-img"
-                />
-                {/* Live falling milk specular flow along the stream */}
-                <div className="pd-milk-stream-flow" aria-hidden="true">
-                  <span className="pd-milk-flow-streak" />
-                  <span className="pd-milk-flow-streak is-delayed" />
-                </div>
-                {/* Live expanding surface ripples where milk hits the glass */}
-                <div className="pd-milk-ripple-ring" aria-hidden="true" />
-                <div className="pd-milk-ripple-ring is-outer" aria-hidden="true" />
+                <RealMilkPourCanvas active={isPourStage} />
               </div>
             </div>
 
