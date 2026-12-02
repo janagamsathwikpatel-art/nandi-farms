@@ -75,6 +75,7 @@ export default function HeroPreviewPage() {
 
   const isShowcase = scrollProgress > 0.38;
   const activePillar = PILLARS[activePillarIdx];
+  const isLightText = isShowcase && activePillar.id !== "harvest";
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -109,7 +110,7 @@ export default function HeroPreviewPage() {
           />
 
           {/* Shared Header */}
-          <div className={`dialed-header-shell ${isShowcase ? "is-light" : ""}`}>
+          <div className={`dialed-header-shell ${isLightText ? "is-light" : ""}`}>
             <NandiHeader />
           </div>
 

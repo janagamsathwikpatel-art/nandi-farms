@@ -15,7 +15,7 @@
   height: 100svh;
   width: 100%;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 62%, #fff8e6 0%, #efe6d5 58%, #e4d8c1 100%);
+  background: #efece4;
   transition: color 0.45s ease;
 }
 
@@ -23,25 +23,29 @@
   color: #faf6ed;
 }
 
-/* Vibrant Gradient Curtain Wipe */
+.dialed-sticky-stage.is-showcase.theme-terracotta {
+  color: #233928;
+}
+
+/* Clean Matte Editorial Curtain Wipe */
 .dialed-curtain-wipe {
   position: absolute;
   inset: 0;
   z-index: 1;
-  transition: background 0.65s ease;
+  transition: background 0.55s ease;
   will-change: transform;
 }
 
 .dialed-curtain-wipe.theme-emerald {
-  background: radial-gradient(circle at 75% 45%, #2b7a54 0%, #174c34 45%, #0c291b 100%);
+  background: linear-gradient(160deg, #1e3324 0%, #152519 100%);
 }
 
 .dialed-curtain-wipe.theme-cobalt {
-  background: radial-gradient(circle at 75% 45%, #29749e 0%, #16496e 48%, #0b243b 100%);
+  background: linear-gradient(160deg, #272523 0%, #191817 100%);
 }
 
 .dialed-curtain-wipe.theme-terracotta {
-  background: radial-gradient(circle at 75% 45%, #c44b2c 0%, #86291d 48%, #47140f 100%);
+  background: linear-gradient(160deg, #efe4d6 0%, #e4d3be 100%);
 }
 
 /* Header */
@@ -208,6 +212,35 @@
   font-size: 12.5px;
   line-height: 1.5;
   color: rgba(250, 246, 237, 0.78);
+}
+
+.theme-terracotta .dialed-showcase-kicker {
+  color: #8c5a32;
+}
+
+.theme-terracotta .dialed-showcase-title,
+.theme-terracotta .dialed-spec-title {
+  color: #233928;
+}
+
+.theme-terracotta .dialed-spec-sub {
+  color: #465b4a;
+}
+
+.theme-terracotta .dialed-spec-col {
+  border-top-color: rgba(35, 57, 40, 0.2);
+}
+
+.theme-terracotta .dialed-pillar-pill {
+  background: rgba(255, 252, 245, 0.72);
+  color: #233928;
+  border-color: rgba(35, 57, 40, 0.22);
+}
+
+.theme-terracotta .dialed-pillar-pill.is-active {
+  background: #233928;
+  color: #faf6ed;
+  border-color: #233928;
 }
 
 /* Centerpiece / Docked Bottle */
