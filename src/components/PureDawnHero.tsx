@@ -38,7 +38,6 @@ export default function PureDawnHero() {
   const bottleStageRef = useRef<HTMLDivElement>(null);
   const bottle3dRef = useRef<HTMLDivElement>(null);
   const bottleFaceARef = useRef<HTMLDivElement>(null);
-  const bottleFaceBRef = useRef<HTMLDivElement>(null);
   const pourStageRef = useRef<HTMLDivElement>(null);
   const pourWrapRef = useRef<HTMLDivElement>(null);
 
@@ -102,17 +101,8 @@ export default function PureDawnHero() {
       const spinProxy = { angle: 0 };
       const applySideways360 = () => {
         const deg = spinProxy.angle;
-        const rad = (deg * Math.PI) / 180;
-        const cosA = Math.abs(Math.cos(rad));
-        const sinA = Math.abs(Math.sin(rad));
-
         if (bottleFaceARef.current) {
           bottleFaceARef.current.style.transform = `rotateY(${deg}deg)`;
-          bottleFaceARef.current.style.opacity = String(Math.pow(cosA, 0.72));
-        }
-        if (bottleFaceBRef.current) {
-          bottleFaceBRef.current.style.transform = `rotateY(${deg + 90}deg)`;
-          bottleFaceBRef.current.style.opacity = String(Math.pow(sinA, 0.72));
         }
       };
       applySideways360();
@@ -286,17 +276,6 @@ export default function PureDawnHero() {
                   <img
                     src="/images/milk-full-capped.png"
                     alt="Nandi Farms chilled gold-capped glass milk bottle"
-                    className="pure-dawn-bottle-img"
-                  />
-                </div>
-                <div
-                  ref={bottleFaceBRef}
-                  className="pure-dawn-bottle-face pure-dawn-bottle-face--side"
-                  aria-hidden="true"
-                >
-                  <img
-                    src="/images/milk-full-capped.png"
-                    alt=""
                     className="pure-dawn-bottle-img"
                   />
                 </div>
