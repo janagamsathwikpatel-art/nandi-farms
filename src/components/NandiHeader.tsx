@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { ShoppingBasket } from "lucide-react";
 import "./NandiHeader.css";
 
 type HeaderProps = { onBasketClick?: () => void; onHomeClick?: () => void; count?: number; story?: boolean };
@@ -37,7 +38,17 @@ export default function NandiHeader({ onBasketClick, onHomeClick, count, story =
         <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined}>About Us</Link>
         <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>Contact Us</Link>
       </nav>
-      {onBasketClick ? <button className="nf-basket" type="button" onClick={onBasketClick}>Your basket <span>{basketLabel}</span></button> : <Link className="nf-basket" href="/checkout">Your basket <span>{basketLabel}</span></Link>}
+      {onBasketClick ? (
+        <button className="nf-basket" type="button" onClick={onBasketClick}>
+          <ShoppingBasket className="nf-basket-icon" size={16} strokeWidth={1.7} aria-hidden="true" />
+          Basket <span>{basketLabel}</span>
+        </button>
+      ) : (
+        <Link className="nf-basket" href="/checkout">
+          <ShoppingBasket className="nf-basket-icon" size={16} strokeWidth={1.7} aria-hidden="true" />
+          Basket <span>{basketLabel}</span>
+        </Link>
+      )}
     </header>
   );
 }
