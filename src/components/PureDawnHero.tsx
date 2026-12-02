@@ -6,7 +6,6 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Search, User, ShoppingBasket } from "lucide-react";
 import RealMilkPourCanvas from "@/components/RealMilkPourCanvas";
-import Bottle3DCanvas from "@/components/Bottle3DCanvas";
 import "./PureDawnHero.css";
 
 const PROOF_POINTS = [
@@ -216,17 +215,21 @@ export default function PureDawnHero() {
             </Link>
           </div>
 
-          {/* Centerpiece / Docked True 3D Gold-Capped Milk Bottle (Pages 1 & 2) */}
+          {/* Centerpiece / Docked 100% Real Gold-Capped Milk Bottle (Pages 1 & 2) */}
           <div
             className="pure-dawn-bottle-stage"
             style={{
               left: `${50 + stage2Progress * 22}%`,
               bottom: `${-6 + stage2Progress * 16}%`,
               opacity: Math.max(0, 1 - pourProgress * 2.2),
-              transform: `translate3d(${tilt.x * 0.45}px, ${tilt.y * 0.35 - pourProgress * 30}px, 0) scale(${1 - stage2Progress * 0.1})`,
+              transform: `perspective(1200px) translate3d(${tilt.x * 0.45}px, ${tilt.y * 0.35 - pourProgress * 30}px, 0) scale(${1 - stage2Progress * 0.1}) rotateY(${Math.sin(stage2Progress * Math.PI) * -22 + tilt.x * 0.8}deg) rotateX(${-tilt.y * 0.5}deg) rotateZ(${-8 * stage2Progress}deg)`,
             }}
           >
-            <Bottle3DCanvas scrollProgress={stage2Progress} tilt={tilt} />
+            <img
+              src="/images/milk-full-capped.png"
+              alt="Nandi Farms chilled gold-capped glass milk bottle"
+              className="pure-dawn-bottle-img"
+            />
           </div>
 
           {/* Third Page (Warm Sand #CAA789 Continuation): Real Milk Pouring Into Real Glass */}
