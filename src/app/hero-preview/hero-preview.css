@@ -1,0 +1,265 @@
+.hero-vibrant-page {
+  min-height: 100svh;
+  background: #faf6ed;
+  color: #1b2e1e;
+  overflow-x: hidden;
+}
+
+.hero-vibrant-header-shell {
+  position: relative;
+  z-index: 20;
+  background: transparent;
+}
+
+.hero-vibrant-stage {
+  position: relative;
+  min-height: calc(100svh - 86px);
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: clamp(40px, 6vw, 84px) 5.5%;
+  overflow: hidden;
+  background: linear-gradient(125deg, #fff8e7 0%, #e7f3df 52%, #236b4b 100%);
+}
+
+.hero-vibrant-backdrop {
+  position: absolute;
+  inset: -2%;
+  z-index: 1;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.hero-vibrant-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  display: block;
+  animation: heroFloatBreath 9s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Shimmering sunlit morning rays */
+.hero-vibrant-sunbeams {
+  position: absolute;
+  inset: -15%;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse at 38% 18%,
+    rgba(255, 232, 162, 0.38) 0%,
+    rgba(255, 224, 130, 0.14) 36%,
+    transparent 68%
+  );
+  mix-blend-mode: screen;
+  animation: sunbeamPulse 6.5s ease-in-out infinite;
+}
+
+/* Left readable warm-cream scrim */
+.hero-vibrant-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 249, 235, 0.92) 0%,
+    rgba(255, 249, 235, 0.72) 34%,
+    rgba(255, 249, 235, 0.08) 60%,
+    transparent 100%
+  );
+}
+
+/* Floating golden morning light motes */
+.hero-vibrant-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.mote {
+  position: absolute;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 248, 214, 0.95) 0%, rgba(255, 214, 102, 0) 70%);
+  animation: moteRise 7s ease-in-out infinite;
+}
+
+.mote-1 { width: 14px; height: 14px; left: 48%; bottom: 18%; animation-duration: 6.5s; animation-delay: 0s; }
+.mote-2 { width: 10px; height: 10px; left: 58%; bottom: 32%; animation-duration: 7.8s; animation-delay: 1.1s; }
+.mote-3 { width: 18px; height: 18px; left: 68%; bottom: 22%; animation-duration: 8.4s; animation-delay: 2.3s; }
+.mote-4 { width: 12px; height: 12px; left: 82%; bottom: 44%; animation-duration: 6.2s; animation-delay: 0.7s; }
+.mote-5 { width: 9px;  height: 9px;  left: 74%; bottom: 60%; animation-duration: 7.2s; animation-delay: 1.8s; }
+.mote-6 { width: 16px; height: 16px; left: 54%; bottom: 52%; animation-duration: 8.8s; animation-delay: 3.1s; }
+
+/* Left Editorial Copy */
+.hero-vibrant-content {
+  position: relative;
+  z-index: 5;
+  max-width: 560px;
+  animation: heroCopyEnter 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-vibrant-eyebrow {
+  font-size: 11.5px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #36593e;
+  margin: 0 0 18px;
+}
+
+.hero-vibrant-title {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(46px, 5.4vw, 76px);
+  line-height: 1.04;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: #1b2e1e;
+  margin: 0 0 20px;
+}
+
+.hero-vibrant-title em {
+  font-style: italic;
+  font-weight: 500;
+  color: #2c5e3b;
+}
+
+.hero-vibrant-desc {
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.6;
+  color: #344a38;
+  margin: 0 0 28px;
+}
+
+.hero-vibrant-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.hero-vibrant-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 28px;
+  border-radius: 999px;
+  background: #1b2e1e;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 12px 28px rgba(27, 46, 30, 0.22);
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.hero-vibrant-cta:hover {
+  background: #2c4c33;
+  transform: translateY(-2px);
+}
+
+.hero-vibrant-secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 22px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(27, 46, 30, 0.28);
+  background: rgba(255, 251, 242, 0.72);
+  color: #1b2e1e;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  backdrop-filter: blur(8px);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.hero-vibrant-secondary:hover {
+  background: #ffffff;
+  border-color: #1b2e1e;
+}
+
+.hero-vibrant-foot {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #536856;
+  margin: 0;
+}
+
+@keyframes heroFloatBreath {
+  0%, 100% {
+    transform: scale(1) translateY(0px);
+  }
+  50% {
+    transform: scale(1.035) translateY(-8px);
+  }
+}
+
+@keyframes sunbeamPulse {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08) rotate(2deg);
+  }
+}
+
+@keyframes moteRise {
+  0%, 100% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.8);
+  }
+  45% {
+    opacity: 0.9;
+    transform: translateY(-22px) scale(1.15);
+  }
+  85% {
+    opacity: 0;
+    transform: translateY(-48px) scale(0.9);
+  }
+}
+
+@keyframes heroCopyEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .hero-vibrant-stage {
+    min-height: 78svh;
+    align-items: flex-start;
+    padding-top: 36px;
+  }
+  .hero-vibrant-img {
+    object-position: 68% bottom;
+  }
+  .hero-vibrant-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(255, 249, 235, 0.94) 0%,
+      rgba(255, 249, 235, 0.82) 48%,
+      rgba(255, 249, 235, 0.1) 82%,
+      transparent 100%
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-vibrant-img,
+  .hero-vibrant-sunbeams,
+  .mote,
+  .hero-vibrant-content {
+    animation: none;
+  }
+}
