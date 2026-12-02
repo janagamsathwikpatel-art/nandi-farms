@@ -236,6 +236,7 @@
   opacity: 0;
   transform: translateY(24px);
   pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .pure-dawn-showcase-copy.is-visible {
@@ -277,49 +278,30 @@
   opacity: 0.92;
 }
 
-/* Centerpiece / Docked Real Gold-Capped Bottle */
+/* Centerpiece / Docked True 3D Rotating Bottle */
 .pure-dawn-bottle-stage {
   position: absolute;
   left: 50%;
-  bottom: -6%;
+  bottom: -4%;
   z-index: 10;
-  width: clamp(270px, 28vw, 430px);
-  margin-left: calc(clamp(270px, 28vw, 430px) / -2);
-  will-change: transform, opacity;
+  width: clamp(290px, 30vw, 440px);
+  height: clamp(420px, 64vh, 620px);
+  margin-left: calc(clamp(290px, 30vw, 440px) / -2);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.65s cubic-bezier(0.22, 1, 0.36, 1), width 0.65s cubic-bezier(0.22, 1, 0.36, 1), height 0.65s cubic-bezier(0.22, 1, 0.36, 1), margin-left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: left, bottom, opacity;
 }
 
-.pure-dawn-bottle-tilt {
+.pure-dawn-bottle-stage.is-docked {
+  left: 72%;
+  bottom: 8%;
+  width: clamp(260px, 27vw, 400px);
+  height: clamp(380px, 60vh, 570px);
+  margin-left: calc(clamp(260px, 27vw, 400px) / -2);
+}
+
+.pure-dawn-bottle-canvas {
   width: 100%;
-  perspective: 1400px;
-  transform-style: preserve-3d;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.pure-dawn-bottle-3d {
-  position: relative;
-  width: 100%;
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-
-.pure-dawn-bottle-face {
-  width: 100%;
-  backface-visibility: visible;
-  will-change: transform, opacity;
-}
-
-.pure-dawn-bottle-face--side {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-}
-
-.pure-dawn-bottle-img {
-  position: relative;
-  width: 100%;
-  height: auto;
-  display: block;
+  height: 100%;
   filter: drop-shadow(0 28px 45px rgba(0, 0, 0, 0.24));
   user-select: none;
 }
