@@ -37,6 +37,8 @@ export default function PureDawnHero() {
   const showcaseCopyRef = useRef<HTMLDivElement>(null);
   const bottleStageRef = useRef<HTMLDivElement>(null);
   const bottle3dRef = useRef<HTMLDivElement>(null);
+  const bottleFaceARef = useRef<HTMLDivElement>(null);
+  const bottleFaceBRef = useRef<HTMLDivElement>(null);
   const pourStageRef = useRef<HTMLDivElement>(null);
   const pourWrapRef = useRef<HTMLDivElement>(null);
 
@@ -96,23 +98,41 @@ export default function PureDawnHero() {
         },
       });
 
-      // Phase 1 (0 -> 0.45): Curtain wipes up, initial copy fades, real bottle glides smoothly on GPU to right dock
+      // Phase 1 (0 -> 0.48): Curtain wipes up, initial copy fades, real bottle glides smoothly & spins 360° sideways (Y-axis only)
+      const spinProxy = { angle: 0 };
+      const applySideways360 = () => {
+        const deg = spinProxy.angle;
+        const rad = (deg * Math.PI) / 180;
+        const cosA = Math.abs(Math.cos(rad));
+        const sinA = Math.abs(Math.sin(rad));
+
+        if (bottleFaceARef.current) {
+          bottleFaceARef.current.style.transform = `rotateY(${deg}deg)`;
+          bottleFaceARef.current.style.opacity = String(Math.pow(cosA, 0.72));
+        }
+        if (bottleFaceBRef.current) {
+          bottleFaceBRef.current.style.transform = `rotateY(${deg + 90}deg)`;
+          bottleFaceBRef.current.style.opacity = String(Math.pow(sinA, 0.72));
+        }
+      };
+      applySideways360();
+
       tl.to(curtainRef.current, { yPercent: 0, ease: "power2.inOut", duration: 0.35 }, 0)
         .to(initialCopyRef.current, { opacity: 0, y: -45, ease: "power1.out", duration: 0.25 }, 0)
         .to(
           bottleStageRef.current,
-          { x: "22vw", y: "-14vh", scale: 0.88, ease: "power2.inOut", duration: 0.45 },
+          { x: "22vw", y: "-14vh", scale: 0.88, ease: "power2.inOut", duration: 0.48 },
           0,
         )
         .to(
-          bottle3dRef.current,
-          { rotateY: -22, rotateZ: -4, ease: "power1.in", duration: 0.22 },
+          spinProxy,
+          {
+            angle: 360,
+            ease: "none",
+            duration: 0.5,
+            onUpdate: applySideways360,
+          },
           0,
-        )
-        .to(
-          bottle3dRef.current,
-          { rotateY: 0, rotateZ: -8, ease: "power2.out", duration: 0.23 },
-          0.22,
         )
         .to(showcaseCopyRef.current, { opacity: 1, y: 0, ease: "power2.out", duration: 0.24 }, 0.2);
 
@@ -262,11 +282,24 @@ export default function PureDawnHero() {
               }}
             >
               <div ref={bottle3dRef} className="pure-dawn-bottle-3d">
-                <img
-                  src="/images/milk-full-capped.png"
-                  alt="Nandi Farms chilled gold-capped glass milk bottle"
-                  className="pure-dawn-bottle-img"
-                />
+                <div ref={bottleFaceARef} className="pure-dawn-bottle-face">
+                  <img
+                    src="/images/milk-full-capped.png"
+                    alt="Nandi Farms chilled gold-capped glass milk bottle"
+                    className="pure-dawn-bottle-img"
+                  />
+                </div>
+                <div
+                  ref={bottleFaceBRef}
+                  className="pure-dawn-bottle-face pure-dawn-bottle-face--side"
+                  aria-hidden="true"
+                >
+                  <img
+                    src="/images/milk-full-capped.png"
+                    alt=""
+                    className="pure-dawn-bottle-img"
+                  />
+                </div>
               </div>
             </div>
           </div>
