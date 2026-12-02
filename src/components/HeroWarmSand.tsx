@@ -7,14 +7,37 @@ import { useRouter } from "next/navigation";
 import { Search, ShoppingBasket } from "lucide-react";
 import "./HeroWarmSand.css";
 
+const PROOF_POINTS = [
+  {
+    title: "A2 Gir Cow Milk",
+    desc: "100% indigenous grass-fed cattle, free from synthetic hormones.",
+  },
+  {
+    title: "4:30 AM Dawn Milking",
+    desc: "Gently collected before sunrise in open, stress-free pastures.",
+  },
+  {
+    title: "4°C Rapid Chill",
+    desc: "Flash-chilled within 45 minutes to preserve vital living enzymes.",
+  },
+  {
+    title: "Zero-Plastic Glass",
+    desc: "Delivered fresh before 7 AM in sterilized 500ml glass bottles.",
+  },
+];
+
+const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
+const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+
 /**
- * Dialed-inspired 2-stage scroll hero in Nandi Farms' Light Cream (#F7F1E7)
- * to Warm Sand (#CAA789) palette with a scalloped wave header,
- * scroll zoom-out typography, and depth-of-field floating produce.
+ * Dialed-inspired 3-stage scroll hero:
+ * Stage 1 (p 0..0.35): Light Cream (#F7F1E7) + scalloped #CAA789 header + zoom-out title
+ * Stage 2 (p 0.35..0.55): Warm Sand (#CAA789) showcase + #FCF9F2 scalloped header
+ * Stage 3 (p 0.55..1.0): Bottle rolls to top-center & pours real creamy milk into glass on #CAA789
  */
 export default function HeroWarmSand() {
   const router = useRouter();
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const [p, setP] = useState(0);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [basketCount, setBasketCount] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
@@ -43,23 +66,41 @@ export default function HeroWarmSand() {
 
   useEffect(() => {
     const onScroll = () => {
-      const maxScroll = Math.max(1, window.innerHeight * 0.9);
-      const p = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-      setScrollProgress(p);
+      const maxScroll = Math.max(1, window.innerHeight * 2.2);
+      setP(clamp01(window.scrollY / maxScroll));
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const isShowcase = scrollProgress > 0.38;
+  // Phase curves
+  const t12 = clamp01(p / 0.36); // Stage 1 -> Stage 2
+  const t23 = clamp01((p - 0.5) / 0.35); // Stage 2 -> Stage 3
+
+  const isShowcase = p > 0.22;
+  const isPourStage = p > 0.52;
+  const pourActive = clamp01((p - 0.76) / 0.16);
   const basketLabel = String(basketCount).padStart(2, "0");
+
+  // Continuous bottle transform across all 3 stages:
+  // Stage 1: center-bottom (left 50%, top 36%, rot 0)
+  // Stage 2: right-docked (left 72%, top 26%, rot -7deg)
+  // Stage 3: rolled to top-center pouring (left 46%, top -12%, rot -108deg)
+  const bottleLeft =
+    t23 > 0 ? lerp(72, 46, t23) : lerp(50, 72, t12);
+  const bottleTop =
+    t23 > 0 ? lerp(25, -14, t23) : lerp(36, 25, t12);
+  const bottleRot =
+    t23 > 0 ? lerp(-7, -108, t23) : lerp(0, -7, t12);
+  const bottleScale =
+    t23 > 0 ? lerp(0.92, 0.88, t23) : lerp(1, 0.92, t12);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: nx * 18, y: ny * 12 });
+    setTilt({ x: nx * 16, y: ny * 10 });
   };
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -75,16 +116,16 @@ export default function HeroWarmSand() {
         onMouseMove={handleMouseMove}
         onMouseLeave={() => setTilt({ x: 0, y: 0 })}
       >
-        {/* Second Page Curtain Wipe (#CAA789 Warm Sand) */}
+        {/* Second & Third Page Curtain Wipe (#CAA789 Warm Sand) */}
         <div
           className="warm-hero-curtain"
           style={{
-            transform: `translateY(${(1 - Math.min(1, scrollProgress * 1.45)) * 100}%)`,
+            transform: `translateY(${(1 - clamp01(p / 0.34)) * 100}%)`,
           }}
           aria-hidden="true"
         />
 
-        {/* Scalloped Wave Header: #CAA789 on Page 1, #FCF9F2 Ivory on Page 2 */}
+        {/* Scalloped Wave Header: #CAA789 on Page 1, #FCF9F2 Ivory on Page 2 & 3 */}
         <header className={`warm-scallop-header ${isShowcase ? "is-ivory" : "is-sand"}`}>
           <div className="warm-scallop-inner">
             <Link className="warm-scallop-brand" href="/" aria-label="Nandi Farms home">
@@ -123,7 +164,6 @@ export default function HeroWarmSand() {
             </div>
           </div>
 
-          {/* Smooth 11-Wave Scalloped SVG Bottom Edge */}
           <svg
             className="warm-scallop-wave"
             viewBox="0 0 1440 36"
@@ -134,10 +174,11 @@ export default function HeroWarmSand() {
           </svg>
         </header>
 
-        {/* Background Blurred Depth-of-Field Produce */}
+        {/* Depth-of-Field Floating Produce (fades out cleanly before pour stage) */}
         <div
           className="warm-depth-bg"
           style={{
+            opacity: 1 - t23,
             transform: `translate3d(${-tilt.x * 0.4}px, ${-tilt.y * 0.4}px, 0)`,
           }}
           aria-hidden="true"
@@ -147,12 +188,12 @@ export default function HeroWarmSand() {
           <img src="/nandi-motion/photos/pepper.png" alt="" className="warm-depth-item warm-blur-3" />
         </div>
 
-        {/* First Page: Light Cream (#F7F1E7) Headline moved slightly upwards, zooms out on scroll */}
+        {/* STAGE 1: Light Cream (#F7F1E7) Neat Editorial Serif Headline (zooms out on scroll) */}
         <div
           className="warm-initial-copy"
           style={{
-            opacity: Math.max(0, 1 - scrollProgress * 2.1),
-            transform: `translateY(${-scrollProgress * 65}px) scale(${Math.max(0.55, 1 - scrollProgress * 0.65)})`,
+            opacity: Math.max(0, 1 - t12 * 1.8),
+            transform: `translateY(${-t12 * 60}px) scale(${Math.max(0.55, 1 - t12 * 0.48)})`,
             pointerEvents: isShowcase ? "none" : "auto",
           }}
         >
@@ -163,10 +204,14 @@ export default function HeroWarmSand() {
           </h1>
         </div>
 
-        {/* Second Page: Warm Sand (#CAA789) Editorial Showcase */}
+        {/* STAGE 2: Warm Sand (#CAA789) Editorial Showcase (fades out as bottle rolls to Stage 3) */}
         <div
-          className={`warm-showcase-copy ${isShowcase ? "is-visible" : ""}`}
-          aria-hidden={!isShowcase}
+          className={`warm-showcase-copy ${isShowcase && !isPourStage ? "is-visible" : ""}`}
+          style={{
+            opacity: isShowcase ? Math.max(0, 1 - t23 * 2.2) : 0,
+            transform: `translateY(${t23 * -30}px)`,
+          }}
+          aria-hidden={!isShowcase || isPourStage}
         >
           <h2 className="warm-showcase-title">
             PURE DAWN.
@@ -183,19 +228,191 @@ export default function HeroWarmSand() {
           </Link>
         </div>
 
-        {/* Centerpiece / Docked Bottle */}
+        {/* STAGE 3: Pouring Section Copy + Right Proof Points */}
         <div
-          className={`warm-bottle-stage ${isShowcase ? "is-docked" : ""}`}
+          className={`warm-pour-headline ${isPourStage ? "is-visible" : ""}`}
+          style={{ opacity: clamp01((p - 0.62) / 0.18) }}
+          aria-hidden={!isPourStage}
+        >
+          <h2>
+            PURE A2 DAIRY.
+            <br />
+            NATURAL CARE.
+            <br />
+            REAL NOURISHMENT.
+          </h2>
+        </div>
+
+        <div
+          className={`warm-pour-specs ${isPourStage ? "is-visible" : ""}`}
+          style={{ opacity: clamp01((p - 0.66) / 0.18) }}
+          aria-hidden={!isPourStage}
+        >
+          {PROOF_POINTS.map((item) => (
+            <div key={item.title} className="warm-pour-spec-item">
+              <h3>{item.title}</h3>
+              <p>{item.desc}</p>
+            </div>
+          ))}
+        </div>
+
+        {/* STAGE 3: Realistic Glass Tumbler + Real Falling Milk Stream */}
+        <div
+          className="warm-glass-pour-stage"
           style={{
-            transform: isShowcase
-              ? `translate3d(${tilt.x * 0.5}px, ${tilt.y * 0.4}px, 0) rotate(-7deg)`
-              : `translate3d(${tilt.x * 0.45}px, ${tilt.y * 0.35}px, 0) rotate(0deg)`,
+            opacity: pourActive,
+            transform: `translateY(${(1 - pourActive) * 40}px)`,
+          }}
+          aria-hidden={!isPourStage}
+        >
+          {/* Curved Realistic Falling Milk Stream from Bottle Mouth into Glass */}
+          <svg
+            className="warm-milk-stream-svg"
+            viewBox="0 0 300 420"
+            preserveAspectRatio="none"
+          >
+            <defs>
+              <linearGradient id="milkStreamGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#efe6d2" />
+                <stop offset="40%" stopColor="#fffdf7" />
+                <stop offset="75%" stopColor="#f7f0df" />
+                <stop offset="100%" stopColor="#e5d9bf" />
+              </linearGradient>
+              <linearGradient id="milkSheen" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="rgba(255,255,255,0)" />
+                <stop offset="50%" stopColor="rgba(255,255,255,0.85)" />
+                <stop offset="100%" stopColor="rgba(255,255,255,0)" />
+              </linearGradient>
+            </defs>
+            {/* Main curved pour body */}
+            <path
+              className="warm-stream-body"
+              d="M 196,8 Q 146,160 138,340 L 116,340 Q 124,158 178,4 Z"
+              fill="url(#milkStreamGrad)"
+            />
+            {/* Animated downward highlight ribbon */}
+            <path
+              className="warm-stream-ripple"
+              d="M 188,6 Q 138,160 128,340"
+              fill="none"
+              stroke="url(#milkSheen)"
+              strokeWidth="6"
+              strokeLinecap="round"
+              strokeDasharray="36 44"
+            />
+          </svg>
+
+          {/* Realistic Crystal Glass Tumbler Catching the Milk */}
+          <svg className="warm-real-glass-svg" viewBox="0 0 280 340">
+            <defs>
+              <linearGradient id="glassBodyGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="rgba(255,255,255,0.42)" />
+                <stop offset="15%" stopColor="rgba(255,255,255,0.10)" />
+                <stop offset="82%" stopColor="rgba(255,255,255,0.08)" />
+                <stop offset="100%" stopColor="rgba(255,255,255,0.38)" />
+              </linearGradient>
+              <linearGradient id="glassMilkGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="#ebe1cb" />
+                <stop offset="30%" stopColor="#fbf8ef" />
+                <stop offset="75%" stopColor="#f5eedc" />
+                <stop offset="100%" stopColor="#dfd2b8" />
+              </linearGradient>
+              <clipPath id="glassInteriorClip">
+                <polygon points="28,36 252,36 224,334 56,334" />
+              </clipPath>
+            </defs>
+
+            {/* Back glass rim */}
+            <ellipse
+              cx="140"
+              cy="36"
+              rx="112"
+              ry="20"
+              fill="rgba(255,255,255,0.08)"
+              stroke="rgba(255,255,255,0.55)"
+              strokeWidth="2.5"
+            />
+
+            {/* Rising Creamy Milk Inside Glass */}
+            <g clipPath="url(#glassInteriorClip)">
+              <rect
+                x="20"
+                y="118"
+                width="240"
+                height="224"
+                fill="url(#glassMilkGrad)"
+                className="warm-glass-milk-fill"
+              />
+              {/* Creamy Foam Surface & Splash Ring */}
+              <ellipse
+                cx="140"
+                cy="118"
+                rx="102"
+                ry="16"
+                fill="#fffdf7"
+                stroke="#e5dac2"
+                strokeWidth="1.5"
+              />
+              <ellipse
+                cx="132"
+                cy="118"
+                rx="28"
+                ry="6"
+                fill="none"
+                stroke="rgba(220,206,178,0.85)"
+                strokeWidth="2"
+                className="warm-glass-splash-ring"
+              />
+            </g>
+
+            {/* Outer Glass Wall Reflections & Thick Base */}
+            <polygon
+              points="28,36 252,36 224,334 56,334"
+              fill="url(#glassBodyGrad)"
+              stroke="rgba(255,255,255,0.58)"
+              strokeWidth="2.5"
+            />
+            {/* Crisp left glass specular highlight */}
+            <polygon
+              points="44,54 58,54 78,322 66,322"
+              fill="rgba(255,255,255,0.34)"
+            />
+            {/* Crisp right glass specular highlight */}
+            <polygon
+              points="228,54 236,54 214,322 207,322"
+              fill="rgba(255,255,255,0.22)"
+            />
+            {/* Front top glass rim */}
+            <path
+              d="M 28,36 A 112,20 0 0,0 252,36"
+              fill="none"
+              stroke="rgba(255,255,255,0.85)"
+              strokeWidth="3"
+            />
+          </svg>
+        </div>
+
+        {/* Continuous Rolling Bottle across Stage 1 -> Stage 2 -> Stage 3 */}
+        <div
+          className="warm-bottle-stage"
+          style={{
+            left: `${bottleLeft}%`,
+            top: `${bottleTop}%`,
+            transform: `translate(-50%, 0) translate3d(${tilt.x * 0.4}px, ${tilt.y * 0.3}px, 0) rotate(${bottleRot}deg) scale(${bottleScale})`,
           }}
         >
+          {/* Capped bottle for Stage 1 & 2, Open bottle for Stage 3 pouring */}
           <img
             src="/images/milk-full-capped.png"
             alt="Nandi Farms chilled glass milk bottle with gold cap"
             className="warm-bottle-img"
+            style={{ opacity: isPourStage ? 0 : 1 }}
+          />
+          <img
+            src="/nandi-motion/photos/milk-full.png"
+            alt="Nandi Farms milk bottle pouring"
+            className="warm-bottle-img warm-bottle-open"
+            style={{ opacity: isPourStage ? 1 : 0 }}
           />
         </div>
 
@@ -203,6 +420,7 @@ export default function HeroWarmSand() {
         <div
           className="warm-depth-fg"
           style={{
+            opacity: 1 - t23,
             transform: `translate3d(${tilt.x * 0.9}px, ${tilt.y * 0.7}px, 0)`,
           }}
           aria-hidden="true"
