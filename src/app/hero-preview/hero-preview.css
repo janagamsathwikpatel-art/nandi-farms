@@ -189,6 +189,41 @@
   margin: 0;
 }
 
+.hero-scene-switcher {
+  position: absolute;
+  right: 5.5%;
+  bottom: 24px;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hero-scene-pill {
+  border: 1px solid rgba(27, 46, 30, 0.22);
+  background: rgba(250, 246, 237, 0.85);
+  backdrop-filter: blur(8px);
+  color: #1b2e1e;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.hero-scene-pill:hover {
+  background: #ffffff;
+}
+
+.hero-scene-pill.is-active {
+  background: #1b2e1e;
+  color: #faf6ed;
+  border-color: #1b2e1e;
+}
+
 @keyframes heroFloatBreath {
   0%, 100% {
     transform: scale(1) translateY(0px);

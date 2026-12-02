@@ -5,14 +5,37 @@ import Link from "next/link";
 import NandiHeader from "@/components/NandiHeader";
 import "./hero-preview.css";
 
+const SCENES = [
+  {
+    id: "studio",
+    label: "01 • Studio Minimalist",
+    src: "/images/hero-luxury-studio.jpg",
+    alt: "Chilled Nandi Farms glass milk bottle on linen with fresh vine tomatoes and carrots",
+  },
+  {
+    id: "heritage",
+    label: "02 • Vibrant Farm Morning",
+    src: "/images/hero-luxury-heritage.jpg",
+    alt: "Nandi Farms glass milk bottle with brass vessel, harvest basket, and grazing Gir cow at sunrise",
+  },
+  {
+    id: "dawn",
+    label: "03 • Golden Dawn Pasture",
+    src: "/images/hero-luxury-dawn.jpg",
+    alt: "Nandi Farms glass milk bottle on weathered oak table overlooking misty sunrise pasture",
+  },
+] as const;
+
 export default function HeroPreviewPage() {
+  const [sceneIdx, setSceneIdx] = useState(0);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const activeScene = SCENES[sceneIdx];
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: nx * 16, y: ny * 10 });
+    setTilt({ x: nx * 14, y: ny * 8 });
   };
 
   return (
@@ -28,25 +51,26 @@ export default function HeroPreviewPage() {
           onMouseMove={handleMouseMove}
           onMouseLeave={() => setTilt({ x: 0, y: 0 })}
         >
-          {/* Animated vibrant background artwork with gentle parallax & breathing */}
+          {/* Real Luxury Photography Backdrop with subtle parallax & breathing zoom */}
           <div
             className="hero-vibrant-backdrop"
             style={{
-              transform: `translate3d(${-tilt.x}px, ${-tilt.y}px, 0) scale(1.05)`,
+              transform: `translate3d(${-tilt.x}px, ${-tilt.y}px, 0) scale(1.04)`,
             }}
           >
             <img
-              src="/images/hero-vibrant-mascot.jpg"
-              alt="Nandi Farms fresh A2 milk bottle with Nandi calf mascot and harvest"
+              key={activeScene.id}
+              src={activeScene.src}
+              alt={activeScene.alt}
               className="hero-vibrant-img"
             />
           </div>
 
-          {/* Animated golden sunbeams & emerald shimmer */}
+          {/* Subtle golden morning sunbeam & readable warm-cream left scrim */}
           <div className="hero-vibrant-sunbeams" aria-hidden="true" />
           <div className="hero-vibrant-scrim" aria-hidden="true" />
 
-          {/* Floating morning light motes & droplets */}
+          {/* Floating morning light motes */}
           <div className="hero-vibrant-particles" aria-hidden="true">
             <span className="mote mote-1" />
             <span className="mote mote-2" />
@@ -81,6 +105,22 @@ export default function HeroPreviewPage() {
               </Link>
             </div>
             <p className="hero-vibrant-foot">A little closer to your food.</p>
+          </div>
+
+          {/* Minimalist scene switcher to compare the 3 real-photography options live */}
+          <div className="hero-scene-switcher" role="tablist" aria-label="Hero photography styles">
+            {SCENES.map((s, idx) => (
+              <button
+                key={s.id}
+                type="button"
+                role="tab"
+                aria-selected={idx === sceneIdx}
+                className={`hero-scene-pill ${idx === sceneIdx ? "is-active" : ""}`}
+                onClick={() => setSceneIdx(idx)}
+              >
+                {s.label}
+              </button>
+            ))}
           </div>
         </section>
       </main>
