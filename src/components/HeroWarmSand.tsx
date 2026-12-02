@@ -123,14 +123,14 @@ export default function HeroWarmSand() {
             </div>
           </div>
 
-          {/* Scalloped Wave SVG Bottom Edge */}
+          {/* Smooth 11-Wave Scalloped SVG Bottom Edge */}
           <svg
             className="warm-scallop-wave"
             viewBox="0 0 1440 36"
             preserveAspectRatio="none"
             aria-hidden="true"
           >
-            <path d="M0,0 L1440,0 L1440,12 C1395,36 1350,36 1305,12 C1260,-8 1215,-8 1170,12 C1125,36 1080,36 1035,12 C990,-8 945,-8 900,12 C855,36 810,36 765,12 C720,-8 675,-8 630,12 C585,36 540,36 495,12 C450,-8 405,-8 360,12 C315,36 270,36 225,12 C180,-8 135,-8 90,12 C45,36 18,36 0,12 Z" />
+            <path d="M0,0 L1440,0 L1440,18 Q1407.27,36 1374.55,18 T1309.09,18 T1243.64,18 T1178.18,18 T1112.73,18 T1047.27,18 T981.82,18 T916.36,18 T850.91,18 T785.45,18 T720,18 T654.55,18 T589.09,18 T523.64,18 T458.18,18 T392.73,18 T327.27,18 T261.82,18 T196.36,18 T130.91,18 T65.45,18 T0,18 Z" />
           </svg>
         </header>
 
