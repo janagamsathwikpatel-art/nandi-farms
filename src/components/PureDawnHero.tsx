@@ -217,19 +217,35 @@ export default function PureDawnHero() {
 
           {/* Centerpiece / Docked Real Gold-Capped Milk Bottle (Pages 1 & 2) */}
           <div
-            className={`pure-dawn-bottle-stage ${isSandCurtainUp ? "is-docked" : ""}`}
+            className="pure-dawn-bottle-stage"
             style={{
+              left: `${50 + stage2Progress * 22}%`,
+              bottom: `${-6 + stage2Progress * 16}%`,
               opacity: Math.max(0, 1 - pourProgress * 2.2),
-              transform: isSandCurtainUp
-                ? `perspective(1200px) translate3d(${tilt.x * 0.5}px, ${tilt.y * 0.4 - pourProgress * 30}px, 0) rotateY(${Math.sin(stage2Progress * Math.PI * 2) * 18 + tilt.x * 0.7}deg) rotateX(${-tilt.y * 0.5}deg) rotateZ(-7deg)`
-                : `perspective(1200px) translate3d(${tilt.x * 0.45}px, ${tilt.y * 0.35}px, 0) rotateY(${Math.sin(stage2Progress * Math.PI * 2) * 18 + tilt.x * 0.6}deg) rotateX(${-tilt.y * 0.4}deg) rotateZ(0deg)`,
+              transform: `translate3d(${tilt.x * 0.45}px, ${tilt.y * 0.35 - pourProgress * 30}px, 0) scale(${1 - stage2Progress * 0.1})`,
             }}
           >
-            <img
-              src="/images/milk-full-capped.png"
-              alt="Nandi Farms chilled gold-capped glass milk bottle"
-              className="pure-dawn-bottle-img"
-            />
+            <div
+              className="pure-dawn-bottle-3d"
+              style={{
+                transform: `perspective(1200px) rotateY(${stage2Progress * 360 + tilt.x * 0.8}deg) rotateX(${-tilt.y * 0.5}deg) rotateZ(${-7 * stage2Progress}deg)`,
+              }}
+            >
+              <div className="pd-bottle-face pd-bottle-front">
+                <img
+                  src="/images/milk-full-capped.png"
+                  alt="Nandi Farms chilled gold-capped glass milk bottle"
+                  className="pure-dawn-bottle-img"
+                />
+              </div>
+              <div className="pd-bottle-face pd-bottle-back" aria-hidden="true">
+                <img
+                  src="/images/milk-full-capped.png"
+                  alt=""
+                  className="pure-dawn-bottle-img"
+                />
+              </div>
+            </div>
           </div>
 
           {/* Third Page (Warm Sand #CAA789 Continuation): Real Milk Pouring Into Real Glass */}
