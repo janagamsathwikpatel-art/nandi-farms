@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Search, User, ShoppingBasket } from "lucide-react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import RealMilkPourCanvas from "@/components/RealMilkPourCanvas";
 import "./PureDawnHero.css";
 
@@ -29,7 +31,17 @@ const PROOF_POINTS = [
 
 export default function PureDawnHero() {
   const router = useRouter();
-  const [scrollProgress, setScrollProgress] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const curtainRef = useRef<HTMLDivElement>(null);
+  const initialCopyRef = useRef<HTMLDivElement>(null);
+  const showcaseCopyRef = useRef<HTMLDivElement>(null);
+  const bottleStageRef = useRef<HTMLDivElement>(null);
+  const bottle3dRef = useRef<HTMLDivElement>(null);
+  const pourStageRef = useRef<HTMLDivElement>(null);
+  const pourWrapRef = useRef<HTMLDivElement>(null);
+
+  const [isSandCurtainUp, setIsSandCurtainUp] = useState(false);
+  const [isPourStage, setIsPourStage] = useState(false);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [searchQuery, setSearchQuery] = useState("");
   const [basketCount, setBasketCount] = useState(0);
@@ -56,29 +68,70 @@ export default function PureDawnHero() {
     };
   }, []);
 
+  // Silky-smooth 60fps GSAP ScrollTrigger scrub (zero React re-render lag during scroll)
   useEffect(() => {
-    const onScroll = () => {
-      const maxScroll = Math.max(1, window.innerHeight * 2.2);
-      const p = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-      setScrollProgress(p);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    gsap.registerPlugin(ScrollTrigger);
+
+    const ctx = gsap.context(() => {
+      if (!trackRef.current) return;
+
+      gsap.set(curtainRef.current, { yPercent: 100 });
+      gsap.set(showcaseCopyRef.current, { opacity: 0, y: 28 });
+      gsap.set(pourStageRef.current, { opacity: 0 });
+      gsap.set(pourWrapRef.current, { y: -18, rotation: 6 });
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: trackRef.current,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 1.15,
+          onUpdate: (self) => {
+            const p = self.progress;
+            setIsSandCurtainUp(p > 0.16);
+            setIsPourStage(p >= 0.58);
+          },
+        },
+      });
+
+      // Phase 1 (0 -> 0.45): Curtain wipes up, initial copy fades, real bottle glides & tilts smoothly to right
+      tl.to(curtainRef.current, { yPercent: 0, ease: "power2.inOut", duration: 0.35 }, 0)
+        .to(initialCopyRef.current, { opacity: 0, y: -45, ease: "power1.out", duration: 0.25 }, 0)
+        .to(
+          bottleStageRef.current,
+          { left: "72%", bottom: "10%", scale: 0.9, ease: "power2.inOut", duration: 0.45 },
+          0,
+        )
+        .to(
+          bottle3dRef.current,
+          { rotateY: -22, rotateZ: -4, ease: "power1.in", duration: 0.22 },
+          0,
+        )
+        .to(
+          bottle3dRef.current,
+          { rotateY: 0, rotateZ: -8, ease: "power2.out", duration: 0.23 },
+          0.22,
+        )
+        .to(showcaseCopyRef.current, { opacity: 1, y: 0, ease: "power2.out", duration: 0.24 }, 0.2);
+
+      // Phase 2 (0.52 -> 0.85): Showcase & docked bottle fade out smoothly as Real Milk Pour enters
+      tl.to(showcaseCopyRef.current, { opacity: 0, y: -24, ease: "power1.in", duration: 0.2 }, 0.52)
+        .to(bottleStageRef.current, { opacity: 0, y: -30, ease: "power1.in", duration: 0.22 }, 0.52)
+        .to(pourStageRef.current, { opacity: 1, ease: "power2.out", duration: 0.26 }, 0.56)
+        .to(pourWrapRef.current, { y: 0, rotation: 0, ease: "power2.out", duration: 0.3 }, 0.56)
+        .to({}, { duration: 0.15 });
+    }, trackRef);
+
+    return () => ctx.revert();
   }, []);
 
-  const stage2Progress = Math.min(1, Math.max(0, scrollProgress / 0.45));
-  const pourProgress = Math.min(1, Math.max(0, (scrollProgress - 0.52) / 0.32));
-  const isShowcase = scrollProgress > 0.16 && scrollProgress < 0.62;
-  const isPourStage = scrollProgress >= 0.58;
-  const isSandCurtainUp = scrollProgress > 0.16;
   const basketLabel = String(basketCount).padStart(2, "0");
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: nx * 18, y: ny * 12 });
+    setTilt({ x: nx * 16, y: ny * 10 });
   };
 
   const handleSearchSubmit = (e: React.FormEvent) => {
@@ -89,22 +142,16 @@ export default function PureDawnHero() {
 
   return (
     <section className="pure-dawn-hero" aria-labelledby="pure-dawn-title">
-      <div className="pure-dawn-track">
+      <div ref={trackRef} className="pure-dawn-track">
         <div
           className={`pure-dawn-stage ${isSandCurtainUp ? "is-showcase" : ""}`}
           onMouseMove={handleMouseMove}
           onMouseLeave={() => setTilt({ x: 0, y: 0 })}
         >
           {/* Second & Third Page: Seamless Warm Sand (#CAA789) Curtain */}
-          <div
-            className="pure-dawn-curtain"
-            style={{
-              transform: `translateY(${(1 - Math.min(1, scrollProgress * 2.9)) * 100}%)`,
-            }}
-            aria-hidden="true"
-          />
+          <div ref={curtainRef} className="pure-dawn-curtain" aria-hidden="true" />
 
-          {/* Wavy Scalloped Header (Option A: #CAA789 on Page 1 -> #FDF9F0 Cream on Page 2 & 3) */}
+          {/* Wavy Scalloped Header */}
           <header className={`pd-wavy-header ${isSandCurtainUp ? "is-cream" : "is-sand"}`}>
             <div className="pd-wavy-bar">
               <Link href="/" className="pd-brand" aria-label="Nandi Farms home">
@@ -147,7 +194,6 @@ export default function PureDawnHero() {
               </div>
             </div>
 
-            {/* Smooth Scalloped Wavy Bottom Edge */}
             <svg
               className="pd-wave-svg"
               viewBox="0 0 1440 32"
@@ -165,7 +211,6 @@ export default function PureDawnHero() {
           <div
             className="pure-dawn-depth-bg"
             style={{
-              opacity: Math.max(0, 1 - pourProgress * 2.2),
               transform: `translate3d(${-tilt.x * 0.4}px, ${-tilt.y * 0.4}px, 0)`,
             }}
             aria-hidden="true"
@@ -176,14 +221,7 @@ export default function PureDawnHero() {
           </div>
 
           {/* First Page (Light Cream #F7F1E7): Massive Headline */}
-          <div
-            className="pure-dawn-initial-copy"
-            style={{
-              opacity: Math.max(0, 1 - stage2Progress * 2.4),
-              transform: `translateY(${-stage2Progress * 45}px)`,
-              pointerEvents: isSandCurtainUp ? "none" : "auto",
-            }}
-          >
+          <div ref={initialCopyRef} className="pure-dawn-initial-copy">
             <h1 id="pure-dawn-title" className="pure-dawn-mega-title">
               PURE DAWN.
               <br />
@@ -193,12 +231,10 @@ export default function PureDawnHero() {
 
           {/* Second Page (Warm Sand #CAA789): Editorial Showcase Copy */}
           <div
-            className={`pure-dawn-showcase-copy ${isShowcase ? "is-visible" : ""}`}
-            style={{
-              opacity: isShowcase ? Math.max(0, 1 - pourProgress * 2.4) : 0,
-              transform: `translateY(${pourProgress * -24}px)`,
-            }}
-            aria-hidden={!isShowcase}
+            ref={showcaseCopyRef}
+            className="pure-dawn-showcase-copy"
+            style={{ pointerEvents: isSandCurtainUp && !isPourStage ? "auto" : "none" }}
+            aria-hidden={!isSandCurtainUp || isPourStage}
           >
             <h2 className="pure-dawn-showcase-title">
               PURE DAWN.
@@ -215,51 +251,45 @@ export default function PureDawnHero() {
             </Link>
           </div>
 
-          {/* Centerpiece / Docked 100% Real Gold-Capped Milk Bottle (Pages 1 & 2) */}
+          {/* Centerpiece / Docked 100% Real Gold-Capped Milk Bottle (GSAP Scrubbed) */}
           <div
+            ref={bottleStageRef}
             className="pure-dawn-bottle-stage"
             style={{
-              left: `${50 + stage2Progress * 22}%`,
-              bottom: `${-6 + stage2Progress * 16}%`,
-              opacity: Math.max(0, 1 - pourProgress * 2.2),
-              transform: `perspective(1200px) translate3d(${tilt.x * 0.45}px, ${tilt.y * 0.35 - pourProgress * 30}px, 0) scale(${1 - stage2Progress * 0.1}) rotateY(${Math.sin(stage2Progress * Math.PI) * -22 + tilt.x * 0.8}deg) rotateX(${-tilt.y * 0.5}deg) rotateZ(${-8 * stage2Progress}deg)`,
+              transform: `translate3d(${tilt.x * 0.45}px, ${tilt.y * 0.35}px, 0)`,
             }}
           >
-            <img
-              src="/images/milk-full-capped.png"
-              alt="Nandi Farms chilled gold-capped glass milk bottle"
-              className="pure-dawn-bottle-img"
-            />
+            <div ref={bottle3dRef} className="pure-dawn-bottle-3d">
+              <img
+                src="/images/milk-full-capped.png"
+                alt="Nandi Farms chilled gold-capped glass milk bottle"
+                className="pure-dawn-bottle-img"
+              />
+            </div>
           </div>
 
           {/* Third Page (Warm Sand #CAA789 Continuation): Real Milk Pouring Into Real Glass */}
           <div
+            ref={pourStageRef}
             className={`pure-dawn-pour-stage ${isPourStage ? "is-visible" : ""}`}
-            style={{
-              opacity: pourProgress,
-              pointerEvents: isPourStage ? "auto" : "none",
-            }}
+            style={{ pointerEvents: isPourStage ? "auto" : "none" }}
             aria-hidden={!isPourStage}
           >
             <div className="pd-pour-headline">
               <h2>
-                {["PURE A2 DAIRY.", "NATURAL CARE.", "REAL NOURISHMENT."].map((line, index) => (
-                  <span key={line} className="pd-mask-line">
-                    <span
-                      className="pd-mask-inner"
-                      style={{ transitionDelay: `${index * 110}ms` }}
-                    >
-                      {line}
-                    </span>
-                  </span>
-                ))}
+                PURE A2 DAIRY.
+                <br />
+                NATURAL CARE.
+                <br />
+                REAL NOURISHMENT.
               </h2>
             </div>
 
             <div
+              ref={pourWrapRef}
               className="pd-pour-visual-wrap"
               style={{
-                transform: `translate3d(${tilt.x * 0.25}px, ${(1 - pourProgress) * -18 + tilt.y * 0.2}px, 0) rotate(${(1 - pourProgress) * 6}deg)`,
+                transform: `translate3d(${tilt.x * 0.25}px, ${tilt.y * 0.2}px, 0)`,
               }}
             >
               <div className={`pd-pour-scene-box ${isPourStage ? "is-pouring" : ""}`}>
@@ -267,21 +297,20 @@ export default function PureDawnHero() {
               </div>
             </div>
 
-            <ul className="pd-pour-specs" aria-label="Nandi Farms milk standards">
+            <div className="pd-pour-proof-list">
               {PROOF_POINTS.map((item) => (
-                <li key={item.title} className="pd-pour-spec-item">
+                <div key={item.title} className="pd-proof-item">
                   <h3>{item.title}</h3>
                   <p>{item.desc}</p>
-                </li>
+                </div>
               ))}
-            </ul>
+            </div>
           </div>
 
           {/* Foreground Sharp Floating Produce */}
           <div
             className="pure-dawn-depth-fg"
             style={{
-              opacity: Math.max(0, 1 - pourProgress * 2.4),
               transform: `translate3d(${tilt.x * 0.9}px, ${tilt.y * 0.7}px, 0)`,
             }}
             aria-hidden="true"
