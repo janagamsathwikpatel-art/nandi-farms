@@ -10,7 +10,7 @@ import "./HeroWarmSand.css";
 const PROOF_POINTS = [
   {
     title: "A2 Gir Cow Milk",
-    desc: "100% indigenous grass-fed cattle, free from synthetic hormones.",
+    desc: "100% grass-fed indigenous cattle, free from synthetic hormones.",
   },
   {
     title: "4:30 AM Dawn Milking",
@@ -18,11 +18,7 @@ const PROOF_POINTS = [
   },
   {
     title: "4°C Rapid Chill",
-    desc: "Flash-chilled within 45 minutes to preserve vital living enzymes.",
-  },
-  {
-    title: "Zero-Plastic Glass",
-    desc: "Delivered fresh before 7 AM in sterilized 500ml glass bottles.",
+    desc: "Flash-chilled within 45 minutes to lock living enzymes.",
   },
 ];
 
@@ -31,9 +27,9 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /**
  * Dialed-inspired 3-stage scroll hero:
- * Stage 1 (p 0..0.35): Light Cream (#F7F1E7) + scalloped #CAA789 header + zoom-out title
- * Stage 2 (p 0.35..0.55): Warm Sand (#CAA789) showcase + #FCF9F2 scalloped header
- * Stage 3 (p 0.55..1.0): Bottle rolls to top-center & pours real creamy milk into glass on #CAA789
+ * Stage 1 (p 0..0.38): Light Cream (#F7F1E7) + scalloped #CAA789 header + zoom-out title
+ * Stage 2 (p 0.38..0.58): Smooth 360° 3D Y-axis bottle rotation while moving down/right on #CAA789
+ * Stage 3 (p 0.58..1.0): All text on left, bottle tilts to pour real milk into larger glass
  */
 export default function HeroWarmSand() {
   const router = useRouter();
@@ -74,27 +70,20 @@ export default function HeroWarmSand() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Phase curves
-  const t12 = clamp01(p / 0.36); // Stage 1 -> Stage 2
-  const t23 = clamp01((p - 0.5) / 0.35); // Stage 2 -> Stage 3
+  const t12 = clamp01(p / 0.42); // Stage 1 -> Stage 2
+  const t23 = clamp01((p - 0.54) / 0.34); // Stage 2 -> Stage 3
 
   const isShowcase = p > 0.22;
-  const isPourStage = p > 0.52;
-  const pourActive = clamp01((p - 0.76) / 0.16);
+  const isPourStage = p > 0.56;
+  const pourActive = clamp01((p - 0.78) / 0.16);
   const basketLabel = String(basketCount).padStart(2, "0");
 
-  // Continuous bottle transform across all 3 stages:
-  // Stage 1: center-bottom (left 50%, top 36%, rot 0)
-  // Stage 2: right-docked (left 72%, top 25%, rot -7deg)
-  // Stage 3: rolled to top-center pouring (left 54%, top -10%, rot -108deg)
-  const bottleLeft =
-    t23 > 0 ? lerp(72, 54, t23) : lerp(50, 72, t12);
-  const bottleTop =
-    t23 > 0 ? lerp(25, -10, t23) : lerp(36, 25, t12);
-  const bottleRot =
-    t23 > 0 ? lerp(-7, -108, t23) : lerp(0, -7, t12);
-  const bottleScale =
-    t23 > 0 ? lerp(0.92, 0.86, t23) : lerp(1, 0.92, t12);
+  // Smooth 360° 3D vertical-axis rotation while moving slightly down/right (like Dialed Coffee can)
+  const bottleLeft = t23 > 0 ? lerp(73, 66, t23) : lerp(50, 73, t12);
+  const bottleTop = t23 > 0 ? lerp(30, -2, t23) : lerp(36, 30, t12);
+  const bottleSpinY = lerp(0, 360, t12); // Full smooth 360° Y-axis turntable rotation
+  const bottleTiltZ = t23 > 0 ? lerp(-6, -108, t23) : lerp(0, -6, t12);
+  const bottleScale = t23 > 0 ? lerp(0.95, 0.88, t23) : lerp(1, 0.95, t12);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -174,7 +163,7 @@ export default function HeroWarmSand() {
           </svg>
         </header>
 
-        {/* Depth-of-Field Floating Produce (fades out cleanly before pour stage) */}
+        {/* Background Blurred Dairy & Pasture Depth Elements (Replacing Fruits) */}
         <div
           className="warm-depth-bg"
           style={{
@@ -183,12 +172,17 @@ export default function HeroWarmSand() {
           }}
           aria-hidden="true"
         >
-          <img src="/nandi-motion/photos/tomato.png" alt="" className="warm-depth-item warm-blur-1" />
-          <img src="/nandi-motion/photos/carrot.png" alt="" className="warm-depth-item warm-blur-2" />
-          <img src="/nandi-motion/photos/pepper.png" alt="" className="warm-depth-item warm-blur-3" />
+          <svg className="warm-depth-item warm-blur-1" viewBox="0 0 100 100">
+            <path d="M16,84 C20,38 52,14 86,14 C82,50 56,80 16,84 Z" fill="#4f7c49" />
+            <path d="M18,82 L82,18" stroke="#99c684" strokeWidth="2.5" fill="none" />
+          </svg>
+          <span className="warm-depth-item warm-drop-blur warm-blur-2" />
+          <svg className="warm-depth-item warm-blur-3" viewBox="0 0 100 100">
+            <path d="M16,84 C20,38 52,14 86,14 C82,50 56,80 16,84 Z" fill="#5e8c56" />
+          </svg>
         </div>
 
-        {/* STAGE 1: Light Cream (#F7F1E7) Neat Editorial Serif Headline (zooms out on scroll) */}
+        {/* STAGE 1: Light Cream (#F7F1E7) Headline (zooms out on scroll) */}
         <div
           className="warm-initial-copy"
           style={{
@@ -198,13 +192,13 @@ export default function HeroWarmSand() {
           }}
         >
           <h1 className="warm-mega-title">
-            Pure Dawn.
+            Rooted in Care.
             <br />
-            <em>Farm to Door.</em>
+            <em>Delivered at Dawn.</em>
           </h1>
         </div>
 
-        {/* STAGE 2: Warm Sand (#CAA789) Editorial Showcase (fades out as bottle rolls to Stage 3) */}
+        {/* STAGE 2: Warm Sand (#CAA789) Editorial Showcase (Left Side) */}
         <div
           className={`warm-showcase-copy ${isShowcase && !isPourStage ? "is-visible" : ""}`}
           style={{
@@ -214,49 +208,45 @@ export default function HeroWarmSand() {
           aria-hidden={!isShowcase || isPourStage}
         >
           <h2 className="warm-showcase-title">
-            PURE DAWN.
+            MORNING MILK.
             <br />
-            FARM TO DOOR.
+            UNTOUCHED &amp; PURE.
           </h2>
           <p className="warm-showcase-sub">
-            Morning milk. A colourful harvest.
+            Collected at 4:30 AM from free-grazing Gir cows
             <br />
-            Little things that make every day better.
+            and delivered cold in glass before sunrise.
           </p>
           <Link href="/shop" className="warm-showcase-cta">
             Follow our story →
           </Link>
         </div>
 
-        {/* STAGE 3: Pouring Section Copy + Right Proof Points */}
+        {/* STAGE 3: All Text Cleanly on Left Side (Headline + Proof Points) */}
         <div
-          className={`warm-pour-headline ${isPourStage ? "is-visible" : ""}`}
+          className={`warm-pour-left-col ${isPourStage ? "is-visible" : ""}`}
           style={{ opacity: clamp01((p - 0.62) / 0.18) }}
           aria-hidden={!isPourStage}
         >
-          <h2>
-            PURE A2 DAIRY.
+          <h2 className="warm-pour-heading">
+            FRESH A2 DAIRY.
             <br />
-            NATURAL CARE.
+            GLASS-BOTTLED.
             <br />
-            REAL NOURISHMENT.
+            BEFORE SUNRISE.
           </h2>
+
+          <div className="warm-pour-specs-left">
+            {PROOF_POINTS.map((item) => (
+              <div key={item.title} className="warm-pour-spec-item">
+                <h3>{item.title}</h3>
+                <p>{item.desc}</p>
+              </div>
+            ))}
+          </div>
         </div>
 
-        <div
-          className={`warm-pour-specs ${isPourStage ? "is-visible" : ""}`}
-          style={{ opacity: clamp01((p - 0.66) / 0.18) }}
-          aria-hidden={!isPourStage}
-        >
-          {PROOF_POINTS.map((item) => (
-            <div key={item.title} className="warm-pour-spec-item">
-              <h3>{item.title}</h3>
-              <p>{item.desc}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* STAGE 3: Realistic Glass Tumbler + Real Falling Milk Stream */}
+        {/* STAGE 3: Larger Photorealistic Glass + Curved Falling Milk Stream */}
         <div
           className="warm-glass-pour-stage"
           style={{
@@ -265,7 +255,6 @@ export default function HeroWarmSand() {
           }}
           aria-hidden={!isPourStage}
         >
-          {/* Curved Realistic Falling Milk Stream from Bottle Mouth into Glass */}
           <svg
             className="warm-milk-stream-svg"
             viewBox="0 0 300 420"
@@ -284,13 +273,11 @@ export default function HeroWarmSand() {
                 <stop offset="100%" stopColor="rgba(255,255,255,0)" />
               </linearGradient>
             </defs>
-            {/* Main curved pour body aligned directly from bottle mouth into glass center */}
             <path
               className="warm-stream-body"
               d="M 164,0 Q 144,155 148,342 L 128,342 Q 124,155 148,0 Z"
               fill="url(#milkStreamGrad)"
             />
-            {/* Animated downward highlight ribbon */}
             <path
               className="warm-stream-ripple"
               d="M 156,0 Q 134,155 138,342"
@@ -302,7 +289,6 @@ export default function HeroWarmSand() {
             />
           </svg>
 
-          {/* Photorealistic Crystal Glass Tumbler Catching the Milk */}
           <img
             src="/images/real-milk-glass.png"
             alt="Real glass of fresh Nandi Farms A2 milk"
@@ -310,16 +296,15 @@ export default function HeroWarmSand() {
           />
         </div>
 
-        {/* Continuous Rolling Bottle across Stage 1 -> Stage 2 -> Stage 3 */}
+        {/* Continuous 360° 3D Y-Axis Rotating & Larger Bottle */}
         <div
           className="warm-bottle-stage"
           style={{
             left: `${bottleLeft}%`,
             top: `${bottleTop}%`,
-            transform: `translate(-50%, 0) translate3d(${tilt.x * 0.4}px, ${tilt.y * 0.3}px, 0) rotate(${bottleRot}deg) scale(${bottleScale})`,
+            transform: `translate(-50%, 0) perspective(1200px) translate3d(${tilt.x * 0.4}px, ${tilt.y * 0.3}px, 0) rotateY(${bottleSpinY}deg) rotateZ(${bottleTiltZ}deg) scale(${bottleScale})`,
           }}
         >
-          {/* Capped bottle for Stage 1 & 2, Open bottle for Stage 3 pouring */}
           <img
             src="/images/milk-full-capped.png"
             alt="Nandi Farms chilled glass milk bottle with gold cap"
@@ -334,7 +319,7 @@ export default function HeroWarmSand() {
           />
         </div>
 
-        {/* Foreground Sharp Floating Produce */}
+        {/* Foreground Crisp Pasture Leaves & Milk Droplets */}
         <div
           className="warm-depth-fg"
           style={{
@@ -343,8 +328,11 @@ export default function HeroWarmSand() {
           }}
           aria-hidden="true"
         >
-          <img src="/nandi-motion/photos/tomato.png" alt="" className="warm-depth-item warm-fg-1" />
-          <img src="/nandi-motion/photos/carrot.png" alt="" className="warm-depth-item warm-fg-2" />
+          <svg className="warm-depth-item warm-fg-1" viewBox="0 0 100 100">
+            <path d="M16,84 C20,38 52,14 86,14 C82,50 56,80 16,84 Z" fill="#467341" />
+            <path d="M18,82 L82,18" stroke="#9ac986" strokeWidth="2.5" fill="none" />
+          </svg>
+          <span className="warm-depth-item warm-drop-fg warm-fg-2" />
         </div>
       </div>
     </section>
