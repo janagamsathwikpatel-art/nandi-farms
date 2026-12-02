@@ -1,0 +1,224 @@
+.warm-hero-track {
+  position: relative;
+  height: 200svh;
+  background: #f7f1e7;
+}
+
+.warm-hero-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  background: #f7f1e7;
+  color: #233928;
+  transition: color 0.45s ease;
+}
+
+.warm-hero-stage.is-showcase {
+  color: #1f2b21;
+}
+
+.warm-hero-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #caa789;
+  will-change: transform;
+}
+
+.warm-hero-header {
+  position: relative;
+  z-index: 30;
+}
+
+/* Depth-of-Field Floating Produce */
+.warm-depth-bg,
+.warm-depth-fg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.warm-depth-bg { z-index: 4; }
+.warm-depth-fg { z-index: 14; }
+
+.warm-depth-item {
+  position: absolute;
+  object-fit: contain;
+  user-select: none;
+}
+
+.warm-blur-1 {
+  width: clamp(90px, 9vw, 140px);
+  right: 14%;
+  top: 16%;
+  filter: blur(5px) drop-shadow(0 16px 24px rgba(0, 0, 0, 0.14));
+  animation: warmFloatA 7s ease-in-out infinite;
+}
+
+.warm-blur-2 {
+  width: clamp(110px, 11vw, 165px);
+  left: 9%;
+  bottom: 14%;
+  filter: blur(6px) drop-shadow(0 16px 24px rgba(0, 0, 0, 0.12));
+  animation: warmFloatB 8.2s ease-in-out infinite;
+}
+
+.warm-blur-3 {
+  width: clamp(95px, 9.5vw, 145px);
+  right: 22%;
+  bottom: 18%;
+  filter: blur(5px) drop-shadow(0 16px 24px rgba(0, 0, 0, 0.14));
+  animation: warmFloatA 6.8s ease-in-out infinite reverse;
+}
+
+.warm-fg-1 {
+  width: clamp(78px, 7vw, 112px);
+  left: 16%;
+  top: 20%;
+  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.2));
+  animation: warmFloatB 5.6s ease-in-out infinite;
+}
+
+.warm-fg-2 {
+  width: clamp(96px, 9vw, 136px);
+  right: 9%;
+  top: 38%;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.22));
+  animation: warmFloatA 6.2s ease-in-out infinite;
+}
+
+/* First Page Headline */
+.warm-initial-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5.5%;
+  text-align: center;
+}
+
+.warm-mega-title {
+  font-size: clamp(54px, 9.6vw, 148px);
+  line-height: 0.94;
+  letter-spacing: -0.04em;
+  font-weight: 500;
+  color: #233928;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+/* Second Page Showcase Copy */
+.warm-showcase-copy {
+  position: absolute;
+  left: 6%;
+  top: 27%;
+  z-index: 12;
+  max-width: 580px;
+  opacity: 0;
+  transform: translateY(24px);
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.warm-showcase-copy.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.warm-showcase-title {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(44px, 5vw, 74px);
+  line-height: 1.04;
+  font-weight: 600;
+  color: #1f2b21;
+  margin: 0 0 18px;
+}
+
+.warm-showcase-sub {
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.6;
+  color: #2c382e;
+  margin: 0 0 28px;
+}
+
+.warm-showcase-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: #233928;
+  color: #faf6ed;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.warm-showcase-cta:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+/* Centerpiece / Docked Bottle */
+.warm-bottle-stage {
+  position: absolute;
+  left: 50%;
+  bottom: -6%;
+  z-index: 10;
+  width: clamp(270px, 28vw, 430px);
+  margin-left: calc(clamp(270px, 28vw, 430px) / -2);
+  transition: all 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, left, bottom;
+}
+
+.warm-bottle-stage.is-docked {
+  left: 72%;
+  bottom: 10%;
+  width: clamp(240px, 25vw, 390px);
+  margin-left: calc(clamp(240px, 25vw, 390px) / -2);
+}
+
+.warm-bottle-img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 28px 45px rgba(0, 0, 0, 0.26));
+  user-select: none;
+}
+
+@keyframes warmFloatA {
+  0%, 100% { transform: translateY(0px) rotate(-6deg); }
+  50% { transform: translateY(-14px) rotate(6deg); }
+}
+
+@keyframes warmFloatB {
+  0%, 100% { transform: translateY(0px) rotate(8deg); }
+  50% { transform: translateY(12px) rotate(-6deg); }
+}
+
+@media (max-width: 900px) {
+  .warm-showcase-copy {
+    top: 18%;
+    left: 6%;
+    right: 6%;
+  }
+  .warm-bottle-stage.is-docked {
+    left: 50%;
+    bottom: 12%;
+    width: 210px;
+    margin-left: -105px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .warm-depth-item {
+    animation: none;
+  }
+}
