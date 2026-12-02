@@ -5,7 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Search, User, ShoppingBasket } from "lucide-react";
-import Bottle3DCanvas from "@/components/Bottle3DCanvas";
 import "./PureDawnHero.css";
 
 const PROOF_POINTS = [
@@ -215,14 +214,46 @@ export default function PureDawnHero() {
             </Link>
           </div>
 
-          {/* Centerpiece / Docked 3D Rotating Bottle (Pages 1 & 2) */}
+          {/* Centerpiece / Docked Real 360° Rotating Milk Bottle (Pages 1 & 2) */}
           <div
             className={`pure-dawn-bottle-stage ${isSandCurtainUp ? "is-docked" : ""}`}
             style={{
               opacity: Math.max(0, 1 - pourProgress * 2.2),
             }}
           >
-            <Bottle3DCanvas scrollProgress={stage2Progress} tilt={tilt} />
+            <div
+              className="pure-dawn-bottle-3d"
+              style={{
+                transform: `perspective(1200px) rotateY(${stage2Progress * 360 + tilt.x * 1.1}deg) rotateX(${-tilt.y * 0.7}deg) rotateZ(${isSandCurtainUp ? -7 : 0}deg)`,
+              }}
+            >
+              {/* Front Face: Real Nandi Farms Milk Bottle */}
+              <div className="pd-bottle-face pd-bottle-front">
+                <img
+                  src="/nandi-motion/photos/milk-full.png"
+                  alt="Nandi Farms chilled glass milk bottle"
+                  className="pure-dawn-bottle-img"
+                />
+              </div>
+
+              {/* Back Face (180°): Real Milk Bottle with Back Purity Label */}
+              <div className="pd-bottle-face pd-bottle-back" aria-hidden="true">
+                <img
+                  src="/nandi-motion/photos/milk-full.png"
+                  alt=""
+                  className="pure-dawn-bottle-img"
+                />
+                <div className="pd-back-label">
+                  <span className="pd-back-brand">NANDI FARMS</span>
+                  <span className="pd-back-sub">Pure A2 Gir Cow Milk</span>
+                  <div className="pd-back-facts">
+                    <span>4:30 AM Dawn Milking</span>
+                    <span>4°C Rapid Chill in 45m</span>
+                    <span>100% Grass-Fed • 500 ml</span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
           {/* Third Page (Warm Sand #CAA789 Continuation): Real Milk Pouring Into Real Glass */}
