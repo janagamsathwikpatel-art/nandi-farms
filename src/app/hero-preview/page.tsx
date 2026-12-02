@@ -9,14 +9,14 @@ interface ColorTemplate {
   id: string;
   label: string;
   themeClass: string;
+  isLightText?: boolean;
 }
 
 const TEMPLATES: ColorTemplate[] = [
-  { id: "obsidian", label: "01 • Silk → Obsidian Pine", themeClass: "lux-obsidian" },
-  { id: "slate", label: "02 • Alabaster → Smoked Slate", themeClass: "lux-slate" },
-  { id: "bronze", label: "03 • Pistachio → Olive Bronze", themeClass: "lux-bronze" },
-  { id: "cocoa", label: "04 • Oat Milk → Cocoa Espresso", themeClass: "lux-cocoa" },
-  { id: "aubergine", label: "05 • Mist → Deep Aubergine", themeClass: "lux-aubergine" },
+  { id: "sand", label: "01 • Cream → Warm Sand (#CAA789)", themeClass: "lux-sand" },
+  { id: "cream", label: "02 • Milk Cream → Sunlit Gold", themeClass: "lux-cream" },
+  { id: "sky", label: "03 • Morning Sky Mist", themeClass: "lux-sky" },
+  { id: "mint", label: "04 • Botanical Mint-White", themeClass: "lux-mint" },
 ];
 
 export default function HeroPreviewPage() {
@@ -63,7 +63,7 @@ export default function HeroPreviewPage() {
           />
 
           {/* Shared Header */}
-          <div className={`dialed-header-shell ${isShowcase ? "is-light" : ""}`}>
+          <div className="dialed-header-shell">
             <NandiHeader />
           </div>
 

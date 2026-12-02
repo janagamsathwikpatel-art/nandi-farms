@@ -17,14 +17,13 @@
   transition: background 0.45s ease, color 0.45s ease;
 }
 
-/* FIRST PAGE: Luxury Minimalist Light Neutrals */
-.dialed-sticky-stage.lux-obsidian { background: #f4f1ea; color: #1d241e; }
-.dialed-sticky-stage.lux-slate { background: #f2f3f5; color: #1c2128; }
-.dialed-sticky-stage.lux-bronze { background: #f1f3ec; color: #262a1f; }
-.dialed-sticky-stage.lux-cocoa { background: #f5efe8; color: #2d221e; }
-.dialed-sticky-stage.lux-aubergine { background: #f4f1f6; color: #261f2e; }
+/* FIRST PAGE: Bright Light Neutrals */
+.dialed-sticky-stage.lux-sand { background: #f7f1e7; color: #233928; }
+.dialed-sticky-stage.lux-cream { background: #faf6ed; color: #233928; }
+.dialed-sticky-stage.lux-sky { background: #f4f9fd; color: #1b2e1e; }
+.dialed-sticky-stage.lux-mint { background: #f4f9f3; color: #1b2e1e; }
 
-/* SECOND PAGE: Velvety Luxury Thick Tones */
+/* SECOND PAGE: Warm Sand (#CAA789) & Airy Luxury Tones */
 .dialed-curtain-wipe {
   position: absolute;
   inset: 0;
@@ -33,25 +32,21 @@
   will-change: transform;
 }
 
-.dialed-curtain-wipe.lux-obsidian { background: #161d18; }
-.dialed-sticky-stage.is-showcase.lux-obsidian { color: #f4f1ea; }
-.lux-obsidian .dialed-showcase-cta { background: #d8c39e; color: #161d18; }
+.dialed-curtain-wipe.lux-sand { background: #caa789; }
+.dialed-sticky-stage.is-showcase.lux-sand { color: #1f2b21; }
+.lux-sand .dialed-showcase-cta { background: #233928; color: #faf6ed; }
 
-.dialed-curtain-wipe.lux-slate { background: #222933; }
-.dialed-sticky-stage.is-showcase.lux-slate { color: #f2f3f5; }
-.lux-slate .dialed-showcase-cta { background: #e7dec8; color: #1c2128; }
+.dialed-curtain-wipe.lux-cream { background: #f2e4ca; }
+.dialed-sticky-stage.is-showcase.lux-cream { color: #233928; }
+.lux-cream .dialed-showcase-cta { background: #233928; color: #faf6ed; }
 
-.dialed-curtain-wipe.lux-bronze { background: #2d3322; }
-.dialed-sticky-stage.is-showcase.lux-bronze { color: #f1f3ec; }
-.lux-bronze .dialed-showcase-cta { background: #e5d2a7; color: #262a1f; }
+.dialed-curtain-wipe.lux-sky { background: #d8ecf8; }
+.dialed-sticky-stage.is-showcase.lux-sky { color: #1b2e1e; }
+.lux-sky .dialed-showcase-cta { background: #1b2e1e; color: #ffffff; }
 
-.dialed-curtain-wipe.lux-cocoa { background: #2e201b; }
-.dialed-sticky-stage.is-showcase.lux-cocoa { color: #f5efe8; }
-.lux-cocoa .dialed-showcase-cta { background: #ead8c4; color: #2d221e; }
-
-.dialed-curtain-wipe.lux-aubergine { background: #2b1f33; }
-.dialed-sticky-stage.is-showcase.lux-aubergine { color: #f4f1f6; }
-.lux-aubergine .dialed-showcase-cta { background: #e8d7b9; color: #261f2e; }
+.dialed-curtain-wipe.lux-mint { background: #dcebd9; }
+.dialed-sticky-stage.is-showcase.lux-mint { color: #1b2e1e; }
+.lux-mint .dialed-showcase-cta { background: #1b2e1e; color: #ffffff; }
 
 /* Header */
 .dialed-header-shell {
