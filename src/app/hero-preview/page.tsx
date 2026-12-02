@@ -1,9 +1,9 @@
-import HeroWarmSand from "@/components/HeroWarmSand";
+import PureDawnHero from "@/components/PureDawnHero";
 
 export default function HeroPreviewPage() {
   return (
     <main>
-      <HeroWarmSand />
+      <PureDawnHero />
     </main>
   );
 }
