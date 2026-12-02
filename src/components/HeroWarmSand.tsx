@@ -193,8 +193,8 @@ export default function HeroWarmSand() {
           }}
         >
           <img
-            src="/nandi-motion/photos/milk-full.png"
-            alt="Nandi Farms chilled glass milk bottle"
+            src="/images/milk-full-capped.png"
+            alt="Nandi Farms chilled glass milk bottle with gold cap"
             className="warm-bottle-img"
           />
         </div>
