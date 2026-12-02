@@ -5,81 +5,38 @@ import Link from "next/link";
 import NandiHeader from "@/components/NandiHeader";
 import "./hero-preview.css";
 
-const SCENES = [
-  {
-    id: "studio",
-    label: "01 • Studio Minimalist",
-    src: "/images/hero-luxury-studio.jpg",
-    alt: "Chilled Nandi Farms glass milk bottle on linen with fresh vine tomatoes and carrots",
-  },
-  {
-    id: "heritage",
-    label: "02 • Vibrant Farm Morning",
-    src: "/images/hero-luxury-heritage.jpg",
-    alt: "Nandi Farms glass milk bottle with brass vessel, harvest basket, and grazing Gir cow at sunrise",
-  },
-  {
-    id: "dawn",
-    label: "03 • Golden Dawn Pasture",
-    src: "/images/hero-luxury-dawn.jpg",
-    alt: "Nandi Farms glass milk bottle on weathered oak table overlooking misty sunrise pasture",
-  },
+const BACKGROUNDS = [
+  { id: "golden", label: "01 • Golden Amber", className: "bg-golden" },
+  { id: "mint", label: "02 • Mint Aqua", className: "bg-mint" },
+  { id: "coral", label: "03 • Coral Peach", className: "bg-coral" },
+  { id: "emerald", label: "04 • Emerald Glow", className: "bg-emerald" },
 ] as const;
 
 export default function HeroPreviewPage() {
-  const [sceneIdx, setSceneIdx] = useState(0);
+  const [bgIdx, setBgIdx] = useState(0);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const activeScene = SCENES[sceneIdx];
+  const activeBg = BACKGROUNDS[bgIdx];
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const nx = (e.clientX - rect.left) / rect.width - 0.5;
     const ny = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: nx * 14, y: ny * 8 });
+    setTilt({ x: nx * 16, y: ny * 12 });
   };
 
   return (
-    <div className="hero-vibrant-page">
+    <div className={`hero-vibrant-page ${activeBg.className}`}>
       <div className="hero-vibrant-header-shell">
         <NandiHeader />
       </div>
 
       <main>
         <section
-          className="hero-vibrant-stage"
+          className={`hero-vibrant-stage ${activeBg.className}`}
           aria-labelledby="vibrant-hero-title"
           onMouseMove={handleMouseMove}
           onMouseLeave={() => setTilt({ x: 0, y: 0 })}
         >
-          {/* Real Luxury Photography Backdrop with subtle parallax & breathing zoom */}
-          <div
-            className="hero-vibrant-backdrop"
-            style={{
-              transform: `translate3d(${-tilt.x}px, ${-tilt.y}px, 0) scale(1.04)`,
-            }}
-          >
-            <img
-              key={activeScene.id}
-              src={activeScene.src}
-              alt={activeScene.alt}
-              className="hero-vibrant-img"
-            />
-          </div>
-
-          {/* Subtle golden morning sunbeam & readable warm-cream left scrim */}
-          <div className="hero-vibrant-sunbeams" aria-hidden="true" />
-          <div className="hero-vibrant-scrim" aria-hidden="true" />
-
-          {/* Floating morning light motes */}
-          <div className="hero-vibrant-particles" aria-hidden="true">
-            <span className="mote mote-1" />
-            <span className="mote mote-2" />
-            <span className="mote mote-3" />
-            <span className="mote mote-4" />
-            <span className="mote mote-5" />
-            <span className="mote mote-6" />
-          </div>
-
           {/* Left Editorial Copy */}
           <div className="hero-vibrant-content">
             <p className="hero-vibrant-eyebrow">
@@ -107,18 +64,67 @@ export default function HeroPreviewPage() {
             <p className="hero-vibrant-foot">A little closer to your food.</p>
           </div>
 
-          {/* Minimalist scene switcher to compare the 3 real-photography options live */}
-          <div className="hero-scene-switcher" role="tablist" aria-label="Hero photography styles">
-            {SCENES.map((s, idx) => (
+          {/* Right 3D Animated Stage: Cow Playing + Milk Moving + Floating Fruits */}
+          <div
+            className="hero-3d-stage"
+            style={{
+              transform: `perspective(1100px) rotateY(${tilt.x * 0.65}deg) rotateX(${-tilt.y * 0.55}deg)`,
+            }}
+          >
+            {/* Ambient radial glow behind the 3D bottle & calf */}
+            <div className="hero-3d-glow" aria-hidden="true" />
+
+            {/* Moving / Falling Creamy Milk Droplets */}
+            <div className="hero-3d-droplets" aria-hidden="true">
+              <span className="milk-drop drop-1" />
+              <span className="milk-drop drop-2" />
+              <span className="milk-drop drop-3" />
+              <span className="milk-drop drop-4" />
+              <span className="milk-drop drop-5" />
+              <span className="milk-drop drop-6" />
+            </div>
+
+            {/* Playful 3D Cow + Milk Splash + Branded Bottle Cutout */}
+            <div className="hero-3d-cutout-wrap">
+              <img
+                src="/images/hero-3d-cutout.png"
+                alt="3D Nandi calf playing beside Nandi Farms milk bottle with creamy milk splash and fresh produce"
+                className="hero-3d-cutout-img"
+              />
+            </div>
+
+            {/* Extra Floating 3D Fruits & Veggies Orbiting */}
+            <div className="hero-3d-fruits" aria-hidden="true">
+              <img
+                src="/nandi-motion/photos/tomato.png"
+                alt=""
+                className="float-fruit fruit-tomato"
+              />
+              <img
+                src="/nandi-motion/photos/carrot.png"
+                alt=""
+                className="float-fruit fruit-carrot"
+              />
+              <img
+                src="/nandi-motion/photos/pepper.png"
+                alt=""
+                className="float-fruit fruit-pepper"
+              />
+            </div>
+          </div>
+
+          {/* Minimalist Vibrant Background Palette Switcher */}
+          <div className="hero-scene-switcher" role="tablist" aria-label="Background color palettes">
+            {BACKGROUNDS.map((bg, idx) => (
               <button
-                key={s.id}
+                key={bg.id}
                 type="button"
                 role="tab"
-                aria-selected={idx === sceneIdx}
-                className={`hero-scene-pill ${idx === sceneIdx ? "is-active" : ""}`}
-                onClick={() => setSceneIdx(idx)}
+                aria-selected={idx === bgIdx}
+                className={`hero-scene-pill ${idx === bgIdx ? "is-active" : ""}`}
+                onClick={() => setBgIdx(idx)}
               >
-                {s.label}
+                {bg.label}
               </button>
             ))}
           </div>
