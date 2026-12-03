@@ -182,14 +182,14 @@ export default function PureDawnHero() {
             </svg>
           </header>
 
-          {/* First Page (Light Cream #F7F1E7): Silky Milk Ribbons Behind Headline */}
+          {/* Silky Cream Ribbon Behind Headline (Page 1) */}
           {!isSandCurtainUp && (
             <div
-              className="pure-dawn-depth-bg"
+              className="pure-dawn-ribbon-bg"
               aria-hidden="true"
               style={{
                 opacity: Math.max(0, 1 - scrollProgress / 0.16),
-                transform: `translate3d(${tilt.x * 0.4}px, ${tilt.y * 0.35}px, 0)`,
+                transform: `translate3d(${tilt.x * 0.4}px, ${tilt.y * 0.3}px, 0)`,
               }}
             >
               <img src="/images/drops/silky-ribbon-left.png" alt="" className="pd-depth-item pd-ribbon-left" />
