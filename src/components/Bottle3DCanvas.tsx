@@ -3,8 +3,6 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 interface Bottle3DCanvasProps {
   scrollProgress: number;
@@ -17,24 +15,24 @@ function createRealLabelTexture(bottleImg: HTMLImageElement | null) {
   canvas.height = 512;
   const ctx = canvas.getContext("2d")!;
 
-  ctx.fillStyle = "#eee0c4";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
 
   if (bottleImg) {
     // Crop the actual photographed Nandi Farms paper label from milk-full.png
-    const drawH = 440;
-    const drawW = drawH * bottleImg.naturalWidth / bottleImg.naturalHeight;
+    const sx = Math.round(bottleImg.naturalWidth * 0.235);
+    const sy = Math.round(bottleImg.naturalHeight * 0.365);
+    const sw = Math.round(bottleImg.naturalWidth * 0.53);
+    const sh = Math.round(bottleImg.naturalHeight * 0.385);
+
+    const drawW = 540;
+    const drawH = canvas.height;
 
     // Front label (centered at u = 0.5)
-    ctx.drawImage(bottleImg, canvas.width * 0.5 - drawW / 2, 36, drawW, drawH);
+    ctx.drawImage(bottleImg, sx, sy, sw, sh, canvas.width * 0.5 - drawW / 2, 0, drawW, drawH);
 
     // Back label (centered at seam u = 0 / 1.0)
-    ctx.fillStyle = "#5a3929";
-    ctx.textAlign = "center";
-    ctx.font = "28px Georgia";
-    ctx.fillText("NANDI FARMS", 220, 220);
-    ctx.font = "20px Georgia";
-    ctx.fillText("From our farm, with care.", 220, 265);
+    ctx.drawImage(bottleImg, sx, sy, sw, sh, -drawW / 2, 0, drawW, drawH);
+    ctx.drawImage(bottleImg, sx, sy, sw, sh, canvas.width - drawW / 2, 0, drawW, drawH);
   }
 
   const tex = new THREE.CanvasTexture(canvas);
@@ -129,27 +127,7 @@ export default function Bottle3DCanvas({ scrollProgress, tilt }: Bottle3DCanvasP
     scene.add(ambient);
 
     const bottleGroup = new THREE.Group();
-    const scrollTurn = new THREE.Group();
-    scrollTurn.add(bottleGroup);
-    scene.add(scrollTurn);
-    gsap.registerPlugin(ScrollTrigger);
-    const motion = gsap.matchMedia();
-    motion.add("(prefers-reduced-motion: no-preference)", () => {
-      const track = container.closest(".pure-dawn-track");
-      if (!track) return;
-      gsap.to(scrollTurn.rotation, {
-        y: Math.PI * 2,
-        ease: "none",
-        scrollTrigger: {
-          trigger: track,
-          start: "top top",
-          // Complete the turn while this bottle is visible, before the pour scene.
-          end: () => `+=${Math.max(1, ((track as HTMLElement).offsetHeight - window.innerHeight) * 0.45)}`,
-          scrub: 0.65,
-          invalidateOnRefresh: true,
-        },
-      });
-    });
+    scene.add(bottleGroup);
 
     const bumpTex = createCondensationBumpTexture();
 
@@ -292,7 +270,7 @@ export default function Bottle3DCanvas({ scrollProgress, tilt }: Bottle3DCanvasP
 
       const targetRotY = reducedMotion.matches ? 0 : -p * Math.PI * 2 + t.x * 0.008;
       const tiltMix = Math.min(1, Math.max(0, (p - 0.35) / 0.65));
-      const targetRotZ = reducedMotion.matches ? 0 : 0.12 * tiltMix;
+      const targetRotZ = reducedMotion.matches ? 0 : -0.10 * tiltMix;
       const targetRotX = reducedMotion.matches ? 0 : t.y * 0.006;
 
       currentRotY += (targetRotY - currentRotY) * damping;
@@ -307,7 +285,6 @@ export default function Bottle3DCanvas({ scrollProgress, tilt }: Bottle3DCanvasP
 
     return () => {
       disposed = true;
-      motion.revert();
       cancelAnimationFrame(rafId);
       ro.disconnect();
       bumpTex.dispose();

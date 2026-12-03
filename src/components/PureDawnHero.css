@@ -230,10 +230,10 @@
   white-space: nowrap;
 }
 
-/* Second Page Showcase Copy (Right side while bottle moves to Left) */
+/* Second Page Showcase Copy (Left side) */
 .pure-dawn-showcase-copy {
   position: absolute;
-  right: 6%;
+  left: 6%;
   top: 30%;
   z-index: 12;
   max-width: 560px;
@@ -296,7 +296,7 @@
 }
 
 .pure-dawn-bottle-stage.is-docked {
-  left: 26%;
+  left: 72%;
   bottom: 8%;
   width: clamp(290px, 30vw, 440px);
   height: clamp(420px, 64vh, 620px);
