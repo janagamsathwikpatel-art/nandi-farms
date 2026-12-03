@@ -276,6 +276,31 @@ export default function PureDawnHero() {
             />
           </div>
 
+          {/* Foreground Milk Ribbon In Front of Bottle (Hero Page 1 Only) */}
+          {!isSandCurtainUp && (
+            <div
+              className="pure-dawn-ribbon-fg"
+              aria-hidden="true"
+              style={{
+                opacity: Math.max(0, 1 - scrollProgress / 0.16),
+                transform: `translate3d(${tilt.x * 0.65}px, ${tilt.y * 0.45}px, 0)`,
+              }}
+            >
+              <div className="pd-ribbon-wave-track pd-ribbon-wave-track--front">
+                <img
+                  src="/images/drops/hero-milk-ribbon-full.png"
+                  alt=""
+                  className="pd-hero-ribbon-tile"
+                />
+                <img
+                  src="/images/drops/hero-milk-ribbon-full.png"
+                  alt=""
+                  className="pd-hero-ribbon-tile"
+                />
+              </div>
+            </div>
+          )}
+
           {/* Third Page (Warm Sand #CAA789 Continuation): Real Milk Pouring Into Real Glass */}
           <div
             className={`pure-dawn-pour-stage ${isPourStage ? "is-visible" : ""}`}
