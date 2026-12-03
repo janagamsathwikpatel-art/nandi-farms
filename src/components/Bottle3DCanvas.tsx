@@ -6,6 +6,7 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 interface Bottle3DCanvasProps {
   scrollProgress: number;
+  capOpenProgress?: number;
   tilt: { x: number; y: number };
 }
 
@@ -15,24 +16,46 @@ function createRealLabelTexture(bottleImg: HTMLImageElement | null) {
   canvas.height = 512;
   const ctx = canvas.getContext("2d")!;
 
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  // Full-wraparound warm cream parchment paper band (matches real bottle label)
+  const bgGrad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+  bgGrad.addColorStop(0, "#e5d5bc");
+  bgGrad.addColorStop(0.15, "#efe2cc");
+  bgGrad.addColorStop(0.85, "#ede0ca");
+  bgGrad.addColorStop(1, "#e2d1b7");
+  ctx.fillStyle = bgGrad;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   if (bottleImg) {
-    // Crop the actual photographed Nandi Farms paper label from milk-full.png
-    const sx = Math.round(bottleImg.naturalWidth * 0.235);
-    const sy = Math.round(bottleImg.naturalHeight * 0.365);
-    const sw = Math.round(bottleImg.naturalWidth * 0.53);
-    const sh = Math.round(bottleImg.naturalHeight * 0.385);
+    // Crop the full Nandi Farms crest + calf mascot without clipping any leaf, horn, or border
+    const sx = Math.round(bottleImg.naturalWidth * 0.20);
+    const sy = Math.round(bottleImg.naturalHeight * 0.40);
+    const sw = Math.round(bottleImg.naturalWidth * 0.60);
+    const sh = Math.round(bottleImg.naturalHeight * 0.38);
 
-    const drawW = 540;
-    const drawH = canvas.height;
+    const tmp = document.createElement("canvas");
+    const drawW = 680;
+    const drawH = 490;
+    tmp.width = drawW;
+    tmp.height = drawH;
+    const tctx = tmp.getContext("2d")!;
+    tctx.drawImage(bottleImg, sx, sy, sw, sh, 0, 0, drawW, drawH);
 
+    // Feather ONLY the outer 8% paper edges so the crest itself is 100% crisp and unclipped
+    tctx.globalCompositeOperation = "destination-in";
+    const edgeGrad = tctx.createLinearGradient(0, 0, drawW, 0);
+    edgeGrad.addColorStop(0, "rgba(0,0,0,0)");
+    edgeGrad.addColorStop(0.08, "rgba(0,0,0,1)");
+    edgeGrad.addColorStop(0.92, "rgba(0,0,0,1)");
+    edgeGrad.addColorStop(1, "rgba(0,0,0,0)");
+    tctx.fillStyle = edgeGrad;
+    tctx.fillRect(0, 0, drawW, drawH);
+
+    const drawY = (canvas.height - drawH) / 2;
     // Front label (centered at u = 0.5)
-    ctx.drawImage(bottleImg, sx, sy, sw, sh, canvas.width * 0.5 - drawW / 2, 0, drawW, drawH);
-
+    ctx.drawImage(tmp, canvas.width * 0.5 - drawW / 2, drawY);
     // Back label (centered at seam u = 0 / 1.0)
-    ctx.drawImage(bottleImg, sx, sy, sw, sh, -drawW / 2, 0, drawW, drawH);
-    ctx.drawImage(bottleImg, sx, sy, sw, sh, canvas.width - drawW / 2, 0, drawW, drawH);
+    ctx.drawImage(tmp, -drawW / 2, drawY);
+    ctx.drawImage(tmp, canvas.width - drawW / 2, drawY);
   }
 
   const tex = new THREE.CanvasTexture(canvas);
@@ -76,14 +99,19 @@ function createCondensationBumpTexture() {
   return tex;
 }
 
-export default function Bottle3DCanvas({ scrollProgress, tilt }: Bottle3DCanvasProps) {
+export default function Bottle3DCanvas({ scrollProgress, capOpenProgress = 0, tilt }: Bottle3DCanvasProps) {
   const mountRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef(scrollProgress);
+  const capOpenRef = useRef(capOpenProgress);
   const tiltRef = useRef(tilt);
 
   useEffect(() => {
     progressRef.current = scrollProgress;
   }, [scrollProgress]);
+
+  useEffect(() => {
+    capOpenRef.current = capOpenProgress;
+  }, [capOpenProgress]);
 
   useEffect(() => {
     tiltRef.current = tilt;
@@ -152,20 +180,20 @@ export default function Bottle3DCanvas({ scrollProgress, tilt }: Bottle3DCanvasP
     ];
     const glassGeo = new THREE.LatheGeometry(glassPoints, 128);
     const glassMat = new THREE.MeshPhysicalMaterial({
-      color: 0xffffff,
+      color: 0xf6faf5,
       transparent: true,
       opacity: 1,
-      transmission: 0.92,
-      thickness: 0.07,
-      ior: 1.46,
-      roughness: 0.12,
+      transmission: 0.94,
+      thickness: 0.08,
+      ior: 1.5,
+      roughness: 0.08,
       metalness: 0,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.06,
+      clearcoatRoughness: 0.05,
       bumpMap: bumpTex,
       bumpScale: 0.008,
       reflectivity: 1.0,
-      envMapIntensity: 1.1,
+      envMapIntensity: 1.25,
       depthWrite: false,
     });
     const glassMesh = new THREE.Mesh(glassGeo, glassMat);
@@ -185,10 +213,10 @@ export default function Bottle3DCanvas({ scrollProgress, tilt }: Bottle3DCanvasP
     ];
     const milkGeo = new THREE.LatheGeometry(milkPoints, 64);
     const milkMat = new THREE.MeshStandardMaterial({
-      color: 0xfffcf2,
-      roughness: 0.55,
+      color: 0xf5f0e2,
+      roughness: 0.52,
       metalness: 0,
-      envMapIntensity: 0.85,
+      envMapIntensity: 0.9,
     });
     const milkMesh = new THREE.Mesh(milkGeo, milkMat);
     milkMesh.renderOrder = 1;
@@ -200,8 +228,9 @@ export default function Bottle3DCanvas({ scrollProgress, tilt }: Bottle3DCanvasP
       map: createRealLabelTexture(null),
       transparent: true,
       alphaTest: 0.08,
-      roughness: 0.55,
-      metalness: 0.02,
+      roughness: 0.85,
+      metalness: 0.0,
+      envMapIntensity: 0.35,
       side: THREE.FrontSide,
     });
     const labelMesh = new THREE.Mesh(labelGeo, labelMat);
@@ -210,18 +239,27 @@ export default function Bottle3DCanvas({ scrollProgress, tilt }: Bottle3DCanvasP
     labelMesh.renderOrder = 2;
     bottleGroup.add(labelMesh);
 
-    // Rolled gold closure with individually modelled grip flutes.
+    // Rolled gold closure with individually modelled grip flutes in its own capGroup for opening animation.
+    const capGroup = new THREE.Group();
+    capGroup.position.y = 1.66;
+    bottleGroup.add(capGroup);
+
     const capGeo = new THREE.CylinderGeometry(0.455, 0.455, 0.18, 96);
-    const capMat = new THREE.MeshStandardMaterial({ color: 0xcaa14c, metalness: 0.85, roughness: 0.28 });
+    const capMat = new THREE.MeshStandardMaterial({
+      color: 0xcaa14c,
+      metalness: 0.85,
+      roughness: 0.28,
+      transparent: true,
+      opacity: 1,
+    });
     const cap = new THREE.Mesh(capGeo, capMat);
-    cap.position.y = 1.66;
-    bottleGroup.add(cap);
+    capGroup.add(cap);
     const fluteGeo = new THREE.CylinderGeometry(0.013, 0.013, 0.14, 6);
     for (let i = 0; i < 48; i++) {
       const a = i / 48 * Math.PI * 2;
       const flute = new THREE.Mesh(fluteGeo, capMat);
-      flute.position.set(Math.cos(a) * 0.453, 1.66, Math.sin(a) * 0.453);
-      bottleGroup.add(flute);
+      flute.position.set(Math.cos(a) * 0.453, 0, Math.sin(a) * 0.453);
+      capGroup.add(flute);
     }
 
     let disposed = false;
@@ -234,7 +272,7 @@ export default function Bottle3DCanvas({ scrollProgress, tilt }: Bottle3DCanvasP
       labelMat.map = updatedTex;
       labelMat.needsUpdate = true;
     };
-    bottleImg.src = "/nandi-motion/nandi-logo.png";
+    bottleImg.src = "/images/milk-full-capped.png";
 
     const fitCamera = (w: number, h: number) => {
       camera.aspect = w / h;
@@ -257,6 +295,7 @@ export default function Bottle3DCanvas({ scrollProgress, tilt }: Bottle3DCanvasP
     let currentRotY = 0;
     let currentRotZ = 0;
     let currentRotX = 0;
+    let currentCapOpen = 0;
     let previousTime = 0;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -267,6 +306,7 @@ export default function Bottle3DCanvas({ scrollProgress, tilt }: Bottle3DCanvasP
       const damping = 1 - Math.exp(-9 * dt);
       const p = progressRef.current;
       const t = tiltRef.current;
+      const targetCapOpen = reducedMotion.matches ? 0 : capOpenRef.current;
 
       const targetRotY = reducedMotion.matches ? 0 : -p * Math.PI * 2 + t.x * 0.008;
       const tiltMix = Math.min(1, Math.max(0, (p - 0.35) / 0.65));
@@ -276,8 +316,15 @@ export default function Bottle3DCanvas({ scrollProgress, tilt }: Bottle3DCanvasP
       currentRotY += (targetRotY - currentRotY) * damping;
       currentRotZ += (targetRotZ - currentRotZ) * damping;
       currentRotX += (targetRotX - currentRotX) * damping;
+      currentCapOpen += (targetCapOpen - currentCapOpen) * damping;
 
       bottleGroup.rotation.set(currentRotX, currentRotY, currentRotZ);
+
+      // Unscrew, lift, and tilt gold cap off the bottle mouth as user scrolls into Section 3
+      capGroup.position.set(currentCapOpen * 0.35, 1.66 + currentCapOpen * 0.95, 0);
+      capGroup.rotation.set(0, currentCapOpen * Math.PI * 1.2, -currentCapOpen * 0.45);
+      capMat.opacity = Math.max(0, 1 - Math.max(0, (currentCapOpen - 0.55) / 0.45));
+
       renderer.render(scene, camera);
       rafId = requestAnimationFrame(animate);
     };

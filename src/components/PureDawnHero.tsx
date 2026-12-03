@@ -85,10 +85,11 @@ export default function PureDawnHero() {
     return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
   }, []);
 
-  const stage2Progress = Math.min(1, Math.max(0, scrollProgress / 0.45));
-  const pourProgress = Math.min(1, Math.max(0, (scrollProgress - 0.52) / 0.32));
-  const isShowcase = scrollProgress > 0.16 && scrollProgress < 0.62;
-  const isPourStage = scrollProgress >= 0.58;
+  const stage2Progress = Math.min(1, Math.max(0, scrollProgress / 0.42));
+  const capOpenProgress = Math.min(1, Math.max(0, (scrollProgress - 0.38) / 0.22));
+  const pourProgress = Math.min(1, Math.max(0, (scrollProgress - 0.52) / 0.30));
+  const isShowcase = scrollProgress > 0.16 && scrollProgress < 0.60;
+  const isPourStage = scrollProgress >= 0.54;
   const isSandCurtainUp = scrollProgress > 0.16;
   const basketLabel = String(basketCount).padStart(2, "0");
 
@@ -242,7 +243,11 @@ export default function PureDawnHero() {
               bottom: `${-4 + 12 * stage2Progress}%`,
             }}
           >
-            <Bottle3DCanvas scrollProgress={stage2Progress} tilt={tilt} />
+            <Bottle3DCanvas
+              scrollProgress={stage2Progress}
+              capOpenProgress={capOpenProgress}
+              tilt={tilt}
+            />
           </div>
 
           {/* Third Page (Warm Sand #CAA789 Continuation): Real Milk Pouring Into Real Glass */}
