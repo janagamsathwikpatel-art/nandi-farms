@@ -406,21 +406,23 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  padding: 0 3.5% 14svh;
+  padding: 0 3.5% 10svh;
   text-align: left;
+  pointer-events: none;
 }
 
 .pure-dawn-mega-title {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: clamp(24px, 8vw, 132px);
-  line-height: 0.96;
-  letter-spacing: -0.025em;
+  font-size: clamp(24px, 3.6vw, 54px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
   font-weight: 800;
   color: #faf2e4;
   margin: 0;
+  max-width: 30vw;
   text-align: left;
   text-transform: uppercase;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .pd-cream-pearl {
