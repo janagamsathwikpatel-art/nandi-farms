@@ -126,15 +126,15 @@ export default function PureDawnHero() {
             aria-hidden="true"
           />
 
-          {/* Stage 1 & 2 Living Dawn Horizon Background */}
+          {/* Stage 2 & Stage 3 Living Dawn Horizon Background */}
           <LivingDawnHorizonBackground
-            opacity={Math.max(0, 1 - page2ExitProgress)}
-            stage2Progress={stage2Progress}
+            opacity={isSandCurtainUp ? 1 : 0}
             tilt={tilt}
+            sunLeft={`${72 - 22 * pourProgress}%`}
           />
 
-          {/* Wavy Scalloped Header (#FDF9F0 Cream over Living Dawn Sky) */}
-          <header className="pd-wavy-header is-cream">
+          {/* Wavy Scalloped Header (Option A: #CAA789 on Page 1 -> #FDF9F0 Cream on Page 2 & 3) */}
+          <header className={`pd-wavy-header ${isSandCurtainUp ? "is-cream" : "is-sand"}`}>
             <div className="pd-wavy-bar">
               <Link href="/" className="pd-brand" aria-label="Nandi Farms home">
                 <Image
@@ -200,11 +200,18 @@ export default function PureDawnHero() {
                 transform: `translate3d(${tilt.x * 0.4}px, ${tilt.y * 0.3}px, 0)`,
               }}
             >
-              <img
-                src="/images/drops/hero-milk-ribbon-full.png"
-                alt=""
-                className="pd-hero-ribbon-full"
-              />
+              <div className="pd-ribbon-wave-track">
+                <img
+                  src="/images/drops/hero-milk-ribbon-full.png"
+                  alt=""
+                  className="pd-hero-ribbon-tile"
+                />
+                <img
+                  src="/images/drops/hero-milk-ribbon-full.png"
+                  alt=""
+                  className="pd-hero-ribbon-tile"
+                />
+              </div>
             </div>
           )}
 
@@ -218,9 +225,9 @@ export default function PureDawnHero() {
             }}
           >
             <h1 id="pure-dawn-title" className="pure-dawn-mega-title">
-              GOOD <span className="pd-mega-gold">MORNINGS.</span>
+              GOOD MORNINGS.
               <br />
-              BEGIN WITH <span className="pd-mega-gold">CARE.</span>
+              BEGIN WITH CARE.
             </h1>
           </div>
 
@@ -279,11 +286,15 @@ export default function PureDawnHero() {
             aria-hidden={!isPourStage}
           >
             <div className="pd-pour-headline">
+              <div className="pd-showcase-eyebrow">
+                <span className="pd-showcase-dot" aria-hidden="true" />
+                PURE A2 STANDARD &nbsp;•&nbsp; FARM FRESH
+              </div>
               <h2>
                 {["PURE A2 DAIRY.", "NATURAL CARE.", "REAL NOURISHMENT."].map((line, index) => (
                   <span key={line} className="pd-mask-line">
                     <span
-                      className="pd-mask-inner"
+                      className={`pd-mask-inner ${index === 1 ? "pd-pour-gold-line" : ""}`}
                       style={{ transitionDelay: `${index * 110}ms` }}
                     >
                       {line}
@@ -291,6 +302,7 @@ export default function PureDawnHero() {
                   </span>
                 ))}
               </h2>
+              <div className="pd-showcase-rule pd-pour-rule" aria-hidden="true" />
             </div>
 
             <div

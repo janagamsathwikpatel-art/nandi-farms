@@ -195,13 +195,23 @@
   overflow: hidden;
 }
 
-.pd-hero-ribbon-full {
+.pd-ribbon-wave-track {
   position: absolute;
   left: 0;
   bottom: 9%;
-  width: 100%;
-  height: auto;
+  display: flex;
+  align-items: center;
+  width: 200%;
+  animation: pdRibbonWaveLeft 10s linear infinite;
+  will-change: transform;
   pointer-events: none;
+}
+
+.pd-hero-ribbon-tile {
+  width: 50%;
+  height: auto;
+  flex-shrink: 0;
+  filter: drop-shadow(0 16px 24px rgba(90, 62, 38, 0.14));
 }
 
 .pd-depth-item {
