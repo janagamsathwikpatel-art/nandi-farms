@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Search, User, ShoppingBasket } from "lucide-react";
-import Bottle3DCanvas from "@/components/Bottle3DCanvas";
+import MilkOrbit3DCanvas from "@/components/MilkOrbit3DCanvas";
 import LivingDawnHorizonBackground from "@/components/LivingDawnHorizonBackground";
 import RealMilkPourCanvas from "@/components/RealMilkPourCanvas";
 import "./PureDawnHero.css";
@@ -290,20 +290,22 @@ export default function PureDawnHero() {
             </Link>
           </div>
 
-          {/* Centerpiece / Docked True 3D Rotating Milk Bottle (Pages 1 & 2) */}
+          {/* Centerpiece / Docked Exact Milk Bottle + 3D Orbital Milk Swirl */}
           <div
             className={`pure-dawn-bottle-stage ${isSandCurtainUp ? "is-docked" : ""}`}
             style={{
               opacity: Math.max(0, 1 - page2ExitProgress),
               left: `calc(50% + var(--pd-dock-distance, 22%) * ${stage2Progress})`,
               bottom: `${-4 + 12 * stage2Progress}%`,
+              transform: `translate3d(${tilt.x * 0.4}px, ${-18 * stage2Progress + tilt.y * 0.3}px, 0) perspective(1200px) rotateY(${-12 * stage2Progress}deg) rotateZ(${isSandCurtainUp ? -7 : 0}deg)`,
             }}
           >
-            <Bottle3DCanvas
-              scrollProgress={stage2Progress}
-              capOpenProgress={capOpenProgress}
-              tilt={tilt}
+            <img
+              src="/images/hero-exact-milk-bottle.png"
+              alt="Nandi Farms chilled glass milk bottle"
+              className="pd-exact-bottle-img"
             />
+            <MilkOrbit3DCanvas tilt={tilt} />
           </div>
 
           {/* Third Page (Warm Sand #CAA789 Continuation): Real Milk Pouring Into Real Glass */}
