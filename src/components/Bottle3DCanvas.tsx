@@ -321,9 +321,9 @@ export default function Bottle3DCanvas({ scrollProgress, capOpenProgress = 0, ti
       bottleGroup.rotation.set(currentRotX, currentRotY, currentRotZ);
 
       // Unscrew, lift, and tilt gold cap off the bottle mouth as user scrolls into Section 3
-      capGroup.position.set(currentCapOpen * 0.35, 1.66 + currentCapOpen * 0.95, 0);
-      capGroup.rotation.set(0, currentCapOpen * Math.PI * 1.2, -currentCapOpen * 0.45);
-      capMat.opacity = Math.max(0, 1 - Math.max(0, (currentCapOpen - 0.55) / 0.45));
+      capGroup.position.set(currentCapOpen * 0.42, 1.66 + currentCapOpen * 1.15, 0);
+      capGroup.rotation.set(0, currentCapOpen * Math.PI * 1.5, -currentCapOpen * 0.55);
+      capMat.opacity = Math.max(0, 1 - Math.max(0, (currentCapOpen - 0.72) / 0.28));
 
       renderer.render(scene, camera);
       rafId = requestAnimationFrame(animate);

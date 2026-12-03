@@ -85,11 +85,12 @@ export default function PureDawnHero() {
     return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
   }, []);
 
-  const stage2Progress = Math.min(1, Math.max(0, scrollProgress / 0.42));
-  const capOpenProgress = Math.min(1, Math.max(0, (scrollProgress - 0.38) / 0.22));
-  const pourProgress = Math.min(1, Math.max(0, (scrollProgress - 0.52) / 0.30));
-  const isShowcase = scrollProgress > 0.16 && scrollProgress < 0.60;
-  const isPourStage = scrollProgress >= 0.54;
+  const stage2Progress = Math.min(1, Math.max(0, scrollProgress / 0.36));
+  const capOpenProgress = Math.min(1, Math.max(0, (scrollProgress - 0.36) / 0.20));
+  const page2ExitProgress = Math.min(1, Math.max(0, (scrollProgress - 0.52) / 0.12));
+  const pourProgress = Math.min(1, Math.max(0, (scrollProgress - 0.64) / 0.24));
+  const isShowcase = scrollProgress > 0.16 && scrollProgress < 0.64;
+  const isPourStage = scrollProgress >= 0.64;
   const isSandCurtainUp = scrollProgress > 0.16;
   const basketLabel = String(basketCount).padStart(2, "0");
 
@@ -184,7 +185,7 @@ export default function PureDawnHero() {
           <div
             className="pure-dawn-depth-bg"
             style={{
-              opacity: Math.max(0, 1 - pourProgress * 2.2),
+              opacity: Math.max(0, 1 - page2ExitProgress),
               transform: `translate3d(${-tilt.x * 0.4}px, ${-tilt.y * 0.4}px, 0)`,
             }}
             aria-hidden="true"
@@ -214,8 +215,8 @@ export default function PureDawnHero() {
           <div
             className={`pure-dawn-showcase-copy ${isShowcase ? "is-visible" : ""}`}
             style={{
-              opacity: isShowcase ? Math.max(0, 1 - pourProgress * 2.4) : 0,
-              transform: `translateY(${pourProgress * -24}px)`,
+              opacity: isShowcase ? Math.max(0, 1 - page2ExitProgress) : 0,
+              transform: `translateY(${page2ExitProgress * -24}px)`,
             }}
             aria-hidden={!isShowcase}
           >
@@ -238,7 +239,7 @@ export default function PureDawnHero() {
           <div
             className={`pure-dawn-bottle-stage ${isSandCurtainUp ? "is-docked" : ""}`}
             style={{
-              opacity: Math.max(0, 1 - pourProgress * 2.2),
+              opacity: Math.max(0, 1 - page2ExitProgress),
               left: `calc(50% + var(--pd-dock-distance, 22%) * ${stage2Progress})`,
               bottom: `${-4 + 12 * stage2Progress}%`,
             }}
@@ -299,7 +300,7 @@ export default function PureDawnHero() {
           <div
             className="pure-dawn-depth-fg"
             style={{
-              opacity: Math.max(0, 1 - pourProgress * 2.4),
+              opacity: Math.max(0, 1 - page2ExitProgress),
               transform: `translate3d(${tilt.x * 0.9}px, ${tilt.y * 0.7}px, 0)`,
             }}
             aria-hidden="true"
