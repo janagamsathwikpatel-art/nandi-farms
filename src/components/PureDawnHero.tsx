@@ -5,7 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Search, User, ShoppingBasket } from "lucide-react";
-import Bottle3DCanvas from "@/components/Bottle3DCanvas";
 import RealMilkPourCanvas from "@/components/RealMilkPourCanvas";
 import "./PureDawnHero.css";
 
@@ -86,7 +85,7 @@ export default function PureDawnHero() {
   }, []);
 
   const stage2Progress = Math.min(1, Math.max(0, scrollProgress / 0.36));
-  const capOpenProgress = Math.min(1, Math.max(0, (scrollProgress - 0.36) / 0.20));
+  const firstSectionDropsOpacity = Math.max(0, 1 - scrollProgress / 0.16);
   const page2ExitProgress = Math.min(1, Math.max(0, (scrollProgress - 0.52) / 0.12));
   const pourProgress = Math.min(1, Math.max(0, (scrollProgress - 0.64) / 0.24));
   const isShowcase = scrollProgress > 0.16 && scrollProgress < 0.64;
@@ -181,20 +180,6 @@ export default function PureDawnHero() {
             </svg>
           </header>
 
-          {/* Background Blurred Depth-of-Field Produce */}
-          <div
-            className="pure-dawn-depth-bg"
-            style={{
-              opacity: Math.max(0, 1 - page2ExitProgress),
-              transform: `translate3d(${-tilt.x * 0.4}px, ${-tilt.y * 0.4}px, 0)`,
-            }}
-            aria-hidden="true"
-          >
-            <img src="/nandi-motion/photos/tomato.png" alt="" className="pd-depth-item pd-blur-1" />
-            <img src="/nandi-motion/photos/carrot.png" alt="" className="pd-depth-item pd-blur-2" />
-            <img src="/nandi-motion/photos/pepper.png" alt="" className="pd-depth-item pd-blur-3" />
-          </div>
-
           {/* First Page (Light Cream #F7F1E7): Massive Headline */}
           <div
             className="pure-dawn-initial-copy"
@@ -235,19 +220,20 @@ export default function PureDawnHero() {
             </Link>
           </div>
 
-          {/* Centerpiece / Docked True 3D Rotating Milk Bottle (Pages 1 & 2) */}
+          {/* Centerpiece / Docked Exact Milk Bottle (Pages 1 & 2) */}
           <div
             className={`pure-dawn-bottle-stage ${isSandCurtainUp ? "is-docked" : ""}`}
             style={{
               opacity: Math.max(0, 1 - page2ExitProgress),
-              left: `calc(50% + var(--pd-dock-distance, 22%) * ${stage2Progress})`,
+              left: `calc(50% - var(--pd-dock-distance, 24%) * ${stage2Progress})`,
               bottom: `${-4 + 12 * stage2Progress}%`,
+              transform: `translate3d(${tilt.x * 0.4}px, ${-18 * stage2Progress + tilt.y * 0.3}px, 0) perspective(1200px) rotateY(${12 * stage2Progress}deg) rotateZ(${isSandCurtainUp ? 7 : 0}deg)`,
             }}
           >
-            <Bottle3DCanvas
-              scrollProgress={stage2Progress}
-              capOpenProgress={capOpenProgress}
-              tilt={tilt}
+            <img
+              src="/images/milk-full-capped.png"
+              alt="Nandi Farms chilled glass milk bottle"
+              className="pure-dawn-bottle-img"
             />
           </div>
 
@@ -294,19 +280,6 @@ export default function PureDawnHero() {
                 </li>
               ))}
             </ul>
-          </div>
-
-          {/* Foreground Sharp Floating Produce */}
-          <div
-            className="pure-dawn-depth-fg"
-            style={{
-              opacity: Math.max(0, 1 - page2ExitProgress),
-              transform: `translate3d(${tilt.x * 0.9}px, ${tilt.y * 0.7}px, 0)`,
-            }}
-            aria-hidden="true"
-          >
-            <img src="/nandi-motion/photos/tomato.png" alt="" className="pd-depth-item pd-fg-1" />
-            <img src="/nandi-motion/photos/carrot.png" alt="" className="pd-depth-item pd-fg-2" />
           </div>
         </div>
       </div>
