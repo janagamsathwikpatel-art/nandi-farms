@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Search, User, ShoppingBasket } from "lucide-react";
+import Bottle3DCanvas from "@/components/Bottle3DCanvas";
 import RealMilkPourCanvas from "@/components/RealMilkPourCanvas";
 import "./PureDawnHero.css";
 
@@ -85,6 +86,7 @@ export default function PureDawnHero() {
   }, []);
 
   const stage2Progress = Math.min(1, Math.max(0, scrollProgress / 0.36));
+  const capOpenProgress = Math.min(1, Math.max(0, (scrollProgress - 0.36) / 0.20));
   const firstSectionDropsOpacity = Math.max(0, 1 - scrollProgress / 0.16);
   const page2ExitProgress = Math.min(1, Math.max(0, (scrollProgress - 0.52) / 0.12));
   const pourProgress = Math.min(1, Math.max(0, (scrollProgress - 0.64) / 0.24));
@@ -220,20 +222,19 @@ export default function PureDawnHero() {
             </Link>
           </div>
 
-          {/* Centerpiece / Docked Exact Milk Bottle (Pages 1 & 2) */}
+          {/* Centerpiece / Docked True 3D Rotating Milk Bottle (Pages 1 & 2) */}
           <div
             className={`pure-dawn-bottle-stage ${isSandCurtainUp ? "is-docked" : ""}`}
             style={{
               opacity: Math.max(0, 1 - page2ExitProgress),
-              left: `calc(50% - var(--pd-dock-distance, 24%) * ${stage2Progress})`,
+              left: `calc(50% + var(--pd-dock-distance, 22%) * ${stage2Progress})`,
               bottom: `${-4 + 12 * stage2Progress}%`,
-              transform: `translate3d(${tilt.x * 0.4}px, ${-18 * stage2Progress + tilt.y * 0.3}px, 0) perspective(1200px) rotateY(${12 * stage2Progress}deg) rotateZ(${isSandCurtainUp ? 7 : 0}deg)`,
             }}
           >
-            <img
-              src="/images/milk-full-capped.png"
-              alt="Nandi Farms chilled glass milk bottle"
-              className="pure-dawn-bottle-img"
+            <Bottle3DCanvas
+              scrollProgress={stage2Progress}
+              capOpenProgress={capOpenProgress}
+              tilt={tilt}
             />
           </div>
 
@@ -281,6 +282,19 @@ export default function PureDawnHero() {
               ))}
             </ul>
           </div>
+          {!isSandCurtainUp && (
+            <div
+              className="pure-dawn-depth-fg"
+              aria-hidden="true"
+              style={{
+                opacity: Math.max(0, 1 - scrollProgress / 0.16),
+                transform: `translate3d(${tilt.x * 0.6}px, ${tilt.y * 0.45}px, 0)`,
+              }}
+            >
+              <img src="/images/drops/silky-ribbon-left.png" alt="" className="pd-depth-item pd-ribbon-left" />
+              <img src="/images/drops/silky-ribbon-right.png" alt="" className="pd-depth-item pd-ribbon-right" />
+            </div>
+          )}
         </div>
       </div>
     </section>
