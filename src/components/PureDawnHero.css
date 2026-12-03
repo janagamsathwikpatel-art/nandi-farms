@@ -205,23 +205,32 @@
 
 .pd-ribbon-piece {
   position: absolute;
-  left: 0;
   height: auto;
   pointer-events: none;
-  will-change: transform, opacity;
+  will-change: transform;
   filter: drop-shadow(0 16px 24px rgba(90, 62, 38, 0.14));
 }
 
-.pd-ribbon-piece--back {
+.pd-ribbon-piece--left {
+  left: 1%;
   bottom: 14%;
-  width: clamp(360px, 42vw, 600px);
-  animation: pdRibbonBackPass 9s linear infinite;
+  width: clamp(240px, 28vw, 400px);
+  animation: pdRibbonFlowLeft 6.5s ease-in-out infinite;
 }
 
 .pd-ribbon-piece--front {
-  bottom: 4%;
-  width: clamp(320px, 36vw, 520px);
-  animation: pdRibbonFrontPass 9s linear infinite;
+  left: 50%;
+  bottom: 5%;
+  width: clamp(280px, 34vw, 480px);
+  transform: translateX(-50%);
+  animation: pdRibbonFrontFloat 7.2s ease-in-out infinite;
+}
+
+.pd-ribbon-piece--right {
+  right: 1%;
+  bottom: 14%;
+  width: clamp(220px, 25vw, 360px);
+  animation: pdRibbonFlowLeft 7.8s ease-in-out infinite reverse;
 }
 
 .pd-depth-item {
@@ -682,9 +691,9 @@
   50% { transform: translate3d(-34px, -7px, 0); }
 }
 
-@keyframes pdRibbonWaveLeft {
-  0% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(-50%, 0, 0); }
+@keyframes pdRibbonFrontFloat {
+  0%, 100% { transform: translateX(-50%) translate3d(0px, 0px, 0); }
+  50% { transform: translateX(-50%) translate3d(-22px, -8px, 0); }
 }
 
 @keyframes pdRibbonBackPass {

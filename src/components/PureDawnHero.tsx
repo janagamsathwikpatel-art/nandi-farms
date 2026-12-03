@@ -133,6 +133,28 @@ export default function PureDawnHero() {
             sunLeft={`${72 - 22 * pourProgress}%`}
           />
 
+          {/* Stage 2 Milk Wave (Bottle Descends -> Wave Unfolds -> Bottle Settles + 3D Flow) */}
+          {(() => {
+            const waveUnfold = Math.max(0, Math.min(1, (stage2Progress - 0.12) / 0.88));
+            const waveOpacity = isShowcase ? Math.max(0, (1 - page2ExitProgress) * waveUnfold) : 0;
+            return (
+              <div
+                className={`pd-stage2-wave-wrap ${isShowcase ? "is-flowing" : ""}`}
+                style={{
+                  opacity: waveOpacity,
+                  transform: `translate3d(${(1 - waveUnfold) * 32 + tilt.x * 0.04}%, ${(1 - waveUnfold) * 8 + tilt.y * 0.03}%, 0)`,
+                }}
+                aria-hidden="true"
+              >
+                <img
+                  src="/images/milk-wave-stage2.png"
+                  alt=""
+                  className="pd-stage2-wave-img"
+                />
+              </div>
+            );
+          })()}
+
           {/* Wavy Scalloped Header (Option A: #CAA789 on Page 1 -> #FDF9F0 Cream on Page 2 & 3) */}
           <header className={`pd-wavy-header ${isSandCurtainUp ? "is-cream" : "is-sand"}`}>
             <div className="pd-wavy-bar">
@@ -190,7 +212,7 @@ export default function PureDawnHero() {
             </svg>
           </header>
 
-          {/* Alternating Wave Piece 1: Moves Left Behind Headline & Bottle (Hero Page 1 Only) */}
+          {/* Left & Right Milk Ribbons Behind Headline (Hero Page 1 Only) */}
           {!isSandCurtainUp && (
             <div
               className="pure-dawn-ribbon-bg"
@@ -201,9 +223,14 @@ export default function PureDawnHero() {
               }}
             >
               <img
-                src="/images/drops/hero-ribbon-piece-1.png"
+                src="/images/drops/hero-ribbon-left.png"
                 alt=""
-                className="pd-ribbon-piece pd-ribbon-piece--back"
+                className="pd-ribbon-piece pd-ribbon-piece--left"
+              />
+              <img
+                src="/images/drops/hero-ribbon-piece-2.png"
+                alt=""
+                className="pd-ribbon-piece pd-ribbon-piece--right"
               />
             </div>
           )}
@@ -269,7 +296,7 @@ export default function PureDawnHero() {
             />
           </div>
 
-          {/* Alternating Wave Piece 2: Moves Left In Front of Bottle After Piece 1 Ends */}
+          {/* Center Milk Ribbon In Front of Bottle (Hero Page 1 Only) */}
           {!isSandCurtainUp && (
             <div
               className="pure-dawn-ribbon-fg"
@@ -280,7 +307,7 @@ export default function PureDawnHero() {
               }}
             >
               <img
-                src="/images/drops/hero-ribbon-piece-2.png"
+                src="/images/drops/hero-ribbon-piece-1.png"
                 alt=""
                 className="pd-ribbon-piece pd-ribbon-piece--front"
               />
