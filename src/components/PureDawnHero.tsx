@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Search, User, ShoppingBasket } from "lucide-react";
 import Bottle3DCanvas from "@/components/Bottle3DCanvas";
-import LiquidCreamTopographyCanvas from "@/components/LiquidCreamTopographyCanvas";
+import LivingDawnHorizonBackground from "@/components/LivingDawnHorizonBackground";
 import RealMilkPourCanvas from "@/components/RealMilkPourCanvas";
 import "./PureDawnHero.css";
 
@@ -126,11 +126,9 @@ export default function PureDawnHero() {
             aria-hidden="true"
           />
 
-          {/* Stage 2 Interactive Liquid Cream Topography */}
-          <LiquidCreamTopographyCanvas
-            active={isSandCurtainUp && page2ExitProgress < 0.99}
+          {/* Stage 2 Living Dawn Horizon Background */}
+          <LivingDawnHorizonBackground
             opacity={isShowcase ? Math.max(0, 1 - page2ExitProgress) : 0}
-            scrollProgress={stage2Progress}
             tilt={tilt}
           />
 
@@ -191,7 +189,7 @@ export default function PureDawnHero() {
             </svg>
           </header>
 
-          {/* Single-Layer Glossy Milk Ribbon Wave Behind Headline (Hero Page 1 Only) */}
+          {/* Extracted Glossy Milk Ribbons Behind Headline (Hero Page 1 Only) */}
           {!isSandCurtainUp && (
             <div
               className="pure-dawn-ribbon-bg"
@@ -201,42 +199,16 @@ export default function PureDawnHero() {
                 transform: `translate3d(${tilt.x * 0.4}px, ${tilt.y * 0.3}px, 0)`,
               }}
             >
-              <div className="pd-ribbon-wave-track">
-                {[0, 1].map((tileIdx) => (
-                  <svg
-                    key={tileIdx}
-                    className="pd-silky-ribbon-tile"
-                    viewBox="0 0 1200 260"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    preserveAspectRatio="none"
-                  >
-                    <defs>
-                      <linearGradient id={`pdMilkBody-${tileIdx}`} x1="0" y1="0" x2="0" y2="260" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stopColor="#FFFDF9" />
-                        <stop offset="48%" stopColor="#F3E6D2" />
-                        <stop offset="100%" stopColor="#DEC7A6" />
-                      </linearGradient>
-                      <filter id={`pdMilkShadow-${tileIdx}`} x="-5%" y="-25%" width="110%" height="160%">
-                        <feDropShadow dx="0" dy="10" stdDeviation="9" floodColor="#6E4E2E" floodOpacity="0.16" />
-                      </filter>
-                    </defs>
-                    {/* Periodic 1200px S-wave: identical height & tangent at x=0 and x=1200 for zero-seam left loop */}
-                    <path
-                      d="M0,120 C150,55 300,55 450,120 C600,185 750,205 900,145 C1050,85 1125,155 1200,120 L1200,164 C1125,199 1050,135 900,192 C750,250 600,232 450,168 C300,104 150,108 0,164 Z"
-                      fill={`url(#pdMilkBody-${tileIdx})`}
-                      filter={`url(#pdMilkShadow-${tileIdx})`}
-                    />
-                    <path
-                      d="M0,131 C150,67 300,68 450,132 C600,196 750,215 900,157 C1050,98 1125,166 1200,131"
-                      stroke="#FFFFFF"
-                      strokeOpacity="0.88"
-                      strokeWidth="6"
-                      strokeLinecap="round"
-                    />
-                  </svg>
-                ))}
-              </div>
+              <img
+                src="/images/drops/hero-milk-ribbon-left.png"
+                alt=""
+                className="pd-depth-item pd-hero-ribbon-left"
+              />
+              <img
+                src="/images/drops/hero-milk-ribbon-right.png"
+                alt=""
+                className="pd-depth-item pd-hero-ribbon-right"
+              />
             </div>
           )}
 
@@ -265,18 +237,23 @@ export default function PureDawnHero() {
             }}
             aria-hidden={!isShowcase}
           >
+            <div className="pd-showcase-eyebrow">
+              <span className="pd-showcase-dot" aria-hidden="true" />
+              FROM EARTH &nbsp;•&nbsp; TO MORNING GLASS
+            </div>
             <h2 className="pure-dawn-showcase-title">
-              PURE DAWN.
+              HONEST <span className="pd-showcase-gold">MILK.</span>
               <br />
-              FARM TO DOOR.
+              <span className="pd-showcase-italic">Honest Mornings.</span>
             </h2>
+            <div className="pd-showcase-rule" aria-hidden="true" />
             <p className="pure-dawn-showcase-sub">
-              Morning milk. A colourful harvest.
+              Grass-fed, hormone-free, and brimming with care.
               <br />
-              Little things that make every day better.
+              Little rituals that make every day better.
             </p>
             <Link href="/shop" className="pure-dawn-showcase-cta">
-              Follow our story →
+              Follow our story <span aria-hidden="true">→</span>
             </Link>
           </div>
 

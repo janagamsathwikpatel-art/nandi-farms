@@ -33,15 +33,32 @@
   will-change: transform;
 }
 
-/* Stage 2 Interactive Liquid Cream Topography */
-.pd-cream-topography-canvas {
+/* Stage 2 Living Dawn Horizon Background */
+.pd-dawn-horizon-bg {
   position: absolute;
   inset: 0;
   z-index: 2;
-  width: 100%;
-  height: 100%;
+  overflow: hidden;
   pointer-events: none;
-  transition: opacity 0.4s ease;
+  transition: opacity 0.45s ease;
+}
+
+.pd-dawn-sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #272024 0%, #5a3f3c 36%, #b67e61 68%, #d7a57a 88%, #caa789 100%);
+}
+
+.pd-dawn-sun {
+  position: absolute;
+  left: 72%;
+  top: 56%;
+  width: clamp(460px, 48vw, 720px);
+  height: clamp(460px, 48vw, 720px);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 234, 184, 0.72) 0%, rgba(246, 188, 122, 0.32) 38%, rgba(202, 167, 137, 0) 70%);
+  filter: blur(8px);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Wavy Scalloped Header (Option A: #CAA789 on Page 1 -> #FDF9F0 Cream on Page 2) */
@@ -178,21 +195,20 @@
   overflow: hidden;
 }
 
-.pd-ribbon-wave-track {
-  position: absolute;
-  left: 0;
-  bottom: 7%;
-  display: flex;
-  width: 200%;
-  height: clamp(190px, 32vh, 320px);
-  animation: pdRibbonWaveLeft 7.5s linear infinite;
-  will-change: transform;
+.pd-hero-ribbon-left {
+  left: -1%;
+  bottom: 12%;
+  width: clamp(280px, 42vw, 600px);
+  height: auto;
+  filter: drop-shadow(0 16px 24px rgba(90, 62, 38, 0.14));
 }
 
-.pd-silky-ribbon-tile {
-  width: 50%;
-  height: 100%;
-  flex-shrink: 0;
+.pd-hero-ribbon-right {
+  right: -1%;
+  bottom: 12%;
+  width: clamp(280px, 42vw, 600px);
+  height: auto;
+  filter: drop-shadow(0 16px 24px rgba(90, 62, 38, 0.14));
 }
 
 .pd-depth-item {
@@ -384,6 +400,19 @@
   font-weight: 700;
   text-decoration: none;
   transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.pure-dawn-stage.is-showcase .pure-dawn-showcase-title {
+  color: #faf6ed;
+}
+
+.pure-dawn-stage.is-showcase .pure-dawn-showcase-sub {
+  color: rgba(250, 246, 237, 0.85);
+}
+
+.pure-dawn-stage.is-showcase .pure-dawn-showcase-cta {
+  background: #faf6ed;
+  color: #1f2b21;
 }
 
 .pure-dawn-showcase-cta:hover {
