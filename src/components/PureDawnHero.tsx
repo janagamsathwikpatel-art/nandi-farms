@@ -182,6 +182,21 @@ export default function PureDawnHero() {
             </svg>
           </header>
 
+          {/* First Page (Light Cream #F7F1E7): Silky Milk Ribbons Behind Headline */}
+          {!isSandCurtainUp && (
+            <div
+              className="pure-dawn-depth-bg"
+              aria-hidden="true"
+              style={{
+                opacity: Math.max(0, 1 - scrollProgress / 0.16),
+                transform: `translate3d(${tilt.x * 0.4}px, ${tilt.y * 0.35}px, 0)`,
+              }}
+            >
+              <img src="/images/drops/silky-ribbon-left.png" alt="" className="pd-depth-item pd-ribbon-left" />
+              <img src="/images/drops/silky-ribbon-right.png" alt="" className="pd-depth-item pd-ribbon-right" />
+            </div>
+          )}
+
           {/* First Page (Light Cream #F7F1E7): Massive Headline */}
           <div
             className="pure-dawn-initial-copy"
@@ -282,29 +297,6 @@ export default function PureDawnHero() {
               ))}
             </ul>
           </div>
-          {!isSandCurtainUp && (
-            <div
-              className="pure-dawn-depth-bg"
-              aria-hidden="true"
-              style={{
-                opacity: Math.max(0, 1 - scrollProgress / 0.16),
-                transform: `translate3d(${tilt.x * 0.35}px, ${tilt.y * 0.25}px, 0)`,
-              }}
-            >
-              <div className="pd-ribbon-marquee">
-                <img
-                  src="/images/drops/silky-ribbon-seamless.png"
-                  alt=""
-                  className="pd-ribbon-tile"
-                />
-                <img
-                  src="/images/drops/silky-ribbon-seamless.png"
-                  alt=""
-                  className="pd-ribbon-tile"
-                />
-              </div>
-            </div>
-          )}
         </div>
       </div>
     </section>

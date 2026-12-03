@@ -159,36 +159,6 @@
 .pure-dawn-depth-bg { z-index: 4; }
 .pure-dawn-depth-fg { z-index: 8; }
 
-.pd-ribbon-marquee {
-  position: absolute;
-  left: 0;
-  bottom: 7%;
-  width: 200%;
-  display: flex;
-  align-items: flex-end;
-  pointer-events: none;
-  will-change: transform;
-  animation: pdRibbonMarqueeLeft 28s linear infinite;
-}
-
-.pd-ribbon-tile {
-  width: 50%;
-  height: auto;
-  display: block;
-  flex-shrink: 0;
-  user-select: none;
-  filter: drop-shadow(0 18px 26px rgba(90, 62, 38, 0.14));
-}
-
-@keyframes pdRibbonMarqueeLeft {
-  0% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(-50%, 0, 0); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pd-ribbon-marquee { animation: none; }
-}
-
 .pd-depth-item {
   position: absolute;
   object-fit: contain;
@@ -232,25 +202,25 @@
 }
 
 .pd-ribbon-left {
-  left: -1%;
+  left: -2%;
   bottom: 9%;
   width: clamp(320px, 47vw, 680px);
   height: auto;
   filter: drop-shadow(0 18px 28px rgba(90, 62, 38, 0.14));
-  -webkit-mask-image: linear-gradient(to right, black 0%, black 86%, transparent 100%);
-  mask-image: linear-gradient(to right, black 0%, black 86%, transparent 100%);
-  animation: pdDropsFloatLeft 14s ease-in-out infinite alternate;
+  -webkit-mask-image: radial-gradient(ellipse 90% 84% at 46% 54%, black 58%, transparent 98%);
+  mask-image: radial-gradient(ellipse 90% 84% at 46% 54%, black 58%, transparent 98%);
+  animation: pdDropsFloatLeft 6.5s ease-in-out infinite;
 }
 
 .pd-ribbon-right {
-  right: -1%;
+  right: -2%;
   bottom: 7%;
   width: clamp(340px, 49vw, 710px);
   height: auto;
   filter: drop-shadow(0 18px 28px rgba(90, 62, 38, 0.14));
-  -webkit-mask-image: linear-gradient(to left, black 0%, black 86%, transparent 100%);
-  mask-image: linear-gradient(to left, black 0%, black 86%, transparent 100%);
-  animation: pdDropsFloatRight 16s ease-in-out infinite alternate;
+  -webkit-mask-image: radial-gradient(ellipse 90% 84% at 54% 54%, black 58%, transparent 98%);
+  mask-image: radial-gradient(ellipse 90% 84% at 54% 54%, black 58%, transparent 98%);
+  animation: pdDropsFloatRight 7.2s ease-in-out infinite;
 }
 
 .pd-blur-1 {
@@ -578,15 +548,13 @@
 }
 
 @keyframes pdDropsFloatLeft {
-  0% { transform: translate3d(28px, 0px, 0); }
-  50% { transform: translate3d(-24px, -10px, 0); }
-  100% { transform: translate3d(-72px, 4px, 0); }
+  0%, 100% { transform: translate3d(0px, 0px, 0); }
+  50% { transform: translate3d(-12px, -10px, 0); }
 }
 
 @keyframes pdDropsFloatRight {
-  0% { transform: translate3d(32px, 0px, 0); }
-  50% { transform: translate3d(-28px, -8px, 0); }
-  100% { transform: translate3d(-84px, 6px, 0); }
+  0%, 100% { transform: translate3d(0px, 0px, 0); }
+  50% { transform: translate3d(10px, 9px, 0); }
 }
 
 @keyframes pdGoldFloatA {
