@@ -284,7 +284,7 @@ export default function PureDawnHero() {
           </div>
           {!isSandCurtainUp && (
             <div
-              className="pure-dawn-depth-fg"
+              className="pure-dawn-depth-bg"
               aria-hidden="true"
               style={{
                 opacity: Math.max(0, 1 - scrollProgress / 0.16),
