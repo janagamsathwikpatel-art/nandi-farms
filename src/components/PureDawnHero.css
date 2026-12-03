@@ -61,6 +61,83 @@
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Stage 2 Milk Wave (Tucked Bottom -> 3D Upward Diagonal Flow) */
+.pd-stage2-wave-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.pd-stage2-wave-img,
+.pd-stage2-wave-sheen {
+  position: absolute;
+  left: 4%;
+  bottom: -9%;
+  width: 98vw;
+  height: auto;
+  transform-origin: 20% 95%;
+  transform: perspective(1100px) rotateX(0deg) rotateY(0deg) rotateZ(-7.5deg);
+  will-change: transform;
+}
+
+.pd-stage2-wave-img {
+  filter: drop-shadow(0 24px 44px rgba(24, 14, 8, 0.28));
+}
+
+.pd-stage2-wave-sheen {
+  opacity: 0.45;
+  mix-blend-mode: screen;
+  filter: brightness(1.35) contrast(1.1);
+  -webkit-mask-image: linear-gradient(52deg, transparent 25%, rgba(0, 0, 0, 0.95) 50%, transparent 75%);
+  mask-image: linear-gradient(52deg, transparent 25%, rgba(0, 0, 0, 0.95) 50%, transparent 75%);
+  -webkit-mask-size: 220% 220%;
+  mask-size: 220% 220%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0% 100%;
+  mask-position: 0% 100%;
+}
+
+.pd-stage2-wave-wrap.is-flowing .pd-stage2-wave-img {
+  animation: pdMilkWaveUpward3D 5.2s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+.pd-stage2-wave-wrap.is-flowing .pd-stage2-wave-sheen {
+  animation:
+    pdMilkWaveUpward3D 5.2s cubic-bezier(0.37, 0, 0.63, 1) infinite,
+    pdMilkWaveSheenUp 3.4s linear infinite;
+}
+
+@keyframes pdMilkWaveUpward3D {
+  0%, 100% {
+    transform: perspective(1100px) rotateX(-3deg) rotateY(2deg) rotateZ(-7.8deg) translate3d(-1.2%, 8px, -10px) scale(0.99);
+  }
+  50% {
+    transform: perspective(1100px) rotateX(9deg) rotateY(-6deg) rotateZ(-6.3deg) translate3d(2.6%, -18px, 40px) scale(1.03);
+  }
+}
+
+@keyframes pdMilkWaveSheenUp {
+  0% {
+    -webkit-mask-position: 0% 120%;
+    mask-position: 0% 120%;
+  }
+  100% {
+    -webkit-mask-position: 100% -20%;
+    mask-position: 100% -20%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pd-stage2-wave-wrap.is-flowing .pd-stage2-wave-img,
+  .pd-stage2-wave-wrap.is-flowing .pd-stage2-wave-sheen {
+    animation: none;
+  }
+}
+
 /* Wavy Scalloped Header (Option A: #CAA789 on Page 1 -> #FDF9F0 Cream on Page 2) */
 .pd-wavy-header {
   position: relative;
@@ -215,22 +292,22 @@
   left: 1%;
   bottom: 14%;
   width: clamp(240px, 28vw, 400px);
-  animation: pdRibbonFlowLeft 6.5s ease-in-out infinite;
+  animation: pdRibbonFlowLeft 12s ease-in-out infinite;
 }
 
-.pd-ribbon-piece--front {
+.pd-ribbon-piece--center {
   left: 50%;
   bottom: 5%;
   width: clamp(280px, 34vw, 480px);
   transform: translateX(-50%);
-  animation: pdRibbonFrontFloat 7.2s ease-in-out infinite;
+  animation: pdRibbonFrontFloat 13.5s ease-in-out infinite;
 }
 
 .pd-ribbon-piece--right {
   right: 1%;
   bottom: 14%;
   width: clamp(220px, 25vw, 360px);
-  animation: pdRibbonFlowLeft 7.8s ease-in-out infinite reverse;
+  animation: pdRibbonFlowLeft 14s ease-in-out infinite reverse;
 }
 
 .pd-depth-item {

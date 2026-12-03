@@ -151,6 +151,11 @@ export default function PureDawnHero() {
                   alt=""
                   className="pd-stage2-wave-img"
                 />
+                <img
+                  src="/images/milk-wave-stage2.png"
+                  alt=""
+                  className="pd-stage2-wave-sheen"
+                />
               </div>
             );
           })()}
@@ -228,6 +233,11 @@ export default function PureDawnHero() {
                 className="pd-ribbon-piece pd-ribbon-piece--left"
               />
               <img
+                src="/images/drops/hero-ribbon-piece-1.png"
+                alt=""
+                className="pd-ribbon-piece pd-ribbon-piece--center"
+              />
+              <img
                 src="/images/drops/hero-ribbon-piece-2.png"
                 alt=""
                 className="pd-ribbon-piece pd-ribbon-piece--right"
@@ -295,24 +305,6 @@ export default function PureDawnHero() {
               tilt={tilt}
             />
           </div>
-
-          {/* Center Milk Ribbon In Front of Bottle (Hero Page 1 Only) */}
-          {!isSandCurtainUp && (
-            <div
-              className="pure-dawn-ribbon-fg"
-              aria-hidden="true"
-              style={{
-                opacity: Math.max(0, 1 - scrollProgress / 0.16),
-                transform: `translate3d(${tilt.x * 0.65}px, ${tilt.y * 0.45}px, 0)`,
-              }}
-            >
-              <img
-                src="/images/drops/hero-ribbon-piece-1.png"
-                alt=""
-                className="pd-ribbon-piece pd-ribbon-piece--front"
-              />
-            </div>
-          )}
 
           {/* Third Page (Warm Sand #CAA789 Continuation): Real Milk Pouring Into Real Glass */}
           <div
