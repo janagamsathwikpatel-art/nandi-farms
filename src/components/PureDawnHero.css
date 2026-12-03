@@ -209,7 +209,7 @@
   filter: drop-shadow(0 18px 28px rgba(90, 62, 38, 0.14));
   -webkit-mask-image: linear-gradient(to right, black 0%, black 86%, transparent 100%);
   mask-image: linear-gradient(to right, black 0%, black 86%, transparent 100%);
-  animation: pdDropsFloatLeft 6.5s ease-in-out infinite;
+  animation: pdDropsFloatLeft 14s ease-in-out infinite alternate;
 }
 
 .pd-ribbon-right {
@@ -220,7 +220,7 @@
   filter: drop-shadow(0 18px 28px rgba(90, 62, 38, 0.14));
   -webkit-mask-image: linear-gradient(to left, black 0%, black 86%, transparent 100%);
   mask-image: linear-gradient(to left, black 0%, black 86%, transparent 100%);
-  animation: pdDropsFloatRight 7.2s ease-in-out infinite;
+  animation: pdDropsFloatRight 16s ease-in-out infinite alternate;
 }
 
 .pd-blur-1 {
@@ -548,13 +548,15 @@
 }
 
 @keyframes pdDropsFloatLeft {
-  0%, 100% { transform: translate3d(0px, 0px, 0); }
-  50% { transform: translate3d(14px, -12px, 0); }
+  0% { transform: translate3d(28px, 0px, 0); }
+  50% { transform: translate3d(-24px, -10px, 0); }
+  100% { transform: translate3d(-72px, 4px, 0); }
 }
 
 @keyframes pdDropsFloatRight {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(9px); }
+  0% { transform: translate3d(32px, 0px, 0); }
+  50% { transform: translate3d(-28px, -8px, 0); }
+  100% { transform: translate3d(-84px, 6px, 0); }
 }
 
 @keyframes pdGoldFloatA {
