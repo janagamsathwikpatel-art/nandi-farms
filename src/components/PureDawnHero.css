@@ -212,27 +212,31 @@
   z-index: 6;
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 40px 5.5% 0;
-  text-align: center;
+  justify-content: flex-start;
+  padding: 0 3.5% 14svh;
+  text-align: left;
 }
 
 .pure-dawn-mega-title {
-  font-size: clamp(54px, 9.6vw, 148px);
-  line-height: 0.94;
-  letter-spacing: -0.04em;
-  font-weight: 500;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: clamp(36px, 8.6vw, 132px);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  font-weight: 400;
+  color: #241914;
   margin: 0;
+  text-align: left;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
-/* Second Page Showcase Copy */
+/* Second Page Showcase Copy (Right side while bottle moves to Left) */
 .pure-dawn-showcase-copy {
   position: absolute;
-  left: 6%;
+  right: 6%;
   top: 30%;
   z-index: 12;
-  max-width: 580px;
+  max-width: 560px;
   opacity: 0;
   transform: translateY(24px);
   pointer-events: none;
@@ -287,16 +291,16 @@
   width: clamp(290px, 30vw, 440px);
   height: clamp(420px, 64vh, 620px);
   margin-left: calc(clamp(290px, 30vw, 440px) / -2);
-  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1), bottom 0.65s cubic-bezier(0.22, 1, 0.36, 1), width 0.65s cubic-bezier(0.22, 1, 0.36, 1), height 0.65s cubic-bezier(0.22, 1, 0.36, 1), margin-left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: left 0.12s linear, bottom 0.12s linear;
   will-change: left, bottom, opacity;
 }
 
 .pure-dawn-bottle-stage.is-docked {
-  left: 72%;
+  left: 26%;
   bottom: 8%;
-  width: clamp(260px, 27vw, 400px);
-  height: clamp(380px, 60vh, 570px);
-  margin-left: calc(clamp(260px, 27vw, 400px) / -2);
+  width: clamp(290px, 30vw, 440px);
+  height: clamp(420px, 64vh, 620px);
+  margin-left: calc(clamp(290px, 30vw, 440px) / -2);
 }
 
 .pure-dawn-bottle-canvas {
@@ -304,6 +308,22 @@
   height: 100%;
   filter: drop-shadow(0 28px 45px rgba(0, 0, 0, 0.24));
   user-select: none;
+}
+
+.pd-supplied-bottle {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 28px rgba(35, 45, 30, 0.16));
+  will-change: transform;
+  transform-origin: 50% 60%;
+}
+
+.pure-dawn-bottle-stage.has-supplied-bottle { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pd-supplied-bottle { transform: none !important; transition: none; }
 }
 
 /* Third Page (Warm Sand #CAA789 Continuation): Real Milk Pouring Into Real Glass */
@@ -456,6 +476,7 @@
 }
 
 @media (max-width: 900px) {
+  .pure-dawn-bottle-stage { --pd-dock-distance: 0%; }
   .pd-wavy-bar {
     grid-template-columns: auto 1fr;
     gap: 10px;
@@ -480,6 +501,7 @@
     left: 6%;
     right: 6%;
   }
+  .pure-dawn-bottle-stage,
   .pure-dawn-bottle-stage.is-docked {
     left: 50%;
     bottom: 10%;
