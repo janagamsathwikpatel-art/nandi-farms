@@ -40,14 +40,22 @@ function createRealLabelTexture(bottleImg: HTMLImageElement | null) {
     const tctx = tmp.getContext("2d")!;
     tctx.drawImage(bottleImg, sx, sy, sw, sh, 0, 0, drawW, drawH);
 
-    // Feather ONLY the outer 8% paper edges so the crest itself is 100% crisp and unclipped
+    // Feather outer 10% paper edges horizontally & vertically so the crest blends seamlessly into the label band
     tctx.globalCompositeOperation = "destination-in";
-    const edgeGrad = tctx.createLinearGradient(0, 0, drawW, 0);
-    edgeGrad.addColorStop(0, "rgba(0,0,0,0)");
-    edgeGrad.addColorStop(0.08, "rgba(0,0,0,1)");
-    edgeGrad.addColorStop(0.92, "rgba(0,0,0,1)");
-    edgeGrad.addColorStop(1, "rgba(0,0,0,0)");
-    tctx.fillStyle = edgeGrad;
+    const edgeGradX = tctx.createLinearGradient(0, 0, drawW, 0);
+    edgeGradX.addColorStop(0, "rgba(0,0,0,0)");
+    edgeGradX.addColorStop(0.10, "rgba(0,0,0,1)");
+    edgeGradX.addColorStop(0.90, "rgba(0,0,0,1)");
+    edgeGradX.addColorStop(1, "rgba(0,0,0,0)");
+    tctx.fillStyle = edgeGradX;
+    tctx.fillRect(0, 0, drawW, drawH);
+
+    const edgeGradY = tctx.createLinearGradient(0, 0, 0, drawH);
+    edgeGradY.addColorStop(0, "rgba(0,0,0,0)");
+    edgeGradY.addColorStop(0.10, "rgba(0,0,0,1)");
+    edgeGradY.addColorStop(0.90, "rgba(0,0,0,1)");
+    edgeGradY.addColorStop(1, "rgba(0,0,0,0)");
+    tctx.fillStyle = edgeGradY;
     tctx.fillRect(0, 0, drawW, drawH);
 
     const drawY = (canvas.height - drawH) / 2;

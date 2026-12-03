@@ -192,8 +192,41 @@ export default function PureDawnHero() {
                 transform: `translate3d(${tilt.x * 0.4}px, ${tilt.y * 0.3}px, 0)`,
               }}
             >
-              <img src="/images/drops/silky-ribbon-left.png" alt="" className="pd-depth-item pd-ribbon-left" />
-              <img src="/images/drops/silky-ribbon-right.png" alt="" className="pd-depth-item pd-ribbon-right" />
+              <svg
+                className="pd-silky-ribbon-svg"
+                viewBox="0 0 1600 420"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                preserveAspectRatio="none"
+              >
+                <defs>
+                  <linearGradient id="pdMilkRibbonMain" x1="0" y1="0" x2="1600" y2="360" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#E6CFB0" stopOpacity="0.15" />
+                    <stop offset="18%" stopColor="#F5E8D3" stopOpacity="0.92" />
+                    <stop offset="48%" stopColor="#FFFDF8" stopOpacity="0.96" />
+                    <stop offset="78%" stopColor="#EBD6B8" stopOpacity="0.92" />
+                    <stop offset="100%" stopColor="#DEC39E" stopOpacity="0.15" />
+                  </linearGradient>
+                  <linearGradient id="pdMilkRibbonGloss" x1="120" y1="60" x2="1480" y2="320" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0" />
+                    <stop offset="35%" stopColor="#FFFFFF" stopOpacity="0.85" />
+                    <stop offset="70%" stopColor="#FFF9EF" stopOpacity="0.6" />
+                    <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+                  </linearGradient>
+                  <filter id="pdRibbonSoftShadow" x="-10%" y="-20%" width="120%" height="150%">
+                    <feDropShadow dx="0" dy="14" stdDeviation="14" floodColor="#6E4E2E" floodOpacity="0.14" />
+                  </filter>
+                </defs>
+                <path
+                  d="M-80,145 C140,340 420,375 680,220 C880,100 1070,85 1290,235 C1420,320 1560,295 1700,175 C1570,230 1445,230 1315,150 C1085,10 855,45 645,175 C405,320 175,270 -80,85 Z"
+                  fill="url(#pdMilkRibbonMain)"
+                  filter="url(#pdRibbonSoftShadow)"
+                />
+                <path
+                  d="M-60,122 C155,298 415,340 665,195 C870,76 1075,65 1300,206 C1430,285 1565,260 1685,160 C1565,205 1440,202 1310,132 C1085,12 855,42 645,160 C410,292 175,245 -60,102 Z"
+                  fill="url(#pdMilkRibbonGloss)"
+                />
+              </svg>
             </div>
           )}
 
