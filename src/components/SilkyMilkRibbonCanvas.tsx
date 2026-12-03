@@ -1,207 +1,188 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import * as THREE from "three";
 
 interface SilkyMilkRibbonCanvasProps {
   active?: boolean;
 }
 
 /**
- * Renders seamless, uncut, continuously flowing silky cream/milk ribbons
- * across the entire hero width behind the opening headline.
+ * Renders a continuous, uncut, 3D sculpted silky cream-milk ribbon
+ * flowing slowly and automatically from right to left behind the hero text.
  */
 export default function SilkyMilkRibbonCanvas({ active = true }: SilkyMilkRibbonCanvasProps) {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+    const container = containerRef.current;
+    if (!container) return;
 
-    let width = canvas.clientWidth || window.innerWidth;
-    let height = canvas.clientHeight || window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const width = container.clientWidth || window.innerWidth;
+    const height = container.clientHeight || window.innerHeight;
 
-    const resize = () => {
-      if (!canvas) return;
-      width = canvas.clientWidth || window.innerWidth;
-      height = canvas.clientHeight || window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(1, Math.floor(width * dpr));
-      canvas.height = Math.max(1, Math.floor(height * dpr));
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, width / height, 0.1, 100);
+    camera.position.set(0, 0.2, 11.5);
+
+    const renderer = new THREE.WebGLRenderer({
+      antialias: true,
+      alpha: true,
+      powerPreference: "high-performance",
+    });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(width, height);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    renderer.setClearColor(0x000000, 0);
+    container.appendChild(renderer.domElement);
+
+    // Warm creamy studio lighting to match the sculpted silk-milk sheen
+    const hemi = new THREE.HemisphereLight(0xfffdf8, 0xc9ab87, 1.55);
+    scene.add(hemi);
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+    keyLight.position.set(4, 7, 8);
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0xfff3dc, 1.45);
+    rimLight.position.set(-6, 3, 5);
+    scene.add(rimLight);
+
+    const warmUnderLight = new THREE.DirectionalLight(0xdfc09a, 0.85);
+    warmUnderLight.position.set(0, -6, 4);
+    scene.add(warmUnderLight);
+
+    const createRibbonMesh = (
+      segmentsX: number,
+      segmentsV: number,
+      colorHex: number,
+      opacity: number
+    ) => {
+      const geo = new THREE.PlaneGeometry(24, 1.4, segmentsX, segmentsV);
+      const mat = new THREE.MeshPhysicalMaterial({
+        color: colorHex,
+        roughness: 0.24,
+        metalness: 0.02,
+        clearcoat: 0.88,
+        clearcoatRoughness: 0.16,
+        sheen: 0.75,
+        sheenRoughness: 0.35,
+        sheenColor: new THREE.Color(0xffffff),
+        side: THREE.DoubleSide,
+        transparent: opacity < 1,
+        opacity,
+      });
+      const mesh = new THREE.Mesh(geo, mat);
+      scene.add(mesh);
+      return { geo, mat, mesh };
     };
-    resize();
 
-    const ro = new ResizeObserver(resize);
-    ro.observe(canvas);
+    const primary = createRibbonMesh(180, 12, 0xf2e4ce, 0.98);
+    const secondary = createRibbonMesh(150, 10, 0xf7eee0, 0.78);
+
+    const updateRibbonGeometry = (
+      geo: ReturnType<typeof createRibbonMesh>["geo"],
+      phase: number,
+      yOffset: number,
+      ampY: number,
+      ampZ: number,
+      freq: number,
+      twistSpeed: number,
+      ribbonHalfHeight: number
+    ) => {
+      const pos = geo.attributes.position;
+      const uv = geo.attributes.uv;
+
+      for (let i = 0; i < pos.count; i++) {
+        const u = uv.getX(i); // 0..1 across width
+        const v = uv.getY(i) * 2 - 1; // -1..1 across ribbon thickness
+
+        const x = (u - 0.5) * 24;
+        // Positive phase shifts wave smoothly from right to left continuously
+        const t = x * freq + phase;
+
+        const centerY =
+          yOffset +
+          Math.sin(t) * ampY +
+          Math.sin(t * 1.7 + 1.3) * (ampY * 0.42);
+        const centerZ =
+          Math.cos(t * 0.9 + 0.6) * ampZ +
+          Math.sin(t * 1.4) * (ampZ * 0.35);
+
+        // Organic 3D silk twist + pinch/swell along the ribbon
+        const twist =
+          Math.sin(t * 0.75 + 0.4) * twistSpeed +
+          Math.cos(t * 1.25) * (twistSpeed * 0.35);
+        const swell =
+          1.0 +
+          0.42 * Math.sin(t * 1.15 + 0.8) +
+          0.18 * Math.cos(t * 2.1);
+
+        const localHalf = ribbonHalfHeight * Math.max(0.32, swell);
+        const dy = Math.cos(twist) * v * localHalf;
+        const dz = Math.sin(twist) * v * localHalf * 0.95;
+
+        pos.setXYZ(i, x, centerY + dy, centerZ + dz);
+      }
+
+      pos.needsUpdate = true;
+      geo.computeVertexNormals();
+    };
+
+    const ro = new ResizeObserver(() => {
+      if (!container) return;
+      const w = container.clientWidth || window.innerWidth;
+      const h = container.clientHeight || window.innerHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    });
+    ro.observe(container);
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let rafId = 0;
     let lastTime = 0;
     let phase = 0;
 
-    const drawRibbon = (
-      baseY: number,
-      amp1: number,
-      amp2: number,
-      freq1: number,
-      freq2: number,
-      speedMult: number,
-      baseThickness: number,
-      thicknessAmp: number,
-      alpha: number
-    ) => {
-      const step = 12;
-      const startX = -140;
-      const endX = width + 140;
-      const topPts: { x: number; y: number }[] = [];
-      const botPts: { x: number; y: number }[] = [];
-
-      const localPhase = phase * speedMult;
-
-      for (let x = startX; x <= endX; x += step) {
-        // Positive localPhase added to spatial coordinate makes wave travel smoothly to the LEFT.
-        const nx = x / Math.max(800, width);
-        const wave =
-          Math.sin(nx * freq1 + localPhase) * amp1 +
-          Math.sin(nx * freq2 + localPhase * 1.45 + 1.1) * amp2;
-        const centerY = baseY + wave;
-
-        // Organic swell and taper so the ribbon feels like a flowing 3D liquid fold.
-        const halfThick =
-          baseThickness +
-          Math.sin(nx * 5.2 + localPhase * 0.85 + 0.6) * thicknessAmp +
-          Math.cos(nx * 9.4 + localPhase * 1.3) * (thicknessAmp * 0.35);
-
-        const safeHalf = Math.max(10, halfThick);
-        topPts.push({ x, y: centerY - safeHalf * 0.52 });
-        botPts.push({ x, y: centerY + safeHalf * 0.58 });
-      }
-
-      if (topPts.length < 2) return;
-
-      ctx.save();
-      ctx.globalAlpha = alpha;
-
-      // Build smooth closed ribbon path
-      ctx.beginPath();
-      ctx.moveTo(topPts[0].x, topPts[0].y);
-      for (let i = 1; i < topPts.length - 1; i++) {
-        const xc = (topPts[i].x + topPts[i + 1].x) * 0.5;
-        const yc = (topPts[i].y + topPts[i + 1].y) * 0.5;
-        ctx.quadraticCurveTo(topPts[i].x, topPts[i].y, xc, yc);
-      }
-      const lastTop = topPts[topPts.length - 1];
-      ctx.lineTo(lastTop.x, lastTop.y);
-
-      const lastBot = botPts[botPts.length - 1];
-      ctx.lineTo(lastBot.x, lastBot.y);
-      for (let i = botPts.length - 2; i >= 1; i--) {
-        const xc = (botPts[i].x + botPts[i - 1].x) * 0.5;
-        const yc = (botPts[i].y + botPts[i - 1].y) * 0.5;
-        ctx.quadraticCurveTo(botPts[i].x, botPts[i].y, xc, yc);
-      }
-      ctx.lineTo(botPts[0].x, botPts[0].y);
-      ctx.closePath();
-
-      // Soft warm shadow beneath the silky milk fold
-      ctx.shadowColor = "rgba(116, 84, 52, 0.16)";
-      ctx.shadowBlur = 26;
-      ctx.shadowOffsetY = 14;
-
-      const grad = ctx.createLinearGradient(0, baseY - amp1 - baseThickness, 0, baseY + amp1 + baseThickness);
-      grad.addColorStop(0.0, "rgba(255, 253, 248, 0.96)");
-      grad.addColorStop(0.28, "rgba(246, 236, 219, 0.94)");
-      grad.addColorStop(0.68, "rgba(227, 207, 179, 0.90)");
-      grad.addColorStop(1.0, "rgba(205, 178, 144, 0.85)");
-
-      ctx.fillStyle = grad;
-      ctx.fill();
-
-      // Glossy specular ridge along the upper curve
-      ctx.shadowColor = "transparent";
-      ctx.beginPath();
-      ctx.moveTo(topPts[0].x, topPts[0].y + 5);
-      for (let i = 1; i < topPts.length - 1; i++) {
-        const xc = (topPts[i].x + topPts[i + 1].x) * 0.5;
-        const yc = (topPts[i].y + topPts[i + 1].y) * 0.5 + 5;
-        ctx.quadraticCurveTo(topPts[i].x, topPts[i].y + 5, xc, yc);
-      }
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.72)";
-      ctx.lineWidth = 3.2;
-      ctx.lineCap = "round";
-      ctx.stroke();
-
-      // Subtle inner cream shadow fold near bottom edge
-      ctx.beginPath();
-      ctx.moveTo(botPts[0].x, botPts[0].y - 6);
-      for (let i = 1; i < botPts.length - 1; i++) {
-        const xc = (botPts[i].x + botPts[i + 1].x) * 0.5;
-        const yc = (botPts[i].y + botPts[i + 1].y) * 0.5 - 6;
-        ctx.quadraticCurveTo(botPts[i].x, botPts[i].y - 6, xc, yc);
-      }
-      ctx.strokeStyle = "rgba(182, 148, 110, 0.24)";
-      ctx.lineWidth = 2.5;
-      ctx.stroke();
-
-      ctx.restore();
-    };
-
-    const render = (time: number) => {
+    const animate = (time: number) => {
       const dt = Math.min((time - lastTime) / 1000 || 1 / 60, 0.05);
       lastTime = time;
 
       if (active && !reducedMotion.matches) {
-        // Slow, continuous leftward propagation
-        phase += dt * 0.42;
+        phase += dt * 0.45;
       }
 
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, width, height);
+      updateRibbonGeometry(primary.geo, phase, -0.58, 0.72, 0.55, 0.42, 0.85, 0.52);
+      updateRibbonGeometry(secondary.geo, phase * 0.82 + 1.9, 0.12, 0.52, 0.42, 0.52, 0.72, 0.30);
 
-      // Secondary delicate ribbon weaving slightly higher behind the main fold
-      drawRibbon(
-        height * 0.54,
-        height * 0.065,
-        height * 0.032,
-        4.6,
-        8.2,
-        0.78,
-        24,
-        13,
-        0.72
-      );
-
-      // Primary lush silky milk ribbon flowing continuously across the middle
-      drawRibbon(
-        height * 0.62,
-        height * 0.085,
-        height * 0.04,
-        3.8,
-        7.1,
-        1.0,
-        40,
-        24,
-        0.95
-      );
+      renderer.render(scene, camera);
 
       if (active && !reducedMotion.matches) {
-        rafId = requestAnimationFrame(render);
+        rafId = requestAnimationFrame(animate);
       }
     };
 
-    rafId = requestAnimationFrame(render);
+    rafId = requestAnimationFrame(animate);
 
     return () => {
       cancelAnimationFrame(rafId);
       ro.disconnect();
+      primary.geo.dispose();
+      primary.mat.dispose();
+      secondary.geo.dispose();
+      secondary.mat.dispose();
+      renderer.dispose();
+      if (renderer.domElement.parentNode === container) {
+        container.removeChild(renderer.domElement);
+      }
     };
   }, [active]);
 
   return (
-    <canvas
-      ref={canvasRef}
+    <div
+      ref={containerRef}
       className="pd-silky-ribbon-canvas"
       aria-hidden="true"
     />
