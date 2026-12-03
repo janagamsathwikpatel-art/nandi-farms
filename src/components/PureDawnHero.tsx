@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Search, User, ShoppingBasket } from "lucide-react";
 import Bottle3DCanvas from "@/components/Bottle3DCanvas";
+import LiquidCreamTopographyCanvas from "@/components/LiquidCreamTopographyCanvas";
 import RealMilkPourCanvas from "@/components/RealMilkPourCanvas";
 import "./PureDawnHero.css";
 
@@ -125,6 +126,14 @@ export default function PureDawnHero() {
             aria-hidden="true"
           />
 
+          {/* Stage 2 Interactive Liquid Cream Topography */}
+          <LiquidCreamTopographyCanvas
+            active={isSandCurtainUp && page2ExitProgress < 0.99}
+            opacity={isShowcase ? Math.max(0, 1 - page2ExitProgress) : 0}
+            scrollProgress={stage2Progress}
+            tilt={tilt}
+          />
+
           {/* Wavy Scalloped Header (Option A: #CAA789 on Page 1 -> #FDF9F0 Cream on Page 2 & 3) */}
           <header className={`pd-wavy-header ${isSandCurtainUp ? "is-cream" : "is-sand"}`}>
             <div className="pd-wavy-bar">
@@ -182,7 +191,7 @@ export default function PureDawnHero() {
             </svg>
           </header>
 
-          {/* Silky Cream Ribbon Behind Headline (Page 1) */}
+          {/* Single-Layer Glossy Milk Ribbon Wave Behind Headline (Hero Page 1 Only) */}
           {!isSandCurtainUp && (
             <div
               className="pure-dawn-ribbon-bg"
@@ -192,41 +201,42 @@ export default function PureDawnHero() {
                 transform: `translate3d(${tilt.x * 0.4}px, ${tilt.y * 0.3}px, 0)`,
               }}
             >
-              <svg
-                className="pd-silky-ribbon-svg"
-                viewBox="0 0 1600 420"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-                preserveAspectRatio="none"
-              >
-                <defs>
-                  <linearGradient id="pdMilkRibbonMain" x1="0" y1="0" x2="1600" y2="360" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#E6CFB0" stopOpacity="0.15" />
-                    <stop offset="18%" stopColor="#F5E8D3" stopOpacity="0.92" />
-                    <stop offset="48%" stopColor="#FFFDF8" stopOpacity="0.96" />
-                    <stop offset="78%" stopColor="#EBD6B8" stopOpacity="0.92" />
-                    <stop offset="100%" stopColor="#DEC39E" stopOpacity="0.15" />
-                  </linearGradient>
-                  <linearGradient id="pdMilkRibbonGloss" x1="120" y1="60" x2="1480" y2="320" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0" />
-                    <stop offset="35%" stopColor="#FFFFFF" stopOpacity="0.85" />
-                    <stop offset="70%" stopColor="#FFF9EF" stopOpacity="0.6" />
-                    <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
-                  </linearGradient>
-                  <filter id="pdRibbonSoftShadow" x="-10%" y="-20%" width="120%" height="150%">
-                    <feDropShadow dx="0" dy="14" stdDeviation="14" floodColor="#6E4E2E" floodOpacity="0.14" />
-                  </filter>
-                </defs>
-                <path
-                  d="M-80,145 C140,340 420,375 680,220 C880,100 1070,85 1290,235 C1420,320 1560,295 1700,175 C1570,230 1445,230 1315,150 C1085,10 855,45 645,175 C405,320 175,270 -80,85 Z"
-                  fill="url(#pdMilkRibbonMain)"
-                  filter="url(#pdRibbonSoftShadow)"
-                />
-                <path
-                  d="M-60,122 C155,298 415,340 665,195 C870,76 1075,65 1300,206 C1430,285 1565,260 1685,160 C1565,205 1440,202 1310,132 C1085,12 855,42 645,160 C410,292 175,245 -60,102 Z"
-                  fill="url(#pdMilkRibbonGloss)"
-                />
-              </svg>
+              <div className="pd-ribbon-wave-track">
+                {[0, 1].map((tileIdx) => (
+                  <svg
+                    key={tileIdx}
+                    className="pd-silky-ribbon-tile"
+                    viewBox="0 0 1200 260"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    preserveAspectRatio="none"
+                  >
+                    <defs>
+                      <linearGradient id={`pdMilkBody-${tileIdx}`} x1="0" y1="0" x2="0" y2="260" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stopColor="#FFFDF9" />
+                        <stop offset="48%" stopColor="#F3E6D2" />
+                        <stop offset="100%" stopColor="#DEC7A6" />
+                      </linearGradient>
+                      <filter id={`pdMilkShadow-${tileIdx}`} x="-5%" y="-25%" width="110%" height="160%">
+                        <feDropShadow dx="0" dy="10" stdDeviation="9" floodColor="#6E4E2E" floodOpacity="0.16" />
+                      </filter>
+                    </defs>
+                    {/* Periodic 1200px S-wave: identical height & tangent at x=0 and x=1200 for zero-seam left loop */}
+                    <path
+                      d="M0,120 C150,55 300,55 450,120 C600,185 750,205 900,145 C1050,85 1125,155 1200,120 L1200,164 C1125,199 1050,135 900,192 C750,250 600,232 450,168 C300,104 150,108 0,164 Z"
+                      fill={`url(#pdMilkBody-${tileIdx})`}
+                      filter={`url(#pdMilkShadow-${tileIdx})`}
+                    />
+                    <path
+                      d="M0,131 C150,67 300,68 450,132 C600,196 750,215 900,157 C1050,98 1125,166 1200,131"
+                      stroke="#FFFFFF"
+                      strokeOpacity="0.88"
+                      strokeWidth="6"
+                      strokeLinecap="round"
+                    />
+                  </svg>
+                ))}
+              </div>
             </div>
           )}
 
