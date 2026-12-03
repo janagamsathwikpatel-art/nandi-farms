@@ -198,8 +198,14 @@ export default function MilkOrbit3DCanvas({
       prev = time;
 
       if (!reducedMotion.matches) {
-        // Rotate milk in the opposite direction around the bottle
+        // Rotate milk in a fluid, seamless loop around the steady bottle
         orbitGroup.rotation.y -= dt * 1.25;
+        const tSec = time * 0.001;
+        for (let i = 0; i < droplets.length; i++) {
+          const drop = droplets[i];
+          const baseY = ((i % 4) - 1.5) * 0.22;
+          drop.position.y = baseY + Math.sin(tSec * 2.4 + i * 0.65) * 0.065;
+        }
         const s = Math.max(0.001, scaleRef.current);
         orbitGroup.scale.setScalar(s);
         tiltContainer.rotation.x = 0.24 + tiltRef.current.y * 0.004;

@@ -1,3 +1,28 @@
+.pd-photo-hero { background: #360006; }
+.pd-ring-photo-wrap { position: relative; }
+.pd-ring-photo { position: relative; width: 100%; aspect-ratio: 1672 / 941; }
+.pd-ring-photo img { object-fit: contain; }
+.pd-photo-spin-scene { overflow: hidden; isolation: isolate; }
+.pd-photo-ring-layer { position: absolute; inset: 0; pointer-events: none; }
+.pd-photo-ring-spin { animation: pdPhotoRingTurn 16s linear infinite; transform-origin: 50% 48%; }
+.pd-photo-bottle-cover {
+  position: absolute; inset: 0; pointer-events: none;
+  clip-path: polygon(44% 5%,56% 5%,56% 15%,58% 30%,59% 39%,59% 87%,57% 93%,43% 93%,41% 87%,41% 39%,42% 30%,44% 15%);
+}
+.pd-photo-ring-front { clip-path: polygon(0 61%,100% 44%,100% 100%,0 100%); }
+.is-paused .pd-photo-ring-spin { animation-play-state: paused; }
+/* Spin in the photographed ellipse's plane, so it stays around the bottle. */
+@keyframes pdPhotoRingTurn {
+  from { transform: rotate(-18deg) scaleY(.6) rotate(0deg) scaleY(1.666667) rotate(18deg); }
+  to { transform: rotate(-18deg) scaleY(.6) rotate(360deg) scaleY(1.666667) rotate(18deg); }
+}
+@media (prefers-reduced-motion: reduce) { .pd-photo-ring-spin { animation: none; } }
+.pd-ring-photo canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.pd-ring-pause { position: absolute; bottom: 12px; right: 16px; color: #fff3df; background: #360006cc; border: 1px solid #fff3df66; border-radius: 24px; padding: 8px 14px; font-size: 12px; cursor: pointer; }
+.pd-ring-pause:focus-visible { outline: 2px solid #fff3df; outline-offset: 3px; }
+.pd-photo-hero .pd-wave-svg { display: none; }
+@media (prefers-reduced-motion: reduce) { .pd-ring-pause { display: none; } }
+
 .pure-dawn-hero {
   position: relative;
   color: #faf6ed;
@@ -447,7 +472,7 @@
   left: 6%;
   top: 27%;
   z-index: 12;
-  max-width: 600px;
+  max-width: 29vw;
   opacity: 0;
   transform: translateY(24px);
   pointer-events: none;
@@ -480,7 +505,7 @@
 
 .pure-dawn-showcase-title {
   font-family: var(--font-playfair), Georgia, serif;
-  font-size: clamp(46px, 5.1vw, 76px);
+  font-size: clamp(30px, 3.4vw, 54px);
   line-height: 1.02;
   font-weight: 500;
   color: #faf6ed;
@@ -555,6 +580,40 @@
   margin-left: calc(clamp(320px, 34vw, 480px) / -2);
 }
 
+/* One canvas gives the rotating bottle and liquid a shared, correct depth order. */
+.pure-dawn-bottle-stage.pd-scroll-bottle {
+  left: 50%;
+  bottom: 12svh;
+  width: min(76vw, 850px);
+  height: 70svh;
+  margin-left: max(-38vw, -425px);
+  transition: none;
+  pointer-events: none;
+}
+
+.pure-dawn-bottle-canvas,
+.pure-dawn-bottle-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (max-width: 900px) {
+  .pure-dawn-bottle-stage.pd-scroll-bottle {
+    width: 100vw;
+    margin-left: -50vw;
+    height: 57svh;
+    bottom: 12svh;
+  }
+  .pure-dawn-showcase-copy { max-width: 40%; }
+  .pure-dawn-showcase-title { font-size: clamp(22px, 4.5vw, 40px); }
+  .pure-dawn-showcase-sub { font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pure-dawn-bottle-stage.pd-scroll-bottle { transform: none !important; }
+}
+
 .pd-exact-bottle-img {
   position: relative;
   z-index: 1;
@@ -565,7 +624,6 @@
   filter: drop-shadow(0 28px 42px rgba(0, 0, 0, 0.38));
   user-select: none;
   pointer-events: none;
-  animation: pdBottleGentleRoll 6s ease-in-out infinite;
 }
 
 .pd-milk-orbit-3d-canvas {
