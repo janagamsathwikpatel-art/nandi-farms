@@ -86,13 +86,19 @@ export default function PureDawnHero() {
     return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
   }, []);
 
+  const riseProgress = Math.min(1, Math.max(0, scrollProgress / 0.20));
+  const orbitIn = Math.min(1, Math.max(0, (scrollProgress - 0.14) / 0.20));
+  const orbitOut = Math.min(1, Math.max(0, (scrollProgress - 0.58) / 0.14));
+  const orbitScale = Math.max(0, orbitIn * (1 - orbitOut));
+  const fallProgress = Math.min(1, Math.max(0, (scrollProgress - 0.56) / 0.24));
+  const splashImpactProgress = Math.min(1, Math.max(0, (scrollProgress - 0.78) / 0.22));
   const stage2Progress = Math.min(1, Math.max(0, scrollProgress / 0.36));
   const capOpenProgress = Math.min(1, Math.max(0, (scrollProgress - 0.36) / 0.20));
   const firstSectionDropsOpacity = Math.max(0, 1 - scrollProgress / 0.16);
-  const page2ExitProgress = Math.min(1, Math.max(0, (scrollProgress - 0.52) / 0.12));
-  const pourProgress = Math.min(1, Math.max(0, (scrollProgress - 0.64) / 0.24));
-  const isShowcase = scrollProgress > 0.16 && scrollProgress < 0.64;
-  const isPourStage = scrollProgress >= 0.64;
+  const page2ExitProgress = Math.min(1, Math.max(0, (scrollProgress - 0.52) / 0.14));
+  const pourProgress = 0;
+  const isShowcase = scrollProgress > 0.16 && scrollProgress < 0.58;
+  const isPourStage = false;
   const isSandCurtainUp = scrollProgress > 0.16;
   const basketLabel = String(basketCount).padStart(2, "0");
 
@@ -290,14 +296,27 @@ export default function PureDawnHero() {
             </Link>
           </div>
 
-          {/* Centerpiece / Docked Exact Milk Bottle + 3D Orbital Milk Swirl */}
+          {/* Exact Milk Splash Crown Behind Landed Bottle (Scroll 80–100%) */}
+          {splashImpactProgress > 0.01 && (
+            <img
+              src="/images/hero-splash-back.png"
+              alt=""
+              aria-hidden="true"
+              className="pd-hero-splash-layer pd-hero-splash-back"
+              style={{
+                opacity: splashImpactProgress,
+                transform: `translateX(-50%) scale(${0.82 + 0.18 * splashImpactProgress})`,
+              }}
+            />
+          )}
+
+          {/* Centerpiece / Taller Exact Milk Bottle + Opposite 3D Orbital Milk Swirl */}
           <div
             className={`pure-dawn-bottle-stage ${isSandCurtainUp ? "is-docked" : ""}`}
             style={{
-              opacity: Math.max(0, 1 - page2ExitProgress),
-              left: `calc(50% + var(--pd-dock-distance, 22%) * ${stage2Progress})`,
-              bottom: `${-4 + 12 * stage2Progress}%`,
-              transform: `translate3d(${tilt.x * 0.4}px, ${-18 * stage2Progress + tilt.y * 0.3}px, 0) perspective(1200px) rotateY(${-12 * stage2Progress}deg) rotateZ(${isSandCurtainUp ? -7 : 0}deg)`,
+              left: `calc(50% + var(--pd-dock-distance, 20%) * ${stage2Progress * (1 - fallProgress)})`,
+              bottom: `${-22 + 28 * riseProgress - 10 * fallProgress + 8 * splashImpactProgress}%`,
+              transform: `translate3d(${tilt.x * 0.4}px, ${tilt.y * 0.3}px, 0) perspective(1200px) rotateY(${-10 * stage2Progress * (1 - fallProgress)}deg) rotateZ(${isSandCurtainUp ? -5 * (1 - fallProgress) : 0}deg) scale(${1 - 0.12 * splashImpactProgress})`,
             }}
           >
             <img
@@ -305,8 +324,24 @@ export default function PureDawnHero() {
               alt="Nandi Farms chilled glass milk bottle"
               className="pd-exact-bottle-img"
             />
-            <MilkOrbit3DCanvas tilt={tilt} />
+            {orbitScale > 0.01 && (
+              <MilkOrbit3DCanvas tilt={tilt} orbitScale={orbitScale} />
+            )}
           </div>
+
+          {/* Exact Milk Splash Crown In Front of Lower Landed Bottle (Scroll 80–100%) */}
+          {splashImpactProgress > 0.01 && (
+            <img
+              src="/images/hero-splash-front.png"
+              alt=""
+              aria-hidden="true"
+              className="pd-hero-splash-layer pd-hero-splash-front"
+              style={{
+                opacity: splashImpactProgress,
+                transform: `translateX(-50%) scale(${0.82 + 0.18 * splashImpactProgress})`,
+              }}
+            />
+          )}
 
           {/* Third Page (Warm Sand #CAA789 Continuation): Real Milk Pouring Into Real Glass */}
           <div

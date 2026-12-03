@@ -6,21 +6,30 @@ import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
 interface MilkOrbit3DCanvasProps {
   tilt?: { x: number; y: number };
+  orbitScale?: number;
 }
 
 /**
  * Renders a tilted 3D orbital milk splash ring & flying milk droplets
- * swirling continuously 360° around an invisible depth-occluder cylinder
- * so the back arc passes behind the exact DOM milk bottle and the front
- * arc sweeps cleanly in front of it.
+ * swirling continuously 360° in the opposite direction around an invisible
+ * depth-occluder cylinder so the back arc passes behind the exact DOM
+ * milk bottle and the front arc sweeps cleanly in front of it.
  */
-export default function MilkOrbit3DCanvas({ tilt = { x: 0, y: 0 } }: MilkOrbit3DCanvasProps) {
+export default function MilkOrbit3DCanvas({
+  tilt = { x: 0, y: 0 },
+  orbitScale = 1,
+}: MilkOrbit3DCanvasProps) {
   const mountRef = useRef<HTMLDivElement>(null);
   const tiltRef = useRef(tilt);
+  const scaleRef = useRef(orbitScale);
 
   useEffect(() => {
     tiltRef.current = tilt;
   }, [tilt]);
+
+  useEffect(() => {
+    scaleRef.current = orbitScale;
+  }, [orbitScale]);
 
   useEffect(() => {
     const container = mountRef.current;
@@ -130,24 +139,29 @@ export default function MilkOrbit3DCanvas({ tilt = { x: 0, y: 0 } }: MilkOrbit3D
       return geo;
     };
 
-    const mainSplashGeo = createSplashRing(1.08, 0.115, 0.16, 0.09, 0.0, 18);
+    const mainSplashGeo = createSplashRing(1.42, 0.145, 0.20, 0.12, 0.0, 18);
     const mainSplashMesh = new THREE.Mesh(mainSplashGeo, milkMat);
     mainSplashMesh.renderOrder = 2;
     orbitGroup.add(mainSplashMesh);
 
-    const secondarySplashGeo = createSplashRing(1.16, 0.055, 0.22, 0.12, 1.8, 14);
+    const secondarySplashGeo = createSplashRing(1.54, 0.075, 0.26, 0.15, 1.8, 14);
     const secondarySplashMesh = new THREE.Mesh(secondarySplashGeo, milkMat);
     secondarySplashMesh.renderOrder = 2;
     orbitGroup.add(secondarySplashMesh);
 
-    // Orbiting 3D milk droplets around the ring
+    const tertiarySplashGeo = createSplashRing(1.26, 0.065, 0.16, 0.09, 3.4, 14);
+    const tertiarySplashMesh = new THREE.Mesh(tertiarySplashGeo, milkMat);
+    tertiarySplashMesh.renderOrder = 2;
+    orbitGroup.add(tertiarySplashMesh);
+
+    // Orbiting 3D milk droplets around the wider ring
     const dropletGeo = new THREE.SphereGeometry(1, 14, 14);
     const droplets: InstanceType<typeof THREE.Mesh>[] = [];
-    for (let i = 0; i < 24; i++) {
-      const angle = (i / 24) * Math.PI * 2 + (i % 3) * 0.18;
-      const r = 1.08 + ((i % 5) - 2) * 0.085;
-      const y = ((i % 4) - 1.5) * 0.17;
-      const size = 0.024 + (i % 4) * 0.014;
+    for (let i = 0; i < 36; i++) {
+      const angle = (i / 36) * Math.PI * 2 + (i % 3) * 0.16;
+      const r = 1.42 + ((i % 5) - 2) * 0.105;
+      const y = ((i % 4) - 1.5) * 0.22;
+      const size = 0.028 + (i % 4) * 0.016;
       const drop = new THREE.Mesh(dropletGeo, milkMat);
       drop.position.set(Math.cos(angle) * r, y, Math.sin(angle) * r);
       drop.scale.set(size * 1.2, size * 0.95, size);
@@ -184,7 +198,10 @@ export default function MilkOrbit3DCanvas({ tilt = { x: 0, y: 0 } }: MilkOrbit3D
       prev = time;
 
       if (!reducedMotion.matches) {
-        orbitGroup.rotation.y += dt * 1.15;
+        // Rotate milk in the opposite direction around the bottle
+        orbitGroup.rotation.y -= dt * 1.25;
+        const s = Math.max(0.001, scaleRef.current);
+        orbitGroup.scale.setScalar(s);
         tiltContainer.rotation.x = 0.24 + tiltRef.current.y * 0.004;
         tiltContainer.rotation.z = -0.30 + tiltRef.current.x * 0.004;
       }
@@ -202,6 +219,7 @@ export default function MilkOrbit3DCanvas({ tilt = { x: 0, y: 0 } }: MilkOrbit3D
       occluderMat.dispose();
       mainSplashGeo.dispose();
       secondarySplashGeo.dispose();
+      tertiarySplashGeo.dispose();
       dropletGeo.dispose();
       milkMat.dispose();
       environment.dispose();
