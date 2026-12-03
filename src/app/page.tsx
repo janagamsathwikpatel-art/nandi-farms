@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { DM_Sans, DM_Serif_Display } from "next/font/google";
-import NandiMotionHome from "@/components/nandi-motion/NandiMotionHome";
+import PureDawnHero from "@/components/PureDawnHero";
 import HomeFooter from "@/components/nandi-motion/HomeFooter";
 
 const sans = DM_Sans({
@@ -25,7 +25,9 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <div className={`${sans.variable} ${serif.variable}`}>
-      <NandiMotionHome />
+      <main>
+        <PureDawnHero />
+      </main>
       <HomeFooter />
     </div>
   );
