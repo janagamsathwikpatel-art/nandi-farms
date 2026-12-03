@@ -190,7 +190,7 @@ export default function PureDawnHero() {
             </svg>
           </header>
 
-          {/* Extracted Full Unbroken Milk Ribbon Behind Headline & Bottle (Hero Page 1 Only) */}
+          {/* Alternating Wave Piece 1: Moves Left Behind Headline & Bottle (Hero Page 1 Only) */}
           {!isSandCurtainUp && (
             <div
               className="pure-dawn-ribbon-bg"
@@ -200,18 +200,11 @@ export default function PureDawnHero() {
                 transform: `translate3d(${tilt.x * 0.4}px, ${tilt.y * 0.3}px, 0)`,
               }}
             >
-              <div className="pd-ribbon-wave-track">
-                <img
-                  src="/images/drops/hero-milk-ribbon-full.png"
-                  alt=""
-                  className="pd-hero-ribbon-tile"
-                />
-                <img
-                  src="/images/drops/hero-milk-ribbon-full.png"
-                  alt=""
-                  className="pd-hero-ribbon-tile"
-                />
-              </div>
+              <img
+                src="/images/drops/hero-ribbon-piece-1.png"
+                alt=""
+                className="pd-ribbon-piece pd-ribbon-piece--back"
+              />
             </div>
           )}
 
@@ -276,7 +269,7 @@ export default function PureDawnHero() {
             />
           </div>
 
-          {/* Foreground Milk Ribbon In Front of Bottle (Hero Page 1 Only) */}
+          {/* Alternating Wave Piece 2: Moves Left In Front of Bottle After Piece 1 Ends */}
           {!isSandCurtainUp && (
             <div
               className="pure-dawn-ribbon-fg"
@@ -286,18 +279,11 @@ export default function PureDawnHero() {
                 transform: `translate3d(${tilt.x * 0.65}px, ${tilt.y * 0.45}px, 0)`,
               }}
             >
-              <div className="pd-ribbon-wave-track pd-ribbon-wave-track--front">
-                <img
-                  src="/images/drops/hero-milk-ribbon-full.png"
-                  alt=""
-                  className="pd-hero-ribbon-tile"
-                />
-                <img
-                  src="/images/drops/hero-milk-ribbon-full.png"
-                  alt=""
-                  className="pd-hero-ribbon-tile"
-                />
-              </div>
+              <img
+                src="/images/drops/hero-ribbon-piece-2.png"
+                alt=""
+                className="pd-ribbon-piece pd-ribbon-piece--front"
+              />
             </div>
           )}
 
