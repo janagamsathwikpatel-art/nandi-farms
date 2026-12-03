@@ -7,7 +7,6 @@ import { useRouter } from "next/navigation";
 import { Search, User, ShoppingBasket } from "lucide-react";
 import Bottle3DCanvas from "@/components/Bottle3DCanvas";
 import RealMilkPourCanvas from "@/components/RealMilkPourCanvas";
-import SilkyMilkRibbonCanvas from "@/components/SilkyMilkRibbonCanvas";
 import "./PureDawnHero.css";
 
 const PROOF_POINTS = [
@@ -292,7 +291,18 @@ export default function PureDawnHero() {
                 transform: `translate3d(${tilt.x * 0.35}px, ${tilt.y * 0.25}px, 0)`,
               }}
             >
-              <SilkyMilkRibbonCanvas active={!isSandCurtainUp} />
+              <div className="pd-ribbon-marquee">
+                <img
+                  src="/images/drops/silky-ribbon-seamless.png"
+                  alt=""
+                  className="pd-ribbon-tile"
+                />
+                <img
+                  src="/images/drops/silky-ribbon-seamless.png"
+                  alt=""
+                  className="pd-ribbon-tile"
+                />
+              </div>
             </div>
           )}
         </div>
