@@ -126,14 +126,15 @@ export default function PureDawnHero() {
             aria-hidden="true"
           />
 
-          {/* Stage 2 Living Dawn Horizon Background */}
+          {/* Stage 1 & 2 Living Dawn Horizon Background */}
           <LivingDawnHorizonBackground
-            opacity={isShowcase ? Math.max(0, 1 - page2ExitProgress) : 0}
+            opacity={Math.max(0, 1 - page2ExitProgress)}
+            stage2Progress={stage2Progress}
             tilt={tilt}
           />
 
-          {/* Wavy Scalloped Header (Option A: #CAA789 on Page 1 -> #FDF9F0 Cream on Page 2 & 3) */}
-          <header className={`pd-wavy-header ${isSandCurtainUp ? "is-cream" : "is-sand"}`}>
+          {/* Wavy Scalloped Header (#FDF9F0 Cream over Living Dawn Sky) */}
+          <header className="pd-wavy-header is-cream">
             <div className="pd-wavy-bar">
               <Link href="/" className="pd-brand" aria-label="Nandi Farms home">
                 <Image
@@ -189,7 +190,7 @@ export default function PureDawnHero() {
             </svg>
           </header>
 
-          {/* Extracted Glossy Milk Ribbons Behind Headline (Hero Page 1 Only) */}
+          {/* Extracted Full Unbroken Milk Ribbon Behind Headline & Bottle (Hero Page 1 Only) */}
           {!isSandCurtainUp && (
             <div
               className="pure-dawn-ribbon-bg"
@@ -200,14 +201,9 @@ export default function PureDawnHero() {
               }}
             >
               <img
-                src="/images/drops/hero-milk-ribbon-left.png"
+                src="/images/drops/hero-milk-ribbon-full.png"
                 alt=""
-                className="pd-depth-item pd-hero-ribbon-left"
-              />
-              <img
-                src="/images/drops/hero-milk-ribbon-right.png"
-                alt=""
-                className="pd-depth-item pd-hero-ribbon-right"
+                className="pd-hero-ribbon-full"
               />
             </div>
           )}
@@ -222,9 +218,9 @@ export default function PureDawnHero() {
             }}
           >
             <h1 id="pure-dawn-title" className="pure-dawn-mega-title">
-              GOOD MORNINGS.
+              GOOD <span className="pd-mega-gold">MORNINGS.</span>
               <br />
-              BEGIN WITH CARE.
+              BEGIN WITH <span className="pd-mega-gold">CARE.</span>
             </h1>
           </div>
 
