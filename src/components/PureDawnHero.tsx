@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Search, User, ShoppingBasket } from "lucide-react";
 import MilkOrbit3DCanvas from "@/components/MilkOrbit3DCanvas";
+import MilkSplash3DCanvas from "@/components/MilkSplash3DCanvas";
 import LivingDawnHorizonBackground from "@/components/LivingDawnHorizonBackground";
 import RealMilkPourCanvas from "@/components/RealMilkPourCanvas";
 import "./PureDawnHero.css";
@@ -86,20 +87,21 @@ export default function PureDawnHero() {
     return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
   }, []);
 
-  const riseProgress = Math.min(1, Math.max(0, scrollProgress / 0.20));
-  const orbitIn = Math.min(1, Math.max(0, (scrollProgress - 0.14) / 0.20));
-  const orbitOut = Math.min(1, Math.max(0, (scrollProgress - 0.58) / 0.14));
-  const orbitScale = Math.max(0, orbitIn * (1 - orbitOut));
-  const fallProgress = Math.min(1, Math.max(0, (scrollProgress - 0.56) / 0.24));
-  const splashImpactProgress = Math.min(1, Math.max(0, (scrollProgress - 0.78) / 0.22));
+  // Hero 0%: bottle centered with opposite 3D milk rotating around it.
+  // Scroll 20->75%: bottle visibly scrolls/falls down toward ground milk.
+  // Scroll 70->100%: real 3D milk splash crown + droplets erupt upward on impact.
+  const orbitOut = Math.min(1, Math.max(0, (scrollProgress - 0.35) / 0.22));
+  const orbitScale = Math.max(0, 1 - orbitOut);
+  const fallProgress = Math.min(1, Math.max(0, (scrollProgress - 0.20) / 0.54));
+  const splashImpactProgress = Math.min(1, Math.max(0, (scrollProgress - 0.70) / 0.30));
   const stage2Progress = Math.min(1, Math.max(0, scrollProgress / 0.36));
   const capOpenProgress = Math.min(1, Math.max(0, (scrollProgress - 0.36) / 0.20));
   const firstSectionDropsOpacity = Math.max(0, 1 - scrollProgress / 0.16);
-  const page2ExitProgress = Math.min(1, Math.max(0, (scrollProgress - 0.52) / 0.14));
+  const page2ExitProgress = Math.min(1, Math.max(0, (scrollProgress - 0.45) / 0.14));
   const pourProgress = 0;
-  const isShowcase = scrollProgress > 0.16 && scrollProgress < 0.58;
+  const isShowcase = scrollProgress > 0.18 && scrollProgress < 0.56;
   const isPourStage = false;
-  const isSandCurtainUp = scrollProgress > 0.16;
+  const isSandCurtainUp = scrollProgress > 0.18;
   const basketLabel = String(basketCount).padStart(2, "0");
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
@@ -296,27 +298,13 @@ export default function PureDawnHero() {
             </Link>
           </div>
 
-          {/* Exact Milk Splash Crown Behind Landed Bottle (Scroll 80–100%) */}
-          {splashImpactProgress > 0.01 && (
-            <img
-              src="/images/hero-splash-back.png"
-              alt=""
-              aria-hidden="true"
-              className="pd-hero-splash-layer pd-hero-splash-back"
-              style={{
-                opacity: splashImpactProgress,
-                transform: `translateX(-50%) scale(${0.82 + 0.18 * splashImpactProgress})`,
-              }}
-            />
-          )}
-
-          {/* Centerpiece / Taller Exact Milk Bottle + Opposite 3D Orbital Milk Swirl */}
+          {/* Centerpiece Exact Milk Bottle: Opposite 3D Orbit -> Scrolls/Falls Down -> 3D Milk Splash Crown */}
           <div
-            className={`pure-dawn-bottle-stage ${isSandCurtainUp ? "is-docked" : ""}`}
+            className="pure-dawn-bottle-stage"
             style={{
-              left: `calc(50% + var(--pd-dock-distance, 20%) * ${stage2Progress * (1 - fallProgress)})`,
-              bottom: `${-22 + 28 * riseProgress - 10 * fallProgress + 8 * splashImpactProgress}%`,
-              transform: `translate3d(${tilt.x * 0.4}px, ${tilt.y * 0.3}px, 0) perspective(1200px) rotateY(${-10 * stage2Progress * (1 - fallProgress)}deg) rotateZ(${isSandCurtainUp ? -5 * (1 - fallProgress) : 0}deg) scale(${1 - 0.12 * splashImpactProgress})`,
+              left: "50%",
+              bottom: `${8 - 10 * fallProgress}%`,
+              transform: `translate3d(${tilt.x * 0.4}px, ${110 * fallProgress - 35 * splashImpactProgress + tilt.y * 0.3}px, 0) perspective(1200px) rotateZ(${-6 * Math.sin(Math.PI * fallProgress)}deg) scale(${1 - 0.10 * splashImpactProgress})`,
             }}
           >
             <img
@@ -327,21 +315,10 @@ export default function PureDawnHero() {
             {orbitScale > 0.01 && (
               <MilkOrbit3DCanvas tilt={tilt} orbitScale={orbitScale} />
             )}
+            {splashImpactProgress > 0.01 && (
+              <MilkSplash3DCanvas impactProgress={splashImpactProgress} />
+            )}
           </div>
-
-          {/* Exact Milk Splash Crown In Front of Lower Landed Bottle (Scroll 80–100%) */}
-          {splashImpactProgress > 0.01 && (
-            <img
-              src="/images/hero-splash-front.png"
-              alt=""
-              aria-hidden="true"
-              className="pd-hero-splash-layer pd-hero-splash-front"
-              style={{
-                opacity: splashImpactProgress,
-                transform: `translateX(-50%) scale(${0.82 + 0.18 * splashImpactProgress})`,
-              }}
-            />
-          )}
 
           {/* Third Page (Warm Sand #CAA789 Continuation): Real Milk Pouring Into Real Glass */}
           <div

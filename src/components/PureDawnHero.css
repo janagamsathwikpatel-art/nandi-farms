@@ -1,7 +1,7 @@
 .pure-dawn-hero {
   position: relative;
-  color: #faf2e4;
-  background: #24140e;
+  color: #faf6ed;
+  background: radial-gradient(ellipse at 50% 45%, #8C2238 0%, #4A0E1B 38%, #160207 85%);
 }
 
 .pure-dawn-track {
@@ -15,21 +15,21 @@
   height: 100svh;
   width: 100%;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 44%, #3e2318 0%, #24140e 60%, #170c08 100%);
-  color: #faf2e4;
+  background: radial-gradient(ellipse at 50% 45%, #8C2238 0%, #4A0E1B 38%, #160207 85%);
+  color: #faf6ed;
   transition: color 0.45s ease;
 }
 
 .pure-dawn-stage.is-showcase {
-  color: #1f2b21;
+  color: #faf6ed;
 }
 
-/* Second Page: Warm Sand (#CAA789) Curtain Wipe */
+/* Second Page: Luxury Burgundy Red Curtain Wipe */
 .pure-dawn-curtain {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: #caa789;
+  background: radial-gradient(ellipse at 50% 45%, #8C2238 0%, #4A0E1B 38%, #160207 85%);
   will-change: transform;
 }
 
@@ -46,7 +46,7 @@
 .pd-dawn-sky {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #272024 0%, #5a3f3c 36%, #b67e61 68%, #d7a57a 88%, #caa789 100%);
+  background: radial-gradient(ellipse at 50% 45%, #8C2238 0%, #4A0E1B 38%, #160207 85%);
 }
 
 .pd-dawn-sun {
@@ -56,7 +56,7 @@
   width: clamp(460px, 48vw, 720px);
   height: clamp(460px, 48vw, 720px);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 234, 184, 0.72) 0%, rgba(246, 188, 122, 0.32) 38%, rgba(202, 167, 137, 0) 70%);
+  background: radial-gradient(circle, rgba(246, 210, 155, 0.24) 0%, rgba(140, 34, 56, 0.14) 42%, rgba(22, 2, 7, 0) 72%);
   filter: blur(8px);
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -573,23 +573,11 @@
   pointer-events: none;
 }
 
-.pd-hero-splash-layer {
+.pd-milk-splash-3d-canvas {
   position: absolute;
-  left: 50%;
-  bottom: 2%;
-  width: clamp(460px, 56vw, 760px);
-  height: auto;
+  inset: -24% -65% -12%;
+  z-index: 3;
   pointer-events: none;
-  transform-origin: 50% 85%;
-  will-change: transform, opacity;
-}
-
-.pd-hero-splash-back {
-  z-index: 9;
-}
-
-.pd-hero-splash-front {
-  z-index: 12;
 }
 
 @keyframes pdBottleGentleRoll {
