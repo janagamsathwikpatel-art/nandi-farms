@@ -1,13 +1,17 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Search, User, ShoppingBasket } from "lucide-react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Bottle3DCanvas from "@/components/Bottle3DCanvas";
 import RealMilkPourCanvas from "@/components/RealMilkPourCanvas";
 import "./PureDawnHero.css";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const PROOF_POINTS = [
   {
@@ -28,8 +32,10 @@ const PROOF_POINTS = [
   },
 ];
 
-export default function PureDawnHero() {
+export default function PureDawnHero({ bottleImage }: { bottleImage?: string } = {}) {
   const router = useRouter();
+  const trackRef = useRef<HTMLDivElement>(null);
+  const bottle3dRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [searchQuery, setSearchQuery] = useState("");
@@ -58,15 +64,56 @@ export default function PureDawnHero() {
   }, []);
 
   useEffect(() => {
+    let frame = 0;
+    let current = 0;
+    let target = 0;
+    let lastTime = 0;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const animate = (time: number) => {
+      const dt = Math.min((time - lastTime) / 1000 || 1 / 60, .05);
+      lastTime = time;
+      current += (target - current) * (reduced.matches ? 1 : 1 - Math.exp(-12 * dt));
+      if (Math.abs(target - current) < .0001) current = target;
+      setScrollProgress(current);
+      frame = current === target ? 0 : requestAnimationFrame(animate);
+    };
     const onScroll = () => {
-      const maxScroll = Math.max(1, window.innerHeight * 2.2);
-      const p = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-      setScrollProgress(p);
+      const track = trackRef.current;
+      if (!track) return;
+      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+      target = Math.min(1, Math.max(0, -track.getBoundingClientRect().top / maxScroll));
+      if (!frame) { lastTime = 0; frame = requestAnimationFrame(animate); }
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
   }, []);
+
+  useEffect(() => {
+    if (!bottleImage || !trackRef.current || !bottle3dRef.current) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        bottle3dRef.current,
+        { rotationY: 0, transformPerspective: 1200 },
+        {
+          rotationY: -14,
+          transformPerspective: 1200,
+          ease: "power1.inOut",
+          scrollTrigger: {
+            trigger: trackRef.current,
+            start: "top top",
+            end: "40% top",
+            scrub: true,
+          },
+        }
+      );
+    }, trackRef);
+
+    return () => ctx.revert();
+  }, [bottleImage]);
 
   const stage2Progress = Math.min(1, Math.max(0, scrollProgress / 0.45));
   const pourProgress = Math.min(1, Math.max(0, (scrollProgress - 0.52) / 0.32));
@@ -90,7 +137,7 @@ export default function PureDawnHero() {
 
   return (
     <section className="pure-dawn-hero" aria-labelledby="pure-dawn-title">
-      <div className="pure-dawn-track">
+      <div className="pure-dawn-track" ref={trackRef}>
         <div
           className={`pure-dawn-stage ${isSandCurtainUp ? "is-showcase" : ""}`}
           onMouseMove={handleMouseMove}
@@ -186,9 +233,9 @@ export default function PureDawnHero() {
             }}
           >
             <h1 id="pure-dawn-title" className="pure-dawn-mega-title">
-              PURE DAWN.
+              GOOD MORNINGS.
               <br />
-              FARM TO DOOR.
+              BEGIN WITH CARE.
             </h1>
           </div>
 
@@ -218,12 +265,53 @@ export default function PureDawnHero() {
 
           {/* Centerpiece / Docked True 3D Rotating Milk Bottle (Pages 1 & 2) */}
           <div
-            className={`pure-dawn-bottle-stage ${isSandCurtainUp ? "is-docked" : ""}`}
+            className={`pure-dawn-bottle-stage ${isSandCurtainUp ? "is-docked" : ""} ${bottleImage ? "has-supplied-bottle" : ""}`}
             style={{
               opacity: Math.max(0, 1 - pourProgress * 2.2),
+              left: `calc(50% + var(--pd-dock-distance, 22%) * ${stage2Progress})`,
+              bottom: `${-4 + 12 * stage2Progress}%`,
             }}
           >
-            <Bottle3DCanvas scrollProgress={stage2Progress} tilt={tilt} />
+            {bottleImage ? (
+              <div
+                className="pd-supplied-bottle-tilt"
+                style={{
+                  transform: `translateY(${-22 * stage2Progress}px) rotateZ(${isSandCurtainUp ? -7 : 0}deg) scale(${1 - 0.14 * Math.sin(Math.PI * stage2Progress)})`,
+                }}
+              >
+                <div ref={bottle3dRef} className="pure-dawn-bottle-3d">
+                  <div className="pd-bottle-face pd-bottle-front">
+                    <Image
+                      src={bottleImage}
+                      alt="Nandi Farms glass milk bottle"
+                      width={1024}
+                      height={1536}
+                      priority
+                      className="pure-dawn-bottle-img"
+                    />
+                  </div>
+                  <div className="pd-bottle-face pd-bottle-back" aria-hidden="true">
+                    <Image
+                      src={bottleImage}
+                      alt=""
+                      width={1024}
+                      height={1536}
+                      priority
+                      className="pure-dawn-bottle-img"
+                    />
+                    <div className="pd-back-label">
+                      <span className="pd-back-brand">NANDI FARMS</span>
+                      <span className="pd-back-sub">Pure A2 Gir Cow Milk</span>
+                      <div className="pd-back-facts">
+                        <span>4:30 AM Dawn Milking</span>
+                        <span>4°C Rapid Chill in 45m</span>
+                        <span>100% Grass-Fed • 500 ml</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : <Bottle3DCanvas scrollProgress={stage2Progress} tilt={tilt} />}
           </div>
 
           {/* Third Page (Warm Sand #CAA789 Continuation): Real Milk Pouring Into Real Glass */}
