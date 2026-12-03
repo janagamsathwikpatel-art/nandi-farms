@@ -197,12 +197,11 @@
 
 .pd-hero-ribbon-full {
   position: absolute;
-  left: -2%;
+  left: 0;
   bottom: 9%;
-  width: 104%;
+  width: 100%;
   height: auto;
   pointer-events: none;
-  filter: drop-shadow(0 16px 24px rgba(90, 62, 38, 0.14));
 }
 
 .pd-depth-item {
@@ -322,24 +321,16 @@
 }
 
 .pure-dawn-mega-title {
-  font-family: var(--font-playfair), Georgia, serif;
-  font-size: clamp(24px, 7.6vw, 122px);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
-  font-weight: 600;
-  color: #faf6ed;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: clamp(24px, 8vw, 132px);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  font-weight: 800;
+  color: #241914;
   margin: 0;
   text-align: left;
   text-transform: uppercase;
   white-space: nowrap;
-  filter: drop-shadow(0 6px 24px rgba(24, 14, 10, 0.28));
-}
-
-.pd-mega-gold {
-  background: linear-gradient(135deg, #fff5dc 0%, #f6d29b 48%, #d9a760 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
 }
 
 .pd-cream-pearl {
@@ -505,22 +496,35 @@
 
 .pd-pour-headline {
   position: absolute;
-  left: 3.8%;
-  top: 24%;
+  left: 4.5%;
+  top: 23%;
   z-index: 14;
   max-width: 42vw;
 }
 
 .pd-pour-headline h2 {
-  font-family: var(--font-dm-sans), "Helvetica Neue", Arial, sans-serif;
-  font-size: clamp(28px, 3.5vw, 52px);
-  line-height: 1.02;
-  letter-spacing: -0.025em;
-  font-weight: 700;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(32px, 3.65vw, 54px);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  font-weight: 500;
   text-transform: uppercase;
   white-space: nowrap;
-  color: #1f2a20;
+  color: #faf6ed;
   margin: 0;
+}
+
+.pd-pour-gold-line {
+  background: linear-gradient(135deg, #fff5dc 0%, #f6d29b 45%, #e5b268 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.pd-pour-rule {
+  margin-top: 22px;
+  margin-bottom: 0;
 }
 
 .pd-mask-line {
@@ -610,7 +614,7 @@
 
 .pd-pour-spec-item {
   padding: 16px 0;
-  border-bottom: 1px solid rgba(31, 42, 32, 0.28);
+  border-bottom: 1px solid rgba(246, 210, 155, 0.24);
 }
 
 .pd-pour-spec-item:last-child {
@@ -622,14 +626,14 @@
   font-size: clamp(20px, 1.85vw, 27px);
   font-weight: 500;
   line-height: 1.15;
-  color: #1f2a20;
+  color: #f6d29b;
   margin: 0 0 6px;
 }
 
 .pd-pour-spec-item p {
   font-size: clamp(12.5px, 0.95vw, 14px);
-  line-height: 1.42;
-  color: rgba(31, 42, 32, 0.85);
+  line-height: 1.45;
+  color: rgba(250, 246, 237, 0.84);
   margin: 0;
 }
 
