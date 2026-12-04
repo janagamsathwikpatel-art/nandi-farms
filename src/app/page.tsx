@@ -1,20 +1,6 @@
 import type { Metadata } from "next";
-import { DM_Sans, DM_Serif_Display } from "next/font/google";
-import NandiMotionHome from "@/components/nandi-motion/NandiMotionHome";
+import PureDawnHero from "@/components/PureDawnHero";
 import HomeFooter from "@/components/nandi-motion/HomeFooter";
-
-const sans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-motion-sans",
-  display: "swap",
-});
-const serif = DM_Serif_Display({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-motion-serif",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Nandi Farms — Goodness, from the ground up.",
@@ -24,8 +10,10 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div className={`${sans.variable} ${serif.variable}`}>
-      <NandiMotionHome />
+    <div>
+      <main>
+        <PureDawnHero />
+      </main>
       <HomeFooter />
     </div>
   );

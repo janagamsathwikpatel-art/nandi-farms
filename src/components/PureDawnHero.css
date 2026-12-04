@@ -1,0 +1,561 @@
+.pure-dawn-hero {
+  position: relative;
+  color: #faf2e4;
+  background: #1b1b1d;
+}
+
+.pure-dawn-track {
+  position: relative;
+  height: 320svh;
+}
+
+.pure-dawn-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #2d2e30 0%, #1c1d1f 68%, #131315 100%);
+  color: #faf2e4;
+  transition: color 0.45s ease;
+}
+
+.pd-hero-video-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pd-hero-video-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transform: scale(1.04);
+  display: block;
+}
+
+.pure-dawn-stage.is-showcase {
+  color: #1f2b21;
+}
+
+/* Second Page: Warm Sand (#CAA789) Curtain Wipe */
+.pure-dawn-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #caa789;
+  will-change: transform;
+}
+
+/* Wavy Scalloped Header (Option A: #CAA789 on Page 1 -> #FDF9F0 Cream on Page 2) */
+.pd-wavy-header {
+  position: relative;
+  z-index: 30;
+  width: 100%;
+  transition: color 0.35s ease;
+}
+
+.pd-wavy-header.is-sand {
+  color: #caa789;
+}
+
+.pd-wavy-header.is-cream {
+  color: #fdf9f0;
+}
+
+.pd-wavy-bar {
+  background: currentColor;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 4.5%;
+  transition: background 0.35s ease;
+}
+
+.pd-brand {
+  display: flex;
+  align-items: center;
+  width: 60px;
+  height: 60px;
+}
+
+.pd-brand img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pd-nav {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.5vw, 38px);
+}
+
+.pd-nav a {
+  color: #233928;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.pd-nav a:hover {
+  opacity: 0.65;
+}
+
+.pd-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #233928;
+}
+
+.pd-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(35, 57, 40, 0.28);
+  background: rgba(255, 253, 248, 0.92);
+  width: clamp(130px, 13vw, 190px);
+}
+
+.pd-search-box input {
+  border: 0;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  font-size: 12.5px;
+  color: #233928;
+}
+
+.pd-search-box input::placeholder {
+  color: rgba(35, 57, 40, 0.6);
+}
+
+.pd-icon-btn,
+.pd-basket-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #233928;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.pd-divider {
+  width: 1px;
+  height: 16px;
+  background: rgba(35, 57, 40, 0.28);
+}
+
+.pd-wave-svg {
+  display: block;
+  width: 100%;
+  height: 22px;
+  margin-top: -1px;
+}
+
+/* Depth-of-Field Floating Produce */
+.pure-dawn-depth-bg,
+.pure-dawn-depth-fg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pure-dawn-depth-bg { z-index: 4; }
+.pure-dawn-depth-fg { z-index: 14; }
+
+.pd-depth-item {
+  position: absolute;
+  object-fit: contain;
+  user-select: none;
+}
+
+.pd-blur-1 {
+  width: clamp(90px, 9vw, 140px);
+  right: 14%;
+  top: 18%;
+  filter: blur(5px) drop-shadow(0 16px 24px rgba(0, 0, 0, 0.14));
+  animation: pdFloatSlowA 7s ease-in-out infinite;
+}
+
+.pd-blur-2 {
+  width: clamp(110px, 11vw, 165px);
+  left: 9%;
+  bottom: 14%;
+  filter: blur(6px) drop-shadow(0 16px 24px rgba(0, 0, 0, 0.12));
+  animation: pdFloatSlowB 8.2s ease-in-out infinite;
+}
+
+.pd-blur-3 {
+  width: clamp(95px, 9.5vw, 145px);
+  right: 22%;
+  bottom: 18%;
+  filter: blur(5px) drop-shadow(0 16px 24px rgba(0, 0, 0, 0.14));
+  animation: pdFloatSlowA 6.8s ease-in-out infinite reverse;
+}
+
+.pd-fg-1 {
+  width: clamp(78px, 7vw, 112px);
+  left: 16%;
+  top: 22%;
+  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.2));
+  animation: pdFloatSlowB 5.6s ease-in-out infinite;
+}
+
+.pd-fg-2 {
+  width: clamp(96px, 9vw, 136px);
+  right: 9%;
+  top: 38%;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.22));
+  animation: pdFloatSlowA 6.2s ease-in-out infinite;
+}
+
+/* First Page Headline */
+.pure-dawn-initial-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 3.8% 8svh;
+  text-align: left;
+  pointer-events: none;
+}
+
+.pure-dawn-mega-title {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: clamp(24px, 3.6vw, 54px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  color: #faf2e4;
+  margin: 0;
+  max-width: 28vw;
+  text-align: left;
+  text-transform: uppercase;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.42);
+}
+
+/* Second Page Showcase Copy */
+.pure-dawn-showcase-copy {
+  position: absolute;
+  left: 6%;
+  top: 30%;
+  z-index: 12;
+  max-width: 580px;
+  opacity: 0;
+  transform: translateY(24px);
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pure-dawn-showcase-copy.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.pure-dawn-showcase-title {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(44px, 5vw, 74px);
+  line-height: 1.04;
+  font-weight: 600;
+  margin: 0 0 18px;
+}
+
+.pure-dawn-showcase-sub {
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.6;
+  opacity: 0.88;
+  margin: 0 0 28px;
+}
+
+.pure-dawn-showcase-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: #233928;
+  color: #faf6ed;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.pure-dawn-showcase-cta:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+/* Centerpiece / Docked True 3D Rotating Bottle */
+.pure-dawn-bottle-stage {
+  position: absolute;
+  left: 50%;
+  bottom: -4%;
+  z-index: 10;
+  width: clamp(290px, 30vw, 440px);
+  height: clamp(420px, 64vh, 620px);
+  margin-left: calc(clamp(290px, 30vw, 440px) / -2);
+  transition: left 0.12s linear, bottom 0.12s linear;
+  will-change: left, bottom, opacity;
+}
+
+.pure-dawn-bottle-stage.is-docked {
+  left: 72%;
+  bottom: 8%;
+  width: clamp(290px, 30vw, 440px);
+  height: clamp(420px, 64vh, 620px);
+  margin-left: calc(clamp(290px, 30vw, 440px) / -2);
+}
+
+.pure-dawn-bottle-canvas {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 28px 45px rgba(0, 0, 0, 0.24));
+  user-select: none;
+}
+
+/* Third Page (Warm Sand #CAA789 Continuation): Real Milk Pouring Into Real Glass */
+.pure-dawn-pour-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.pd-pour-headline {
+  position: absolute;
+  left: 3.8%;
+  top: 24%;
+  z-index: 14;
+  max-width: 42vw;
+}
+
+.pd-pour-headline h2 {
+  font-family: var(--font-dm-sans), "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(28px, 3.5vw, 52px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #1f2a20;
+  margin: 0;
+}
+
+.pd-mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.pd-mask-inner {
+  display: block;
+  transform: translateY(112%);
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.pure-dawn-pour-stage.is-visible .pd-mask-inner {
+  transform: translateY(0%);
+}
+
+.pd-pour-visual-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  top: 104px;
+  width: min(44vw, 620px);
+  transform-origin: 65% 25%;
+  margin-left: calc(min(44vw, 620px) / -2 - 1.5vw);
+  z-index: 11;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.pd-pour-scene-box {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 565 / 768;
+  max-width: 100%;
+  animation: pdBottlePourFloat 5.2s ease-in-out infinite;
+}
+
+.pd-pour-canvas-shell {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.pd-pour-visual-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 18%, black 82%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 18%, black 82%, transparent 100%);
+}
+
+.pd-pour-visual-img.is-hidden {
+  display: none;
+}
+
+@keyframes pdBottlePourFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.pd-pour-specs {
+  position: absolute;
+  right: 4%;
+  top: 17%;
+  bottom: 8%;
+  width: min(24vw, 330px);
+  z-index: 14;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.pd-pour-spec-item {
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(31, 42, 32, 0.28);
+}
+
+.pd-pour-spec-item:last-child {
+  border-bottom: 0;
+}
+
+.pd-pour-spec-item h3 {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(20px, 1.85vw, 27px);
+  font-weight: 500;
+  line-height: 1.15;
+  color: #1f2a20;
+  margin: 0 0 6px;
+}
+
+.pd-pour-spec-item p {
+  font-size: clamp(12.5px, 0.95vw, 14px);
+  line-height: 1.42;
+  color: rgba(31, 42, 32, 0.85);
+  margin: 0;
+}
+
+@keyframes pdFloatSlowA {
+  0%, 100% { transform: translateY(0px) rotate(-6deg); }
+  50% { transform: translateY(-14px) rotate(6deg); }
+}
+
+@keyframes pdFloatSlowB {
+  0%, 100% { transform: translateY(0px) rotate(8deg); }
+  50% { transform: translateY(12px) rotate(-6deg); }
+}
+
+@media (max-width: 900px) {
+  .pure-dawn-bottle-stage { --pd-dock-distance: 0%; }
+  .pd-wavy-bar {
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    padding: 10px 5%;
+  }
+  .pd-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: start;
+    overflow-x: auto;
+    width: 100%;
+    gap: 18px;
+  }
+  .pd-actions {
+    justify-self: end;
+  }
+  .pd-search-box {
+    display: none;
+  }
+  .pure-dawn-showcase-copy {
+    top: 22%;
+    left: 6%;
+    right: 6%;
+  }
+  .pure-dawn-bottle-stage,
+  .pure-dawn-bottle-stage.is-docked {
+    left: 50%;
+    bottom: 10%;
+    width: 210px;
+    margin-left: -105px;
+  }
+  .pd-pour-headline {
+    top: 15%;
+    left: 5%;
+    max-width: 90%;
+  }
+  .pd-pour-headline h2 {
+    font-size: clamp(26px, 7.5vw, 38px);
+  }
+  .pd-pour-visual-wrap {
+    top: auto;
+    bottom: 32%;
+    left: 50%;
+    width: 78vw;
+    height: 44svh;
+    margin-left: -39vw;
+  }
+  .pd-pour-specs {
+    top: auto;
+    bottom: 2%;
+    left: 5%;
+    right: 5%;
+    width: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+  }
+  .pd-pour-spec-item {
+    padding: 8px 0;
+  }
+  .pd-pour-spec-item h3 {
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+  .pd-pour-spec-item p {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pd-depth-item,
+  .pd-pour-scene-box {
+    animation: none;
+  }
+  .pd-mask-inner {
+    transform: translateY(0%);
+    transition: none;
+  }
+}
