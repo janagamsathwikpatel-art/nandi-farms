@@ -181,9 +181,13 @@ export default function PureDawnHero() {
             }}
           >
             <h1 id="pure-dawn-title" className="pure-dawn-mega-title">
-              GOOD MORNINGS.
+              GOOD
               <br />
-              BEGIN WITH CARE.
+              MORNINGS.
+              <br />
+              BEGIN WITH
+              <br />
+              CARE.
             </h1>
           </div>
 
@@ -211,21 +215,26 @@ export default function PureDawnHero() {
             </Link>
           </div>
 
-          {/* Centerpiece / Docked Steady Milk Bottle + Swirling Splash Video */}
+          {/* Centerpiece: Fixed Central Bottle + Higher Z-Index Scroll-Driven Fluid Layer */}
           <div
-            className={`pure-dawn-bottle-stage ${isSandCurtainUp ? "is-docked" : ""}`}
+            className="pure-dawn-bottle-stage"
             style={{
               opacity: Math.max(0, 1 - pourProgress * 2.2),
-              left: `calc(50% + var(--pd-dock-distance, 22%) * ${stage2Progress})`,
-              bottom: `${14 - 4 * stage2Progress}%`,
             }}
           >
-            <MilkSplashRingCanvas className="pd-splash-ring-wrap" />
             <img
               src="/images/milk-full-capped.png"
               alt="Nandi Farms chilled glass milk bottle"
               className="pure-dawn-bottle-img"
             />
+            <div
+              className="pd-splash-ring-wrap"
+              style={{
+                transform: `translate(-50%, -50%) rotate(${stage2Progress * 42}deg) scale(${1 + stage2Progress * 0.18})`,
+              }}
+            >
+              <MilkSplashRingCanvas />
+            </div>
           </div>
 
           {/* Third Page (Warm Sand #CAA789 Continuation): Real Milk Pouring Into Real Glass */}
