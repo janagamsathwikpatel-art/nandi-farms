@@ -1,7 +1,7 @@
 .pure-dawn-hero {
   position: relative;
-  color: #faf2e4;
-  background: #1b1b1d;
+  color: #233928;
+  background: #f7f1e7;
 }
 
 .pure-dawn-track {
@@ -15,26 +15,9 @@
   height: 100svh;
   width: 100%;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 50%, #2d2e30 0%, #1c1d1f 68%, #131315 100%);
-  color: #faf2e4;
+  background: #f7f1e7;
+  color: #233928;
   transition: color 0.45s ease;
-}
-
-.pd-hero-video-wrap {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.pd-hero-video-bg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;
-  transform: scale(1.04);
-  display: block;
 }
 
 .pure-dawn-stage.is-showcase {
@@ -241,12 +224,11 @@
   line-height: 1.05;
   letter-spacing: -0.02em;
   font-weight: 800;
-  color: #faf2e4;
+  color: #1c1917;
   margin: 0;
   max-width: 28vw;
   text-align: left;
   text-transform: uppercase;
-  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.42);
 }
 
 /* Second Page Showcase Copy */
@@ -301,31 +283,51 @@
   opacity: 0.92;
 }
 
-/* Centerpiece / Docked True 3D Rotating Bottle */
+/* Centerpiece / Docked Steady Bottle + Swirling Milk Splash Video */
 .pure-dawn-bottle-stage {
   position: absolute;
   left: 50%;
-  bottom: -4%;
+  bottom: 14%;
   z-index: 10;
-  width: clamp(290px, 30vw, 440px);
-  height: clamp(420px, 64vh, 620px);
-  margin-left: calc(clamp(290px, 30vw, 440px) / -2);
+  width: clamp(240px, 24vw, 350px);
+  height: clamp(360px, 59vh, 530px);
+  margin-left: calc(clamp(240px, 24vw, 350px) / -2);
   transition: left 0.12s linear, bottom 0.12s linear;
   will-change: left, bottom, opacity;
 }
 
 .pure-dawn-bottle-stage.is-docked {
   left: 72%;
-  bottom: 8%;
-  width: clamp(290px, 30vw, 440px);
-  height: clamp(420px, 64vh, 620px);
-  margin-left: calc(clamp(290px, 30vw, 440px) / -2);
+  bottom: 10%;
+  width: clamp(240px, 24vw, 350px);
+  height: clamp(360px, 59vh, 530px);
+  margin-left: calc(clamp(240px, 24vw, 350px) / -2);
 }
 
-.pure-dawn-bottle-canvas {
+.pd-splash-ring-wrap {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: 240%;
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.pd-splash-ring-canvas {
   width: 100%;
   height: 100%;
-  filter: drop-shadow(0 28px 45px rgba(0, 0, 0, 0.24));
+  display: block;
+}
+
+.pure-dawn-bottle-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 28px 45px rgba(0, 0, 0, 0.22));
   user-select: none;
 }
 

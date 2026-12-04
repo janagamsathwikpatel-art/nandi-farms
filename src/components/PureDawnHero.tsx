@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Search, User, ShoppingBasket } from "lucide-react";
-import Bottle3DCanvas from "@/components/Bottle3DCanvas";
+import MilkSplashRingCanvas from "@/components/MilkSplashRingCanvas";
 import RealMilkPourCanvas from "@/components/RealMilkPourCanvas";
 import "./PureDawnHero.css";
 
@@ -105,24 +105,6 @@ export default function PureDawnHero() {
           onMouseMove={handleMouseMove}
           onMouseLeave={() => setTilt({ x: 0, y: 0 })}
         >
-          {/* First Page Video Backdrop + Centered Swirling Milk Bottle */}
-          <div
-            className="pd-hero-video-wrap"
-            style={{
-              opacity: Math.max(0, 1 - stage2Progress * 2.6),
-            }}
-            aria-hidden="true"
-          >
-            <video
-              src="/videos/hero-milk-swirl-loop.mp4"
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="pd-hero-video-bg"
-            />
-          </div>
-
           {/* Second & Third Page: Seamless Warm Sand (#CAA789) Curtain */}
           <div
             className="pure-dawn-curtain"
@@ -229,16 +211,21 @@ export default function PureDawnHero() {
             </Link>
           </div>
 
-          {/* Docked True 3D Rotating Milk Bottle (Page 2 showcase) */}
+          {/* Centerpiece / Docked Steady Milk Bottle + Swirling Splash Video */}
           <div
             className={`pure-dawn-bottle-stage ${isSandCurtainUp ? "is-docked" : ""}`}
             style={{
-              opacity: isSandCurtainUp ? Math.max(0, 1 - pourProgress * 2.2) : 0,
+              opacity: Math.max(0, 1 - pourProgress * 2.2),
               left: `calc(50% + var(--pd-dock-distance, 22%) * ${stage2Progress})`,
-              bottom: `${-4 + 12 * stage2Progress}%`,
+              bottom: `${14 - 4 * stage2Progress}%`,
             }}
           >
-            <Bottle3DCanvas scrollProgress={stage2Progress} tilt={tilt} />
+            <MilkSplashRingCanvas className="pd-splash-ring-wrap" />
+            <img
+              src="/images/milk-full-capped.png"
+              alt="Nandi Farms chilled glass milk bottle"
+              className="pure-dawn-bottle-img"
+            />
           </div>
 
           {/* Third Page (Warm Sand #CAA789 Continuation): Real Milk Pouring Into Real Glass */}
