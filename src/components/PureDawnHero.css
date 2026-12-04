@@ -1,7 +1,7 @@
 .pure-dawn-hero {
   position: relative;
-  color: #faf5ea;
-  background: #232628;
+  color: #233928;
+  background: #f8f1e7;
 }
 
 .pure-dawn-track {
@@ -15,8 +15,8 @@
   height: 100svh;
   width: 100%;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 48%, #34383a 0%, #242729 58%, #1a1c1e 100%);
-  color: #faf5ea;
+  background: #f8f1e7;
+  color: #233928;
   transition: color 0.45s ease;
 }
 
@@ -224,7 +224,7 @@
   line-height: 1.05;
   letter-spacing: -0.02em;
   font-weight: 800;
-  color: #faf5ea;
+  color: #1c1917;
   margin: 0;
   max-width: 28vw;
   text-transform: uppercase;
