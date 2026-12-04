@@ -1,37 +1,12 @@
-.pd-photo-hero { background: #360006; }
-.pd-ring-photo-wrap { position: relative; }
-.pd-ring-photo { position: relative; width: 100%; aspect-ratio: 1672 / 941; }
-.pd-ring-photo img { object-fit: contain; }
-.pd-photo-spin-scene { overflow: hidden; isolation: isolate; }
-.pd-photo-ring-layer { position: absolute; inset: 0; pointer-events: none; }
-.pd-photo-ring-spin { animation: pdPhotoRingTurn 16s linear infinite; transform-origin: 50% 48%; }
-.pd-photo-bottle-cover {
-  position: absolute; inset: 0; pointer-events: none;
-  clip-path: polygon(44% 5%,56% 5%,56% 15%,58% 30%,59% 39%,59% 87%,57% 93%,43% 93%,41% 87%,41% 39%,42% 30%,44% 15%);
-}
-.pd-photo-ring-front { clip-path: polygon(0 61%,100% 44%,100% 100%,0 100%); }
-.is-paused .pd-photo-ring-spin { animation-play-state: paused; }
-/* Spin in the photographed ellipse's plane, so it stays around the bottle. */
-@keyframes pdPhotoRingTurn {
-  from { transform: rotate(-18deg) scaleY(.6) rotate(0deg) scaleY(1.666667) rotate(18deg); }
-  to { transform: rotate(-18deg) scaleY(.6) rotate(360deg) scaleY(1.666667) rotate(18deg); }
-}
-@media (prefers-reduced-motion: reduce) { .pd-photo-ring-spin { animation: none; } }
-.pd-ring-photo canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.pd-ring-pause { position: absolute; bottom: 12px; right: 16px; color: #fff3df; background: #360006cc; border: 1px solid #fff3df66; border-radius: 24px; padding: 8px 14px; font-size: 12px; cursor: pointer; }
-.pd-ring-pause:focus-visible { outline: 2px solid #fff3df; outline-offset: 3px; }
-.pd-photo-hero .pd-wave-svg { display: none; }
-@media (prefers-reduced-motion: reduce) { .pd-ring-pause { display: none; } }
-
 .pure-dawn-hero {
   position: relative;
-  color: #faf6ed;
-  background: radial-gradient(ellipse at 50% 45%, #8C2238 0%, #4A0E1B 38%, #160207 85%);
+  color: #faf2e4;
+  background: #1b1b1d;
 }
 
 .pure-dawn-track {
   position: relative;
-  height: 360svh;
+  height: 320svh;
 }
 
 .pure-dawn-stage {
@@ -40,111 +15,39 @@
   height: 100svh;
   width: 100%;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 45%, #8C2238 0%, #4A0E1B 38%, #160207 85%);
-  color: #faf6ed;
+  background: radial-gradient(circle at 50% 50%, #2d2e30 0%, #1c1d1f 68%, #131315 100%);
+  color: #faf2e4;
   transition: color 0.45s ease;
 }
 
-.pure-dawn-stage.is-showcase {
-  color: #faf6ed;
+.pd-hero-video-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 
-/* Second Page: Luxury Burgundy Red Curtain Wipe */
+.pd-hero-video-bg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transform: scale(1.04);
+  display: block;
+}
+
+.pure-dawn-stage.is-showcase {
+  color: #1f2b21;
+}
+
+/* Second Page: Warm Sand (#CAA789) Curtain Wipe */
 .pure-dawn-curtain {
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: radial-gradient(ellipse at 50% 45%, #8C2238 0%, #4A0E1B 38%, #160207 85%);
+  background: #caa789;
   will-change: transform;
-}
-
-/* Stage 2 Living Dawn Horizon Background */
-.pd-dawn-horizon-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  overflow: hidden;
-  pointer-events: none;
-  transition: opacity 0.45s ease;
-}
-
-.pd-dawn-sky {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse at 50% 45%, #8C2238 0%, #4A0E1B 38%, #160207 85%);
-}
-
-.pd-dawn-sun {
-  position: absolute;
-  left: 72%;
-  top: 56%;
-  width: clamp(460px, 48vw, 720px);
-  height: clamp(460px, 48vw, 720px);
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(246, 210, 155, 0.24) 0%, rgba(140, 34, 56, 0.14) 42%, rgba(22, 2, 7, 0) 72%);
-  filter: blur(8px);
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Stage 2 Milk Wave (Anchored Right & Bottom -> Continuous Upward Liquid Flow) */
-.pd-stage2-wave-wrap {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  pointer-events: none;
-  overflow: hidden;
-  will-change: transform, opacity;
-}
-
-.pd-stage2-wave-img,
-.pd-stage2-wave-sheen {
-  position: absolute;
-  left: 6%;
-  bottom: -9%;
-  width: 102vw;
-  height: auto;
-  transform-origin: 20% 95%;
-  transform: perspective(1100px) rotateZ(-7.5deg);
-  will-change: transform;
-}
-
-.pd-stage2-wave-img {
-  filter: drop-shadow(0 24px 44px rgba(24, 14, 8, 0.28));
-}
-
-.pd-stage2-wave-sheen {
-  opacity: 0.55;
-  mix-blend-mode: screen;
-  filter: brightness(1.42) contrast(1.12);
-  -webkit-mask-image: linear-gradient(52deg, transparent 22%, rgba(0, 0, 0, 0.96) 50%, transparent 78%);
-  mask-image: linear-gradient(52deg, transparent 22%, rgba(0, 0, 0, 0.96) 50%, transparent 78%);
-  -webkit-mask-size: 220% 220%;
-  mask-size: 220% 220%;
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-  -webkit-mask-position: 0% 120%;
-  mask-position: 0% 120%;
-}
-
-.pd-stage2-wave-wrap.is-flowing .pd-stage2-wave-sheen {
-  animation: pdMilkWaveSheenUp 2.8s linear infinite;
-}
-
-@keyframes pdMilkWaveSheenUp {
-  0% {
-    -webkit-mask-position: 0% 120%;
-    mask-position: 0% 120%;
-  }
-  100% {
-    -webkit-mask-position: 100% -20%;
-    mask-position: 100% -20%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pd-stage2-wave-wrap.is-flowing .pd-stage2-wave-sheen {
-    animation: none;
-  }
 }
 
 /* Wavy Scalloped Header (Option A: #CAA789 on Page 1 -> #FDF9F0 Cream on Page 2) */
@@ -156,7 +59,7 @@
 }
 
 .pd-wavy-header.is-sand {
-  color: #fdf9f0;
+  color: #caa789;
 }
 
 .pd-wavy-header.is-cream {
@@ -271,116 +174,12 @@
 }
 
 .pure-dawn-depth-bg { z-index: 4; }
-.pure-dawn-depth-fg { z-index: 8; }
-
-.pure-dawn-ribbon-bg {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 4;
-  overflow: hidden;
-}
-
-.pure-dawn-ribbon-fg {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 11;
-  overflow: hidden;
-}
-
-.pd-ribbon-piece {
-  position: absolute;
-  height: auto;
-  pointer-events: none;
-  will-change: transform;
-  filter: drop-shadow(0 16px 24px rgba(90, 62, 38, 0.14));
-}
-
-.pd-ribbon-piece--left {
-  left: 1%;
-  bottom: 14%;
-  width: clamp(240px, 28vw, 400px);
-  animation: pdRibbonFlowLeft 12s ease-in-out infinite;
-}
-
-.pd-ribbon-piece--center {
-  left: 50%;
-  bottom: 5%;
-  width: clamp(280px, 34vw, 480px);
-  transform: translateX(-50%);
-  animation: pdRibbonFrontFloat 13.5s ease-in-out infinite;
-}
-
-.pd-ribbon-piece--right {
-  right: 1%;
-  bottom: 14%;
-  width: clamp(220px, 25vw, 360px);
-  animation: pdRibbonFlowLeft 14s ease-in-out infinite reverse;
-}
+.pure-dawn-depth-fg { z-index: 14; }
 
 .pd-depth-item {
   position: absolute;
   object-fit: contain;
   user-select: none;
-}
-
-.pd-drops-left {
-  left: 0;
-  bottom: 4%;
-  width: clamp(300px, 37vw, 540px);
-  height: auto;
-  filter: drop-shadow(0 16px 26px rgba(90, 62, 38, 0.14));
-  animation: pdDropsFloatLeft 6.5s ease-in-out infinite;
-}
-
-.pd-drops-right {
-  right: 0;
-  bottom: 4%;
-  width: clamp(320px, 39vw, 570px);
-  height: auto;
-  filter: drop-shadow(0 16px 26px rgba(90, 62, 38, 0.14));
-  animation: pdDropsFloatRight 7.2s ease-in-out infinite;
-}
-
-.pd-gold-drop-r1 {
-  right: 17%;
-  top: 50%;
-  width: clamp(50px, 4.8vw, 74px);
-  height: auto;
-  filter: drop-shadow(0 16px 24px rgba(110, 65, 10, 0.22));
-  animation: pdGoldFloatA 5.4s ease-in-out infinite;
-}
-
-.pd-gold-drop-r2 {
-  right: 26%;
-  top: 54%;
-  width: clamp(38px, 3.6vw, 56px);
-  height: auto;
-  filter: drop-shadow(0 14px 20px rgba(110, 65, 10, 0.2));
-  animation: pdGoldFloatB 6.1s ease-in-out infinite;
-}
-
-.pd-ribbon-left {
-  left: -4%;
-  bottom: 9%;
-  width: clamp(320px, 47vw, 680px);
-  height: auto;
-  filter: drop-shadow(0 18px 28px rgba(90, 62, 38, 0.14));
-  -webkit-mask-image: radial-gradient(ellipse 46% 44% at 50% 50%, black 25%, transparent 96%);
-  mask-image: radial-gradient(ellipse 46% 44% at 50% 50%, black 25%, transparent 96%);
-  animation: pdRibbonFlowLeft 7.5s ease-in-out infinite;
-}
-
-.pd-ribbon-right {
-  right: -4%;
-  bottom: 7%;
-  width: clamp(340px, 49vw, 710px);
-  height: auto;
-  filter: drop-shadow(0 18px 28px rgba(90, 62, 38, 0.14));
-  -webkit-mask-image: radial-gradient(ellipse 46% 44% at 50% 50%, black 25%, transparent 96%);
-  mask-image: radial-gradient(ellipse 46% 44% at 50% 50%, black 25%, transparent 96%);
-  animation: pdRibbonFlowLeft 8.2s ease-in-out infinite reverse;
 }
 
 .pd-blur-1 {
@@ -431,7 +230,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-start;
-  padding: 0 3.5% 10svh;
+  padding: 0 3.8% 8svh;
   text-align: left;
   pointer-events: none;
 }
@@ -444,38 +243,23 @@
   font-weight: 800;
   color: #faf2e4;
   margin: 0;
-  max-width: 30vw;
+  max-width: 28vw;
   text-align: left;
   text-transform: uppercase;
-  white-space: normal;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.42);
 }
 
-.pd-cream-pearl {
-  position: absolute;
-  width: clamp(18px, 3vw, 46px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 27%, #fffef8 0%, #f8efdc 25%, #d6bd92 68%, #fff4dc 100%);
-  box-shadow: 0 8px 18px #6a4a2014, inset -3px -3px 7px #ad8d6340;
-  animation: pdFloatSlowA 6s ease-in-out infinite;
-}
-.pd-pearl-one { left: 30%; top: 59%; }
-.pd-pearl-two { right: 11%; top: 43%; animation-delay: -2s; }
-.pd-pearl-three { right: 35%; bottom: 20%; width: 22px; animation-delay: -4s; }
-@media (prefers-reduced-motion: reduce) {
-  .pd-opening-drops .pd-depth-item, .pd-cream-pearl { animation: none; }
-}
-
-/* Second Page Showcase Copy (Left side while bottle docks right) */
+/* Second Page Showcase Copy */
 .pure-dawn-showcase-copy {
   position: absolute;
   left: 6%;
-  top: 27%;
+  top: 30%;
   z-index: 12;
-  max-width: 29vw;
+  max-width: 580px;
   opacity: 0;
   transform: translateY(24px);
   pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .pure-dawn-showcase-copy.is-visible {
@@ -484,181 +268,65 @@
   pointer-events: auto;
 }
 
-.pd-showcase-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  color: #f6d29b;
-  margin-bottom: 18px;
-}
-
-.pd-showcase-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #f6d29b;
-  box-shadow: 0 0 12px rgba(246, 210, 155, 0.9);
-}
-
 .pure-dawn-showcase-title {
   font-family: var(--font-playfair), Georgia, serif;
-  font-size: clamp(30px, 3.4vw, 54px);
-  line-height: 1.02;
-  font-weight: 500;
-  color: #faf6ed;
-  margin: 0 0 22px;
-}
-
-.pd-showcase-gold {
-  color: #f6d29b;
-}
-
-.pd-showcase-italic {
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
-}
-
-.pd-showcase-rule {
-  width: 52px;
-  height: 1.5px;
-  background: rgba(246, 210, 155, 0.7);
-  margin-bottom: 18px;
+  font-size: clamp(44px, 5vw, 74px);
+  line-height: 1.04;
+  font-weight: 600;
+  margin: 0 0 18px;
 }
 
 .pure-dawn-showcase-sub {
-  font-size: clamp(16px, 1.3vw, 18px);
-  line-height: 1.65;
-  color: rgba(250, 246, 237, 0.84);
+  font-size: clamp(16px, 1.35vw, 19px);
+  line-height: 1.6;
+  opacity: 0.88;
   margin: 0 0 28px;
 }
 
 .pure-dawn-showcase-cta {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  padding: 13px 26px;
+  padding: 14px 28px;
   border-radius: 999px;
-  border: 1px solid rgba(250, 246, 237, 0.45);
-  background: rgba(250, 246, 237, 0.1);
-  backdrop-filter: blur(10px);
+  background: #233928;
   color: #faf6ed;
   font-size: 13.5px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-weight: 700;
   text-decoration: none;
-  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  transition: transform 0.2s ease, opacity 0.2s ease;
 }
 
 .pure-dawn-showcase-cta:hover {
   transform: translateY(-2px);
-  background: rgba(250, 246, 237, 0.18);
-  border-color: rgba(250, 246, 237, 0.7);
+  opacity: 0.92;
 }
 
-/* Centerpiece / Taller Exact Milk Bottle */
+/* Centerpiece / Docked True 3D Rotating Bottle */
 .pure-dawn-bottle-stage {
   position: absolute;
   left: 50%;
   bottom: -4%;
   z-index: 10;
-  width: clamp(320px, 34vw, 480px);
-  height: clamp(500px, 76vh, 720px);
-  margin-left: calc(clamp(320px, 34vw, 480px) / -2);
+  width: clamp(290px, 30vw, 440px);
+  height: clamp(420px, 64vh, 620px);
+  margin-left: calc(clamp(290px, 30vw, 440px) / -2);
   transition: left 0.12s linear, bottom 0.12s linear;
-  will-change: left, bottom, transform;
+  will-change: left, bottom, opacity;
 }
 
 .pure-dawn-bottle-stage.is-docked {
-  left: 70%;
+  left: 72%;
   bottom: 8%;
-  width: clamp(320px, 34vw, 480px);
-  height: clamp(500px, 76vh, 720px);
-  margin-left: calc(clamp(320px, 34vw, 480px) / -2);
+  width: clamp(290px, 30vw, 440px);
+  height: clamp(420px, 64vh, 620px);
+  margin-left: calc(clamp(290px, 30vw, 440px) / -2);
 }
 
-/* One canvas gives the rotating bottle and liquid a shared, correct depth order. */
-.pure-dawn-bottle-stage.pd-scroll-bottle {
-  left: 50%;
-  bottom: 12svh;
-  width: min(76vw, 850px);
-  height: 70svh;
-  margin-left: max(-38vw, -425px);
-  transition: none;
-  pointer-events: none;
-}
-
-.pure-dawn-bottle-canvas,
-.pure-dawn-bottle-canvas canvas {
-  display: block;
+.pure-dawn-bottle-canvas {
   width: 100%;
   height: 100%;
-}
-
-@media (max-width: 900px) {
-  .pure-dawn-bottle-stage.pd-scroll-bottle {
-    width: 100vw;
-    margin-left: -50vw;
-    height: 57svh;
-    bottom: 12svh;
-  }
-  .pure-dawn-showcase-copy { max-width: 40%; }
-  .pure-dawn-showcase-title { font-size: clamp(22px, 4.5vw, 40px); }
-  .pure-dawn-showcase-sub { font-size: 12px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .pure-dawn-bottle-stage.pd-scroll-bottle { transform: none !important; }
-}
-
-.pd-exact-bottle-img {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 28px 42px rgba(0, 0, 0, 0.38));
+  filter: drop-shadow(0 28px 45px rgba(0, 0, 0, 0.24));
   user-select: none;
-  pointer-events: none;
-}
-
-.pd-milk-orbit-3d-canvas {
-  position: absolute;
-  inset: -12% -52%;
-  z-index: 2;
-  pointer-events: none;
-}
-
-.pd-milk-splash-3d-canvas {
-  position: absolute;
-  inset: -24% -65% -12%;
-  z-index: 3;
-  pointer-events: none;
-}
-
-@keyframes pdBottleGentleRoll {
-  0%, 100% { transform: rotate(-2.2deg) translateY(0px); }
-  50% { transform: rotate(2.2deg) translateY(-6px); }
-}
-
-.pd-supplied-bottle {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  filter: drop-shadow(0 24px 28px rgba(35, 45, 30, 0.16));
-  will-change: transform;
-  transform-origin: 50% 60%;
-}
-
-.pure-dawn-bottle-stage.has-supplied-bottle { transition: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  .pd-supplied-bottle { transform: none !important; transition: none; }
 }
 
 /* Third Page (Warm Sand #CAA789 Continuation): Real Milk Pouring Into Real Glass */
@@ -667,39 +335,27 @@
   inset: 0;
   z-index: 12;
   pointer-events: none;
+  transition: opacity 0.25s ease;
 }
 
 .pd-pour-headline {
   position: absolute;
-  left: 4.5%;
-  top: 23%;
+  left: 3.8%;
+  top: 24%;
   z-index: 14;
   max-width: 42vw;
 }
 
 .pd-pour-headline h2 {
-  font-family: var(--font-playfair), Georgia, serif;
-  font-size: clamp(32px, 3.65vw, 54px);
-  line-height: 1.04;
-  letter-spacing: -0.015em;
-  font-weight: 500;
+  font-family: var(--font-dm-sans), "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(28px, 3.5vw, 52px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-weight: 700;
   text-transform: uppercase;
   white-space: nowrap;
-  color: #faf6ed;
+  color: #1f2a20;
   margin: 0;
-}
-
-.pd-pour-gold-line {
-  background: linear-gradient(135deg, #fff5dc 0%, #f6d29b 45%, #e5b268 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  font-style: italic;
-  font-weight: 400;
-}
-
-.pd-pour-rule {
-  margin-top: 22px;
-  margin-bottom: 0;
 }
 
 .pd-mask-line {
@@ -789,7 +445,7 @@
 
 .pd-pour-spec-item {
   padding: 16px 0;
-  border-bottom: 1px solid rgba(246, 210, 155, 0.24);
+  border-bottom: 1px solid rgba(31, 42, 32, 0.28);
 }
 
 .pd-pour-spec-item:last-child {
@@ -801,14 +457,14 @@
   font-size: clamp(20px, 1.85vw, 27px);
   font-weight: 500;
   line-height: 1.15;
-  color: #f6d29b;
+  color: #1f2a20;
   margin: 0 0 6px;
 }
 
 .pd-pour-spec-item p {
   font-size: clamp(12.5px, 0.95vw, 14px);
-  line-height: 1.45;
-  color: rgba(250, 246, 237, 0.84);
+  line-height: 1.42;
+  color: rgba(31, 42, 32, 0.85);
   margin: 0;
 }
 
@@ -822,66 +478,7 @@
   50% { transform: translateY(12px) rotate(-6deg); }
 }
 
-@keyframes pdDropsFloatLeft {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-}
-
-@keyframes pdDropsFloatRight {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(9px); }
-}
-
-@keyframes pdRibbonFlowLeft {
-  0%, 100% { transform: translate3d(0px, 0px, 0); }
-  50% { transform: translate3d(-34px, -7px, 0); }
-}
-
-@keyframes pdRibbonFrontFloat {
-  0%, 100% { transform: translateX(-50%) translate3d(0px, 0px, 0); }
-  50% { transform: translateX(-50%) translate3d(-22px, -8px, 0); }
-}
-
-@keyframes pdRibbonBackPass {
-  0% { transform: translate3d(102vw, 0, 0); opacity: 1; }
-  48% { transform: translate3d(-55vw, -6px, 0); opacity: 1; }
-  50% { transform: translate3d(-60vw, -6px, 0); opacity: 0; }
-  100% { transform: translate3d(102vw, 0, 0); opacity: 0; }
-}
-
-@keyframes pdRibbonFrontPass {
-  0%, 49% { transform: translate3d(102vw, 0, 0); opacity: 0; }
-  50% { transform: translate3d(102vw, 0, 0); opacity: 1; }
-  98% { transform: translate3d(-55vw, 4px, 0); opacity: 1; }
-  100% { transform: translate3d(-60vw, 4px, 0); opacity: 0; }
-}
-
-@keyframes pdGoldFloatA {
-  0%, 100% { transform: translateY(0px) rotate(28deg); }
-  50% { transform: translateY(-12px) rotate(34deg); }
-}
-
-@keyframes pdGoldFloatB {
-  0%, 100% { transform: translateY(0px) rotate(-18deg); }
-  50% { transform: translateY(10px) rotate(-12deg); }
-}
-
 @media (max-width: 900px) {
-  .pd-drops-left,
-  .pd-drops-right {
-    width: 48vw;
-    bottom: 2%;
-  }
-  .pd-gold-drop-r1 {
-    right: 8%;
-    top: 44%;
-    width: 38px;
-  }
-  .pd-gold-drop-r2 {
-    right: 18%;
-    top: 48%;
-    width: 30px;
-  }
   .pure-dawn-bottle-stage { --pd-dock-distance: 0%; }
   .pd-wavy-bar {
     grid-template-columns: auto 1fr;

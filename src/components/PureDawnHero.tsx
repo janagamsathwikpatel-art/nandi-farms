@@ -5,9 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { Search, User, ShoppingBasket } from "lucide-react";
-import MilkOrbit3DCanvas from "@/components/MilkOrbit3DCanvas";
-import MilkSplash3DCanvas from "@/components/MilkSplash3DCanvas";
-import LivingDawnHorizonBackground from "@/components/LivingDawnHorizonBackground";
+import Bottle3DCanvas from "@/components/Bottle3DCanvas";
 import RealMilkPourCanvas from "@/components/RealMilkPourCanvas";
 import "./PureDawnHero.css";
 
@@ -62,24 +60,15 @@ export default function PureDawnHero() {
 
   useEffect(() => {
     let frame = 0;
-    let current = 0;
-    let target = 0;
-    let lastTime = 0;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const animate = (time: number) => {
-      const dt = Math.min((time - lastTime) / 1000 || 1 / 60, .05);
-      lastTime = time;
-      current += (target - current) * (reduced.matches ? 1 : 1 - Math.exp(-12 * dt));
-      if (Math.abs(target - current) < .0001) current = target;
-      setScrollProgress(current);
-      frame = current === target ? 0 : requestAnimationFrame(animate);
-    };
     const onScroll = () => {
-      const track = trackRef.current;
-      if (!track) return;
-      const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
-      target = Math.min(1, Math.max(0, -track.getBoundingClientRect().top / maxScroll));
-      if (!frame) { lastTime = 0; frame = requestAnimationFrame(animate); }
+      if (frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        const track = trackRef.current;
+        if (!track) return;
+        const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
+        setScrollProgress(Math.min(1, Math.max(0, -track.getBoundingClientRect().top / maxScroll)));
+      });
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -87,21 +76,12 @@ export default function PureDawnHero() {
     return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
   }, []);
 
-  // Hero 0%: bottle centered with opposite 3D milk rotating around it.
-  // Scroll 20->75%: bottle visibly scrolls/falls down toward ground milk.
-  // Scroll 70->100%: real 3D milk splash crown + droplets erupt upward on impact.
-  const orbitOut = Math.min(1, Math.max(0, (scrollProgress - 0.35) / 0.22));
-  const orbitScale = Math.max(0, 1 - orbitOut);
-  const fallProgress = Math.min(1, Math.max(0, (scrollProgress - 0.20) / 0.54));
-  const splashImpactProgress = Math.min(1, Math.max(0, (scrollProgress - 0.70) / 0.30));
-  const stage2Progress = Math.min(1, Math.max(0, scrollProgress / 0.36));
-  const capOpenProgress = Math.min(1, Math.max(0, (scrollProgress - 0.36) / 0.20));
-  const firstSectionDropsOpacity = Math.max(0, 1 - scrollProgress / 0.16);
-  const page2ExitProgress = Math.min(1, Math.max(0, (scrollProgress - 0.45) / 0.14));
-  const pourProgress = 0;
-  const isShowcase = scrollProgress > 0.18 && scrollProgress < 0.56;
-  const isPourStage = false;
-  const isSandCurtainUp = scrollProgress > 0.18;
+  const stage2Progress = Math.min(1, Math.max(0, scrollProgress / 0.42));
+  const page2ExitProgress = Math.min(1, Math.max(0, (scrollProgress - 0.48) / 0.10));
+  const pourProgress = Math.min(1, Math.max(0, (scrollProgress - 0.58) / 0.28));
+  const isShowcase = scrollProgress > 0.16 && scrollProgress < 0.58;
+  const isPourStage = scrollProgress >= 0.58;
+  const isSandCurtainUp = scrollProgress > 0.16;
   const basketLabel = String(basketCount).padStart(2, "0");
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
@@ -125,6 +105,24 @@ export default function PureDawnHero() {
           onMouseMove={handleMouseMove}
           onMouseLeave={() => setTilt({ x: 0, y: 0 })}
         >
+          {/* First Page Video Backdrop + Centered Swirling Milk Bottle */}
+          <div
+            className="pd-hero-video-wrap"
+            style={{
+              opacity: Math.max(0, 1 - stage2Progress * 2.6),
+            }}
+            aria-hidden="true"
+          >
+            <video
+              src="/videos/hero-milk-swirl-loop.mp4"
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="pd-hero-video-bg"
+            />
+          </div>
+
           {/* Second & Third Page: Seamless Warm Sand (#CAA789) Curtain */}
           <div
             className="pure-dawn-curtain"
@@ -133,40 +131,6 @@ export default function PureDawnHero() {
             }}
             aria-hidden="true"
           />
-
-          {/* Stage 2 & Stage 3 Living Dawn Horizon Background */}
-          <LivingDawnHorizonBackground
-            opacity={isSandCurtainUp ? 1 : 0}
-            tilt={tilt}
-            sunLeft={`${72 - 22 * pourProgress}%`}
-          />
-
-          {/* Stage 2 Milk Wave (Bottle Descends -> Wave Unfolds -> Bottle Settles + 3D Flow) */}
-          {(() => {
-            const waveUnfold = Math.max(0, Math.min(1, (stage2Progress - 0.12) / 0.88));
-            const waveOpacity = isShowcase ? Math.max(0, (1 - page2ExitProgress) * waveUnfold) : 0;
-            return (
-              <div
-                className={`pd-stage2-wave-wrap ${isShowcase ? "is-flowing" : ""}`}
-                style={{
-                  opacity: waveOpacity,
-                  transform: `translate3d(${(1 - waveUnfold) * 32 + tilt.x * 0.04}%, ${(1 - waveUnfold) * 8 + tilt.y * 0.03}%, 0)`,
-                }}
-                aria-hidden="true"
-              >
-                <img
-                  src="/images/milk-wave-stage2.png"
-                  alt=""
-                  className="pd-stage2-wave-img"
-                />
-                <img
-                  src="/images/milk-wave-stage2.png"
-                  alt=""
-                  className="pd-stage2-wave-sheen"
-                />
-              </div>
-            );
-          })()}
 
           {/* Wavy Scalloped Header (Option A: #CAA789 on Page 1 -> #FDF9F0 Cream on Page 2 & 3) */}
           <header className={`pd-wavy-header ${isSandCurtainUp ? "is-cream" : "is-sand"}`}>
@@ -225,33 +189,19 @@ export default function PureDawnHero() {
             </svg>
           </header>
 
-          {/* Left & Right Milk Ribbons Behind Headline (Hero Page 1 Only) */}
-          {!isSandCurtainUp && (
-            <div
-              className="pure-dawn-ribbon-bg"
-              aria-hidden="true"
-              style={{
-                opacity: Math.max(0, 1 - scrollProgress / 0.16),
-                transform: `translate3d(${tilt.x * 0.4}px, ${tilt.y * 0.3}px, 0)`,
-              }}
-            >
-              <img
-                src="/images/drops/hero-ribbon-left.png"
-                alt=""
-                className="pd-ribbon-piece pd-ribbon-piece--left"
-              />
-              <img
-                src="/images/drops/hero-ribbon-piece-1.png"
-                alt=""
-                className="pd-ribbon-piece pd-ribbon-piece--center"
-              />
-              <img
-                src="/images/drops/hero-ribbon-piece-2.png"
-                alt=""
-                className="pd-ribbon-piece pd-ribbon-piece--right"
-              />
-            </div>
-          )}
+          {/* Background Blurred Depth-of-Field Produce (Page 2 only so Page 1 studio video stays pure) */}
+          <div
+            className="pure-dawn-depth-bg"
+            style={{
+              opacity: isShowcase ? Math.max(0, 1 - pourProgress * 2.2) : 0,
+              transform: `translate3d(${-tilt.x * 0.4}px, ${-tilt.y * 0.4}px, 0)`,
+            }}
+            aria-hidden="true"
+          >
+            <img src="/nandi-motion/photos/tomato.png" alt="" className="pd-depth-item pd-blur-1" />
+            <img src="/nandi-motion/photos/carrot.png" alt="" className="pd-depth-item pd-blur-2" />
+            <img src="/nandi-motion/photos/pepper.png" alt="" className="pd-depth-item pd-blur-3" />
+          </div>
 
           {/* First Page (Light Cream #F7F1E7): Massive Headline */}
           <div
@@ -278,46 +228,31 @@ export default function PureDawnHero() {
             }}
             aria-hidden={!isShowcase}
           >
-            <div className="pd-showcase-eyebrow">
-              <span className="pd-showcase-dot" aria-hidden="true" />
-              FROM EARTH &nbsp;•&nbsp; TO MORNING GLASS
-            </div>
             <h2 className="pure-dawn-showcase-title">
-              HONEST <span className="pd-showcase-gold">MILK.</span>
+              PURE DAWN.
               <br />
-              <span className="pd-showcase-italic">Honest Mornings.</span>
+              FARM TO DOOR.
             </h2>
-            <div className="pd-showcase-rule" aria-hidden="true" />
             <p className="pure-dawn-showcase-sub">
-              Grass-fed, hormone-free, and brimming with care.
+              Morning milk. A colourful harvest.
               <br />
-              Little rituals that make every day better.
+              Little things that make every day better.
             </p>
             <Link href="/shop" className="pure-dawn-showcase-cta">
-              Follow our story <span aria-hidden="true">→</span>
+              Follow our story →
             </Link>
           </div>
 
-          {/* Centerpiece Exact Milk Bottle: Opposite 3D Orbit -> Scrolls/Falls Down -> 3D Milk Splash Crown */}
+          {/* Docked True 3D Rotating Milk Bottle (Page 2 showcase) */}
           <div
-            className="pure-dawn-bottle-stage"
+            className={`pure-dawn-bottle-stage ${isSandCurtainUp ? "is-docked" : ""}`}
             style={{
-              left: "50%",
-              bottom: `${8 - 10 * fallProgress}%`,
-              transform: `translate3d(${tilt.x * 0.4}px, ${110 * fallProgress - 35 * splashImpactProgress + tilt.y * 0.3}px, 0) perspective(1200px) rotateZ(${-6 * Math.sin(Math.PI * fallProgress)}deg) scale(${1 - 0.10 * splashImpactProgress})`,
+              opacity: isSandCurtainUp ? Math.max(0, 1 - pourProgress * 2.2) : 0,
+              left: `calc(50% + var(--pd-dock-distance, 22%) * ${stage2Progress})`,
+              bottom: `${-4 + 12 * stage2Progress}%`,
             }}
           >
-            <img
-              src="/images/hero-exact-milk-bottle.png"
-              alt="Nandi Farms chilled glass milk bottle"
-              className="pd-exact-bottle-img"
-            />
-            {orbitScale > 0.01 && (
-              <MilkOrbit3DCanvas tilt={tilt} orbitScale={orbitScale} />
-            )}
-            {splashImpactProgress > 0.01 && (
-              <MilkSplash3DCanvas impactProgress={splashImpactProgress} />
-            )}
+            <Bottle3DCanvas scrollProgress={stage2Progress} tilt={tilt} />
           </div>
 
           {/* Third Page (Warm Sand #CAA789 Continuation): Real Milk Pouring Into Real Glass */}
@@ -330,15 +265,11 @@ export default function PureDawnHero() {
             aria-hidden={!isPourStage}
           >
             <div className="pd-pour-headline">
-              <div className="pd-showcase-eyebrow">
-                <span className="pd-showcase-dot" aria-hidden="true" />
-                PURE A2 STANDARD &nbsp;•&nbsp; FARM FRESH
-              </div>
               <h2>
                 {["PURE A2 DAIRY.", "NATURAL CARE.", "REAL NOURISHMENT."].map((line, index) => (
                   <span key={line} className="pd-mask-line">
                     <span
-                      className={`pd-mask-inner ${index === 1 ? "pd-pour-gold-line" : ""}`}
+                      className="pd-mask-inner"
                       style={{ transitionDelay: `${index * 110}ms` }}
                     >
                       {line}
@@ -346,7 +277,6 @@ export default function PureDawnHero() {
                   </span>
                 ))}
               </h2>
-              <div className="pd-showcase-rule pd-pour-rule" aria-hidden="true" />
             </div>
 
             <div
@@ -368,6 +298,19 @@ export default function PureDawnHero() {
                 </li>
               ))}
             </ul>
+          </div>
+
+          {/* Foreground Sharp Floating Produce (Page 2 only) */}
+          <div
+            className="pure-dawn-depth-fg"
+            style={{
+              opacity: isShowcase ? Math.max(0, 1 - pourProgress * 2.4) : 0,
+              transform: `translate3d(${tilt.x * 0.9}px, ${tilt.y * 0.7}px, 0)`,
+            }}
+            aria-hidden="true"
+          >
+            <img src="/nandi-motion/photos/tomato.png" alt="" className="pd-depth-item pd-fg-1" />
+            <img src="/nandi-motion/photos/carrot.png" alt="" className="pd-depth-item pd-fg-2" />
           </div>
         </div>
       </div>
