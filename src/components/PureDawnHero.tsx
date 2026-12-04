@@ -215,25 +215,27 @@ export default function PureDawnHero() {
             </Link>
           </div>
 
-          {/* Centerpiece: Fixed Central Bottle + Higher Z-Index Scroll-Driven Fluid Layer */}
+          {/* Centerpiece: Fixed Central Bottle inside Relative Parent + Higher Z-Index Scroll-Driven Fluid Layer */}
           <div
             className="pure-dawn-bottle-stage"
             style={{
               opacity: Math.max(0, 1 - pourProgress * 2.2),
             }}
           >
-            <img
-              src="/images/milk-full-capped.png"
-              alt="Nandi Farms chilled glass milk bottle"
-              className="pure-dawn-bottle-img"
-            />
-            <div
-              className="pd-splash-ring-wrap"
-              style={{
-                transform: `translate(-50%, -50%) rotate(${stage2Progress * 42}deg) scale(${1 + stage2Progress * 0.18})`,
-              }}
-            >
-              <MilkSplashRingCanvas />
+            <div className="pd-bottle-relative-box">
+              <img
+                src="/images/milk-full-capped.png"
+                alt="Nandi Farms chilled glass milk bottle"
+                className="pure-dawn-bottle-img"
+              />
+              <div
+                className="pd-splash-ring-wrap"
+                style={{
+                  transform: `translate(-50%, -50%) translate3d(0, ${-stage2Progress * 26}px, 0) rotate(${stage2Progress * 54}deg) scale(${1 + stage2Progress * 0.22})`,
+                }}
+              >
+                <MilkSplashRingCanvas />
+              </div>
             </div>
           </div>
 
