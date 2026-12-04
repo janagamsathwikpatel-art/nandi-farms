@@ -189,21 +189,7 @@ export default function PureDawnHero() {
             </svg>
           </header>
 
-          {/* Background Blurred Depth-of-Field Produce (Page 2 only so Page 1 studio video stays pure) */}
-          <div
-            className="pure-dawn-depth-bg"
-            style={{
-              opacity: isShowcase ? Math.max(0, 1 - pourProgress * 2.2) : 0,
-              transform: `translate3d(${-tilt.x * 0.4}px, ${-tilt.y * 0.4}px, 0)`,
-            }}
-            aria-hidden="true"
-          >
-            <img src="/nandi-motion/photos/tomato.png" alt="" className="pd-depth-item pd-blur-1" />
-            <img src="/nandi-motion/photos/carrot.png" alt="" className="pd-depth-item pd-blur-2" />
-            <img src="/nandi-motion/photos/pepper.png" alt="" className="pd-depth-item pd-blur-3" />
-          </div>
-
-          {/* First Page (Light Cream #F7F1E7): Massive Headline */}
+          {/* First Page (Studio Video Backdrop): Headline */}
           <div
             className="pure-dawn-initial-copy"
             style={{
@@ -298,19 +284,6 @@ export default function PureDawnHero() {
                 </li>
               ))}
             </ul>
-          </div>
-
-          {/* Foreground Sharp Floating Produce (Page 2 only) */}
-          <div
-            className="pure-dawn-depth-fg"
-            style={{
-              opacity: isShowcase ? Math.max(0, 1 - pourProgress * 2.4) : 0,
-              transform: `translate3d(${tilt.x * 0.9}px, ${tilt.y * 0.7}px, 0)`,
-            }}
-            aria-hidden="true"
-          >
-            <img src="/nandi-motion/photos/tomato.png" alt="" className="pd-depth-item pd-fg-1" />
-            <img src="/nandi-motion/photos/carrot.png" alt="" className="pd-depth-item pd-fg-2" />
           </div>
         </div>
       </div>
