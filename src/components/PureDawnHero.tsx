@@ -4,12 +4,17 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { Search, User, ShoppingBasket } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Search, User, ShoppingBasket } from "lucide-react";
 import MilkSplashRingCanvas from "@/components/MilkSplashRingCanvas";
 import RealMilkPourCanvas from "@/components/RealMilkPourCanvas";
 import "./PureDawnHero.css";
+
+const BOTTLE_360_FRAMES = Array.from(
+  { length: 11 },
+  (_, i) => `/images/bottle-360/bottle_${String(i).padStart(2, "0")}.png`,
+);
 
 const PROOF_POINTS = [
   {
@@ -34,8 +39,8 @@ export default function PureDawnHero() {
   const router = useRouter();
   const trackRef = useRef<HTMLDivElement>(null);
   const bottleStageRef = useRef<HTMLDivElement>(null);
-  const spriteImgRef = useRef<HTMLImageElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [bottleFrameIndex, setBottleFrameIndex] = useState(0);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [searchQuery, setSearchQuery] = useState("");
   const [basketCount, setBasketCount] = useState(0);
@@ -63,43 +68,58 @@ export default function PureDawnHero() {
   }, []);
 
   useEffect(() => {
+    // Preload all 11 360° bottle turntable frames so GSAP scroll scrubbing is instant
+    BOTTLE_360_FRAMES.forEach((src) => {
+      const img = new window.Image();
+      img.src = src;
+    });
+
     gsap.registerPlugin(ScrollTrigger);
     const track = trackRef.current;
-    const bottleStage = bottleStageRef.current;
-    const spriteImg = spriteImgRef.current;
-    if (!track || !bottleStage || !spriteImg) return;
+    const bottleEl = bottleStageRef.current;
+    if (!track || !bottleEl) return;
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
+      const frameObj = { frame: 0 };
+
+      gsap.to(frameObj, {
+        frame: BOTTLE_360_FRAMES.length - 1,
+        ease: "none",
         scrollTrigger: {
           trigger: track,
           start: "top top",
-          end: "bottom bottom",
-          scrub: 0.55,
-          onUpdate: (self) => {
-            // Scrub 360° sprite sheet across the 11 bottle frames during Pages 1 & 2
-            const spinProgress = Math.min(1, Math.max(0, self.progress / 0.52));
-            const frameIdx = Math.min(10, Math.round(spinProgress * 10));
-            gsap.set(spriteImg, { xPercent: -frameIdx * (100 / 11) });
+          end: "55% top",
+          scrub: 0.45,
+          onUpdate: () => {
+            setBottleFrameIndex(Math.round(frameObj.frame) % BOTTLE_360_FRAMES.length);
           },
         },
       });
 
-      tl.to(bottleStage, { x: "22vw", y: -22, rotation: -6, duration: 0.44, ease: "power2.out" }, 0)
-        .to(bottleStage, { opacity: 0, y: -48, duration: 0.14, ease: "power1.in" }, 0.46);
+      gsap.fromTo(
+        bottleEl,
+        { x: "0vw", y: 0, rotation: 0, scale: 1 },
+        {
+          x: "22vw",
+          y: -26,
+          rotation: -7,
+          scale: 0.96,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: track,
+            start: "top top",
+            end: "45% top",
+            scrub: 0.6,
+          },
+        },
+      );
     }, trackRef);
 
-    return () => ctx.revert();
-  }, []);
-
-  useEffect(() => {
     let frame = 0;
     const onScroll = () => {
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = 0;
-        const track = trackRef.current;
-        if (!track) return;
         const maxScroll = Math.max(1, track.offsetHeight - window.innerHeight);
         setScrollProgress(Math.min(1, Math.max(0, -track.getBoundingClientRect().top / maxScroll)));
       });
@@ -107,7 +127,12 @@ export default function PureDawnHero() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", onScroll); window.removeEventListener("resize", onScroll); };
+    return () => {
+      ctx.revert();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   const stage2Progress = Math.min(1, Math.max(0, scrollProgress / 0.42));
@@ -215,13 +240,9 @@ export default function PureDawnHero() {
             }}
           >
             <h1 id="pure-dawn-title" className="pure-dawn-mega-title">
-              GOOD
+              NANDI
               <br />
-              MORNINGS.
-              <br />
-              BEGIN WITH
-              <br />
-              CARE.
+              FARMS
             </h1>
           </div>
 
@@ -249,20 +270,20 @@ export default function PureDawnHero() {
             </Link>
           </div>
 
-          {/* Centerpiece: GSAP ScrollTrigger 360° Rotating Bottle inside Relative Parent + Higher Z-Index Fluid Layer */}
+          {/* Centerpiece: GSAP ScrollTrigger 360° Bottle inside Relative Parent + Higher Z-Index Fluid Layer */}
           <div
             ref={bottleStageRef}
             className="pure-dawn-bottle-stage"
+            style={{
+              opacity: Math.max(0, 1 - pourProgress * 2.2),
+            }}
           >
             <div className="pd-bottle-relative-box">
-              <div className="pd-bottle-sprite-viewport">
-                <img
-                  ref={spriteImgRef}
-                  src="/images/hero-bottle-360-sprites.png"
-                  alt="Nandi Farms chilled glass milk bottle rotating 360 degrees"
-                  className="pd-bottle-sprite-sheet"
-                />
-              </div>
+              <img
+                src={BOTTLE_360_FRAMES[bottleFrameIndex]}
+                alt="Nandi Farms chilled glass milk bottle"
+                className="pure-dawn-bottle-img"
+              />
               <div
                 className="pd-splash-ring-wrap"
                 style={{
