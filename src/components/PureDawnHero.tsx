@@ -4,10 +4,17 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Search, User, ShoppingBasket } from "lucide-react";
 import MilkSplashRingCanvas from "@/components/MilkSplashRingCanvas";
 import RealMilkPourCanvas from "@/components/RealMilkPourCanvas";
 import "./PureDawnHero.css";
+
+const TURNTABLE_FRAMES = Array.from(
+  { length: 11 },
+  (_, idx) => `/images/turntable/bottle-${String(idx).padStart(2, "0")}.png`,
+);
 
 const PROOF_POINTS = [
   {
@@ -31,10 +38,52 @@ const PROOF_POINTS = [
 export default function PureDawnHero() {
   const router = useRouter();
   const trackRef = useRef<HTMLDivElement>(null);
+  const bottleStageRef = useRef<HTMLDivElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [searchQuery, setSearchQuery] = useState("");
   const [basketCount, setBasketCount] = useState(0);
+
+  useEffect(() => {
+    // Preload all 11 360° turntable frames so GSAP scroll scrubbing is instant
+    TURNTABLE_FRAMES.forEach((src) => {
+      const img = new window.Image();
+      img.src = src;
+    });
+  }, []);
+
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const track = trackRef.current;
+    const bottleEl = bottleStageRef.current;
+    if (!track || !bottleEl) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: track,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 0.65,
+        },
+      });
+      tl.to(bottleEl, {
+        left: "72%",
+        bottom: "8%",
+        rotation: -6,
+        scale: 0.94,
+        ease: "power1.inOut",
+        duration: 0.48,
+      }).to(bottleEl, {
+        opacity: 0,
+        y: -24,
+        ease: "power1.out",
+        duration: 0.22,
+      });
+    }, track);
+
+    return () => ctx.revert();
+  }, []);
 
   useEffect(() => {
     const refreshBasket = () => {
@@ -77,6 +126,10 @@ export default function PureDawnHero() {
   }, []);
 
   const stage2Progress = Math.min(1, Math.max(0, scrollProgress / 0.42));
+  const turntableIndex = Math.min(
+    TURNTABLE_FRAMES.length - 1,
+    Math.max(0, Math.round(stage2Progress * (TURNTABLE_FRAMES.length - 1))),
+  );
   const page2ExitProgress = Math.min(1, Math.max(0, (scrollProgress - 0.48) / 0.10));
   const pourProgress = Math.min(1, Math.max(0, (scrollProgress - 0.58) / 0.28));
   const isShowcase = scrollProgress > 0.16 && scrollProgress < 0.58;
@@ -215,17 +268,15 @@ export default function PureDawnHero() {
             </Link>
           </div>
 
-          {/* Centerpiece: Fixed Central Bottle inside Relative Parent + Higher Z-Index Scroll-Driven Fluid Layer */}
+          {/* Centerpiece: GSAP ScrollTrigger 360° Turntable Bottle + Higher Z-Index Fluid Layer */}
           <div
+            ref={bottleStageRef}
             className="pure-dawn-bottle-stage"
-            style={{
-              opacity: Math.max(0, 1 - pourProgress * 2.2),
-            }}
           >
             <div className="pd-bottle-relative-box">
               <img
-                src="/images/milk-full-capped.png"
-                alt="Nandi Farms chilled glass milk bottle"
+                src={TURNTABLE_FRAMES[turntableIndex]}
+                alt="Nandi Farms 360 rotating chilled glass milk bottle"
                 className="pure-dawn-bottle-img"
               />
               <div
