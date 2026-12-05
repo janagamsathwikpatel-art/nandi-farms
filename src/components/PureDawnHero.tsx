@@ -11,11 +11,6 @@ import MilkSplashRingCanvas from "@/components/MilkSplashRingCanvas";
 import RealMilkPourCanvas from "@/components/RealMilkPourCanvas";
 import "./PureDawnHero.css";
 
-const TURNTABLE_FRAMES = Array.from(
-  { length: 11 },
-  (_, idx) => `/images/turntable/bottle-${String(idx).padStart(2, "0")}.png`,
-);
-
 const PROOF_POINTS = [
   {
     title: "A2 Gir Cow Milk",
@@ -39,51 +34,11 @@ export default function PureDawnHero() {
   const router = useRouter();
   const trackRef = useRef<HTMLDivElement>(null);
   const bottleStageRef = useRef<HTMLDivElement>(null);
+  const spriteImgRef = useRef<HTMLImageElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
   const [searchQuery, setSearchQuery] = useState("");
   const [basketCount, setBasketCount] = useState(0);
-
-  useEffect(() => {
-    // Preload all 11 360° turntable frames so GSAP scroll scrubbing is instant
-    TURNTABLE_FRAMES.forEach((src) => {
-      const img = new window.Image();
-      img.src = src;
-    });
-  }, []);
-
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-    const track = trackRef.current;
-    const bottleEl = bottleStageRef.current;
-    if (!track || !bottleEl) return;
-
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: track,
-          start: "top top",
-          end: "bottom bottom",
-          scrub: 0.65,
-        },
-      });
-      tl.to(bottleEl, {
-        left: "72%",
-        bottom: "8%",
-        rotation: -6,
-        scale: 0.94,
-        ease: "power1.inOut",
-        duration: 0.48,
-      }).to(bottleEl, {
-        opacity: 0,
-        y: -24,
-        ease: "power1.out",
-        duration: 0.22,
-      });
-    }, track);
-
-    return () => ctx.revert();
-  }, []);
 
   useEffect(() => {
     const refreshBasket = () => {
@@ -108,6 +63,36 @@ export default function PureDawnHero() {
   }, []);
 
   useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    const track = trackRef.current;
+    const bottleStage = bottleStageRef.current;
+    const spriteImg = spriteImgRef.current;
+    if (!track || !bottleStage || !spriteImg) return;
+
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: track,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 0.55,
+          onUpdate: (self) => {
+            // Scrub 360° sprite sheet across the 11 bottle frames during Pages 1 & 2
+            const spinProgress = Math.min(1, Math.max(0, self.progress / 0.52));
+            const frameIdx = Math.min(10, Math.round(spinProgress * 10));
+            gsap.set(spriteImg, { xPercent: -frameIdx * (100 / 11) });
+          },
+        },
+      });
+
+      tl.to(bottleStage, { x: "22vw", y: -22, rotation: -6, duration: 0.44, ease: "power2.out" }, 0)
+        .to(bottleStage, { opacity: 0, y: -48, duration: 0.14, ease: "power1.in" }, 0.46);
+    }, trackRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
     let frame = 0;
     const onScroll = () => {
       if (frame) return;
@@ -126,10 +111,6 @@ export default function PureDawnHero() {
   }, []);
 
   const stage2Progress = Math.min(1, Math.max(0, scrollProgress / 0.42));
-  const turntableIndex = Math.min(
-    TURNTABLE_FRAMES.length - 1,
-    Math.max(0, Math.round(stage2Progress * (TURNTABLE_FRAMES.length - 1))),
-  );
   const page2ExitProgress = Math.min(1, Math.max(0, (scrollProgress - 0.48) / 0.10));
   const pourProgress = Math.min(1, Math.max(0, (scrollProgress - 0.58) / 0.28));
   const isShowcase = scrollProgress > 0.16 && scrollProgress < 0.58;
@@ -268,17 +249,20 @@ export default function PureDawnHero() {
             </Link>
           </div>
 
-          {/* Centerpiece: GSAP ScrollTrigger 360° Turntable Bottle + Higher Z-Index Fluid Layer */}
+          {/* Centerpiece: GSAP ScrollTrigger 360° Rotating Bottle inside Relative Parent + Higher Z-Index Fluid Layer */}
           <div
             ref={bottleStageRef}
             className="pure-dawn-bottle-stage"
           >
             <div className="pd-bottle-relative-box">
-              <img
-                src={TURNTABLE_FRAMES[turntableIndex]}
-                alt="Nandi Farms 360 rotating chilled glass milk bottle"
-                className="pure-dawn-bottle-img"
-              />
+              <div className="pd-bottle-sprite-viewport">
+                <img
+                  ref={spriteImgRef}
+                  src="/images/hero-bottle-360-sprites.png"
+                  alt="Nandi Farms chilled glass milk bottle rotating 360 degrees"
+                  className="pd-bottle-sprite-sheet"
+                />
+              </div>
               <div
                 className="pd-splash-ring-wrap"
                 style={{
