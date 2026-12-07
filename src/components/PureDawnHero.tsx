@@ -7,13 +7,12 @@ import { useRouter } from "next/navigation";
 import { Search, User, ShoppingBasket } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import MilkSplashRingCanvas from "@/components/MilkSplashRingCanvas";
 import RealMilkPourCanvas from "@/components/RealMilkPourCanvas";
 import "./PureDawnHero.css";
 
 const BOTTLE_360_FRAMES = Array.from(
   { length: 11 },
-  (_, i) => `/images/bottle-360/bottle_${String(i).padStart(2, "0")}.png`,
+  (_, i) => `/images/bottle-360-sharp/bottle_${String(i).padStart(2, "0")}.png`,
 );
 
 const PROOF_POINTS = [
@@ -39,6 +38,14 @@ export default function PureDawnHero() {
   const router = useRouter();
   const trackRef = useRef<HTMLDivElement>(null);
   const bottleStageRef = useRef<HTMLDivElement>(null);
+  const cloudLeftRef = useRef<HTMLImageElement>(null);
+  const cloudRightRef = useRef<HTMLImageElement>(null);
+  const cloudTopRef = useRef<HTMLImageElement>(null);
+  const cloudBottomRef = useRef<HTMLImageElement>(null);
+  const cloudVeilRef = useRef<HTMLDivElement>(null);
+  const bgCloud1Ref = useRef<HTMLImageElement>(null);
+  const bgCloud2Ref = useRef<HTMLImageElement>(null);
+  const bgCloud3Ref = useRef<HTMLImageElement>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [bottleFrameIndex, setBottleFrameIndex] = useState(0);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
@@ -107,12 +114,165 @@ export default function PureDawnHero() {
           ease: "power2.out",
           scrollTrigger: {
             trigger: track,
-            start: "top top",
-            end: "45% top",
+            start: "20% top",
+            end: "55% top",
             scrub: 0.6,
           },
         },
       );
+
+      // Foreground cloud curtain: covers hero at 0% scroll and parts open as user scrolls
+      if (cloudLeftRef.current) {
+        gsap.fromTo(
+          cloudLeftRef.current,
+          { x: "0vw", y: "0vh", scale: 1, opacity: 1 },
+          {
+            x: "-65vw",
+            y: "-4vh",
+            scale: 0.92,
+            opacity: 0,
+            ease: "power2.inOut",
+            scrollTrigger: {
+              trigger: track,
+              start: "top top",
+              end: "24% top",
+              scrub: 0.6,
+            },
+          },
+        );
+      }
+
+      if (cloudRightRef.current) {
+        gsap.fromTo(
+          cloudRightRef.current,
+          { x: "0vw", y: "0vh", scale: 1, opacity: 1 },
+          {
+            x: "65vw",
+            y: "4vh",
+            scale: 0.92,
+            opacity: 0,
+            ease: "power2.inOut",
+            scrollTrigger: {
+              trigger: track,
+              start: "top top",
+              end: "24% top",
+              scrub: 0.6,
+            },
+          },
+        );
+      }
+
+      if (cloudTopRef.current) {
+        gsap.fromTo(
+          cloudTopRef.current,
+          { x: "0vw", y: "0vh", scale: 1, opacity: 0.96 },
+          {
+            x: "-18vw",
+            y: "-42vh",
+            scale: 0.95,
+            opacity: 0,
+            ease: "power2.inOut",
+            scrollTrigger: {
+              trigger: track,
+              start: "top top",
+              end: "24% top",
+              scrub: 0.6,
+            },
+          },
+        );
+      }
+
+      if (cloudBottomRef.current) {
+        gsap.fromTo(
+          cloudBottomRef.current,
+          { x: "0vw", y: "0vh", scale: 1, opacity: 0.98 },
+          {
+            x: "18vw",
+            y: "42vh",
+            scale: 0.95,
+            opacity: 0,
+            ease: "power2.inOut",
+            scrollTrigger: {
+              trigger: track,
+              start: "top top",
+              end: "24% top",
+              scrub: 0.6,
+            },
+          },
+        );
+      }
+
+      if (cloudVeilRef.current) {
+        gsap.fromTo(
+          cloudVeilRef.current,
+          { opacity: 0.85 },
+          {
+            opacity: 0,
+            ease: "power2.inOut",
+            scrollTrigger: {
+              trigger: track,
+              start: "top top",
+              end: "20% top",
+              scrub: 0.5,
+            },
+          },
+        );
+      }
+
+      // Background clouds behind the milk bottle: drift across the sky while scrolling
+      if (bgCloud1Ref.current) {
+        gsap.fromTo(
+          bgCloud1Ref.current,
+          { x: "-4vw", y: "0vh" },
+          {
+            x: "14vw",
+            y: "-4vh",
+            ease: "none",
+            scrollTrigger: {
+              trigger: track,
+              start: "top top",
+              end: "55% top",
+              scrub: 0.8,
+            },
+          },
+        );
+      }
+
+      if (bgCloud2Ref.current) {
+        gsap.fromTo(
+          bgCloud2Ref.current,
+          { x: "4vw", y: "0vh" },
+          {
+            x: "-14vw",
+            y: "-3vh",
+            ease: "none",
+            scrollTrigger: {
+              trigger: track,
+              start: "top top",
+              end: "55% top",
+              scrub: 0.8,
+            },
+          },
+        );
+      }
+
+      if (bgCloud3Ref.current) {
+        gsap.fromTo(
+          bgCloud3Ref.current,
+          { x: "0vw", y: "2vh" },
+          {
+            x: "9vw",
+            y: "-6vh",
+            ease: "none",
+            scrollTrigger: {
+              trigger: track,
+              start: "top top",
+              end: "55% top",
+              scrub: 0.8,
+            },
+          },
+        );
+      }
     }, trackRef);
 
     let frame = 0;
@@ -135,12 +295,12 @@ export default function PureDawnHero() {
     };
   }, []);
 
-  const stage2Progress = Math.min(1, Math.max(0, scrollProgress / 0.42));
+  const stage2Progress = Math.min(1, Math.max(0, (scrollProgress - 0.22) / 0.22));
   const page2ExitProgress = Math.min(1, Math.max(0, (scrollProgress - 0.48) / 0.10));
   const pourProgress = Math.min(1, Math.max(0, (scrollProgress - 0.58) / 0.28));
-  const isShowcase = scrollProgress > 0.16 && scrollProgress < 0.58;
+  const isShowcase = scrollProgress > 0.28 && scrollProgress < 0.58;
   const isPourStage = scrollProgress >= 0.58;
-  const isSandCurtainUp = scrollProgress > 0.16;
+  const isSandCurtainUp = scrollProgress > 0.28;
   const basketLabel = String(basketCount).padStart(2, "0");
 
   const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
@@ -164,11 +324,33 @@ export default function PureDawnHero() {
           onMouseMove={handleMouseMove}
           onMouseLeave={() => setTilt({ x: 0, y: 0 })}
         >
+          {/* Sky Blue Background Drifting Clouds (Behind Bottle, Moving on Scroll) */}
+          <div className="pd-bg-clouds-layer" aria-hidden="true">
+            <img
+              ref={bgCloud1Ref}
+              src="/images/clouds/cloud-bg-1.png"
+              alt=""
+              className="pd-bg-cloud pd-bg-cloud-1"
+            />
+            <img
+              ref={bgCloud2Ref}
+              src="/images/clouds/cloud-bg-2.png"
+              alt=""
+              className="pd-bg-cloud pd-bg-cloud-2"
+            />
+            <img
+              ref={bgCloud3Ref}
+              src="/images/clouds/cloud-bg-1.png"
+              alt=""
+              className="pd-bg-cloud pd-bg-cloud-3"
+            />
+          </div>
+
           {/* Second & Third Page: Seamless Warm Sand (#CAA789) Curtain */}
           <div
             className="pure-dawn-curtain"
             style={{
-              transform: `translateY(${(1 - Math.min(1, scrollProgress * 2.9)) * 100}%)`,
+              transform: `translateY(${(1 - Math.min(1, Math.max(0, (scrollProgress - 0.22) * 3.4))) * 100}%)`,
             }}
             aria-hidden="true"
           />
@@ -230,20 +412,53 @@ export default function PureDawnHero() {
             </svg>
           </header>
 
-          {/* First Page (Studio Video Backdrop): Headline */}
+          {/* First Page (Sky Blue + Clouds): Option 2 Editorial Serif Hero */}
           <div
             className="pure-dawn-initial-copy"
             style={{
-              opacity: Math.max(0, 1 - stage2Progress * 2.4),
+              opacity: Math.max(0, 1 - stage2Progress * 2.2),
               transform: `translateY(${-stage2Progress * 45}px)`,
               pointerEvents: isSandCurtainUp ? "none" : "auto",
             }}
           >
-            <h1 id="pure-dawn-title" className="pure-dawn-mega-title">
-              NANDI
-              <br />
-              FARMS
+            <h1 id="pure-dawn-title" className="pure-dawn-option2-title">
+              Good Mornings. Begin With Care.
             </h1>
+            <p className="pure-dawn-option2-sub">
+              Pure A2 milk. Real farm care. Delivered in glass before sunrise.
+            </p>
+            <Link href="/shop" className="pure-dawn-option2-cta">
+              Start Morning Milk
+            </Link>
+          </div>
+
+          {/* Foreground Cloud Curtain: Covers Hero at 0% Scroll, Parts Open on Scroll */}
+          <div className="pd-cloud-curtain-layer" aria-hidden="true">
+            <div ref={cloudVeilRef} className="pd-cloud-curtain-veil" />
+            <img
+              ref={cloudLeftRef}
+              src="/images/clouds/cloud-curtain-left.png"
+              alt=""
+              className="pd-cloud-curtain pd-cloud-curtain-left"
+            />
+            <img
+              ref={cloudRightRef}
+              src="/images/clouds/cloud-curtain-right.png"
+              alt=""
+              className="pd-cloud-curtain pd-cloud-curtain-right"
+            />
+            <img
+              ref={cloudTopRef}
+              src="/images/clouds/cloud-curtain-right.png"
+              alt=""
+              className="pd-cloud-curtain pd-cloud-curtain-top"
+            />
+            <img
+              ref={cloudBottomRef}
+              src="/images/clouds/cloud-curtain-left.png"
+              alt=""
+              className="pd-cloud-curtain pd-cloud-curtain-bottom"
+            />
           </div>
 
           {/* Second Page (Warm Sand #CAA789): Editorial Showcase Copy */}
@@ -270,7 +485,7 @@ export default function PureDawnHero() {
             </Link>
           </div>
 
-          {/* Centerpiece: GSAP ScrollTrigger 360° Bottle inside Relative Parent + Higher Z-Index Fluid Layer */}
+          {/* Centerpiece: GSAP ScrollTrigger 360° bottle */}
           <div
             ref={bottleStageRef}
             className="pure-dawn-bottle-stage"
@@ -284,14 +499,6 @@ export default function PureDawnHero() {
                 alt="Nandi Farms chilled glass milk bottle"
                 className="pure-dawn-bottle-img"
               />
-              <div
-                className="pd-splash-ring-wrap"
-                style={{
-                  transform: `translate(-50%, -50%) translate3d(0, ${-stage2Progress * 26}px, 0) rotate(${stage2Progress * 54}deg) scale(${1 + stage2Progress * 0.22})`,
-                }}
-              >
-                <MilkSplashRingCanvas />
-              </div>
             </div>
           </div>
 

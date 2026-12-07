@@ -1,7 +1,7 @@
 .pure-dawn-hero {
   position: relative;
   color: #233928;
-  background: #f8f1e7;
+  background: linear-gradient(180deg, #87cbee 0%, #bfe2f7 52%, #e9f5fc 100%);
 }
 
 .pure-dawn-track {
@@ -15,7 +15,7 @@
   height: 100svh;
   width: 100%;
   overflow: hidden;
-  background: #f8f1e7;
+  background: linear-gradient(180deg, #87cbee 0%, #bfe2f7 52%, #e9f5fc 100%);
   color: #233928;
   transition: color 0.45s ease;
 }
@@ -28,7 +28,7 @@
 .pure-dawn-curtain {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 4;
   background: #caa789;
   will-change: transform;
 }
@@ -205,29 +205,169 @@
   animation: pdFloatSlowA 6.2s ease-in-out infinite;
 }
 
-/* First Page Headline */
+/* Sky Blue Background Drifting Clouds (Behind Milk Bottle) */
+.pd-bg-clouds-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.pd-bg-cloud {
+  position: absolute;
+  height: auto;
+  user-select: none;
+  will-change: transform;
+  opacity: 0.92;
+}
+
+.pd-bg-cloud-1 {
+  width: clamp(320px, 38vw, 560px);
+  left: 6%;
+  top: 34%;
+  animation: pdCloudBobA 9s ease-in-out infinite;
+}
+
+.pd-bg-cloud-2 {
+  width: clamp(280px, 32vw, 480px);
+  right: 7%;
+  top: 22%;
+  animation: pdCloudBobB 11s ease-in-out infinite;
+}
+
+.pd-bg-cloud-3 {
+  width: clamp(340px, 42vw, 600px);
+  left: 28%;
+  bottom: 6%;
+  opacity: 0.78;
+  animation: pdCloudBobA 12.5s ease-in-out infinite reverse;
+}
+
+@keyframes pdCloudBobA {
+  0%,
+  100% {
+    margin-top: 0px;
+  }
+  50% {
+    margin-top: -10px;
+  }
+}
+
+@keyframes pdCloudBobB {
+  0%,
+  100% {
+    margin-top: 0px;
+  }
+  50% {
+    margin-top: 10px;
+  }
+}
+
+/* First Page Headline — Option 2 Editorial Serif */
 .pure-dawn-initial-copy {
   position: absolute;
   inset: 0;
   z-index: 6;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-  padding: 6svh 3.8% 0;
-  text-align: left;
-  pointer-events: none;
+  padding: clamp(92px, 13svh, 138px) 5% 0;
+  text-align: center;
 }
 
-.pure-dawn-mega-title {
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: clamp(28px, 3.8vw, 56px);
-  line-height: 1.05;
+.pure-dawn-option2-title {
+  font-family: var(--font-playfair), Georgia, "Times New Roman", serif;
+  font-size: clamp(34px, 4.7vw, 68px);
+  line-height: 1.08;
   letter-spacing: -0.02em;
-  font-weight: 800;
-  color: #1c1917;
-  margin: 0;
-  max-width: 28vw;
-  text-transform: uppercase;
+  font-weight: 500;
+  color: #16181a;
+  margin: 0 0 12px;
+  max-width: 960px;
+}
+
+.pure-dawn-option2-sub {
+  font-size: clamp(14px, 1.25vw, 18px);
+  line-height: 1.5;
+  color: #36414a;
+  margin: 0 0 18px;
+  max-width: 620px;
+}
+
+.pure-dawn-option2-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: #16181a;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(22, 24, 26, 0.18);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.pure-dawn-option2-cta:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+/* Foreground Cloud Curtain: Covers Hero at 0% Scroll, Parts Open on Scroll */
+.pd-cloud-curtain-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 22;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.pd-cloud-curtain {
+  position: absolute;
+  height: auto;
+  user-select: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 18px 40px rgba(120, 155, 185, 0.22));
+}
+
+.pd-cloud-curtain-veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(248, 249, 252, 0.72) 0%,
+    rgba(244, 248, 252, 0.88) 45%,
+    rgba(238, 245, 252, 0.94) 100%
+  );
+  will-change: opacity;
+}
+
+.pd-cloud-curtain-left {
+  width: clamp(780px, 88vw, 1380px);
+  left: -16vw;
+  top: 4vh;
+}
+
+.pd-cloud-curtain-right {
+  width: clamp(780px, 88vw, 1380px);
+  right: -16vw;
+  top: 6vh;
+}
+
+.pd-cloud-curtain-top {
+  width: clamp(820px, 92vw, 1440px);
+  left: 4vw;
+  top: -6vh;
+}
+
+.pd-cloud-curtain-bottom {
+  width: clamp(860px, 96vw, 1520px);
+  left: 2vw;
+  bottom: -10vh;
 }
 
 /* Second Page Showcase Copy */
@@ -286,11 +426,11 @@
 .pure-dawn-bottle-stage {
   position: absolute;
   left: 50%;
-  bottom: 2%;
+  bottom: 0%;
   z-index: 10;
-  width: clamp(310px, 31vw, 450px);
-  height: clamp(470px, 80vh, 720px);
-  margin-left: calc(clamp(310px, 31vw, 450px) / -2);
+  width: clamp(210px, 21vw, 310px);
+  height: clamp(330px, 53vh, 520px);
+  margin-left: calc(clamp(210px, 21vw, 310px) / -2);
   will-change: opacity;
 }
 
@@ -311,27 +451,6 @@
   position: relative;
   width: 100%;
   height: 100%;
-}
-
-.pd-bottle-sprite-viewport {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  filter: drop-shadow(0 24px 38px rgba(0, 0, 0, 0.34));
-}
-
-.pd-bottle-sprite-sheet {
-  display: block;
-  width: 1100%;
-  max-width: none;
-  height: 100%;
-  object-fit: contain;
-  object-position: left bottom;
-  user-select: none;
-  pointer-events: none;
-  will-change: transform;
 }
 
 .pd-splash-ring-wrap {
@@ -608,3 +727,13 @@
 .pd-ring-photo img, .pd-ring-photo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .pd-static-bottle { z-index: 1; clip-path: polygon(44% 5%,56% 5%,56% 15%,58% 30%,59% 39%,59% 87%,57% 93%,43% 93%,41% 87%,41% 39%,42% 30%,44% 15%); }
 .pd-front-milk-flow { z-index: 2; clip-path: polygon(0 62%, 100% 43%, 100% 100%, 0 100%); pointer-events: none; }
+.pd-photo-hero { background: linear-gradient(115deg, #e8b954, #f8e5b0); }
+.pd-ring-photo-wrap { position: relative; height: 250svh; }
+.pd-scroll-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: linear-gradient(115deg, #e8b954, #f8e5b0); }
+.pd-falling-bottle { position: absolute; z-index: 4; left: 50%; top: -3svh; height: min(90svh, 52vw); width: auto; object-fit: contain; opacity: var(--pd-bottle-opacity, 0); transform: translate(-50%, var(--pd-bottle-drop, 0svh)) scale(var(--pd-bottle-scale, 1)); filter: drop-shadow(0 24px 25px #49301d45); pointer-events: none; }
+.pd-impact-scene { position: absolute; inset: 0; opacity: var(--pd-impact-opacity, 0); background: linear-gradient(115deg, #e8b954, #f8e5b0); pointer-events: none; }
+.pd-impact-scene img, .pd-impact-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.pd-ring-photo { opacity: var(--pd-hero-opacity, 1); }
+.pd-scroll-hint { position: absolute; z-index: 5; bottom: 5svh; left: 50%; transform: translateX(-50%); opacity: var(--pd-scroll-hint-opacity, 1); color: #49301d; font-size: 13px; }
+.pd-ring-pause { position: absolute; z-index: 5; bottom: 16px; right: 16px; border: 1px solid #fff8; border-radius: 24px; padding: 8px 14px; color: white; background: #49301d; cursor: pointer; }
+@media (max-width: 700px) { .pd-falling-bottle { height: 70svh; max-width: 76vw; } }
