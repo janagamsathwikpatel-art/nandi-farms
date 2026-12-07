@@ -50,8 +50,8 @@ export default function PureDawnHero() {
   const router = useRouter();
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const splashRef = useRef<HTMLDivElement>(null);
-  const bottleRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const textRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const bottleWrapRef = useRef<HTMLDivElement>(null);
+  const textWrapRef = useRef<HTMLDivElement>(null);
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
@@ -89,104 +89,45 @@ export default function PureDawnHero() {
     if (!container) return;
 
     const ctx = gsap.context(() => {
-      gsap.set(bottleRefs.current[0], {
-        yPercent: 0,
-        scale: 1,
-        rotation: 0,
-        opacity: 1,
-      });
-      gsap.set(textRefs.current[0], {
-        yPercent: 0,
-        opacity: 1,
-      });
-      gsap.set(bottleRefs.current[1], {
-        yPercent: -50,
-        scale: 0.9,
-        rotation: 6,
-        opacity: 0,
-      });
-      gsap.set(textRefs.current[1], {
-        yPercent: 30,
-        opacity: 0,
-      });
-
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: container,
           start: "top top",
           end: "bottom bottom",
-          scrub: 0.75,
+          scrub: 0.6,
           onUpdate: (self) => {
             setActiveIndex(self.progress < 0.5 ? 0 : 1);
           },
         },
       });
 
+      // Keep bottle, splash, and NANDI FARMS text anchored in place — no downward drop or double overlap
       tl.to(
-        splashRef.current,
+        bottleWrapRef.current,
         {
-          yPercent: -35,
-          scaleY: 1.12,
-          opacity: 0.65,
-          duration: 0.35,
-          ease: "power2.in",
+          scale: 1.06,
+          duration: 1,
+          ease: "power1.inOut",
         },
-        0.1,
+        0,
       )
         .to(
           splashRef.current,
           {
-            yPercent: 0,
-            scaleY: 1.02,
-            opacity: 0.96,
-            duration: 0.45,
-            ease: "power2.out",
-          },
-          0.45,
-        )
-        .to(
-          bottleRefs.current[0],
-          {
-            yPercent: 45,
-            scale: 0.86,
-            rotation: -6,
-            opacity: 0,
-            duration: 0.5,
-            ease: "power2.inOut",
-          },
-          0.18,
-        )
-        .to(
-          textRefs.current[0],
-          {
-            yPercent: -25,
-            opacity: 0,
-            duration: 0.45,
-            ease: "power2.in",
-          },
-          0.18,
-        )
-        .to(
-          bottleRefs.current[1],
-          {
-            yPercent: 0,
             scale: 1.04,
-            rotation: 0,
-            opacity: 1,
-            duration: 0.55,
-            ease: "power3.out",
+            duration: 1,
+            ease: "power1.inOut",
           },
-          0.22,
+          0,
         )
         .to(
-          textRefs.current[1],
+          textWrapRef.current,
           {
-            yPercent: 0,
-            opacity: 1,
-            duration: 0.5,
-            ease: "power3.out",
+            scale: 1.03,
+            duration: 1,
+            ease: "power1.inOut",
           },
-          0.25,
+          0,
         );
     }, scrollContainerRef);
 
@@ -279,23 +220,18 @@ export default function PureDawnHero() {
           className="sticky top-0 flex h-screen w-full flex-col items-center justify-end overflow-hidden pb-6 transition-all duration-700 sm:pb-8"
           style={{ background: activeProduct.bgGradient }}
         >
-          {/* Center Stage: Stacked NANDI FARMS + Milk Splash + Bottle */}
+          {/* Center Stage: Stacked NANDI FARMS + Milk Splash + Bottle (Fixed cleanly in place) */}
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
-              {MILK_VARIANTS.map((product, idx) => (
-                <div
-                  key={product.id}
-                  ref={(el) => {
-                    textRefs.current[idx] = el;
-                  }}
-                  className="font-display absolute inset-0 flex flex-col items-center justify-center text-center select-none"
-                >
-                  <div className="flex w-full scale-x-110 flex-col items-center justify-center gap-2 text-[22vw] leading-[0.88] font-extrabold tracking-[0.06em] text-white/65 sm:text-[17vw] lg:text-[16vw]">
-                    <span>{product.line1}</span>
-                    <span>{product.line2}</span>
-                  </div>
+              <div
+                ref={textWrapRef}
+                className="font-display absolute inset-0 flex flex-col items-center justify-center text-center select-none"
+              >
+                <div className="flex w-full scale-x-110 flex-col items-center justify-center gap-2 text-[22vw] leading-[0.88] font-extrabold tracking-[0.06em] text-white/65 sm:text-[17vw] lg:text-[16vw]">
+                  <span>{activeProduct.line1}</span>
+                  <span>{activeProduct.line2}</span>
                 </div>
-              ))}
+              </div>
             </div>
 
             <div
@@ -311,24 +247,17 @@ export default function PureDawnHero() {
               />
             </div>
 
-            <div className="relative z-20 mb-[4vh] flex h-[60vh] w-[min(65vw,310px)] items-center justify-center sm:h-[64vh] sm:w-[330px]">
-              {MILK_VARIANTS.map((product, idx) => (
-                <div
-                  key={product.id}
-                  ref={(el) => {
-                    bottleRefs.current[idx] = el;
-                  }}
-                  className="absolute inset-0 flex items-center justify-center"
-                >
-                  <Image
-                    src={product.image}
-                    alt={product.name}
-                    fill
-                    priority
-                    className="object-contain drop-shadow-[0_28px_40px_rgba(68,46,0,0.22)]"
-                  />
-                </div>
-              ))}
+            <div
+              ref={bottleWrapRef}
+              className="relative z-20 mb-[4vh] flex h-[60vh] w-[min(65vw,310px)] items-center justify-center sm:h-[64vh] sm:w-[330px]"
+            >
+              <Image
+                src={activeProduct.image}
+                alt={activeProduct.name}
+                fill
+                priority
+                className="object-contain drop-shadow-[0_28px_40px_rgba(68,46,0,0.22)]"
+              />
             </div>
           </div>
 
