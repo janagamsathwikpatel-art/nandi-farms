@@ -8,7 +8,8 @@ interface RealMilkPourCanvasProps {
 }
 
 const IMG_W = 565;
-const IMG_H = 768;
+const IMG_H = 820;
+const TOP_PAD = 52;
 
 /**
  * Renders the photorealistic Nandi Farms pouring bottle + clear glass on a <canvas>
@@ -24,7 +25,7 @@ export default function RealMilkPourCanvas({ active, className = "" }: RealMilkP
   useEffect(() => {
     let cancelled = false;
     const img = new Image();
-    img.src = "/images/hero-pour-real-clean.png";
+    img.src = "/images/hero-pour-real-clean-v2.png";
     img.onload = () => {
       if (cancelled) return;
       const offscreen = document.createElement("canvas");
@@ -69,16 +70,16 @@ export default function RealMilkPourCanvas({ active, className = "" }: RealMilkP
       const twoPi = Math.PI * 2;
       const dst = dstImg.data;
 
-      // Reset only the stream + ripple bounding box (x: 125..300, y: 235..528)
-      for (let y = 235; y < 528; y++) {
+      // Reset only the stream + ripple bounding box (x: 125..300, y: 235+TOP_PAD..528+TOP_PAD)
+      for (let y = 235 + TOP_PAD; y < 528 + TOP_PAD; y++) {
         const rowStart = (y * IMG_W + 125) * 4;
         const rowEnd = (y * IMG_W + 300) * 4;
         dst.set(src.subarray(rowStart, rowEnd), rowStart);
       }
 
-      // 1. Displace falling milk stream (y: 235..502)
-      for (let y = 235; y < 502; y++) {
-        const t = (y - 235) / 267;
+      // 1. Displace falling milk stream (y: 235+TOP_PAD..502+TOP_PAD)
+      for (let y = 235 + TOP_PAD; y < 502 + TOP_PAD; y++) {
+        const t = (y - (235 + TOP_PAD)) / 267;
         const cx = 265 - 65 * t;
         const halfW = 24 - 8 * t;
         const wave =
@@ -109,9 +110,9 @@ export default function RealMilkPourCanvas({ active, className = "" }: RealMilkP
         }
       }
 
-      // 2. Modulate milk surface ripples inside the glass (y: 478..526)
-      for (let y = 478; y < 526; y++) {
-        const dy = (y - 498) / 22;
+      // 2. Modulate milk surface ripples inside the glass (y: 478+TOP_PAD..526+TOP_PAD)
+      for (let y = 478 + TOP_PAD; y < 526 + TOP_PAD; y++) {
+        const dy = (y - (498 + TOP_PAD)) / 22;
         for (let x = 130; x < 275; x++) {
           const dx = (x - 200) / 68;
           const rad = Math.sqrt(dx * dx + dy * dy);
@@ -143,7 +144,7 @@ export default function RealMilkPourCanvas({ active, className = "" }: RealMilkP
     <div className={`pd-pour-canvas-shell ${className}`}>
       {!ready && (
         <img
-          src="/images/hero-pour-real.png"
+          src="/images/hero-pour-real-clean-v2.png"
           alt="Nandi Farms glass bottle pouring fresh A2 milk into a clear drinking glass"
           className="pd-pour-visual-img"
         />

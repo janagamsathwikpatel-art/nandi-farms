@@ -592,7 +592,7 @@
 .pd-pour-scene-box {
   position: relative;
   height: 100%;
-  aspect-ratio: 565 / 768;
+  aspect-ratio: 565 / 820;
   max-width: 100%;
   animation: pdBottlePourFloat 5.2s ease-in-out infinite;
 }
@@ -609,8 +609,6 @@
   object-fit: contain;
   display: block;
   user-select: none;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 18%, black 82%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, black 18%, black 82%, transparent 100%);
 }
 
 .pd-pour-visual-img.is-hidden {
