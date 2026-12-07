@@ -1,0 +1,771 @@
+.pure-dawn-hero {
+  position: relative;
+  color: #233928;
+  background: linear-gradient(180deg, #87cbee 0%, #bfe2f7 52%, #e9f5fc 100%);
+}
+
+.pure-dawn-track {
+  position: relative;
+  height: 320svh;
+}
+
+.pure-dawn-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(180deg, #87cbee 0%, #bfe2f7 52%, #e9f5fc 100%);
+  color: #233928;
+  transition: color 0.45s ease;
+}
+
+.pure-dawn-stage.is-showcase {
+  color: #1f2b21;
+}
+
+/* Second & Third Page: Sky Blue + Fluffy White Clouds Curtain Wipe */
+.pure-dawn-curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  background: linear-gradient(180deg, #87cbee 0%, #bfe2f7 52%, #e9f5fc 100%);
+  will-change: transform;
+}
+
+.pd-curtain-cloud {
+  position: absolute;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.pd-curtain-cloud-1 {
+  width: clamp(360px, 42vw, 620px);
+  left: 18%;
+  top: 22%;
+  animation: pdCloudBobA 10s ease-in-out infinite;
+}
+
+.pd-curtain-cloud-2 {
+  width: clamp(320px, 36vw, 520px);
+  right: 8%;
+  top: 14%;
+  animation: pdCloudBobB 11.5s ease-in-out infinite;
+}
+
+.pd-curtain-cloud-3 {
+  width: clamp(380px, 45vw, 660px);
+  left: 34%;
+  bottom: 4%;
+  opacity: 0.82;
+  animation: pdCloudBobA 13s ease-in-out infinite reverse;
+}
+
+/* Wavy Scalloped Header (Option A: #CAA789 on Page 1 -> #FDF9F0 Cream on Page 2) */
+.pd-wavy-header {
+  position: relative;
+  z-index: 30;
+  width: 100%;
+  transition: color 0.35s ease;
+}
+
+.pd-wavy-header.is-sand {
+  color: #caa789;
+}
+
+.pd-wavy-header.is-cream {
+  color: #fdf9f0;
+}
+
+.pd-wavy-bar {
+  background: currentColor;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 4.5%;
+  transition: background 0.35s ease;
+}
+
+.pd-brand {
+  display: flex;
+  align-items: center;
+  width: 60px;
+  height: 60px;
+}
+
+.pd-brand img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pd-nav {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 2.5vw, 38px);
+}
+
+.pd-nav a {
+  color: #233928;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+
+.pd-nav a:hover {
+  opacity: 0.65;
+}
+
+.pd-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: #233928;
+}
+
+.pd-search-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border-radius: 9px;
+  border: 1px solid rgba(35, 57, 40, 0.28);
+  background: rgba(255, 253, 248, 0.92);
+  width: clamp(130px, 13vw, 190px);
+}
+
+.pd-search-box input {
+  border: 0;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  font-size: 12.5px;
+  color: #233928;
+}
+
+.pd-search-box input::placeholder {
+  color: rgba(35, 57, 40, 0.6);
+}
+
+.pd-icon-btn,
+.pd-basket-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #233928;
+  text-decoration: none;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.pd-divider {
+  width: 1px;
+  height: 16px;
+  background: rgba(35, 57, 40, 0.28);
+}
+
+.pd-wave-svg {
+  display: block;
+  width: 100%;
+  height: 22px;
+  margin-top: -1px;
+}
+
+/* Depth-of-Field Floating Produce */
+.pure-dawn-depth-bg,
+.pure-dawn-depth-fg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pure-dawn-depth-bg { z-index: 4; }
+.pure-dawn-depth-fg { z-index: 14; }
+
+.pd-depth-item {
+  position: absolute;
+  object-fit: contain;
+  user-select: none;
+}
+
+.pd-blur-1 {
+  width: clamp(90px, 9vw, 140px);
+  right: 14%;
+  top: 18%;
+  filter: blur(5px) drop-shadow(0 16px 24px rgba(0, 0, 0, 0.14));
+  animation: pdFloatSlowA 7s ease-in-out infinite;
+}
+
+.pd-blur-2 {
+  width: clamp(110px, 11vw, 165px);
+  left: 9%;
+  bottom: 14%;
+  filter: blur(6px) drop-shadow(0 16px 24px rgba(0, 0, 0, 0.12));
+  animation: pdFloatSlowB 8.2s ease-in-out infinite;
+}
+
+.pd-blur-3 {
+  width: clamp(95px, 9.5vw, 145px);
+  right: 22%;
+  bottom: 18%;
+  filter: blur(5px) drop-shadow(0 16px 24px rgba(0, 0, 0, 0.14));
+  animation: pdFloatSlowA 6.8s ease-in-out infinite reverse;
+}
+
+.pd-fg-1 {
+  width: clamp(78px, 7vw, 112px);
+  left: 16%;
+  top: 22%;
+  filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.2));
+  animation: pdFloatSlowB 5.6s ease-in-out infinite;
+}
+
+.pd-fg-2 {
+  width: clamp(96px, 9vw, 136px);
+  right: 9%;
+  top: 38%;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.22));
+  animation: pdFloatSlowA 6.2s ease-in-out infinite;
+}
+
+/* Sky Blue Background Drifting Clouds (Behind Milk Bottle) */
+.pd-bg-clouds-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.pd-bg-cloud {
+  position: absolute;
+  height: auto;
+  user-select: none;
+  will-change: transform;
+  opacity: 0.92;
+}
+
+.pd-bg-cloud-1 {
+  width: clamp(320px, 38vw, 560px);
+  left: 6%;
+  top: 34%;
+  animation: pdCloudBobA 9s ease-in-out infinite;
+}
+
+.pd-bg-cloud-2 {
+  width: clamp(280px, 32vw, 480px);
+  right: 7%;
+  top: 22%;
+  animation: pdCloudBobB 11s ease-in-out infinite;
+}
+
+.pd-bg-cloud-3 {
+  width: clamp(340px, 42vw, 600px);
+  left: 28%;
+  bottom: 6%;
+  opacity: 0.78;
+  animation: pdCloudBobA 12.5s ease-in-out infinite reverse;
+}
+
+@keyframes pdCloudBobA {
+  0%,
+  100% {
+    margin-top: 0px;
+  }
+  50% {
+    margin-top: -10px;
+  }
+}
+
+@keyframes pdCloudBobB {
+  0%,
+  100% {
+    margin-top: 0px;
+  }
+  50% {
+    margin-top: 10px;
+  }
+}
+
+/* First Page Headline — Option 2 Editorial Serif */
+.pure-dawn-initial-copy {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: clamp(92px, 13svh, 138px) 5% 0;
+  text-align: center;
+}
+
+.pure-dawn-option2-title {
+  font-family: var(--font-playfair), Georgia, "Times New Roman", serif;
+  font-size: clamp(34px, 4.7vw, 68px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  color: #16181a;
+  margin: 0 0 12px;
+  max-width: 960px;
+}
+
+.pure-dawn-option2-sub {
+  font-size: clamp(14px, 1.25vw, 18px);
+  line-height: 1.5;
+  color: #36414a;
+  margin: 0 0 18px;
+  max-width: 620px;
+}
+
+.pure-dawn-option2-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: #16181a;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(22, 24, 26, 0.18);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.pure-dawn-option2-cta:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+/* Foreground Cloud Curtain: Covers Hero at 0% Scroll, Parts Open on Scroll */
+.pd-cloud-curtain-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 22;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.pd-cloud-curtain {
+  position: absolute;
+  height: auto;
+  user-select: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 18px 40px rgba(120, 155, 185, 0.22));
+}
+
+.pd-cloud-curtain-veil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    rgba(248, 249, 252, 0.72) 0%,
+    rgba(244, 248, 252, 0.88) 45%,
+    rgba(238, 245, 252, 0.94) 100%
+  );
+  will-change: opacity;
+}
+
+.pd-cloud-curtain-left {
+  width: clamp(780px, 88vw, 1380px);
+  left: -16vw;
+  top: 4vh;
+}
+
+.pd-cloud-curtain-right {
+  width: clamp(780px, 88vw, 1380px);
+  right: -16vw;
+  top: 6vh;
+}
+
+.pd-cloud-curtain-top {
+  width: clamp(820px, 92vw, 1440px);
+  left: 4vw;
+  top: -6vh;
+}
+
+.pd-cloud-curtain-bottom {
+  width: clamp(860px, 96vw, 1520px);
+  left: 2vw;
+  bottom: -10vh;
+}
+
+/* Second Page Showcase Copy (Uttej-style Left Editorial Serif) */
+.pure-dawn-showcase-copy {
+  position: absolute;
+  left: 6.5%;
+  top: 24%;
+  z-index: 12;
+  max-width: 48vw;
+  opacity: 0;
+  transform: translateY(24px);
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pure-dawn-showcase-copy.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.pure-dawn-showcase-eyebrow {
+  font-size: clamp(11px, 0.85vw, 13px);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(31, 36, 40, 0.65);
+  margin: 0 0 18px;
+}
+
+.pure-dawn-showcase-statement {
+  font-family: var(--font-playfair), Georgia, "Times New Roman", serif;
+  font-size: clamp(26px, 3.05vw, 46px);
+  line-height: 1.24;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  margin: 0 0 28px;
+}
+
+.pure-dawn-showcase-cta {
+  display: inline-flex;
+  align-items: center;
+  padding: 14px 28px;
+  border-radius: 999px;
+  background: #233928;
+  color: #faf6ed;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.pure-dawn-showcase-cta:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
+}
+
+/* Centerpiece: Sticky Static Bottle + Scroll-Driven Swirling Milk Splash Layer */
+.pure-dawn-bottle-stage {
+  position: absolute;
+  left: 50%;
+  bottom: 0%;
+  z-index: 10;
+  width: clamp(210px, 21vw, 310px);
+  height: clamp(330px, 53vh, 520px);
+  margin-left: calc(clamp(210px, 21vw, 310px) / -2);
+  will-change: opacity;
+}
+
+.pure-dawn-bottle-stage::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -2%;
+  width: 68%;
+  height: 36px;
+  transform: translateX(-50%);
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 72%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.pd-bottle-relative-box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.pd-splash-ring-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 215%;
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+  z-index: 15;
+  pointer-events: none;
+  transition: transform 0.08s linear;
+  will-change: transform;
+}
+
+.pd-splash-ring-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.pure-dawn-bottle-img {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 38px rgba(0, 0, 0, 0.38)) contrast(1.03);
+  user-select: none;
+}
+
+.pd-milk-pour-over {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 122%;
+  height: 100%;
+  transform: translateX(-50%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Third Page (Warm Sand #CAA789 Continuation): Real Milk Pouring Into Real Glass */
+.pure-dawn-pour-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.pd-pour-headline {
+  position: absolute;
+  left: 3.8%;
+  top: 24%;
+  z-index: 14;
+  max-width: 42vw;
+}
+
+.pd-pour-headline h2 {
+  font-family: var(--font-dm-sans), "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(28px, 3.5vw, 52px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #1f2a20;
+  margin: 0;
+}
+
+.pd-mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.04em;
+}
+
+.pd-mask-inner {
+  display: block;
+  transform: translateY(112%);
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.pure-dawn-pour-stage.is-visible .pd-mask-inner {
+  transform: translateY(0%);
+}
+
+.pd-pour-visual-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  top: 104px;
+  width: min(44vw, 620px);
+  transform-origin: 65% 25%;
+  margin-left: calc(min(44vw, 620px) / -2 - 1.5vw);
+  z-index: 11;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.pd-pour-scene-box {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 565 / 820;
+  max-width: 100%;
+  animation: pdBottlePourFloat 5.2s ease-in-out infinite;
+}
+
+.pd-pour-canvas-shell {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.pd-pour-visual-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+}
+
+.pd-pour-visual-img.is-hidden {
+  display: none;
+}
+
+@keyframes pdBottlePourFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.pd-pour-specs {
+  position: absolute;
+  right: 4%;
+  top: 17%;
+  bottom: 8%;
+  width: min(24vw, 330px);
+  z-index: 14;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.pd-pour-spec-item {
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(31, 42, 32, 0.28);
+}
+
+.pd-pour-spec-item:last-child {
+  border-bottom: 0;
+}
+
+.pd-pour-spec-item h3 {
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(20px, 1.85vw, 27px);
+  font-weight: 500;
+  line-height: 1.15;
+  color: #1f2a20;
+  margin: 0 0 6px;
+}
+
+.pd-pour-spec-item p {
+  font-size: clamp(12.5px, 0.95vw, 14px);
+  line-height: 1.42;
+  color: rgba(31, 42, 32, 0.85);
+  margin: 0;
+}
+
+@keyframes pdFloatSlowA {
+  0%, 100% { transform: translateY(0px) rotate(-6deg); }
+  50% { transform: translateY(-14px) rotate(6deg); }
+}
+
+@keyframes pdFloatSlowB {
+  0%, 100% { transform: translateY(0px) rotate(8deg); }
+  50% { transform: translateY(12px) rotate(-6deg); }
+}
+
+@media (max-width: 900px) {
+  .pure-dawn-bottle-stage { --pd-dock-distance: 0%; }
+  .pd-wavy-bar {
+    grid-template-columns: auto 1fr;
+    gap: 10px;
+    padding: 10px 5%;
+  }
+  .pd-nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-self: start;
+    overflow-x: auto;
+    width: 100%;
+    gap: 18px;
+  }
+  .pd-actions {
+    justify-self: end;
+  }
+  .pd-search-box {
+    display: none;
+  }
+  .pure-dawn-showcase-copy {
+    top: 22%;
+    left: 6%;
+    right: 6%;
+  }
+  .pure-dawn-bottle-stage,
+  .pure-dawn-bottle-stage.is-docked {
+    left: 50%;
+    bottom: 10%;
+    width: 210px;
+    margin-left: -105px;
+  }
+  .pd-pour-headline {
+    top: 15%;
+    left: 5%;
+    max-width: 90%;
+  }
+  .pd-pour-headline h2 {
+    font-size: clamp(26px, 7.5vw, 38px);
+  }
+  .pd-pour-visual-wrap {
+    top: auto;
+    bottom: 32%;
+    left: 50%;
+    width: 78vw;
+    height: 44svh;
+    margin-left: -39vw;
+  }
+  .pd-pour-specs {
+    top: auto;
+    bottom: 2%;
+    left: 5%;
+    right: 5%;
+    width: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 16px;
+  }
+  .pd-pour-spec-item {
+    padding: 8px 0;
+  }
+  .pd-pour-spec-item h3 {
+    font-size: 15px;
+    margin-bottom: 2px;
+  }
+  .pd-pour-spec-item p {
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pd-depth-item,
+  .pd-pour-scene-box {
+    animation: none;
+  }
+  .pd-mask-inner {
+    transform: translateY(0%);
+    transition: none;
+  }
+}
+.pd-ring-photo { position: absolute; inset: 0; }
+.pd-ring-photo img, .pd-ring-photo video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.pd-static-bottle { z-index: 1; clip-path: polygon(44% 5%,56% 5%,56% 15%,58% 30%,59% 39%,59% 87%,57% 93%,43% 93%,41% 87%,41% 39%,42% 30%,44% 15%); }
+.pd-front-milk-flow { z-index: 2; clip-path: polygon(0 62%, 100% 43%, 100% 100%, 0 100%); pointer-events: none; }
+.pd-photo-hero { background: linear-gradient(115deg, #e8b954, #f8e5b0); }
+.pd-ring-photo-wrap { position: relative; height: 250svh; }
+.pd-scroll-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; background: linear-gradient(115deg, #e8b954, #f8e5b0); }
+.pd-falling-bottle { position: absolute; z-index: 4; left: 50%; top: -3svh; height: min(90svh, 52vw); width: auto; object-fit: contain; opacity: var(--pd-bottle-opacity, 0); transform: translate(-50%, var(--pd-bottle-drop, 0svh)) scale(var(--pd-bottle-scale, 1)); filter: drop-shadow(0 24px 25px #49301d45); pointer-events: none; }
+.pd-impact-scene { position: absolute; inset: 0; opacity: var(--pd-impact-opacity, 0); background: linear-gradient(115deg, #e8b954, #f8e5b0); pointer-events: none; }
+.pd-impact-scene img, .pd-impact-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.pd-ring-photo { opacity: var(--pd-hero-opacity, 1); }
+.pd-scroll-hint { position: absolute; z-index: 5; bottom: 5svh; left: 50%; transform: translateX(-50%); opacity: var(--pd-scroll-hint-opacity, 1); color: #49301d; font-size: 13px; }
+.pd-ring-pause { position: absolute; z-index: 5; bottom: 16px; right: 16px; border: 1px solid #fff8; border-radius: 24px; padding: 8px 14px; color: white; background: #49301d; cursor: pointer; }
+@media (max-width: 700px) { .pd-falling-bottle { height: 70svh; max-width: 76vw; } }
