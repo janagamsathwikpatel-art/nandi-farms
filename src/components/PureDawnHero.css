@@ -24,13 +24,44 @@
   color: #1f2b21;
 }
 
-/* Second Page: Warm Sand (#CAA789) Curtain Wipe */
+/* Second & Third Page: Sky Blue + Fluffy White Clouds Curtain Wipe */
 .pure-dawn-curtain {
   position: absolute;
   inset: 0;
   z-index: 4;
-  background: #caa789;
+  overflow: hidden;
+  background: linear-gradient(180deg, #87cbee 0%, #bfe2f7 52%, #e9f5fc 100%);
   will-change: transform;
+}
+
+.pd-curtain-cloud {
+  position: absolute;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.pd-curtain-cloud-1 {
+  width: clamp(360px, 42vw, 620px);
+  left: 18%;
+  top: 22%;
+  animation: pdCloudBobA 10s ease-in-out infinite;
+}
+
+.pd-curtain-cloud-2 {
+  width: clamp(320px, 36vw, 520px);
+  right: 8%;
+  top: 14%;
+  animation: pdCloudBobB 11.5s ease-in-out infinite;
+}
+
+.pd-curtain-cloud-3 {
+  width: clamp(380px, 45vw, 660px);
+  left: 34%;
+  bottom: 4%;
+  opacity: 0.82;
+  animation: pdCloudBobA 13s ease-in-out infinite reverse;
 }
 
 /* Wavy Scalloped Header (Option A: #CAA789 on Page 1 -> #FDF9F0 Cream on Page 2) */

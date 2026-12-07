@@ -24,7 +24,7 @@ export default function RealMilkPourCanvas({ active, className = "" }: RealMilkP
   useEffect(() => {
     let cancelled = false;
     const img = new Image();
-    img.src = "/images/hero-pour-real.png";
+    img.src = "/images/hero-pour-real-clean.png";
     img.onload = () => {
       if (cancelled) return;
       const offscreen = document.createElement("canvas");
@@ -34,59 +34,9 @@ export default function RealMilkPourCanvas({ active, className = "" }: RealMilkP
       if (!octx) return;
       octx.drawImage(img, 0, 0, IMG_W, IMG_H);
       const imgData = octx.getImageData(0, 0, IMG_W, IMG_H);
-      const px = imgData.data;
-
-      // Edge flood-fill to cleanly remove the baked Warm Sand (#CAA789) backdrop
-      // without touching any interior bottle, milk, or Nandi label pixels.
-      const visited = new Uint8Array(IMG_W * IMG_H);
-      const stack: number[] = [];
-      const bgR = 201;
-      const bgG = 163;
-      const bgB = 130;
-      const isSand = (idx: number) => {
-        const a = px[idx + 3];
-        if (a < 20) return true;
-        const dr = px[idx] - bgR;
-        const dg = px[idx + 1] - bgG;
-        const db = px[idx + 2] - bgB;
-        return dr * dr + dg * dg + db * db < 780;
-      };
-
-      for (let x = 0; x < IMG_W; x++) {
-        stack.push(x, (IMG_H - 1) * IMG_W + x);
-      }
-      for (let y = 1; y < IMG_H - 1; y++) {
-        stack.push(y * IMG_W, y * IMG_W + (IMG_W - 1));
-      }
-
-      while (stack.length > 0) {
-        const p = stack.pop()!;
-        if (visited[p]) continue;
-        visited[p] = 1;
-        const idx = p * 4;
-        if (!isSand(idx)) {
-          // Soft 1px feather on silhouette edge
-          const dr = px[idx] - bgR;
-          const dg = px[idx + 1] - bgG;
-          const db = px[idx + 2] - bgB;
-          const dist = Math.sqrt(dr * dr + dg * dg + db * db);
-          if (dist < 42) {
-            px[idx + 3] = Math.round(px[idx + 3] * Math.max(0, (dist - 27) / 15));
-          }
-          continue;
-        }
-        px[idx + 3] = 0;
-        const x = p % IMG_W;
-        const y = (p - x) / IMG_W;
-        if (x > 0 && !visited[p - 1]) stack.push(p - 1);
-        if (x < IMG_W - 1 && !visited[p + 1]) stack.push(p + 1);
-        if (y > 0 && !visited[p - IMG_W]) stack.push(p - IMG_W);
-        if (y < IMG_H - 1 && !visited[p + IMG_W]) stack.push(p + IMG_W);
-      }
-
-      srcImageRef.current = new Uint8ClampedArray(px);
+      srcImageRef.current = new Uint8ClampedArray(imgData.data);
       baseImageDataRef.current = octx.createImageData(IMG_W, IMG_H);
-      baseImageDataRef.current.data.set(px);
+      baseImageDataRef.current.data.set(imgData.data);
 
       const canvas = canvasRef.current;
       const ctx = canvas?.getContext("2d");

@@ -346,14 +346,30 @@ export default function PureDawnHero() {
             />
           </div>
 
-          {/* Second & Third Page: Seamless Warm Sand (#CAA789) Curtain */}
+          {/* Second & Third Page: Sky Blue + Fluffy White Clouds Curtain */}
           <div
             className="pure-dawn-curtain"
             style={{
-              transform: `translateY(${(1 - Math.min(1, Math.max(0, (scrollProgress - 0.22) * 3.4))) * 100}%)`,
+              opacity: Math.min(1, Math.max(0, (scrollProgress - 0.22) * 3.4)),
             }}
             aria-hidden="true"
-          />
+          >
+            <img
+              src="/images/clouds/cloud-bg-1.png"
+              alt=""
+              className="pd-curtain-cloud pd-curtain-cloud-1"
+            />
+            <img
+              src="/images/clouds/cloud-bg-2.png"
+              alt=""
+              className="pd-curtain-cloud pd-curtain-cloud-2"
+            />
+            <img
+              src="/images/clouds/cloud-bg-1.png"
+              alt=""
+              className="pd-curtain-cloud pd-curtain-cloud-3"
+            />
+          </div>
 
           {/* Wavy Scalloped Header (Option A: #CAA789 on Page 1 -> #FDF9F0 Cream on Page 2 & 3) */}
           <header className={`pd-wavy-header ${isSandCurtainUp ? "is-cream" : "is-sand"}`}>
