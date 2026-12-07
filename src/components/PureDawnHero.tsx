@@ -15,6 +15,11 @@ const BOTTLE_360_FRAMES = Array.from(
   (_, i) => `/images/bottle-360-sharp/bottle_${String(i).padStart(2, "0")}.png`,
 );
 
+const SHOWCASE_WORDS =
+  "We deliver pure mornings with care. From grass-fed Gir cows and 4:30 AM dawn milking to chilled glass bottles at your doorstep, Nandi Farms makes fresh dairy feel effortless.".split(
+    " ",
+  );
+
 const PROOF_POINTS = [
   {
     title: "A2 Gir Cow Milk",
@@ -477,7 +482,7 @@ export default function PureDawnHero() {
             />
           </div>
 
-          {/* Second Page (Warm Sand #CAA789): Editorial Showcase Copy */}
+          {/* Second Page: Uttej-Style Left Editorial Serif Statement */}
           <div
             className={`pure-dawn-showcase-copy ${isShowcase ? "is-visible" : ""}`}
             style={{
@@ -486,16 +491,27 @@ export default function PureDawnHero() {
             }}
             aria-hidden={!isShowcase}
           >
-            <h2 className="pure-dawn-showcase-title">
-              PURE DAWN.
-              <br />
-              FARM TO DOOR.
+            <p className="pure-dawn-showcase-eyebrow">PURE DAWN, MADE PERSONAL</p>
+            <h2 className="pure-dawn-showcase-statement">
+              {SHOWCASE_WORDS.map((word, idx) => {
+                const revealThreshold = (idx / SHOWCASE_WORDS.length) * 0.85;
+                const wordAlpha = Math.min(
+                  1,
+                  Math.max(0.28, 0.28 + ((stage2Progress - revealThreshold) / 0.22) * 0.72),
+                );
+                return (
+                  <span
+                    key={`${word}-${idx}`}
+                    style={{
+                      color: `rgba(31, 36, 40, ${wordAlpha.toFixed(2)})`,
+                      transition: "color 0.18s ease-out",
+                    }}
+                  >
+                    {word}{" "}
+                  </span>
+                );
+              })}
             </h2>
-            <p className="pure-dawn-showcase-sub">
-              Morning milk. A colourful harvest.
-              <br />
-              Little things that make every day better.
-            </p>
             <Link href="/shop" className="pure-dawn-showcase-cta">
               Follow our story →
             </Link>

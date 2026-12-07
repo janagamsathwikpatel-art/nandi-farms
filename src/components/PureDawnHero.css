@@ -401,13 +401,13 @@
   bottom: -10vh;
 }
 
-/* Second Page Showcase Copy */
+/* Second Page Showcase Copy (Uttej-style Left Editorial Serif) */
 .pure-dawn-showcase-copy {
   position: absolute;
-  left: 3.8%;
-  top: 28%;
+  left: 6.5%;
+  top: 24%;
   z-index: 12;
-  max-width: 28vw;
+  max-width: 48vw;
   opacity: 0;
   transform: translateY(24px);
   pointer-events: none;
@@ -420,18 +420,21 @@
   pointer-events: auto;
 }
 
-.pure-dawn-showcase-title {
-  font-family: var(--font-playfair), Georgia, serif;
-  font-size: clamp(44px, 5vw, 74px);
-  line-height: 1.04;
+.pure-dawn-showcase-eyebrow {
+  font-size: clamp(11px, 0.85vw, 13px);
   font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(31, 36, 40, 0.65);
   margin: 0 0 18px;
 }
 
-.pure-dawn-showcase-sub {
-  font-size: clamp(16px, 1.35vw, 19px);
-  line-height: 1.6;
-  opacity: 0.88;
+.pure-dawn-showcase-statement {
+  font-family: var(--font-playfair), Georgia, "Times New Roman", serif;
+  font-size: clamp(26px, 3.05vw, 46px);
+  line-height: 1.24;
+  font-weight: 400;
+  letter-spacing: -0.015em;
   margin: 0 0 28px;
 }
 
