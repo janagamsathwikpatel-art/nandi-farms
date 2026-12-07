@@ -8,6 +8,7 @@ import { Search, User, ShoppingBasket } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import RealMilkPourCanvas from "@/components/RealMilkPourCanvas";
+import MilkDripHeaderCanvas from "@/components/MilkDripHeaderCanvas";
 import "./PureDawnHero.css";
 
 const BOTTLE_360_FRAMES = Array.from(
@@ -376,8 +377,9 @@ export default function PureDawnHero() {
             />
           </div>
 
-          {/* Wavy Scalloped Header (#FDF9F0 Cream across all hero stages) */}
+          {/* Borderless Fresh-Milk Drip Header */}
           <header className="pd-wavy-header is-cream">
+            <MilkDripHeaderCanvas />
             <div className="pd-wavy-bar">
               <Link href="/" className="pd-brand" aria-label="Nandi Farms home">
                 <Image
@@ -418,19 +420,6 @@ export default function PureDawnHero() {
                 </Link>
               </div>
             </div>
-
-            {/* Smooth Scalloped Wavy Bottom Edge */}
-            <svg
-              className="pd-wave-svg"
-              viewBox="0 0 1440 32"
-              preserveAspectRatio="none"
-              aria-hidden="true"
-            >
-              <path
-                d="M0,0 L1440,0 L1440,14 C1395,28 1395,28 1350,14 C1305,0 1305,0 1260,14 C1215,28 1215,28 1170,14 C1125,0 1125,0 1080,14 C1035,28 1035,28 990,14 C945,0 945,0 900,14 C855,28 855,28 810,14 C765,0 765,0 720,14 C675,28 675,28 630,14 C585,0 585,0 540,14 C495,28 495,28 450,14 C405,0 405,0 360,14 C315,28 315,28 270,14 C225,0 225,0 180,14 C135,28 135,28 90,14 C45,0 45,0 0,14 Z"
-                fill="currentColor"
-              />
-            </svg>
           </header>
 
           {/* First Page (Sky Blue + Clouds): Option 2 Editorial Serif Hero */}
