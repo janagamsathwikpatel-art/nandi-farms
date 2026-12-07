@@ -371,8 +371,8 @@ export default function PureDawnHero() {
             />
           </div>
 
-          {/* Wavy Scalloped Header (Option A: #CAA789 on Page 1 -> #FDF9F0 Cream on Page 2 & 3) */}
-          <header className={`pd-wavy-header ${isSandCurtainUp ? "is-cream" : "is-sand"}`}>
+          {/* Wavy Scalloped Header (#FDF9F0 Cream across all hero stages) */}
+          <header className="pd-wavy-header is-cream">
             <div className="pd-wavy-bar">
               <Link href="/" className="pd-brand" aria-label="Nandi Farms home">
                 <Image
