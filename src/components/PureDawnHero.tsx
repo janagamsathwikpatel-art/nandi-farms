@@ -290,7 +290,7 @@ export default function PureDawnHero() {
                   }}
                   className="font-display absolute inset-0 flex flex-col items-center justify-center text-center select-none"
                 >
-                  <div className="flex w-full flex-col items-center justify-center gap-2 text-[20vw] leading-[0.88] font-extrabold tracking-tighter text-white/65 sm:text-[15vw] lg:text-[13vw]">
+                  <div className="flex w-full scale-x-110 flex-col items-center justify-center gap-2 text-[22vw] leading-[0.88] font-extrabold tracking-[0.06em] text-white/65 sm:text-[17vw] lg:text-[16vw]">
                     <span>{product.line1}</span>
                     <span>{product.line2}</span>
                   </div>
