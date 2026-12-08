@@ -159,7 +159,7 @@ export default function MilkSubscriptionPlans() {
 
       <div className="nf-sub-banner-wrap">
         <img
-          src="/images/milk-subscription-plans-banner.jpg"
+          src="/images/milk-subscription-plans-v2.jpg"
           alt="Nandi Farms Milk Subscription Plans — 7-Day Trial Pass, 15-Day Family Pass, 30-Day Pure Month Pass"
           className="nf-sub-banner-img"
         />
