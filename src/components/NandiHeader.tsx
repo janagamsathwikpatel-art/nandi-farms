@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { Search, User, ShoppingCart } from "lucide-react";
+import { Search, User, ShoppingBasket } from "lucide-react";
 import MilkDripHeaderCanvas from "@/components/MilkDripHeaderCanvas";
 import "./NandiHeader.css";
 
@@ -14,7 +14,6 @@ export default function NandiHeader({ onBasketClick, onHomeClick, count, story =
   const pathname = usePathname();
   const router = useRouter();
   const [savedCount, setSavedCount] = useState(0);
-  const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
@@ -30,7 +29,7 @@ export default function NandiHeader({ onBasketClick, onHomeClick, count, story =
     return () => { window.removeEventListener("storage", refresh); window.removeEventListener("nandi_cart_updated", refresh); };
   }, []);
 
-  const displayCount = count ?? savedCount;
+  const basketLabel = String(count ?? savedCount).padStart(2, "0");
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -53,50 +52,38 @@ export default function NandiHeader({ onBasketClick, onHomeClick, count, story =
         )}
 
         <nav className="nf-nav" aria-label="Main navigation">
-          <Link href="/" className={pathname === "/" ? "is-active" : undefined}>Home</Link>
-          <Link href="/about" className={pathname === "/about" ? "is-active" : undefined} aria-current={pathname === "/about" ? "page" : undefined}>Our Story</Link>
-          <Link href="/#milk-subscriptions">Milk Plans</Link>
-          <Link href="/shop" className={pathname === "/shop" || pathname?.startsWith("/shop/") ? "is-active" : undefined} aria-current={pathname === "/shop" || pathname?.startsWith("/shop/") ? "page" : undefined}>Products</Link>
-          <Link href="/contact" className={pathname === "/contact" ? "is-active" : undefined} aria-current={pathname === "/contact" ? "page" : undefined}>Contact</Link>
+          <Link href="/shop" aria-current={pathname === "/shop" || pathname?.startsWith("/shop/") ? "page" : undefined}>Shop</Link>
+          <Link href="/categories" aria-current={pathname === "/categories" ? "page" : undefined}>Category</Link>
+          <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined}>About Us</Link>
+          <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>Contact Us</Link>
         </nav>
 
         <div className="nf-actions">
-          {searchOpen && (
-            <form className="nf-search-popover" onSubmit={handleSearchSubmit} role="search">
-              <input
-                type="search"
-                placeholder="Search products..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                aria-label="Search farm products"
-                autoFocus
-              />
-            </form>
-          )}
+          <form className="nf-search-box" onSubmit={handleSearchSubmit} role="search">
+            <Search size={14} strokeWidth={1.8} aria-hidden="true" />
+            <input
+              type="search"
+              placeholder="Search"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label="Search farm products"
+            />
+          </form>
 
-          <button
-            type="button"
-            className="nf-circle-btn"
-            onClick={() => setSearchOpen((prev) => !prev)}
-            aria-label="Search farm products"
-            aria-expanded={searchOpen}
-          >
-            <Search size={17} strokeWidth={1.9} />
-          </button>
-
-          <Link href="/checkout" className="nf-circle-btn" aria-label="Account and orders">
-            <User size={17} strokeWidth={1.9} />
+          <Link href="/checkout" className="nf-icon-btn" aria-label="Account and orders">
+            <User size={17} strokeWidth={1.7} />
           </Link>
+          <span className="nf-divider" aria-hidden="true" />
 
           {onBasketClick ? (
-            <button className="nf-cart-circle-btn" type="button" onClick={onBasketClick} aria-label="Open basket">
-              <ShoppingCart size={18} strokeWidth={2} aria-hidden="true" />
-              <span className="nf-cart-badge">{displayCount}</span>
+            <button className="nf-basket" type="button" onClick={onBasketClick} aria-label="Open basket">
+              <ShoppingBasket className="nf-basket-icon" size={17} strokeWidth={1.7} aria-hidden="true" />
+              <span>{basketLabel}</span>
             </button>
           ) : (
-            <Link className="nf-cart-circle-btn" href="/checkout" aria-label="View basket">
-              <ShoppingCart size={18} strokeWidth={2} aria-hidden="true" />
-              <span className="nf-cart-badge">{displayCount}</span>
+            <Link className="nf-basket" href="/checkout" aria-label="View basket">
+              <ShoppingBasket className="nf-basket-icon" size={17} strokeWidth={1.7} aria-hidden="true" />
+              <span>{basketLabel}</span>
             </Link>
           )}
         </div>
