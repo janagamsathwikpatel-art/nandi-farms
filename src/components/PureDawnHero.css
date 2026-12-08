@@ -103,15 +103,14 @@
   align-items: center;
   gap: 24px;
   padding: 14px 4.5% 24px;
-  opacity: 0;
   transition: background 0.35s ease;
 }
 
 .pd-brand {
   display: flex;
   align-items: center;
-  width: 60px;
-  height: 60px;
+  width: 64px;
+  height: 64px;
 }
 
 .pd-brand img {
@@ -124,38 +123,41 @@
   justify-self: center;
   display: flex;
   align-items: center;
-  gap: clamp(18px, 2.5vw, 38px);
+  gap: clamp(20px, 2.8vw, 42px);
 }
 
 .pd-nav a {
-  color: #233928;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #2d4225;
   text-decoration: none;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
   transition: opacity 0.2s ease;
 }
 
 .pd-nav a:hover {
-  opacity: 0.65;
+  opacity: 0.68;
 }
 
 .pd-actions {
   display: flex;
   align-items: center;
   gap: 14px;
-  color: #233928;
+  color: #2d4225;
 }
 
 .pd-search-box {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 12px;
-  border-radius: 9px;
-  border: 1px solid rgba(35, 57, 40, 0.28);
-  background: rgba(255, 253, 248, 0.92);
-  width: clamp(130px, 13vw, 190px);
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #d7d0c5;
+  background: rgba(255, 255, 255, 0.88);
+  width: clamp(140px, 14vw, 195px);
 }
 
 .pd-search-box input {
