@@ -467,8 +467,8 @@
 
 .shop-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 175px), 1fr));
-  gap: clamp(10px, 1.8vw, 18px);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 145px), 1fr));
+  gap: 10px;
 }
 
 .shop-card {
@@ -502,8 +502,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 1 / 1;
-  padding: 12px;
+  aspect-ratio: 4 / 3;
+  padding: 8px;
   background: #fbf9f5;
   border-bottom: 1px solid #f0ebe1;
 }
@@ -552,7 +552,7 @@
 .shop-card-info {
   display: flex;
   flex-direction: column;
-  padding: 10px 12px 12px;
+  padding: 8px 10px 10px;
   flex: 1;
   background: #ffffff;
 }
@@ -573,24 +573,24 @@
 }
 
 .shop-card-title {
-  margin: 0 0 4px;
+  margin: 0 0 3px;
   font-family: var(--sans);
-  font-size: 13.5px;
+  font-size: 12px;
   font-weight: 600;
-  line-height: 1.3;
+  line-height: 1.28;
   color: #111827;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  min-height: 35px;
+  min-height: 31px;
 }
 
 .shop-card-unit {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
   color: #6b7280;
-  margin-bottom: 8px;
+  margin-bottom: 5px;
 }
 
 .shop-card-footer {
@@ -609,7 +609,7 @@
 }
 
 .shop-current-price {
-  font-size: 14.5px;
+  font-size: 13px;
   font-weight: 700;
   color: #111827;
   line-height: 1.1;
