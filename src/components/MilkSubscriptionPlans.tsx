@@ -152,6 +152,11 @@ export default function MilkSubscriptionPlans() {
       className="nf-sub-section"
       aria-label="Nandi Farms Milk Subscription Plans"
     >
+      <div className="subscription-heading">
+        <h1>Nandi Farms Milk Subscription Plans</h1>
+        <p>Pure A2 Desi Cow Milk • Delivered Chilled in Glass</p>
+      </div>
+
       <div className="nf-sub-banner-wrap">
         <img
           src="/images/milk-subscription-plans-banner.jpg"
