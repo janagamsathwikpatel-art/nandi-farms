@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PureDawnHero from "@/components/PureDawnHero";
+import MilkSubscriptionPlans from "@/components/MilkSubscriptionPlans";
 import HomeFooter from "@/components/nandi-motion/HomeFooter";
 
 export const metadata: Metadata = {
@@ -13,6 +14,7 @@ export default function Home() {
     <div>
       <main>
         <PureDawnHero />
+        <MilkSubscriptionPlans />
       </main>
       <HomeFooter />
     </div>

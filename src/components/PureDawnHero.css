@@ -64,10 +64,13 @@
   animation: pdCloudBobA 13s ease-in-out infinite reverse;
 }
 
-/* Wavy Scalloped Header (Option A: #CAA789 on Page 1 -> #FDF9F0 Cream on Page 2) */
+/* Borderless Fresh-Milk Drip Header */
 .pd-wavy-header {
-  position: relative;
-  z-index: 30;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
   width: 100%;
   transition: color 0.35s ease;
 }
