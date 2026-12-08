@@ -149,36 +149,18 @@ export default function HomeStorefrontSections() {
 
         if (items.length === 0) return null;
 
-        const containerWidth =
-          items.length === 2
-            ? "max-w-[500px]"
-            : items.length === 3
-              ? "max-w-[740px]"
-              : items.length === 4
-                ? "max-w-[980px]"
-                : "max-w-[1220px]";
-
-        const gridCols =
-          items.length === 2
-            ? "grid-cols-2"
-            : items.length === 3
-              ? "grid-cols-2 sm:grid-cols-3"
-              : items.length === 4
-                ? "grid-cols-2 sm:grid-cols-4"
-                : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-5";
-
         return (
           <section
             key={section.id}
             id={section.id}
-            className={`w-full py-8 sm:py-10 px-4 sm:px-8 ${section.bgClass}`}
+            className={`w-full py-8 sm:py-10 px-3 sm:px-4 ${section.bgClass}`}
           >
-            <div className={`${containerWidth} mx-auto`}>
+            <div className="w-full">
               <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#231f20] text-center mb-5 sm:mb-7 tracking-tight">
                 {section.title}
               </h2>
 
-              <ul className={`grid gap-3 ${gridCols}`}>
+              <ul className="grid gap-3 grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
                 {items.map((product) => {
                   const mrp = Math.round(product.price * 1.25);
                   const qty = quantities[product.id] || 0;
