@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PureDawnHero from "@/components/PureDawnHero";
 import MilkSubscriptionPlans from "@/components/MilkSubscriptionPlans";
+import ShopByCategoryRow from "@/components/ShopByCategoryRow";
 import HomeStorefrontSections from "@/components/HomeStorefrontSections";
 import HomeFooter from "@/components/nandi-motion/HomeFooter";
 
@@ -16,6 +17,7 @@ export default function Home() {
       <main>
         <PureDawnHero />
         <MilkSubscriptionPlans />
+        <ShopByCategoryRow />
         <HomeStorefrontSections />
       </main>
       <HomeFooter />
