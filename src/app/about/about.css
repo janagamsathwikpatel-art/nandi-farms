@@ -1,17 +1,29 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap');
 
 .about-page { --about-ink: #233928; background: #faf6ed; color: var(--about-ink); }
-.about-page:has(.about-editorial) { background: #FAF0DD; color: #572b25; }
-.about-page:has(.about-editorial) .about-header-shell { background: #FAF0DD; }
+.about-page:has(.about-editorial) { background: #fdf0df; color: #572b25; }
+.about-page:has(.about-editorial) .about-header-shell { background: #fdf0df; }
+
+.farm-story-shell {
+  width: 100%;
+  background: #fdf0df;
+  padding-top: 24px;
+  display: flex;
+  justify-content: center;
+}
 
 .farm-story {
   position: relative;
   width: 100%;
+  max-width: min(100%, calc((100vh - 114px) * 1280 / 800));
+  aspect-ratio: 1280 / 800;
   overflow: hidden;
   container-type: inline-size;
-  background: #FAF0DD;
+  background: #fdf0df;
   font-family: 'Playfair Display', serif;
   color: #710B08;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
 }
 
 .story-image {

@@ -18,29 +18,31 @@ export default function AboutPage() {
       <div className="about-header-shell"><NandiHeader /></div>
 
       <main className="about-editorial">
-        <section className="farm-story" aria-labelledby="about-heading">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/nandi-farms-story.jpg"
-            alt="Nandi Farms journey"
-            className="story-image"
-          />
+        <div className="farm-story-shell">
+          <section className="farm-story" aria-labelledby="about-heading">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/nandi-farms-story.jpg"
+              alt="Nandi Farms journey"
+              className="story-image"
+            />
 
-          <h1 id="about-heading" className="story-title">
-            A storybook you<br />
-            scroll through
-          </h1>
+            <h1 id="about-heading" className="story-title">
+              A storybook you<br />
+              scroll through
+            </h1>
 
-          <p className="story-subtitle">
-            How a family habit became Nandi Farms.
-          </p>
+            <p className="story-subtitle">
+              How a family habit became Nandi Farms.
+            </p>
 
-          <div className="story-labels">
-            <h3>It started at home</h3>
-            <h3>Neighbours asked</h3>
-            <h3>Nandi Farms today</h3>
-          </div>
-        </section>
+            <div className="story-labels">
+              <h3>It started at home</h3>
+              <h3>Neighbours asked</h3>
+              <h3>Nandi Farms today</h3>
+            </div>
+          </section>
+        </div>
 
         <section className="about-editorial-letter" id="founder-letter" aria-labelledby="founder-heading">
           <div className="about-editorial-section-label"><span>01</span><span>From our home</span></div>
