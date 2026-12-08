@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600;1,700&display=swap');
 
 .about-page { --about-ink: #233928; background: #faf6ed; color: var(--about-ink); }
 .about-page:has(.about-editorial) { background: #fdf0df; color: #572b25; }
@@ -81,6 +81,138 @@
   font-weight: 600;
   font-style: italic;
   color: #710B08;
+}
+
+/* Interactive Farm Journey Section */
+.farm-journey {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  container-type: inline-size;
+  font-family: 'Lora', serif;
+  color: #720B14;
+}
+
+.journey-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.journey-heading {
+  position: absolute;
+  top: 7.5%;
+  left: 0;
+  width: 100%;
+  text-align: center;
+}
+
+.about-editorial .journey-heading h2 {
+  font-family: 'Lora', serif;
+  font-size: 5.25cqw;
+  font-weight: 700;
+  letter-spacing: -0.15cqw;
+  line-height: 1.1;
+  margin: 0;
+  color: #720B14;
+}
+
+.journey-heading p {
+  font-size: 2.1cqw;
+  font-weight: 500;
+  margin: 1.2cqw 0 0;
+  color: #720B14;
+}
+
+.farm-marker {
+  position: absolute;
+  transform: translateX(-50%);
+  background: #720B14;
+  color: #FFF1D8;
+  border: 2px solid #FFF1D8;
+  border-radius: 5cqw;
+  padding: 0.6cqw 1.7cqw;
+  font-family: 'Lora', serif;
+  font-size: 2cqw;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.farm-marker::after {
+  content: '';
+  position: absolute;
+  top: 98%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 1cqw solid transparent;
+  border-right: 1cqw solid transparent;
+  border-top: 2cqw solid #720B14;
+}
+
+.farm-marker:hover {
+  transform: translateX(-50%) translateY(-5px);
+  background: #58070E;
+}
+
+.farm-marker.home {
+  top: 32.7%;
+  left: 17.4%;
+}
+
+.farm-marker.neighbours {
+  top: 41.5%;
+  left: 50%;
+}
+
+.farm-marker.farm {
+  top: 37%;
+  left: 86.3%;
+}
+
+.story-popup {
+  position: absolute;
+  top: 78.7%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 29.5%;
+  box-sizing: border-box;
+  padding: 0.9cqw 1.3cqw;
+  border: 2px solid #720B14;
+  border-radius: 2cqw;
+  background: #FCE5C4;
+  color: #720B14;
+  text-align: center;
+  font-size: 1.95cqw;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.story-popup::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 1.2cqw solid transparent;
+  border-right: 1.2cqw solid transparent;
+  border-bottom: 2.5cqw solid #720B14;
+}
+
+.story-popup.animate {
+  animation: revealStory 0.5s ease forwards;
+}
+
+@keyframes revealStory {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
 }
 .about-page:has(.about-editorial) .nf-header { color: #caa789; }
 .about-page:has(.about-editorial) .nf-header .nf-nav a,
