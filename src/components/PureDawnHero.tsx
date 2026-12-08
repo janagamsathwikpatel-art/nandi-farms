@@ -29,7 +29,7 @@ const MILK_VARIANTS: MilkVariant[] = [
     line1: "NANDI",
     line2: "FARMS",
     price: 45,
-    bgGradient: "radial-gradient(circle at 58% 52%, #FCEB9E 0%, #F5D77F 48%, #ECC252 100%)",
+    bgGradient: "radial-gradient(circle at 50% 45%, #FFF8F0 0%, #FDECE0 58%, #FADFD0 100%)",
     image: "/images/goldie/nandi-bottle-v2.png",
   },
   {
@@ -39,7 +39,7 @@ const MILK_VARIANTS: MilkVariant[] = [
     line1: "NANDI",
     line2: "FARMS",
     price: 85,
-    bgGradient: "radial-gradient(circle at 58% 52%, #FBE59A 0%, #F2CA66 48%, #E6B23D 100%)",
+    bgGradient: "radial-gradient(circle at 50% 45%, #FFF6EB 0%, #FCE5D5 58%, #F8D5C2 100%)",
     image: "/images/goldie/nandi-bottle-v2.png",
   },
 ];
@@ -296,6 +296,42 @@ export default function PureDawnHero() {
           className="sticky top-0 flex h-screen w-full flex-col items-center justify-end overflow-hidden pb-6 transition-all duration-700 sm:pb-8"
           style={{ background: activeProduct.bgGradient }}
         >
+          {/* Bottom Organic Sage & Peach Waves */}
+          <svg
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[28vh] w-full"
+            viewBox="0 0 1440 260"
+            preserveAspectRatio="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M0,72 C220,68 410,168 680,260 L0,260 Z"
+              fill="#B7C4A3"
+            />
+            <path
+              d="M740,260 C980,208 1190,62 1440,56 L1440,260 Z"
+              fill="#F4B89B"
+            />
+          </svg>
+
+          {/* Left & Right Editorial Side Copy */}
+          <div className="pointer-events-none absolute top-[36%] left-[6%] z-20 hidden md:block lg:left-[8%]">
+            <p className="text-[11px] font-bold tracking-[0.16em] text-[#2A2622] uppercase sm:text-xs">
+              PURE A2 COW MILK
+            </p>
+            <span className="mt-4 block h-[1.5px] w-9 bg-[#EB9A74]" />
+          </div>
+
+          <div className="pointer-events-none absolute top-[44%] right-[6%] z-20 hidden text-left md:block lg:right-[8%]">
+            <p className="font-serif text-3xl leading-[1.15] italic text-[#24211E] lg:text-4xl">
+              Goodness
+              <br />
+              from
+              <br />
+              <span className="text-[#D88A66]">Our Farm.</span>
+            </p>
+            <span className="mt-4 block h-[1.5px] w-9 bg-[#EB9A74]" />
+          </div>
+
           {/* Center Stage: Stacked NANDI FARMS + Milk Splash + Bottle */}
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
@@ -305,9 +341,9 @@ export default function PureDawnHero() {
                   ref={(el) => {
                     textRefs.current[idx] = el;
                   }}
-                  className="font-display absolute inset-0 flex flex-col items-center justify-center text-center select-none"
+                  className="font-serif absolute inset-0 flex flex-col items-center justify-center text-center select-none"
                 >
-                  <div className="flex w-full scale-x-110 flex-col items-center justify-center gap-2 text-[22vw] leading-[0.88] font-extrabold tracking-[0.06em] text-white/65 sm:text-[17vw] lg:text-[16vw]">
+                  <div className="flex w-full scale-x-105 flex-col items-center justify-center gap-2 text-[22vw] leading-[0.88] font-bold tracking-[0.06em] text-[#9AA684]/85 sm:text-[17vw] lg:text-[16vw]">
                     <span>{product.line1}</span>
                     <span>{product.line2}</span>
                   </div>
@@ -385,7 +421,7 @@ export default function PureDawnHero() {
             <button
               type="button"
               onClick={handleAddToOrder}
-              className="rounded-full bg-[#1A1814] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-black/85 active:scale-95 sm:px-5 sm:text-sm"
+              className="rounded-full bg-[#314228] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#24321d] active:scale-95 sm:px-5 sm:text-sm"
             >
               {addedFeedback ? "Added!" : "Add to cart"}
             </button>
