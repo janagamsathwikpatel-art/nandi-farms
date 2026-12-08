@@ -109,8 +109,8 @@
 .pd-brand {
   display: flex;
   align-items: center;
-  width: 60px;
-  height: 60px;
+  width: 68px;
+  height: 68px;
 }
 
 .pd-brand img {
@@ -123,68 +123,118 @@
   justify-self: center;
   display: flex;
   align-items: center;
-  gap: clamp(18px, 2.5vw, 38px);
+  gap: clamp(22px, 3vw, 46px);
 }
 
 .pd-nav a {
-  color: #233928;
+  position: relative;
+  color: #26221e;
   text-decoration: none;
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 14.5px;
+  font-weight: 700;
   white-space: nowrap;
+  padding-bottom: 5px;
   transition: opacity 0.2s ease;
 }
 
 .pd-nav a:hover {
-  opacity: 0.65;
+  opacity: 0.7;
+}
+
+.pd-nav a.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4e6b1d 65%, #d6b246 65%);
 }
 
 .pd-actions {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 14px;
-  color: #233928;
+  gap: 10px;
+  color: #26221e;
 }
 
-.pd-search-box {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border-radius: 9px;
-  border: 1px solid rgba(35, 57, 40, 0.28);
-  background: rgba(255, 253, 248, 0.92);
-  width: clamp(130px, 13vw, 190px);
+.pd-search-popover {
+  position: absolute;
+  right: 128px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
 }
 
-.pd-search-box input {
-  border: 0;
-  background: transparent;
+.pd-search-popover input {
+  width: 190px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid #d4cdc2;
+  background: #ffffff;
+  font-size: 13px;
+  color: #26221e;
   outline: none;
-  width: 100%;
-  font-size: 12.5px;
-  color: #233928;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
 }
 
-.pd-search-box input::placeholder {
-  color: rgba(35, 57, 40, 0.6);
-}
-
-.pd-icon-btn,
-.pd-basket-btn {
+.pd-circle-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  color: #233928;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid #dad4ca;
+  background: #ffffff;
+  color: #2d2a26;
+  cursor: pointer;
   text-decoration: none;
-  font-size: 12.5px;
-  font-weight: 600;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
-.pd-divider {
-  width: 1px;
-  height: 16px;
-  background: rgba(35, 57, 40, 0.28);
+.pd-circle-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.pd-cart-circle-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: #567220;
+  color: #ffffff;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(86, 114, 32, 0.25);
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.pd-cart-circle-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.94;
+}
+
+.pd-cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #f6ce3e;
+  color: #202020;
+  border: 1.5px solid #ffffff;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 15px;
+  text-align: center;
 }
 
 .pd-wave-svg {
