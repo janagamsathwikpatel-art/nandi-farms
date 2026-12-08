@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Minus, Plus, Search, ShoppingBag, ShoppingBasket, User } from "lucide-react";
+import { Minus, Plus, Search, ShoppingBag, ShoppingCart, User } from "lucide-react";
 import MilkDripHeaderCanvas from "@/components/MilkDripHeaderCanvas";
 import "./PureDawnHero.css";
 
@@ -57,6 +57,7 @@ export default function PureDawnHero() {
   const [quantity, setQuantity] = useState(1);
   const [basketCount, setBasketCount] = useState(0);
   const [addedFeedback, setAddedFeedback] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
   const activeProduct = MILK_VARIANTS[activeIndex];
@@ -260,31 +261,44 @@ export default function PureDawnHero() {
           </Link>
 
           <nav className="pd-nav" aria-label="Main navigation">
-            <Link href="/shop">Shop</Link>
-            <Link href="/categories">Category</Link>
-            <Link href="/about">About Us</Link>
-            <Link href="/contact">Contact Us</Link>
+            <Link href="/" className="is-active">Home</Link>
+            <Link href="/about">Our Story</Link>
+            <Link href="/#milk-subscriptions">Milk Plans</Link>
+            <Link href="/shop">Products</Link>
+            <Link href="/contact">Contact</Link>
           </nav>
 
           <div className="pd-actions">
-            <form className="pd-search-box" onSubmit={handleSearchSubmit} role="search">
-              <Search size={14} strokeWidth={1.8} aria-hidden="true" />
-              <input
-                type="search"
-                placeholder="Search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                aria-label="Search farm products"
-              />
-            </form>
+            {searchOpen && (
+              <form className="pd-search-popover" onSubmit={handleSearchSubmit} role="search">
+                <input
+                  type="search"
+                  placeholder="Search products..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  aria-label="Search farm products"
+                  autoFocus
+                />
+              </form>
+            )}
 
-            <Link href="/checkout" className="pd-icon-btn" aria-label="Account and orders">
-              <User size={17} strokeWidth={1.7} />
+            <button
+              type="button"
+              className="pd-circle-btn"
+              onClick={() => setSearchOpen((prev) => !prev)}
+              aria-label="Search farm products"
+              aria-expanded={searchOpen}
+            >
+              <Search size={17} strokeWidth={1.9} />
+            </button>
+
+            <Link href="/checkout" className="pd-circle-btn" aria-label="Account and orders">
+              <User size={17} strokeWidth={1.9} />
             </Link>
-            <span className="pd-divider" aria-hidden="true" />
-            <Link href="/checkout" className="pd-basket-btn" aria-label="View basket">
-              <ShoppingBasket size={17} strokeWidth={1.7} aria-hidden="true" />
-              <span>{basketLabel}</span>
+
+            <Link href="/checkout" className="pd-cart-circle-btn" aria-label="View basket">
+              <ShoppingCart size={18} strokeWidth={2} aria-hidden="true" />
+              <span className="pd-cart-badge">{basketCount}</span>
             </Link>
           </div>
         </div>
