@@ -12,10 +12,13 @@
 }
 
 .nf-cat-row-intro {
+  position: relative;
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
   padding-bottom: 22px;
   border-bottom: 1px solid #ded7c8;
 }
@@ -39,6 +42,9 @@
 }
 
 .nf-cat-row-see-all {
+  position: absolute;
+  right: 0;
+  bottom: 22px;
   white-space: nowrap;
   font-size: 15px;
   font-weight: 700;
@@ -146,6 +152,11 @@
   .nf-cat-row-intro p {
     font-size: 10px;
     letter-spacing: 0.15em;
+  }
+  .nf-cat-row-see-all {
+    position: static;
+    margin-top: 4px;
+    font-size: 13px;
   }
   .nf-cat-row-track {
     padding: 4px 36px 4px;
