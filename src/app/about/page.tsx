@@ -5,7 +5,6 @@ import NandiFarmsFooter from "@/components/NandiFarmsFooter";
 import ContactModal from "@/components/ContactModal";
 import MilkSubscriptionModal from "@/components/MilkSubscriptionModal";
 import NandiHeader from "@/components/NandiHeader";
-import Image from "next/image";
 import Link from "next/link";
 import "./about.css";
 
@@ -103,21 +102,92 @@ export default function AboutPage() {
           </div>
         </section>
 
-        <section className="about-editorial-chapter about-editorial-chowdary" aria-labelledby="chowdary-heading">
-          <div className="about-editorial-chapter-copy">
-            <div className="about-editorial-section-label"><span>02</span><span>The people behind the promise</span></div>
-            <h2 id="chowdary-heading">Growing with<br /><em>the same care.</em></h2>
-            <div className="about-editorial-cofounder-story">
-              <p>What began as a way to care for one family grew when other families asked for the same milk. IVR Chowdary works alongside Chaitanya to carry that belief forward.</p>
-              <p>As co-founder and managing director, Chowdary helps guide Nandi Farms as it grows, keeping the question from those first days close: would we be happy to bring this home to our own family?</p>
-              <p>That simple standard shapes the care behind every bottle we share.</p>
-            </div>
-            <p className="about-editorial-person-name">IVR Chowdary <span>Co-founder &amp; Managing Director</span></p>
+        <section className="founders-section" aria-label="Two paths, one farm">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/founders-promise-tree.jpg"
+            className="founders-background"
+            alt="Nandi Farms founders journey"
+          />
+
+          <h1 className="main-heading">
+            Two paths, one farm
+          </h1>
+
+          {/* Left Founder */}
+          <div className="founder-info founder-left">
+            <h2>IMMANI CHAITANYA</h2>
+            <p>CEO</p>
           </div>
-          <div className="about-editorial-chapter-photo"><Image src="/images/ivr-chowdary-cofounder.jpeg" alt="IVR Chowdary, co-founder of Nandi Farms" fill sizes="(max-width: 760px) 100vw, 50vw" /></div>
+
+          {/* Right Founder */}
+          <div className="founder-info founder-right">
+            <h2>IVR CHOWDARY</h2>
+            <p>Managing Director</p>
+          </div>
+
+          {/* Left Timeline */}
+          <div className="timeline timeline-left">
+            <div className="milestone">
+              <h3>Before Nandi Farms</h3>
+              <p>Experience before the farm</p>
+            </div>
+
+            <div className="milestone">
+              <h3>Starting the farm</h3>
+              <p>Their part in starting the business</p>
+            </div>
+
+            <div className="milestone">
+              <h3>Today</h3>
+              <p>What they lead today</p>
+            </div>
+          </div>
+
+          {/* Right Timeline */}
+          <div className="timeline timeline-right">
+            <div className="milestone">
+              <h3>Before Nandi Farms</h3>
+              <p>Experience before the farm</p>
+            </div>
+
+            <div className="milestone">
+              <h3>Starting the farm</h3>
+              <p>Their part in starting the farm</p>
+            </div>
+
+            <div className="milestone">
+              <h3>Today</h3>
+              <p>What they lead today</p>
+            </div>
+          </div>
+
+          <h2 className="farm-name">Nandi Farms</h2>
         </section>
 
-        <section className="about-editorial-close"><p>From our family to yours</p><h2>Goodness grows<br />when it’s shared.</h2><Link href="/shop">Explore our products <span aria-hidden="true">↗</span></Link></section>
+        <section className="then-now-section" aria-labelledby="then-now-heading">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/then-now-background.jpg"
+            alt="Nandi Farms then and now"
+            className="then-now-background"
+          />
+
+          <div className="then-now-heading">
+            <h2 id="then-now-heading">Then and now</h2>
+            <p>From a family habit to Nandi Farms.</p>
+          </div>
+
+          <div className="early-days">
+            <h3>The early days</h3>
+            <p>Milk for our own household.</p>
+          </div>
+
+          <div className="farm-today">
+            <h3>Nandi Farms today</h3>
+            <p>A family habit shared with our neighbours.</p>
+          </div>
+        </section>
       </main>
 
       <NandiFarmsFooter
