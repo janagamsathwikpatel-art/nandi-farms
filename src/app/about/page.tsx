@@ -9,9 +9,22 @@ import Image from "next/image";
 import Link from "next/link";
 import "./about.css";
 
+const JOURNEY_STORIES = [
+  "It started at home, with a simple love for fresh milk.",
+  "Then our neighbours started asking for the same milk.",
+  "A small family habit grew into Nandi Farms.",
+];
+
 export default function AboutPage() {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isSubModalOpen, setIsSubModalOpen] = useState(false);
+  const [activeStoryIndex, setActiveStoryIndex] = useState(1);
+  const [storyAnimKey, setStoryAnimKey] = useState(0);
+
+  const showStory = (index: number) => {
+    setActiveStoryIndex(index);
+    setStoryAnimKey((k) => k + 1);
+  };
 
   return (
     <div className="about-page">
@@ -44,17 +57,49 @@ export default function AboutPage() {
           </section>
         </div>
 
-        <section className="about-editorial-letter" id="founder-letter" aria-labelledby="founder-heading">
-          <div className="about-editorial-section-label"><span>01</span><span>From our home</span></div>
-          <div className="about-editorial-letter-body">
-            <div className="about-editorial-letter-heading"><h2 id="founder-heading">A simple thought<br />became <em>Nandi Farms.</em></h2><div className="about-editorial-story-trail" aria-label="Our journey"><span>At home</span><span>Shared with neighbours</span><span>Nandi Farms</span></div></div>
-            <div className="about-editorial-prose">
-              <p>It started at home. We wanted to know where the milk we gave our family came from, so we brought home a cow and a buffalo and began our own little farm.</p>
-              <p>We cared for them ourselves. We watched what they were fed and how the milk was handled. There was no business plan behind it. It was simply our way of taking care of our own.</p>
-              <p>Then relatives, friends and neighbours started asking for the same milk for their families. That question stayed with us: if we do this for our family, why not share it with more families?</p>
-              <p>That small thought became Nandi Farms. We have grown, but the reason remains simple: what reaches your family should be something you can trust.</p>
-              <p className="about-editorial-letter-signoff">— Immani Chaitanya</p>
-            </div>
+        <section className="farm-journey" id="founder-letter" aria-labelledby="journey-heading">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/farm-journey.jpg"
+            alt="Nandi Farms journey"
+            className="journey-image"
+          />
+
+          <div className="journey-heading">
+            <h2 id="journey-heading">From one doorstep to the next</h2>
+            <p>Follow the story of how Nandi Farms began.</p>
+          </div>
+
+          <button
+            type="button"
+            className="farm-marker home"
+            onClick={() => showStory(0)}
+          >
+            Our home
+          </button>
+
+          <button
+            type="button"
+            className="farm-marker neighbours"
+            onClick={() => showStory(1)}
+          >
+            Our neighbours
+          </button>
+
+          <button
+            type="button"
+            className="farm-marker farm"
+            onClick={() => showStory(2)}
+          >
+            Nandi Farms
+          </button>
+
+          <div
+            key={storyAnimKey}
+            className={`story-popup ${storyAnimKey > 0 ? "animate" : ""}`}
+            id="storyPopup"
+          >
+            {JOURNEY_STORIES[activeStoryIndex]}
           </div>
         </section>
 
