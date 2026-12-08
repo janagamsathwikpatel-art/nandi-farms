@@ -44,6 +44,7 @@
   border: 0;
   background: transparent;
   cursor: pointer;
+  transform: translateY(-7px);
 }
 
 .nf-header .nf-brand img {
