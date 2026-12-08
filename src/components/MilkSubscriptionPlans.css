@@ -1,293 +1,52 @@
 .nf-sub-section {
   position: relative;
   background: #faf5ec;
-  padding: clamp(56px, 7vw, 92px) 5%;
+  width: 100%;
   overflow: hidden;
-  color: #232b22;
 }
 
-.nf-sub-inner {
-  max-width: 1120px;
+.nf-sub-banner-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
   margin: 0 auto;
 }
 
-.nf-sub-header {
-  text-align: center;
-  margin-bottom: clamp(40px, 5vw, 62px);
+.nf-sub-banner-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
 }
 
-.nf-sub-title {
-  font-family: var(--font-playfair), Georgia, "Times New Roman", serif;
-  font-size: clamp(28px, 3.6vw, 48px);
-  font-weight: 600;
-  line-height: 1.12;
-  color: #232b22;
-  margin: 0 0 10px;
-}
-
-.nf-sub-subtitle {
-  font-size: clamp(14px, 1.3vw, 17px);
-  color: #4f574c;
-  margin: 0;
-}
-
-.nf-sub-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(20px, 3vw, 34px);
-  align-items: end;
-}
-
-@media (max-width: 900px) {
-  .nf-sub-grid {
-    grid-template-columns: 1fr;
-    max-width: 380px;
-    margin: 0 auto;
-    gap: 40px;
-  }
-}
-
-.nf-pass-card {
-  position: relative;
-  border-radius: 22px;
-  padding: 10px;
-  box-shadow: 0 18px 38px rgba(34, 28, 18, 0.14);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.nf-pass-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 24px 46px rgba(34, 28, 18, 0.2);
-}
-
-.nf-pass-card--trial {
-  background: linear-gradient(180deg, #cda883 0%, #bf966d 100%);
-  border: 2px solid #ab8056;
-}
-
-.nf-pass-card--family {
-  background: linear-gradient(180deg, #273e2c 0%, #1c2f21 100%);
-  border: 2px solid #142418;
-  padding-top: 14px;
-  padding-bottom: 14px;
-}
-
-.nf-pass-card--month {
-  background: linear-gradient(180deg, #f3ecdf 0%, #e8decb 100%);
-  border: 2px solid #d5c5ab;
-}
-
-.nf-pass-cord {
+.nf-sub-hotspot {
   position: absolute;
-  top: -26px;
-  left: 50%;
-  width: 2px;
-  height: 36px;
-  transform: translateX(-50%);
-  background: #b9a487;
-  z-index: 1;
-}
-
-.nf-pass-grommet {
-  position: absolute;
-  top: 14px;
-  left: 50%;
-  width: 16px;
-  height: 16px;
-  transform: translateX(-50%);
-  border-radius: 999px;
-  background: #faf5ec;
-  border: 3px solid #b59369;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
-  z-index: 3;
-}
-
-.nf-pass-inner-border {
-  position: relative;
-  border-radius: 14px;
-  padding: 36px 18px 20px;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  min-height: 410px;
-}
-
-.nf-pass-card--month .nf-pass-inner-border {
-  border-color: rgba(140, 120, 90, 0.28);
-}
-
-.nf-pass-popular-pill {
-  display: inline-block;
-  margin-bottom: 10px;
-  padding: 5px 14px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, #e7c87d 0%, #cca44f 100%);
-  color: #1f2b21;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  box-shadow: 0 4px 14px rgba(231, 200, 125, 0.35);
-}
-
-.nf-pass-heading {
-  margin: 0 0 16px;
-  font-family: var(--font-playfair), Georgia, serif;
-  display: flex;
-  flex-direction: column;
-  line-height: 1.08;
-}
-
-.nf-pass-days {
-  font-size: clamp(28px, 2.8vw, 38px);
-  font-weight: 700;
-}
-
-.nf-pass-name {
-  font-size: clamp(18px, 1.8vw, 24px);
-  font-weight: 500;
-  opacity: 0.94;
-}
-
-.nf-pass-card--trial .nf-pass-heading {
-  color: #fffdf8;
-}
-
-.nf-pass-card--family .nf-pass-heading {
-  color: #e8cf97;
-}
-
-.nf-pass-card--month .nf-pass-heading {
-  color: #273328;
-}
-
-.nf-pass-trial-body {
-  width: 100%;
-  background: #f7f1e7;
-  border-radius: 12px;
-  padding: 14px 12px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 16px;
-  text-align: left;
-  flex: 1;
-}
-
-.nf-pass-bottle-single {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.nf-pass-bottle-img {
-  width: auto;
-  height: 165px;
-  object-fit: contain;
-  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.16));
-}
-
-.nf-pass-trial-details {
-  flex: 1;
-  min-width: 0;
-}
-
-.nf-pass-price {
-  font-size: 15px;
-  font-weight: 800;
-  color: #231f1b;
-  margin: 0 0 8px;
-}
-
-.nf-pass-bullets {
-  margin: 0;
-  padding-left: 16px;
-  font-size: 12.5px;
-  line-height: 1.65;
-  color: #463f38;
-}
-
-.nf-pass-family-stage {
-  width: 100%;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 14px;
-}
-
-.nf-pass-family-bottles {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  margin-bottom: 10px;
-}
-
-.nf-pass-bottle-tilt-left {
-  transform: rotate(-11deg);
-  height: 175px;
-}
-
-.nf-pass-bottle-tilt-right {
-  transform: rotate(10deg);
-  height: 175px;
-}
-
-.nf-pass-family-price {
-  margin: 0;
-  font-size: 16px;
-  font-weight: 700;
-  color: #f4e6c8;
-}
-
-.nf-pass-month-stage {
-  width: 100%;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 14px;
-}
-
-.nf-pass-month-price {
-  margin: 10px 0 0;
-  font-size: 16px;
-  font-weight: 800;
-  color: #273328;
-}
-
-.nf-pass-cta {
-  width: 100%;
-  padding: 11px 18px;
-  border-radius: 999px;
+  top: 39%;
+  height: 46%;
   border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 18px;
+  transition: box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.nf-sub-hotspot:hover,
+.nf-sub-hotspot:focus-visible {
+  background-color: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 0 2px rgba(35, 57, 40, 0.25);
+  outline: none;
+}
+
+.nf-sub-toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 60;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #1f2b21;
+  color: #faf5ec;
   font-size: 13px;
   font-weight: 700;
-  cursor: pointer;
-  transition: transform 0.15s ease, opacity 0.2s ease;
-}
-
-.nf-pass-cta:hover {
-  transform: translateY(-1px);
-  opacity: 0.92;
-}
-
-.nf-pass-card--trial .nf-pass-cta {
-  background: #232b22;
-  color: #fffdf8;
-}
-
-.nf-pass-card--family .nf-pass-cta {
-  background: #e7c87d;
-  color: #1c2f21;
-}
-
-.nf-pass-card--month .nf-pass-cta {
-  background: #273328;
-  color: #faf5ec;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
 }
