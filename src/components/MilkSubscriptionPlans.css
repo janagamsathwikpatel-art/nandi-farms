@@ -2,7 +2,7 @@
 
 .nf-sub-section {
   position: relative;
-  background: #fff9f1;
+  background: #fff8f0;
   width: 100%;
   overflow: hidden;
   display: flex;
@@ -38,16 +38,31 @@
 .nf-sub-banner-wrap {
   position: relative;
   width: 100%;
-  max-width: 1180px;
+  max-width: min(100%, calc((100vh - 210px) * 1024 / 413));
+  aspect-ratio: 1024 / 413;
   margin: 0 auto;
 }
 
 .nf-sub-banner-img {
   display: block;
   width: 100%;
-  max-height: calc(100vh - 230px);
+  height: 100%;
   object-fit: contain;
   user-select: none;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 3%,
+    #000 97%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    #000 3%,
+    #000 97%,
+    transparent 100%
+  );
 }
 
 .nf-sub-hotspot {
@@ -58,13 +73,15 @@
   background: transparent;
   cursor: pointer;
   border-radius: 18px;
-  transition: box-shadow 0.2s ease, background-color 0.2s ease;
+  outline: none;
+  box-shadow: none;
 }
 
 .nf-sub-hotspot:hover,
+.nf-sub-hotspot:focus,
 .nf-sub-hotspot:focus-visible {
-  background-color: rgba(255, 255, 255, 0.06);
-  box-shadow: 0 0 0 2px rgba(35, 57, 40, 0.28);
+  background: transparent;
+  box-shadow: none;
   outline: none;
 }
 
