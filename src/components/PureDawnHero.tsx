@@ -6,7 +6,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Minus, Plus, Search, ShoppingBag, ShoppingBasket, User } from "lucide-react";
+import { ChevronDown, Minus, Plus, Search, ShoppingBag, ShoppingBasket, User } from "lucide-react";
 import MilkDripHeaderCanvas from "@/components/MilkDripHeaderCanvas";
 import "./PureDawnHero.css";
 
@@ -260,7 +260,7 @@ export default function PureDawnHero() {
           </Link>
 
           <nav className="pd-nav" aria-label="Main navigation">
-            <Link href="/shop">Shop</Link>
+            <Link href="/shop">Shop <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" /></Link>
             <Link href="/categories">Category</Link>
             <Link href="/about">About Us</Link>
             <Link href="/contact">Contact Us</Link>
