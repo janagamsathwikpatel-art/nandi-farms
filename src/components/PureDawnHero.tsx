@@ -29,7 +29,7 @@ const MILK_VARIANTS: MilkVariant[] = [
     line1: "NANDI",
     line2: "FARMS",
     price: 45,
-    bgGradient: "radial-gradient(circle at 50% 45%, #FFF8F0 0%, #FDECE0 58%, #FADFD0 100%)",
+    bgGradient: "radial-gradient(circle at 50% 44%, #FFFFFF 0%, #FFF9F0 52%, #FFF0DF 100%)",
     image: "/images/goldie/nandi-bottle-v2.png",
   },
   {
@@ -39,7 +39,7 @@ const MILK_VARIANTS: MilkVariant[] = [
     line1: "NANDI",
     line2: "FARMS",
     price: 85,
-    bgGradient: "radial-gradient(circle at 50% 45%, #FFF6EB 0%, #FCE5D5 58%, #F8D5C2 100%)",
+    bgGradient: "radial-gradient(circle at 50% 44%, #FFFFFF 0%, #FFF6EC 52%, #FFE8D4 100%)",
     image: "/images/goldie/nandi-bottle-v2.png",
   },
 ];
@@ -305,11 +305,11 @@ export default function PureDawnHero() {
           >
             <path
               d="M0,72 C220,68 410,168 680,260 L0,260 Z"
-              fill="#B7C4A3"
+              fill="#B5CE92"
             />
             <path
               d="M740,260 C980,208 1190,62 1440,56 L1440,260 Z"
-              fill="#F4B89B"
+              fill="#FFC09E"
             />
           </svg>
 
@@ -318,7 +318,7 @@ export default function PureDawnHero() {
             <p className="text-[11px] font-bold tracking-[0.16em] text-[#2A2622] uppercase sm:text-xs">
               PURE A2 COW MILK
             </p>
-            <span className="mt-4 block h-[1.5px] w-9 bg-[#EB9A74]" />
+            <span className="mt-4 block h-[1.5px] w-9 bg-[#EE8254]" />
           </div>
 
           <div className="pointer-events-none absolute top-[44%] right-[6%] z-20 hidden text-left md:block lg:right-[8%]">
@@ -327,9 +327,9 @@ export default function PureDawnHero() {
               <br />
               from
               <br />
-              <span className="text-[#D88A66]">Our Farm.</span>
+              <span className="text-[#EE8254]">Our Farm.</span>
             </p>
-            <span className="mt-4 block h-[1.5px] w-9 bg-[#EB9A74]" />
+            <span className="mt-4 block h-[1.5px] w-9 bg-[#EE8254]" />
           </div>
 
           {/* Center Stage: Stacked NANDI FARMS + Milk Splash + Bottle */}
@@ -343,7 +343,7 @@ export default function PureDawnHero() {
                   }}
                   className="font-serif absolute inset-0 flex flex-col items-center justify-center text-center select-none"
                 >
-                  <div className="flex w-full scale-x-105 flex-col items-center justify-center gap-2 text-[22vw] leading-[0.88] font-bold tracking-[0.06em] text-[#9AA684]/85 sm:text-[17vw] lg:text-[16vw]">
+                  <div className="flex w-full scale-x-105 flex-col items-center justify-center gap-2 text-[22vw] leading-[0.88] font-bold tracking-[0.06em] text-[#8EA86A]/90 sm:text-[17vw] lg:text-[16vw]">
                     <span>{product.line1}</span>
                     <span>{product.line2}</span>
                   </div>
