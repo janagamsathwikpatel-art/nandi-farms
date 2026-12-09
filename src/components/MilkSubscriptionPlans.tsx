@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { X } from "lucide-react";
+import { triggerCartFlyAnimation } from "@/lib/cartFlyAnimation";
 import "./MilkSubscriptionPlans.css";
 
 interface SizeOption {
@@ -105,20 +106,39 @@ const PLAN_HOTSPOTS: PlanHotspot[] = [
 export default function MilkSubscriptionPlans() {
   const [activePlanId, setActivePlanId] = useState<string | null>(null);
   const [selectedSizeIndex, setSelectedSizeIndex] = useState<number>(1);
+  const [selectedMilkType, setSelectedMilkType] = useState<"Cow Milk" | "Buffalo Milk">("Buffalo Milk");
+  const [selectedDuration, setSelectedDuration] = useState<7 | 15 | 30>(15);
+  const [selectedQuantity, setSelectedQuantity] = useState<"500 ml" | "1 L">("500 ml");
   const [addedToast, setAddedToast] = useState<string | null>(null);
 
   const activePlan = activePlanId ? PLANS_BY_ID[activePlanId] : null;
   const activeSize = activePlan ? activePlan.sizes[selectedSizeIndex] ?? activePlan.sizes[1] : null;
 
-  const openPlanModal = (planId: string) => {
+  const openPlanModal = (planId: string, sizeIdx = 1) => {
     setActivePlanId(planId);
-    setSelectedSizeIndex(1); // default 500 ml
+    setSelectedSizeIndex(sizeIdx);
   };
 
-  const handleAddPlanToBasket = () => {
+  const handleReviewCurrentPlan = (milkOverride?: "Cow Milk" | "Buffalo Milk") => {
+    const milk = milkOverride ?? selectedMilkType;
+    if (milkOverride) setSelectedMilkType(milkOverride);
+    const planId =
+      selectedDuration === 7
+        ? "sub-7-day-trial"
+        : selectedDuration === 30
+        ? "sub-30-day-month"
+        : "sub-15-day-family";
+    const sizeIdx = selectedQuantity === "1 L" ? 2 : 1;
+    openPlanModal(planId, sizeIdx);
+    void milk;
+  };
+
+  const handleAddPlanToBasket = (sourceEl?: HTMLElement | null) => {
     if (!activePlan || !activeSize) return;
-    const cartItemId = `${activePlan.id}-${activeSize.size.replace(/\s+/g, "").toLowerCase()}`;
-    const itemName = `${activePlan.title} (${activeSize.size})`;
+    triggerCartFlyAnimation(sourceEl ?? null, "/images/goldie/nandi-bottle-v2.png");
+    const milkPrefix = selectedMilkType.toLowerCase().replace(/\s+/g, "-");
+    const cartItemId = `${milkPrefix}-${activePlan.id}-${activeSize.size.replace(/\s+/g, "").toLowerCase()}`;
+    const itemName = `${selectedMilkType} — ${activePlan.title} (${activeSize.size})`;
 
     try {
       const existing = JSON.parse(localStorage.getItem("nandi_cart_items") || "[]");
@@ -152,28 +172,125 @@ export default function MilkSubscriptionPlans() {
       className="nf-sub-section"
       aria-label="Nandi Farms Milk Subscription Plans"
     >
-      <div className="subscription-heading">
-        <h1>Nandi Farms Milk Subscription Plans</h1>
-        <p>Pure A2 Desi Cow Milk • Delivered Chilled in Glass</p>
-      </div>
-
-      <div className="nf-sub-banner-wrap">
+      <div className="milk-subscriptions">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/milk-subscription-plans-v2.jpg"
-          alt="Nandi Farms Milk Subscription Plans — 7-Day Trial Pass, 15-Day Family Pass, 30-Day Pure Month Pass"
-          className="nf-sub-banner-img"
+          src="/images/milk-subscriptions-background.jpg"
+          alt="Nandi Farms milk subscription plans"
+          className="subscription-background"
         />
 
-        {PLAN_HOTSPOTS.map((spot) => (
-          <button
-            key={spot.planId}
-            type="button"
-            onClick={() => openPlanModal(spot.planId)}
-            aria-label={spot.label}
-            className="nf-sub-hotspot"
-            style={{ left: spot.left, width: spot.width }}
-          />
-        ))}
+        {/* Main Header */}
+        <h1 className="subscription-title">Milk subscriptions</h1>
+
+        <button
+          type="button"
+          className="manage-subscription"
+          onClick={() => handleReviewCurrentPlan()}
+        >
+          Manage subscription
+        </button>
+
+        {/* Cow Milk Card */}
+        <h2 className="cow-title">Cow Milk</h2>
+        <button
+          type="button"
+          className="cow-plans"
+          onClick={() => handleReviewCurrentPlan("Cow Milk")}
+        >
+          View cow plans
+        </button>
+
+        {/* Buffalo Milk Card */}
+        <h2 className="buffalo-title">Buffalo Milk</h2>
+        <button
+          type="button"
+          className="buffalo-plans"
+          onClick={() => handleReviewCurrentPlan("Buffalo Milk")}
+        >
+          View buffalo plans
+        </button>
+
+        {/* Cow Bottle Branding */}
+        <div className="bottle-brand cow-brand">
+          <strong>Nandi</strong>
+          <small>– FARMS –</small>
+        </div>
+
+        {/* Buffalo Bottle Branding */}
+        <div className="bottle-brand buffalo-brand">
+          <strong>Nandi</strong>
+          <small>– FARMS –</small>
+        </div>
+
+        {/* Subscription Configuration */}
+        <h2 className="plan-title">{selectedMilkType} plans</h2>
+
+        <span className="example-label">Example configuration</span>
+
+        <span className="plan-summary">
+          {selectedMilkType} · {selectedQuantity} · {selectedDuration} days
+        </span>
+
+        {/* Duration */}
+        <h3 className="duration-label">Duration</h3>
+
+        <button
+          type="button"
+          className={`duration-seven ${selectedDuration === 7 ? "is-active" : ""}`}
+          onClick={() => setSelectedDuration(7)}
+        >
+          {selectedDuration === 7 && <span className="pill-check" aria-hidden="true">✓</span>}
+          <span>7 days</span>
+        </button>
+
+        <button
+          type="button"
+          className={`duration-fifteen ${selectedDuration === 15 ? "is-active" : ""}`}
+          onClick={() => setSelectedDuration(15)}
+        >
+          {selectedDuration === 15 && <span className="pill-check" aria-hidden="true">✓</span>}
+          <span>15 days</span>
+        </button>
+
+        <button
+          type="button"
+          className={`duration-thirty ${selectedDuration === 30 ? "is-active" : ""}`}
+          onClick={() => setSelectedDuration(30)}
+        >
+          {selectedDuration === 30 && <span className="pill-check" aria-hidden="true">✓</span>}
+          <span>30 days</span>
+        </button>
+
+        {/* Quantity */}
+        <h3 className="delivery-label">Per delivery</h3>
+
+        <button
+          type="button"
+          className={`quantity-small ${selectedQuantity === "500 ml" ? "is-active" : ""}`}
+          onClick={() => setSelectedQuantity("500 ml")}
+        >
+          {selectedQuantity === "500 ml" && <span className="pill-check" aria-hidden="true">✓</span>}
+          <span>500 ml</span>
+        </button>
+
+        <button
+          type="button"
+          className={`quantity-large ${selectedQuantity === "1 L" ? "is-active" : ""}`}
+          onClick={() => setSelectedQuantity("1 L")}
+        >
+          {selectedQuantity === "1 L" && <span className="pill-check" aria-hidden="true">✓</span>}
+          <span>1 L</span>
+        </button>
+
+        {/* Review Plan */}
+        <button
+          type="button"
+          className="review-plan"
+          onClick={() => handleReviewCurrentPlan()}
+        >
+          Review plan
+        </button>
       </div>
 
       {/* Subscription Plan Detail Modal with 250 ml / 500 ml / 1 Litre Box Options */}
@@ -208,7 +325,7 @@ export default function MilkSubscriptionPlans() {
             <div className="nf-sub-modal-info-col">
               <span className="nf-sub-modal-badge">{activePlan.badge}</span>
               <h3 id="nf-sub-modal-title" className="nf-sub-modal-title">
-                {activePlan.title}
+                {selectedMilkType} — {activePlan.title}
               </h3>
               <p className="nf-sub-modal-price">
                 ₹{activeSize.price.toLocaleString("en-IN")}{" "}
@@ -246,7 +363,7 @@ export default function MilkSubscriptionPlans() {
 
               <button
                 type="button"
-                onClick={handleAddPlanToBasket}
+                onClick={(e) => handleAddPlanToBasket(e.currentTarget)}
                 className="nf-sub-modal-cta"
               >
                 Add {activeSize.size} Plan to Basket — ₹{activeSize.price.toLocaleString("en-IN")}
