@@ -8,6 +8,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronDown, Minus, Plus, Search, ShoppingBag, ShoppingBasket, User } from "lucide-react";
 import MilkDripHeaderCanvas from "@/components/MilkDripHeaderCanvas";
+import { triggerCartFlyAnimation } from "@/lib/cartFlyAnimation";
 import "./PureDawnHero.css";
 
 interface MilkVariant {
@@ -210,7 +211,8 @@ export default function PureDawnHero() {
     return () => ctx.revert();
   }, []);
 
-  const handleAddToOrder = () => {
+  const handleAddToOrder = (sourceEl?: HTMLElement | null) => {
+    triggerCartFlyAnimation(sourceEl ?? null, activeProduct.image);
     try {
       const existing = JSON.parse(localStorage.getItem("nandi_cart_items") || "[]");
       const items = Array.isArray(existing) ? existing : [];
@@ -386,16 +388,7 @@ export default function PureDawnHero() {
           </div>
 
           {/* Centered Floating Purchase Pill Directly Below Milk Bottle */}
-          <div className="relative z-30 flex items-center gap-3 rounded-full bg-white/85 p-1.5 pl-4 shadow-md backdrop-blur-xs">
-            <div className="pr-1">
-              <div className="text-[10px] font-semibold tracking-wider text-black/60 uppercase">
-                {activeProduct.sizeLabel}
-              </div>
-              <div className="font-display text-xl leading-none font-extrabold text-[#1A1814] sm:text-2xl">
-                ₹{activeProduct.price}
-              </div>
-            </div>
-
+          <div className="relative z-30 flex items-center gap-3 rounded-full bg-white/85 p-1.5 shadow-md backdrop-blur-xs">
             <div className="flex items-center rounded-full bg-white px-1.5 py-1 shadow-2xs">
               <button
                 type="button"
@@ -420,7 +413,7 @@ export default function PureDawnHero() {
 
             <button
               type="button"
-              onClick={handleAddToOrder}
+              onClick={(e) => handleAddToOrder(e.currentTarget)}
               className="rounded-full bg-[#314228] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#24321d] active:scale-95 sm:px-5 sm:text-sm"
             >
               {addedFeedback ? "Added!" : "Add to cart"}

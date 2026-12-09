@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { PRODUCTS } from "@/data/products";
 import { Product } from "@/types";
+import { triggerCartFlyAnimation } from "@/lib/cartFlyAnimation";
 
 interface SectionDef {
   id: string;
@@ -112,7 +113,8 @@ export default function HomeStorefrontSections() {
     };
   }, []);
 
-  const handleAddToCart = (product: Product) => {
+  const handleAddToCart = (product: Product, sourceEl: HTMLElement | null) => {
+    triggerCartFlyAnimation(sourceEl, product.image);
     try {
       const saved: StoredCartItem[] = JSON.parse(
         localStorage.getItem("nandi_cart_items") || "[]",
@@ -219,7 +221,7 @@ export default function HomeStorefrontSections() {
 
                           <button
                             type="button"
-                            onClick={() => handleAddToCart(product)}
+                            onClick={(e) => handleAddToCart(product, e.currentTarget)}
                             className="px-4 py-1.5 rounded-md border border-[#1b7a3d] bg-[#f6fbf7] text-[#1b7a3d] text-[12px] font-bold hover:bg-[#1b7a3d] hover:text-white transition-colors cursor-pointer"
                           >
                             {qty > 0 ? `ADD (${qty})` : "ADD"}
