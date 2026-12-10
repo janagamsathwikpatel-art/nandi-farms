@@ -48,7 +48,10 @@ export default function MilkDripHeaderCanvas() {
         const phase = elapsed * 1.45; // smooth ~4.3s gentle viscous cycle
         const swell = 1 + 0.045 * (0.5 - 0.5 * Math.cos(phase));
         const destH = h * swell;
-        const stripW = 14;
+        const stripW = 2;
+
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
 
         for (let x = 0; x < w; x += stripW) {
           const sw = Math.min(stripW, w - x);
