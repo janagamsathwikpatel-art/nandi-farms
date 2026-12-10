@@ -5,31 +5,107 @@ import NandiFarmsFooter from "@/components/NandiFarmsFooter";
 import ContactModal from "@/components/ContactModal";
 import MilkSubscriptionModal from "@/components/MilkSubscriptionModal";
 import NandiHeader from "@/components/NandiHeader";
-import Link from "next/link";
 import "./about.css";
-
-const JOURNEY_STORIES = [
-  "It started at home, with a simple love for fresh milk.",
-  "Then our neighbours started asking for the same milk.",
-  "A small family habit grew into Nandi Farms.",
-];
 
 export default function AboutPage() {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isSubModalOpen, setIsSubModalOpen] = useState(false);
-  const [activeStoryIndex, setActiveStoryIndex] = useState(1);
-  const [storyAnimKey, setStoryAnimKey] = useState(0);
-
-  const showStory = (index: number) => {
-    setActiveStoryIndex(index);
-    setStoryAnimKey((k) => k + 1);
-  };
 
   return (
     <div className="about-page">
       <div className="about-header-shell"><NandiHeader /></div>
 
       <main className="about-editorial">
+        <div className="nandi-process-shell">
+          <section className="nandi-process" aria-label="Nandi Farms milk production process">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/about-farm-process.jpg"
+              alt="Nandi Farms milk production process"
+              className="process-background"
+            />
+
+            {/* Nandi Farms Branding */}
+            <div className="nandi-brand">
+              <h1>Nandi</h1>
+              <span className="brand-farms">— FARMS —</span>
+            </div>
+
+            <span className="trademark">TM</span>
+
+            {/* Tagline */}
+            <p className="nandi-tagline">
+              Started for our family, grown for every family.
+            </p>
+
+            {/* Process Step 1 */}
+            <div className="process-step" style={{ "--x": "8.7%" } as React.CSSProperties}>
+              <span className="step-number">1</span>
+              <div className="step-text">
+                Clean &amp; Hygienic<br />
+                Sheds
+              </div>
+            </div>
+
+            {/* Process Step 2 */}
+            <div className="process-step" style={{ "--x": "25.2%" } as React.CSSProperties}>
+              <span className="step-number">2</span>
+              <div className="step-text">
+                Nutritious Green<br />
+                Fodder Feeding
+              </div>
+            </div>
+
+            {/* Process Step 3 */}
+            <div className="process-step" style={{ "--x": "41.8%" } as React.CSSProperties}>
+              <span className="step-number">3</span>
+              <div className="step-text">
+                Fresh Milk<br />
+                Collection
+              </div>
+            </div>
+
+            {/* Process Step 4 */}
+            <div className="process-step" style={{ "--x": "58.4%" } as React.CSSProperties}>
+              <span className="step-number">4</span>
+              <div className="step-text">
+                Pure &amp; Hygienic<br />
+                Milk Packaging
+              </div>
+            </div>
+
+            {/* Process Step 5 */}
+            <div className="process-step" style={{ "--x": "75.3%" } as React.CSSProperties}>
+              <span className="step-number">5</span>
+              <div className="step-text delivery-text">
+                Temperature-Controlled<br />
+                Cold Delivery to our store
+              </div>
+            </div>
+
+            {/* Process Step 6 */}
+            <div className="process-step" style={{ "--x": "91.9%" } as React.CSSProperties}>
+              <span className="step-number">6</span>
+              <div className="step-text">
+                Fresh Milk Delivered<br />
+                to Your Home
+              </div>
+            </div>
+
+            {/* Milk Packet Branding */}
+            <div className="mini-brand packet-brand">
+              <strong>Nandi</strong>
+              <small>FARMS</small>
+            </div>
+
+            {/* Delivery Truck Branding */}
+            <div className="mini-brand truck-brand">
+              <strong>Nandi</strong>
+              <small>FARMS</small>
+            </div>
+          </section>
+        </div>
+
         <div className="farm-story-shell">
           <section className="farm-story" aria-labelledby="about-heading">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -56,138 +132,47 @@ export default function AboutPage() {
           </section>
         </div>
 
-        <section className="farm-journey" id="founder-letter" aria-labelledby="journey-heading">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/farm-journey.jpg"
-            alt="Nandi Farms journey"
-            className="journey-image"
-          />
+        <div className="storybook-shell">
+          <section className="nandi-storybook nandi-storybook-right" aria-label="Immani Chaitanya — When neighbours began asking">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/storybook-book-1.png"
+              alt="Immani Chaitanya — When neighbours began asking"
+              className="storybook-background"
+            />
 
-          <div className="journey-heading">
-            <h2 id="journey-heading">From one doorstep to the next</h2>
-            <p>Follow the story of how Nandi Farms began.</p>
-          </div>
+            <div className="ceo-name">Immani Chaitanya</div>
+            <div className="ceo-role">CEO</div>
 
-          <button
-            type="button"
-            className="farm-marker home"
-            onClick={() => showStory(0)}
-          >
-            Our home
-          </button>
+            <div className="neighbours-story">
+              <h2>When neighbours began asking</h2>
+              <p>
+                The milk the family produced at home became something neighbours wanted to share. That
+                family routine was the beginning of Nandi Farms.
+              </p>
+            </div>
+          </section>
 
-          <button
-            type="button"
-            className="farm-marker neighbours"
-            onClick={() => showStory(1)}
-          >
-            Our neighbours
-          </button>
+          <section className="nandi-storybook nandi-storybook-left" aria-label="IVR Chowdary — Where the farm began">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/storybook-book-2.png"
+              alt="IVR Chowdary — Where the farm began"
+              className="storybook-background"
+            />
 
-          <button
-            type="button"
-            className="farm-marker farm"
-            onClick={() => showStory(2)}
-          >
-            Nandi Farms
-          </button>
-
-          <div
-            key={storyAnimKey}
-            className={`story-popup ${storyAnimKey > 0 ? "animate" : ""}`}
-            id="storyPopup"
-          >
-            {JOURNEY_STORIES[activeStoryIndex]}
-          </div>
-        </section>
-
-        <section className="founders-section" aria-label="Two paths, one farm">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/founders-promise-tree.jpg"
-            className="founders-background"
-            alt="Nandi Farms founders journey"
-          />
-
-          <h1 className="main-heading">
-            Two paths, one farm
-          </h1>
-
-          {/* Left Founder */}
-          <div className="founder-info founder-left">
-            <h2>IMMANI CHAITANYA</h2>
-            <p>CEO</p>
-          </div>
-
-          {/* Right Founder */}
-          <div className="founder-info founder-right">
-            <h2>IVR CHOWDARY</h2>
-            <p>Managing Director</p>
-          </div>
-
-          {/* Left Timeline */}
-          <div className="timeline timeline-left">
-            <div className="milestone">
-              <h3>Before Nandi Farms</h3>
-              <p>Experience before the farm</p>
+            <div className="farm-origin">
+              <h2>Where the farm began</h2>
+              <p>
+                One cow and one buffalo supplied milk for the household. The family paid attention to what
+                the animals ate and how the milk was handled.
+              </p>
             </div>
 
-            <div className="milestone">
-              <h3>Starting the farm</h3>
-              <p>Their part in starting the business</p>
-            </div>
-
-            <div className="milestone">
-              <h3>Today</h3>
-              <p>What they lead today</p>
-            </div>
-          </div>
-
-          {/* Right Timeline */}
-          <div className="timeline timeline-right">
-            <div className="milestone">
-              <h3>Before Nandi Farms</h3>
-              <p>Experience before the farm</p>
-            </div>
-
-            <div className="milestone">
-              <h3>Starting the farm</h3>
-              <p>Their part in starting the farm</p>
-            </div>
-
-            <div className="milestone">
-              <h3>Today</h3>
-              <p>What they lead today</p>
-            </div>
-          </div>
-
-          <h2 className="farm-name">Nandi Farms</h2>
-        </section>
-
-        <section className="then-now-section" aria-labelledby="then-now-heading">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/then-now-background.jpg"
-            alt="Nandi Farms then and now"
-            className="then-now-background"
-          />
-
-          <div className="then-now-heading">
-            <h2 id="then-now-heading">Then and now</h2>
-            <p>From a family habit to Nandi Farms.</p>
-          </div>
-
-          <div className="early-days">
-            <h3>The early days</h3>
-            <p>Milk for our own household.</p>
-          </div>
-
-          <div className="farm-today">
-            <h3>Nandi Farms today</h3>
-            <p>A family habit shared with our neighbours.</p>
-          </div>
-        </section>
+            <div className="director-name">IVR Chowdary</div>
+            <div className="director-role">Managing Director</div>
+          </section>
+        </div>
       </main>
 
       <NandiFarmsFooter
