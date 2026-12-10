@@ -42,9 +42,6 @@ export default function CheckoutPage() {
   return (
     <main className={`checkout-page ${nandiFarmFonts}`}>
       <NandiHeader count={count} />
-      <section className="checkout-hero">
-        <h1>Your basket, freshly gathered.</h1>
-      </section>
 
       <form className="checkout-content" onSubmit={(event) => { event.preventDefault(); setSubmitted(true); }}>
         <section className="checkout-details" aria-labelledby="delivery-heading">

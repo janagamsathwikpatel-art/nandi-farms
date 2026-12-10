@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap');
 
 .nf-sub-section {
   position: relative;
@@ -9,39 +9,273 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding-bottom: 24px;
+  padding: 12px 0 24px;
 }
 
-.subscription-heading {
-  text-align: center;
-  padding: 28px 20px 14px;
-  background: transparent;
-}
-
-.subscription-heading h1 {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(24px, 2.8vw, 38px);
-  font-weight: 700;
-  color: #203522;
-  letter-spacing: -1.0px;
-  line-height: 1.18;
-  margin: 0 0 8px;
-}
-
-.subscription-heading p {
-  font-family: 'Lora', serif;
-  font-size: clamp(13px, 1.2vw, 17px);
-  font-weight: 500;
-  color: #342D24;
-  margin: 0;
-}
-
-.nf-sub-banner-wrap {
+.milk-subscriptions {
   position: relative;
   width: 100%;
-  max-width: 1160px;
-  aspect-ratio: 1024 / 413;
-  margin: 0 auto;
+  max-width: 1280px;
+  overflow: hidden;
+  container-type: inline-size;
+  color: #162e1c;
+}
+
+.milk-subscriptions * {
+  box-sizing: border-box;
+}
+
+.subscription-background {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.subscription-title {
+  position: absolute;
+  top: 4.5%;
+  left: 3.3%;
+  margin: 0;
+  font-family: 'Lora', serif;
+  font-size: 5.2cqw;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #162e1c;
+  line-height: 1.05;
+}
+
+.manage-subscription {
+  position: absolute;
+  top: 8.1%;
+  right: 3.4%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: 'Lora', serif;
+  font-size: 1.5cqw;
+  font-weight: 600;
+  color: #162e1c;
+}
+
+.cow-title {
+  position: absolute;
+  top: 26.5%;
+  left: 6.2%;
+  margin: 0;
+  font-family: 'Lora', serif;
+  font-size: 4cqw;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #162e1c;
+}
+
+.cow-plans {
+  position: absolute;
+  top: 58.3%;
+  left: 5.5%;
+  width: 19%;
+  height: 5.4%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Lora', serif;
+  font-size: 1.45cqw;
+  font-weight: 700;
+  color: #162e1c;
+}
+
+.buffalo-title {
+  position: absolute;
+  top: 26.5%;
+  left: 53.6%;
+  margin: 0;
+  font-family: 'Lora', serif;
+  font-size: 4cqw;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff8ee;
+}
+
+.buffalo-plans {
+  position: absolute;
+  top: 58.3%;
+  left: 53.3%;
+  width: 20.8%;
+  height: 5.4%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Lora', serif;
+  font-size: 1.45cqw;
+  font-weight: 700;
+  color: #4a1210;
+}
+
+.bottle-brand {
+  position: absolute;
+  top: 46.6%;
+  width: 8.4%;
+  text-align: center;
+  color: #7c1f1a;
+  line-height: 0.96;
+  pointer-events: none;
+}
+
+.bottle-brand strong {
+  display: block;
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 1.48cqw;
+  font-weight: 700;
+}
+
+.bottle-brand small {
+  display: block;
+  font-size: 0.62cqw;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-top: 0.1cqw;
+}
+
+.cow-brand { left: 29.5%; }
+.buffalo-brand { left: 78.6%; }
+
+.plan-title {
+  position: absolute;
+  top: 75.8%;
+  left: 6.8%;
+  margin: 0;
+  font-family: 'Lora', serif;
+  font-size: 2.65cqw;
+  font-weight: 700;
+  color: #162e1c;
+}
+
+.example-label {
+  position: absolute;
+  top: 76.8%;
+  left: 40%;
+  font-family: 'Lora', serif;
+  font-style: italic;
+  font-size: 1.48cqw;
+  font-weight: 500;
+  color: #4f463c;
+}
+
+.plan-summary {
+  position: absolute;
+  top: 76.4%;
+  left: 57%;
+  font-family: 'Lora', serif;
+  font-size: 1.88cqw;
+  font-weight: 700;
+  color: #162e1c;
+}
+
+.duration-label {
+  position: absolute;
+  top: 81.8%;
+  left: 6.8%;
+  margin: 0;
+  font-family: 'Lora', serif;
+  font-size: 1.88cqw;
+  font-weight: 700;
+  color: #162e1c;
+}
+
+.duration-seven,
+.duration-fifteen,
+.duration-thirty,
+.quantity-small,
+.quantity-large {
+  position: absolute;
+  top: 86.2%;
+  height: 6.2%;
+  background: #fbf3e4;
+  border: 1.5px solid #9c9581;
+  border-radius: 11px;
+  padding: 0 0.9cqw;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6cqw;
+  font-family: 'Lora', serif;
+  font-size: 1.32cqw;
+  font-weight: 700;
+  color: #162e1c;
+  transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.duration-seven.is-active,
+.duration-fifteen.is-active,
+.duration-thirty.is-active,
+.quantity-small.is-active,
+.quantity-large.is-active {
+  background: #1f421f;
+  border-color: #1f421f;
+  color: #ffffff;
+}
+
+.pill-check {
+  width: 1.55cqw;
+  height: 1.55cqw;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #1f421f;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95cqw;
+  font-weight: 900;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.duration-seven { left: 6.7%; width: 10.8%; }
+.duration-fifteen { left: 18.4%; width: 12.6%; }
+.duration-thirty { left: 31.7%; width: 10.7%; }
+
+.delivery-label {
+  position: absolute;
+  top: 81.8%;
+  left: 46.7%;
+  margin: 0;
+  font-family: 'Lora', serif;
+  font-size: 1.88cqw;
+  font-weight: 700;
+  color: #162e1c;
+}
+
+.quantity-small { left: 46.7%; width: 13%; }
+.quantity-large { left: 60.5%; width: 9.5%; }
+
+.review-plan {
+  position: absolute;
+  top: 85.2%;
+  left: 74.2%;
+  width: 20.6%;
+  height: 7%;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Lora', serif;
+  font-size: 1.75cqw;
+  font-weight: 700;
+  color: #ffffff;
 }
 
 .nf-sub-banner-img {
@@ -196,12 +430,47 @@
   color: #5b544c;
 }
 
-/* 250 ml / 500 ml / 1 Litre Box Selector */
+/* 500 ml / 1 Litre Box Selector */
 .nf-sub-size-boxes {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   margin-bottom: 16px;
+}
+
+.milk-card-tick {
+  position: absolute;
+  top: 22.8%;
+  width: 3.4cqw;
+  height: 3.4cqw;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(4px);
+  color: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8cqw;
+  font-weight: 800;
+  cursor: pointer;
+  z-index: 4;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.milk-card-tick.is-selected {
+  background: #ffffff;
+  color: #1d4b26;
+  border-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.cow-card-tick {
+  left: 43.3%;
+}
+
+.buffalo-card-tick {
+  left: 90.6%;
 }
 
 .nf-sub-size-box {
