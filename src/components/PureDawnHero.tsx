@@ -6,8 +6,9 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ChevronDown, Minus, Plus, Search, ShoppingBag, ShoppingBasket, User } from "lucide-react";
+import { ChevronDown, Menu, Minus, Plus, Search, ShoppingBag, ShoppingBasket, User, X } from "lucide-react";
 import MilkDripHeaderCanvas from "@/components/MilkDripHeaderCanvas";
+import HeroMeadowLayer from "@/components/HeroMeadowLayer";
 import { triggerCartFlyAnimation } from "@/lib/cartFlyAnimation";
 import "./PureDawnHero.css";
 
@@ -59,6 +60,7 @@ export default function PureDawnHero() {
   const [basketCount, setBasketCount] = useState(0);
   const [addedFeedback, setAddedFeedback] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const activeProduct = MILK_VARIANTS[activeIndex];
   const basketLabel = String(basketCount).padStart(2, "0");
@@ -264,6 +266,7 @@ export default function PureDawnHero() {
           <nav className="pd-nav" aria-label="Main navigation">
             <Link href="/shop">Shop <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" /></Link>
             <Link href="/categories">Category</Link>
+            <Link href="/subscriptions">Subscriptions</Link>
             <Link href="/about">About Us</Link>
             <Link href="/contact">Contact Us</Link>
           </nav>
@@ -288,8 +291,44 @@ export default function PureDawnHero() {
               <ShoppingBasket size={17} strokeWidth={1.7} aria-hidden="true" />
               <span>{basketLabel}</span>
             </Link>
+            <button
+              type="button"
+              className="pd-menu-toggle"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+            >
+              {menuOpen ? <X size={18} strokeWidth={2} /> : <Menu size={18} strokeWidth={2} />}
+            </button>
           </div>
         </div>
+        {menuOpen && (
+          <div className="pd-mobile-drawer" role="dialog" aria-label="Mobile navigation">
+            <form
+              className="pd-mobile-search"
+              onSubmit={(e) => {
+                setMenuOpen(false);
+                handleSearchSubmit(e);
+              }}
+              role="search"
+            >
+              <Search size={14} strokeWidth={1.8} aria-hidden="true" />
+              <input
+                type="search"
+                placeholder="Search farm products..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                aria-label="Search farm products"
+              />
+            </form>
+            <nav className="pd-mobile-nav" aria-label="Mobile links">
+              <Link href="/shop" onClick={() => setMenuOpen(false)}>Shop</Link>
+              <Link href="/categories" onClick={() => setMenuOpen(false)}>Category</Link>
+              <Link href="/about" onClick={() => setMenuOpen(false)}>About Us</Link>
+              <Link href="/contact" onClick={() => setMenuOpen(false)}>Contact Us</Link>
+            </nav>
+          </div>
+        )}
       </header>
 
       {/* Scroll-Driven Warm Peach-Cream GoldieShowcase Hero */}
@@ -298,22 +337,8 @@ export default function PureDawnHero() {
           className="sticky top-0 flex h-screen w-full flex-col items-center justify-end overflow-hidden pb-6 transition-all duration-700 sm:pb-8"
           style={{ background: activeProduct.bgGradient }}
         >
-          {/* Bottom Organic Sage & Peach Waves */}
-          <svg
-            className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[28vh] w-full"
-            viewBox="0 0 1440 260"
-            preserveAspectRatio="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M0,72 C220,68 410,168 680,260 L0,260 Z"
-              fill="#B5CE92"
-            />
-            <path
-              d="M740,260 C980,208 1190,62 1440,56 L1440,260 Z"
-              fill="#FFC09E"
-            />
-          </svg>
+          {/* Real Grass Curves, Standing Grass, Grazing Buffalo & Cow, and Flying Butterflies */}
+          <HeroMeadowLayer />
 
           {/* Left & Right Editorial Side Copy */}
           <div className="pointer-events-none absolute top-[36%] left-[6%] z-20 hidden md:block lg:left-[8%]">

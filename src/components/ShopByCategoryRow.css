@@ -172,7 +172,11 @@
     height: 90px;
   }
   .nf-cat-row-arrow {
-    top: 38px;
+    top: 30px;
+    width: 30px;
+    height: 30px;
+    background: rgba(250, 245, 234, 0.92);
+    box-shadow: 0 2px 8px rgba(35, 57, 40, 0.12);
     width: 34px;
     height: 34px;
   }
