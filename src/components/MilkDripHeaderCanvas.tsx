@@ -16,7 +16,7 @@ export default function MilkDripHeaderCanvas() {
     if (!ctx) return;
 
     const img = new Image();
-    img.src = "/images/milk-header-creamy.png";
+    img.src = "/images/milk-header-creamy-v2.png";
 
     let rafId = 0;
     let active = true;
