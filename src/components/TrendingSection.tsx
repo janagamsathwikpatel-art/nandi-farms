@@ -120,44 +120,43 @@ export default function TrendingSection() {
             return (
               <li
                 key={product.id}
-                className="group rounded-[22px] bg-gradient-to-br from-[#2D6A4F]/35 via-[#D9A441]/30 to-[#52B788]/25 p-[1.5px] transition-all duration-300 hover:-translate-y-1.5 hover:from-[#40916C] hover:via-[#F4A261] hover:to-[#52B788] hover:shadow-[0_18px_34px_rgba(45,106,79,0.16),0_0_20px_rgba(82,183,136,0.22)]"
+                className="group rounded-[16px] sm:rounded-[22px] bg-gradient-to-br from-[#2D6A4F]/35 via-[#D9A441]/30 to-[#52B788]/25 p-[1.5px] transition-all duration-300 hover:-translate-y-1.5 hover:from-[#40916C] hover:via-[#F4A261] hover:to-[#52B788] hover:shadow-[0_18px_34px_rgba(45,106,79,0.16),0_0_20px_rgba(82,183,136,0.22)]"
               >
-                <div className="flex h-full flex-col justify-between rounded-[20.5px] bg-white/95 p-3 backdrop-blur-md">
+                <div className="flex h-full flex-col justify-between rounded-[14.5px] sm:rounded-[20.5px] bg-white/95 p-2 sm:p-3 backdrop-blur-md">
                   <div>
-                    <div className="mb-2 flex items-center justify-between gap-1">
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E9F5EE] px-2 py-0.5 text-[9.5px] font-bold text-[#1B4332]">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#2D6A4F]" />
-                        DAWN DROP
+                    <div className="mb-1.5 sm:mb-2 flex items-center justify-between gap-1">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-[#E9F5EE] px-1.5 sm:px-2 py-0.5 text-[8px] sm:text-[9.5px] font-bold text-[#1B4332]">
+                        <span className="h-1 w-1 sm:h-1.5 sm:w-1.5 rounded-full bg-[#2D6A4F]" />
+                        DAWN
                       </span>
-                      <span className="rounded-full bg-[#FEF3C7] px-2 py-0.5 text-[9.5px] font-extrabold text-[#B45309]">
+                      <span className="rounded-full bg-[#FEF3C7] px-1.5 sm:px-2 py-0.5 text-[8px] sm:text-[9.5px] font-extrabold text-[#B45309]">
                         20% OFF
                       </span>
                     </div>
 
-                    <div className="relative mb-2.5 flex h-[132px] w-full items-center justify-center overflow-hidden rounded-xl bg-[radial-gradient(circle_at_50%_62%,rgba(183,228,199,0.45),transparent_72%)] sm:h-[148px]">
+                    <div className="relative mb-1.5 sm:mb-2.5 flex h-[86px] w-full items-center justify-center overflow-hidden rounded-xl bg-[radial-gradient(circle_at_50%_62%,rgba(183,228,199,0.45),transparent_72%)] sm:h-[148px]">
                       <img
                         src={product.image}
                         alt={product.name}
-                        className="h-full w-full object-contain p-1 drop-shadow-[0_10px_14px_rgba(18,33,22,0.14)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105"
-                        loading="lazy"
+                        className="h-full w-full object-contain p-0.5 sm:p-1 drop-shadow-[0_10px_14px_rgba(18,33,22,0.14)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105"
                       />
                     </div>
 
-                    <h3 className="min-h-[2.3rem] line-clamp-2 text-[13.5px] font-bold leading-snug tracking-[-0.015em] text-[#111812] sm:text-[14.5px]">
+                    <h3 className="min-h-[1.95rem] sm:min-h-[2.3rem] line-clamp-2 text-[11.5px] font-bold leading-snug tracking-[-0.015em] text-[#111812] sm:text-[14.5px]">
                       {product.name}
                     </h3>
 
-                    <p className="mt-0.5 truncate text-[11.5px] text-[#6B726C]">
+                    <p className="mt-0.5 truncate text-[10px] sm:text-[11.5px] text-[#6B726C]">
                       {product.unit || "1 pack"}
                     </p>
                   </div>
 
-                  <div className="mt-3 flex items-center justify-between gap-2">
-                    <div className="flex items-baseline gap-1.5 leading-tight">
-                      <span className="text-[15.5px] font-extrabold tracking-[-0.02em] text-[#111812] sm:text-[17px]">
+                  <div className="mt-2 sm:mt-3 flex items-center justify-between gap-1 sm:gap-2">
+                    <div className="flex items-baseline gap-1 sm:gap-1.5 leading-tight">
+                      <span className="text-[13px] font-extrabold tracking-[-0.02em] text-[#111812] sm:text-[17px]">
                         ₹{product.price}
                       </span>
-                      <span className="text-[11px] text-[#9CA3AF] line-through">
+                      <span className="text-[9.5px] sm:text-[11px] text-[#9CA3AF] line-through">
                         ₹{mrp}
                       </span>
                     </div>
@@ -165,7 +164,7 @@ export default function TrendingSection() {
                     <button
                       type="button"
                       onClick={(e) => handleAddToCart(product, e.currentTarget)}
-                      className="cursor-pointer rounded-full bg-[#122116] px-3.5 py-1.5 text-[11.5px] font-bold whitespace-nowrap text-white transition-all duration-200 hover:bg-[#1B4332] active:scale-95 sm:px-4 sm:text-[12px]"
+                      className="cursor-pointer rounded-full bg-[#122116] px-2.5 py-1 text-[10px] font-bold whitespace-nowrap text-white transition-all duration-200 hover:bg-[#1B4332] active:scale-95 sm:px-4 sm:py-1.5 sm:text-[12px]"
                     >
                       {qty > 0 ? `+ Add (${qty})` : "+ Add"}
                     </button>

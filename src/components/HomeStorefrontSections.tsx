@@ -181,44 +181,43 @@ export default function HomeStorefrontSections() {
                     return (
                       <li
                         key={product.id}
-                        className="group w-[144px] sm:w-[192px] md:w-[212px] shrink-0 rounded-[18px] sm:rounded-[22px] p-[1.5px] bg-gradient-to-br from-[#2D6A4F]/35 via-[#D9A441]/30 to-[#52B788]/25 transition-all duration-300 hover:-translate-y-1.5 hover:from-[#40916C] hover:via-[#F4A261] hover:to-[#52B788] hover:shadow-[0_18px_34px_rgba(45,106,79,0.16),0_0_20px_rgba(82,183,136,0.22)]"
+                        className="group w-[128px] sm:w-[192px] md:w-[212px] shrink-0 rounded-[16px] sm:rounded-[22px] p-[1.5px] bg-gradient-to-br from-[#2D6A4F]/35 via-[#D9A441]/30 to-[#52B788]/25 transition-all duration-300 hover:-translate-y-1.5 hover:from-[#40916C] hover:via-[#F4A261] hover:to-[#52B788] hover:shadow-[0_18px_34px_rgba(45,106,79,0.16),0_0_20px_rgba(82,183,136,0.22)]"
                       >
-                        <div className="h-full rounded-[16.5px] sm:rounded-[20.5px] bg-white/92 backdrop-blur-md p-2 sm:p-3 flex flex-col justify-between">
+                        <div className="h-full rounded-[14.5px] sm:rounded-[20.5px] bg-white/92 backdrop-blur-md p-1.5 sm:p-3 flex flex-col justify-between">
                           <div>
                             <div className="flex items-center justify-between gap-1 mb-1 sm:mb-1.5">
-                              <span className="inline-flex items-center gap-1 rounded-full bg-[#E9F5EE] text-[#1B4332] text-[8px] sm:text-[9.5px] font-bold px-1.5 sm:px-2 py-0.5">
+                              <span className="inline-flex items-center gap-1 rounded-full bg-[#E9F5EE] text-[#1B4332] text-[7.5px] sm:text-[9.5px] font-bold px-1.5 sm:px-2 py-0.5">
                                 <span className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-[#2D6A4F]" />
                                 DAWN
                               </span>
-                              <span className="rounded-full bg-[#FEF3C7] text-[#B45309] text-[8px] sm:text-[9.5px] font-extrabold px-1.5 sm:px-2 py-0.5">
+                              <span className="rounded-full bg-[#FEF3C7] text-[#B45309] text-[7.5px] sm:text-[9.5px] font-extrabold px-1.5 sm:px-2 py-0.5">
                                 20% OFF
                               </span>
                             </div>
 
-                            <div className="relative h-[88px] sm:h-[128px] w-full rounded-xl flex items-center justify-center bg-[radial-gradient(circle_at_50%_62%,rgba(183,228,199,0.45),transparent_72%)] mb-1.5 sm:mb-2 overflow-visible">
+                            <div className="relative h-[74px] sm:h-[128px] w-full rounded-xl flex items-center justify-center bg-[radial-gradient(circle_at_50%_62%,rgba(183,228,199,0.45),transparent_72%)] mb-1 sm:mb-2 overflow-visible">
                               <img
                                 src={product.image}
                                 alt={product.name}
                                 className="w-full h-full object-contain p-0.5 sm:p-1 drop-shadow-[0_10px_14px_rgba(18,33,22,0.14)] transition-transform duration-300 group-hover:scale-105 group-hover:-translate-y-1"
-                                loading="lazy"
                               />
                             </div>
 
-                            <h3 className="text-[11.5px] sm:text-[13.5px] font-bold tracking-[-0.015em] text-[#111812] leading-snug line-clamp-2 min-h-[1.95rem] sm:min-h-[2.3rem]">
+                            <h3 className="text-[11px] sm:text-[13.5px] font-bold tracking-[-0.015em] text-[#111812] leading-snug line-clamp-2 min-h-[1.85rem] sm:min-h-[2.3rem]">
                               {product.name}
                             </h3>
 
-                            <p className="text-[10px] sm:text-[11.5px] text-[#6B726C] mt-0.5 truncate">
+                            <p className="text-[9.5px] sm:text-[11.5px] text-[#6B726C] mt-0.5 truncate">
                               {product.unit || "1 pack"}
                             </p>
                           </div>
 
-                          <div className="mt-2 sm:mt-2.5 flex items-center justify-between gap-1.5 sm:gap-2">
+                          <div className="mt-1.5 sm:mt-2.5 flex items-center justify-between gap-1 sm:gap-2">
                             <div className="flex items-baseline gap-1 sm:gap-1.5 leading-tight">
-                              <span className="text-[13px] sm:text-[15px] font-extrabold tracking-[-0.02em] text-[#111812]">
+                              <span className="text-[12px] sm:text-[15px] font-extrabold tracking-[-0.02em] text-[#111812]">
                                 ₹{product.price}
                               </span>
-                              <span className="text-[9.5px] sm:text-[11px] text-[#9CA3AF] line-through">
+                              <span className="text-[9px] sm:text-[11px] text-[#9CA3AF] line-through">
                                 ₹{mrp}
                               </span>
                             </div>
@@ -226,7 +225,7 @@ export default function HomeStorefrontSections() {
                             <button
                               type="button"
                               onClick={(e) => handleAddToCart(product, e.currentTarget)}
-                              className="px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-[#122116] text-white text-[10px] sm:text-[11.5px] font-bold transition-all duration-200 hover:bg-[#1B4332] sm:group-hover:px-4 active:scale-95 cursor-pointer"
+                              className="px-2 py-0.5 sm:px-3.5 sm:py-1.5 rounded-full bg-[#122116] text-white text-[9.5px] sm:text-[11.5px] font-bold transition-all duration-200 hover:bg-[#1B4332] sm:group-hover:px-4 active:scale-95 cursor-pointer"
                             >
                               {qty > 0 ? `+ Add (${qty})` : "+ Add"}
                             </button>
