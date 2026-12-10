@@ -133,9 +133,9 @@ export default function PureDawnHero() {
           trigger: container,
           start: "top top",
           end: "bottom bottom",
-          scrub: 0.75,
+          scrub: 0.15,
           onUpdate: (self) => {
-            setActiveIndex(self.progress < 0.5 ? 0 : 1);
+            setActiveIndex(self.progress < 0.23 ? 0 : 1);
           },
         },
       });
@@ -143,13 +143,13 @@ export default function PureDawnHero() {
       tl.to(
         splashRef.current,
         {
-          yPercent: -35,
-          scaleY: 1.12,
-          opacity: 0.65,
-          duration: 0.35,
+          yPercent: -24,
+          scaleY: 1.08,
+          opacity: 0.72,
+          duration: 0.18,
           ease: "power2.in",
         },
-        0.1,
+        0.06,
       )
         .to(
           splashRef.current,
@@ -157,54 +157,54 @@ export default function PureDawnHero() {
             yPercent: 0,
             scaleY: 1.02,
             opacity: 0.96,
-            duration: 0.45,
+            duration: 0.22,
             ease: "power2.out",
           },
-          0.45,
+          0.25,
         )
         .to(
           bottleRefs.current[0],
           {
-            yPercent: 45,
-            scale: 0.86,
-            rotation: -6,
+            yPercent: -12,
+            scale: 0.94,
+            rotation: -3,
             opacity: 0,
-            duration: 0.5,
-            ease: "power2.inOut",
+            duration: 0.17,
+            ease: "power2.in",
           },
-          0.18,
+          0.05,
         )
         .to(
           textRefs.current[0],
           {
-            yPercent: -25,
+            yPercent: -16,
             opacity: 0,
-            duration: 0.45,
+            duration: 0.17,
             ease: "power2.in",
           },
-          0.18,
+          0.05,
         )
         .to(
           bottleRefs.current[1],
           {
             yPercent: 0,
-            scale: 1.04,
+            scale: 1.03,
             rotation: 0,
             opacity: 1,
-            duration: 0.55,
+            duration: 0.2,
             ease: "power3.out",
           },
-          0.22,
+          0.24,
         )
         .to(
           textRefs.current[1],
           {
             yPercent: 0,
             opacity: 1,
-            duration: 0.5,
+            duration: 0.2,
             ease: "power3.out",
           },
-          0.25,
+          0.24,
         );
     }, scrollContainerRef);
 
@@ -292,8 +292,8 @@ export default function PureDawnHero() {
         </div>
       </header>
 
-      {/* Scroll-Driven Warm Yellow GoldieShowcase Hero */}
-      <div ref={scrollContainerRef} className="relative h-[220vh] w-full">
+      {/* Scroll-Driven Warm Peach-Cream GoldieShowcase Hero */}
+      <div ref={scrollContainerRef} className="relative h-[150vh] w-full">
         <div
           className="sticky top-0 flex h-screen w-full flex-col items-center justify-end overflow-hidden pb-6 transition-all duration-700 sm:pb-8"
           style={{ background: activeProduct.bgGradient }}

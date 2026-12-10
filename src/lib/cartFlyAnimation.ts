@@ -105,7 +105,7 @@ export function triggerCartFlyAnimation(
     );
   }
 
-  const spawnSparkle = (x: number, y: number, idx: number, dur = 620) => {
+  const spawnSparkle = (x: number, y: number, idx: number, dur = 1100) => {
     const dot = document.createElement("div");
     const isStar = idx % 2 === 0;
     const col = colors[idx % colors.length];
@@ -231,8 +231,8 @@ export function triggerCartFlyAnimation(
       const midY = endY + 55 + (i % 4) * 28;
       const dropY = vh + 50;
       const rot = ((i % 2 === 0 ? 1 : -1) * (120 + (i % 5) * 45));
-      const fallDur = 1350 + (i % 5) * 140;
-      const delay = (i % 4) * 45;
+      const fallDur = 2800 + (i % 5) * 280;
+      const delay = (i % 5) * 90;
 
       el.animate(
         [
@@ -253,7 +253,7 @@ export function triggerCartFlyAnimation(
         {
           duration: fallDur,
           delay,
-          easing: "cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+          easing: "cubic-bezier(0.22, 0.61, 0.36, 1)",
           fill: "forwards",
         },
       );
@@ -261,15 +261,15 @@ export function triggerCartFlyAnimation(
 
     setTimeout(() => {
       layer.remove();
-    }, 2200);
+    }, 4400);
   };
 
   // Phase 1: 5 staggered golden-halo product orbs gliding slowly along arc to Basket
   const ctrlX = (startX + endX) / 2 + (endX >= startX ? 45 : -45);
   const ctrlY = Math.min(startY, endY) - 145;
-  const orbDelays = [0, 120, 240, 360, 480];
+  const orbDelays = [0, 220, 440, 660, 880];
   const orbSizes = [50, 42, 36, 30, 26];
-  const flyDuration = 1250;
+  const flyDuration = 2200;
   let landedCount = 0;
 
   orbDelays.forEach((delay, idx) => {
