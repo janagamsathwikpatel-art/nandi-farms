@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageLoader from "@/components/PageLoader";
 import PureDawnHero from "@/components/PureDawnHero";
 import MilkSubscriptionPlans from "@/components/MilkSubscriptionPlans";
 import ShopByCategoryRow from "@/components/ShopByCategoryRow";
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 export default function Home() {
   return (
     <div>
+      <PageLoader />
       <main>
         <PureDawnHero />
         <MilkSubscriptionPlans />
