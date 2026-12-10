@@ -165,49 +165,42 @@
 }
 
 @media (max-width: 900px) {
+  .nf-header,
+  .nandi-motion .site-header.nf-header {
+    max-width: 100vw;
+    overflow-x: clip;
+  }
   .nf-header .nf-wavy-bar,
   .nandi-motion .site-header.nf-header .nf-wavy-bar {
-    grid-template-columns: auto 1fr auto;
-    gap: 6px;
-    padding: 6px 10px;
+    grid-template-columns: auto 1fr;
+    gap: 8px;
+    padding: 6px 4%;
     row-gap: 0;
   }
   .nf-header .nf-brand,
   .nandi-motion .site-header.nf-header .nf-brand {
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
+    transform: translateY(-4px);
   }
   .nf-header .nf-nav,
   .nandi-motion .site-header.nf-header .nf-nav {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    min-width: 0;
-  }
-  .nf-header .nf-nav a,
-  .nandi-motion .site-header.nf-header .nf-nav a {
-    font-size: 9.5px;
-    white-space: nowrap;
-  }
-  .nf-header .nf-nav a svg {
     display: none;
   }
   .nf-header .nf-actions {
     justify-self: end;
-    gap: 6px;
+    gap: 10px;
+    transform: translateY(-4px);
   }
   .nf-header .nf-search-box {
-    width: 28px;
-    height: 28px;
-    padding: 0;
-    justify-content: center;
-  }
-  .nf-header .nf-search-box input {
     display: none;
   }
   .nf-menu-toggle {
-    display: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
     border-radius: 999px;
     border: 1px solid rgba(35, 57, 40, 0.16);
     background: rgba(255, 252, 246, 0.9);

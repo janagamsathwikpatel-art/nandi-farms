@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import NandiHeader from "@/components/NandiHeader";
-import MilkSubscriptionPlans from "@/components/MilkSubscriptionPlans";
+import SubscriptionsPageClient from "@/components/SubscriptionsPageClient";
 import HomeFooter from "@/components/nandi-motion/HomeFooter";
 
 export const metadata: Metadata = {
@@ -14,7 +14,7 @@ export default function SubscriptionsPage() {
     <div className="min-h-screen bg-[#faf5ea]">
       <NandiHeader />
       <main className="pt-[88px] sm:pt-[100px]">
-        <MilkSubscriptionPlans />
+        <SubscriptionsPageClient />
       </main>
       <HomeFooter />
     </div>
