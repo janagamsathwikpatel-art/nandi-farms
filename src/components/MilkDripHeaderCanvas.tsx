@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Renders the thick, creamy A2 milk-drip header onto a 60fps canvas with a gentle
- * viscous liquid wave & swell directly below the fixed top bar (zero extra droplets).
+ * Renders the creamy A2 milk-drip header (/images/milk-header-creamy-v3.png) onto
+ * a 60fps canvas with a smooth, natural viscous downward gravity swell (zero VFX wobble).
  */
 export default function MilkDripHeaderCanvas() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -16,7 +16,7 @@ export default function MilkDripHeaderCanvas() {
     if (!ctx) return;
 
     const img = new Image();
-    img.src = "/images/milk-header-creamy-v2.png";
+    img.src = "/images/milk-header-creamy-v3.png";
 
     let rafId = 0;
     let active = true;
@@ -32,12 +32,14 @@ export default function MilkDripHeaderCanvas() {
       if (img.complete && img.naturalWidth > 0) {
         const w = img.naturalWidth;
         const h = img.naturalHeight;
-        const extraH = 26;
+        const extraH = 18;
         if (canvas.width !== w || canvas.height !== h + extraH) {
           canvas.width = w;
           canvas.height = h + extraH;
         }
         ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
 
         if (prefersReduced) {
           ctx.drawImage(img, 0, 0, w, h);
@@ -45,22 +47,9 @@ export default function MilkDripHeaderCanvas() {
         }
 
         const elapsed = (now - start) / 1000;
-        const phase = elapsed * 1.45; // smooth ~4.3s gentle viscous cycle
-        const swell = 1 + 0.045 * (0.5 - 0.5 * Math.cos(phase));
-        const destH = h * swell;
-        const stripW = 2;
-
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = "high";
-
-        for (let x = 0; x < w; x += stripW) {
-          const sw = Math.min(stripW, w - x);
-          const dy = Math.max(0, 4.5 * Math.sin(phase - x * 0.011));
-          if (dy > 0) {
-            ctx.drawImage(img, x, 0, sw, 2, x, 0, sw, dy + 1);
-          }
-          ctx.drawImage(img, x, 0, sw, h, x, dy, sw, destH);
-        }
+        const phase = elapsed * 1.45; // smooth ~4.3s natural viscous cycle
+        const swell = 1 + 0.042 * (0.5 - 0.5 * Math.cos(phase));
+        ctx.drawImage(img, 0, 0, w, h * swell);
       }
       rafId = window.requestAnimationFrame(renderFrame);
     };
