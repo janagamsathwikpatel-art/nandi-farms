@@ -306,7 +306,7 @@ export const PRODUCTS: Product[] = [
     farmer: 'Local Farmers',
     price: 220,
     unit: 'per kg',
-    image: 'https://images.unsplash.com/photo-1585059895524-72fd5965c4b8?auto=format&fit=crop&w=400&q=80',
+    image: 'https://images.unsplash.com/photo-1517260739337-6799d239ce83?auto=format&fit=crop&w=400&q=80',
     isBestSeller: true,
   },
   {
@@ -348,7 +348,7 @@ export const PRODUCTS: Product[] = [
     farmer: 'Nandi Naturals',
     price: 140,
     unit: 'pack of 3',
-    image: 'https://images.unsplash.com/photo-1608248597260-6521e15b57f0?auto=format&fit=crop&w=400&q=80',
+    image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=400&q=80',
     isBestSeller: true,
   },
   {

@@ -7,7 +7,7 @@
 .checkout-header-actions { justify-self: end; gap: 22px; }
 .checkout-cart-link { display: inline-flex; align-items: center; gap: 8px; padding: 9px 17px; border-radius: 999px; background: rgba(255,255,255,.78); }
 .checkout-hero h1 { position: absolute; top: 111px; width: 100%; padding: 0 20px; text-align: center; font: 500 clamp(38px, 3.4vw, 51px)/1.15 Georgia, serif; color: #42291d; }
-.checkout-content { max-width: 1356px; margin: 0 auto; padding: 34px 10px 0; display: grid; grid-template-columns: minmax(0, 1.64fr) minmax(0, 1fr); }
+.checkout-content { max-width: 1356px; margin: 0 auto; padding: 132px 10px 48px; display: grid; grid-template-columns: minmax(0, 1.64fr) minmax(0, 1fr); }
 .checkout-details { padding: 0 44px 18px 8px; }
 .checkout-summary { border-left: 1px solid #d9c9b7; padding: 0 0 20px 50px; }
 .checkout-page h2 { margin: 0; color: #412419; font: 500 36px/1.05 Georgia, serif; }

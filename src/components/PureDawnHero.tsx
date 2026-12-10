@@ -6,8 +6,10 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Minus, Plus, Search, ShoppingBag, ShoppingBasket, User } from "lucide-react";
+import { ChevronDown, Menu, Minus, Plus, Search, ShoppingBag, ShoppingBasket, User, X } from "lucide-react";
 import MilkDripHeaderCanvas from "@/components/MilkDripHeaderCanvas";
+import HeroMeadowLayer from "@/components/HeroMeadowLayer";
+import { triggerCartFlyAnimation } from "@/lib/cartFlyAnimation";
 import "./PureDawnHero.css";
 
 interface MilkVariant {
@@ -29,7 +31,7 @@ const MILK_VARIANTS: MilkVariant[] = [
     line1: "NANDI",
     line2: "FARMS",
     price: 45,
-    bgGradient: "radial-gradient(circle at 58% 52%, #FCEB9E 0%, #F5D77F 48%, #ECC252 100%)",
+    bgGradient: "radial-gradient(circle at 50% 44%, #FFFFFF 0%, #FFF9F0 52%, #FFF0DF 100%)",
     image: "/images/goldie/nandi-bottle-v2.png",
   },
   {
@@ -39,7 +41,7 @@ const MILK_VARIANTS: MilkVariant[] = [
     line1: "NANDI",
     line2: "FARMS",
     price: 85,
-    bgGradient: "radial-gradient(circle at 58% 52%, #FBE59A 0%, #F2CA66 48%, #E6B23D 100%)",
+    bgGradient: "radial-gradient(circle at 50% 44%, #FFFFFF 0%, #FFF6EC 52%, #FFE8D4 100%)",
     image: "/images/goldie/nandi-bottle-v2.png",
   },
 ];
@@ -58,6 +60,7 @@ export default function PureDawnHero() {
   const [basketCount, setBasketCount] = useState(0);
   const [addedFeedback, setAddedFeedback] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
 
   const activeProduct = MILK_VARIANTS[activeIndex];
   const basketLabel = String(basketCount).padStart(2, "0");
@@ -132,9 +135,9 @@ export default function PureDawnHero() {
           trigger: container,
           start: "top top",
           end: "bottom bottom",
-          scrub: 0.75,
+          scrub: 0.15,
           onUpdate: (self) => {
-            setActiveIndex(self.progress < 0.5 ? 0 : 1);
+            setActiveIndex(self.progress < 0.23 ? 0 : 1);
           },
         },
       });
@@ -142,13 +145,13 @@ export default function PureDawnHero() {
       tl.to(
         splashRef.current,
         {
-          yPercent: -35,
-          scaleY: 1.12,
-          opacity: 0.65,
-          duration: 0.35,
+          yPercent: -24,
+          scaleY: 1.08,
+          opacity: 0.72,
+          duration: 0.18,
           ease: "power2.in",
         },
-        0.1,
+        0.06,
       )
         .to(
           splashRef.current,
@@ -156,61 +159,62 @@ export default function PureDawnHero() {
             yPercent: 0,
             scaleY: 1.02,
             opacity: 0.96,
-            duration: 0.45,
+            duration: 0.22,
             ease: "power2.out",
           },
-          0.45,
+          0.25,
         )
         .to(
           bottleRefs.current[0],
           {
-            yPercent: 45,
-            scale: 0.86,
-            rotation: -6,
+            yPercent: -12,
+            scale: 0.94,
+            rotation: -3,
             opacity: 0,
-            duration: 0.5,
-            ease: "power2.inOut",
+            duration: 0.17,
+            ease: "power2.in",
           },
-          0.18,
+          0.05,
         )
         .to(
           textRefs.current[0],
           {
-            yPercent: -25,
+            yPercent: -16,
             opacity: 0,
-            duration: 0.45,
+            duration: 0.17,
             ease: "power2.in",
           },
-          0.18,
+          0.05,
         )
         .to(
           bottleRefs.current[1],
           {
             yPercent: 0,
-            scale: 1.04,
+            scale: 1.03,
             rotation: 0,
             opacity: 1,
-            duration: 0.55,
+            duration: 0.2,
             ease: "power3.out",
           },
-          0.22,
+          0.24,
         )
         .to(
           textRefs.current[1],
           {
             yPercent: 0,
             opacity: 1,
-            duration: 0.5,
+            duration: 0.2,
             ease: "power3.out",
           },
-          0.25,
+          0.24,
         );
     }, scrollContainerRef);
 
     return () => ctx.revert();
   }, []);
 
-  const handleAddToOrder = () => {
+  const handleAddToOrder = (sourceEl?: HTMLElement | null) => {
+    triggerCartFlyAnimation(sourceEl ?? null, activeProduct.image);
     try {
       const existing = JSON.parse(localStorage.getItem("nandi_cart_items") || "[]");
       const items = Array.isArray(existing) ? existing : [];
@@ -260,8 +264,9 @@ export default function PureDawnHero() {
           </Link>
 
           <nav className="pd-nav" aria-label="Main navigation">
-            <Link href="/shop">Shop</Link>
+            <Link href="/shop">Shop <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" /></Link>
             <Link href="/categories">Category</Link>
+            <Link href="/subscriptions">Subscriptions</Link>
             <Link href="/about">About Us</Link>
             <Link href="/contact">Contact Us</Link>
           </nav>
@@ -286,16 +291,74 @@ export default function PureDawnHero() {
               <ShoppingBasket size={17} strokeWidth={1.7} aria-hidden="true" />
               <span>{basketLabel}</span>
             </Link>
+            <button
+              type="button"
+              className="pd-menu-toggle"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
+            >
+              {menuOpen ? <X size={18} strokeWidth={2} /> : <Menu size={18} strokeWidth={2} />}
+            </button>
           </div>
         </div>
+        {menuOpen && (
+          <div className="pd-mobile-drawer" role="dialog" aria-label="Mobile navigation">
+            <form
+              className="pd-mobile-search"
+              onSubmit={(e) => {
+                setMenuOpen(false);
+                handleSearchSubmit(e);
+              }}
+              role="search"
+            >
+              <Search size={14} strokeWidth={1.8} aria-hidden="true" />
+              <input
+                type="search"
+                placeholder="Search farm products..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                aria-label="Search farm products"
+              />
+            </form>
+            <nav className="pd-mobile-nav" aria-label="Mobile links">
+              <Link href="/shop" onClick={() => setMenuOpen(false)}>Shop</Link>
+              <Link href="/categories" onClick={() => setMenuOpen(false)}>Category</Link>
+              <Link href="/about" onClick={() => setMenuOpen(false)}>About Us</Link>
+              <Link href="/contact" onClick={() => setMenuOpen(false)}>Contact Us</Link>
+            </nav>
+          </div>
+        )}
       </header>
 
-      {/* Scroll-Driven Warm Yellow GoldieShowcase Hero */}
-      <div ref={scrollContainerRef} className="relative h-[220vh] w-full">
+      {/* Scroll-Driven Warm Peach-Cream GoldieShowcase Hero */}
+      <div ref={scrollContainerRef} className="relative h-[150vh] w-full">
         <div
           className="sticky top-0 flex h-screen w-full flex-col items-center justify-end overflow-hidden pb-6 transition-all duration-700 sm:pb-8"
           style={{ background: activeProduct.bgGradient }}
         >
+          {/* Real Grass Curves, Standing Grass, Grazing Buffalo & Cow, and Flying Butterflies */}
+          <HeroMeadowLayer />
+
+          {/* Left & Right Editorial Side Copy */}
+          <div className="pointer-events-none absolute top-[36%] left-[6%] z-20 hidden md:block lg:left-[8%]">
+            <p className="text-[11px] font-bold tracking-[0.16em] text-[#2A2622] uppercase sm:text-xs">
+              PURE A2 COW MILK
+            </p>
+            <span className="mt-4 block h-[1.5px] w-9 bg-[#EE8254]" />
+          </div>
+
+          <div className="pointer-events-none absolute top-[44%] right-[6%] z-20 hidden text-left md:block lg:right-[8%]">
+            <p className="font-serif text-3xl leading-[1.15] italic text-[#24211E] lg:text-4xl">
+              Goodness
+              <br />
+              from
+              <br />
+              <span className="text-[#EE8254]">Our Farm.</span>
+            </p>
+            <span className="mt-4 block h-[1.5px] w-9 bg-[#EE8254]" />
+          </div>
+
           {/* Center Stage: Stacked NANDI FARMS + Milk Splash + Bottle */}
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
@@ -305,9 +368,9 @@ export default function PureDawnHero() {
                   ref={(el) => {
                     textRefs.current[idx] = el;
                   }}
-                  className="font-display absolute inset-0 flex flex-col items-center justify-center text-center select-none"
+                  className="font-serif absolute inset-0 flex flex-col items-center justify-center text-center select-none"
                 >
-                  <div className="flex w-full scale-x-110 flex-col items-center justify-center gap-2 text-[22vw] leading-[0.88] font-extrabold tracking-[0.06em] text-white/65 sm:text-[17vw] lg:text-[16vw]">
+                  <div className="flex w-full scale-x-105 flex-col items-center justify-center gap-2 text-[22vw] leading-[0.88] font-bold tracking-[0.06em] text-[#8EA86A]/90 sm:text-[17vw] lg:text-[16vw]">
                     <span>{product.line1}</span>
                     <span>{product.line2}</span>
                   </div>
@@ -350,16 +413,7 @@ export default function PureDawnHero() {
           </div>
 
           {/* Centered Floating Purchase Pill Directly Below Milk Bottle */}
-          <div className="relative z-30 flex items-center gap-3 rounded-full bg-white/85 p-1.5 pl-4 shadow-md backdrop-blur-xs">
-            <div className="pr-1">
-              <div className="text-[10px] font-semibold tracking-wider text-black/60 uppercase">
-                {activeProduct.sizeLabel}
-              </div>
-              <div className="font-display text-xl leading-none font-extrabold text-[#1A1814] sm:text-2xl">
-                ₹{activeProduct.price}
-              </div>
-            </div>
-
+          <div className="relative z-30 flex items-center gap-3 rounded-full bg-white/85 p-1.5 shadow-md backdrop-blur-xs">
             <div className="flex items-center rounded-full bg-white px-1.5 py-1 shadow-2xs">
               <button
                 type="button"
@@ -384,8 +438,8 @@ export default function PureDawnHero() {
 
             <button
               type="button"
-              onClick={handleAddToOrder}
-              className="rounded-full bg-[#1A1814] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-black/85 active:scale-95 sm:px-5 sm:text-sm"
+              onClick={(e) => handleAddToOrder(e.currentTarget)}
+              className="rounded-full bg-[#314228] px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-[#24321d] active:scale-95 sm:px-5 sm:text-sm"
             >
               {addedFeedback ? "Added!" : "Add to cart"}
             </button>

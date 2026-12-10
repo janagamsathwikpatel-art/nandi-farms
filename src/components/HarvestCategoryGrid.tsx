@@ -14,11 +14,8 @@ import {
   Leaf,
 } from "lucide-react";
 import MilkSubscriptionModal from "./MilkSubscriptionModal";
-import ScrollMilkJourney from "./ScrollMilkJourney";
 import ScrollFruitJourney from "./ScrollFruitJourney";
 import ScrollVegetableJourney from "./ScrollVegetableJourney";
-import ContinuousStackedJourneys from "./ContinuousStackedJourneys";
-import OnePlacePinnedJourneys from "./OnePlacePinnedJourneys";
 import { ProductModal } from "./ProductModal";
 import { PRODUCTS } from "@/data/products";
 import { Product, CartItem } from "@/types";
@@ -1267,16 +1264,13 @@ export default function HarvestCategoryGrid() {
       </div>
 
 
-      {/* 2. DEDICATED "FRESH PAGE" CATEGORY EXPERIENCE */}
+      {/* 2. DEDICATED "FRESH PAGE" CATEGORY EXPERIENCE (Milk Journey removed per request) */}
       <div
         id="category-fresh-page"
         ref={freshPageRef}
         className="w-full bg-[#FAF6ED] transition-all duration-500"
       >
-        {/* Continuous GSAP Pinned Journeys Stack (Milk -> Fruits -> Vegetables in One Stationary Viewport) */}
-        <div ref={catalogRef} className="w-full">
-          <ContinuousStackedJourneys onShopFresh={handleCardClick} />
-        </div>
+        <div ref={catalogRef} className="w-full" />
       </div>
 
       {/* 3. Floating Farm Basket Summary Bar (when items are added) */}

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { Search, User, ShoppingBasket } from "lucide-react";
+import { ChevronDown, Menu, Search, User, ShoppingBasket, X } from "lucide-react";
 import MilkDripHeaderCanvas from "@/components/MilkDripHeaderCanvas";
 import "./NandiHeader.css";
 
@@ -15,6 +15,7 @@ export default function NandiHeader({ onBasketClick, onHomeClick, count, story =
   const router = useRouter();
   const [savedCount, setSavedCount] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
     const refresh = () => {
@@ -52,8 +53,9 @@ export default function NandiHeader({ onBasketClick, onHomeClick, count, story =
         )}
 
         <nav className="nf-nav" aria-label="Main navigation">
-          <Link href="/shop" aria-current={pathname === "/shop" || pathname?.startsWith("/shop/") ? "page" : undefined}>Shop</Link>
+          <Link href="/shop" aria-current={pathname === "/shop" || pathname?.startsWith("/shop/") ? "page" : undefined}>Shop <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" /></Link>
           <Link href="/categories" aria-current={pathname === "/categories" ? "page" : undefined}>Category</Link>
+          <Link href="/subscriptions" aria-current={pathname === "/subscriptions" ? "page" : undefined}>Subscriptions</Link>
           <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined}>About Us</Link>
           <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>Contact Us</Link>
         </nav>
@@ -86,8 +88,46 @@ export default function NandiHeader({ onBasketClick, onHomeClick, count, story =
               <span>{basketLabel}</span>
             </Link>
           )}
+
+          <button
+            type="button"
+            className="nf-menu-toggle"
+            onClick={() => setMenuOpen((prev) => !prev)}
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <X size={18} strokeWidth={2} /> : <Menu size={18} strokeWidth={2} />}
+          </button>
         </div>
       </div>
+
+      {menuOpen && (
+        <div className="nf-mobile-drawer" role="dialog" aria-label="Mobile navigation">
+          <form
+            className="nf-mobile-search"
+            onSubmit={(e) => {
+              setMenuOpen(false);
+              handleSearchSubmit(e);
+            }}
+            role="search"
+          >
+            <Search size={14} strokeWidth={1.8} aria-hidden="true" />
+            <input
+              type="search"
+              placeholder="Search farm products..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label="Search farm products"
+            />
+          </form>
+          <nav className="nf-mobile-nav" aria-label="Mobile links">
+            <Link href="/shop" onClick={() => setMenuOpen(false)}>Shop</Link>
+            <Link href="/categories" onClick={() => setMenuOpen(false)}>Category</Link>
+            <Link href="/about" onClick={() => setMenuOpen(false)}>About Us</Link>
+            <Link href="/contact" onClick={() => setMenuOpen(false)}>Contact Us</Link>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
