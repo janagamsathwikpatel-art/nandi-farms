@@ -45,23 +45,8 @@ export default function NandiFarmsFooter({
       </div>
 
       <div className="nandi-footer-content">
-        {/* Mobile Top Split Header (Visible on mobile <= 820px: Produce on Left, Logo & Story on Right) */}
-        <div className="footer-mobile-header-row">
-          <div className="footer-mobile-produce-box" aria-hidden="true">
-            <picture>
-              <source srcSet="/images/footer/nandi-farms-footer-produce-cutout.webp?v=12" type="image/webp" />
-              <img
-                src="/images/footer/nandi-farms-footer-produce-cutout.png?v=12"
-                alt="Nandi Farms Fresh Produce"
-                className="footer-mobile-produce-img"
-                width={475}
-                height={974}
-                loading="lazy"
-                decoding="async"
-              />
-            </picture>
-          </div>
-          <div className="footer-mobile-brand-box">
+        <div className="footer-mobile-layout">
+          <div className="footer-mobile-intro">
             <img
               src="/images/footer/nandi-farms-calf-logo-v3.png"
               alt="Nandi Farms"
@@ -70,30 +55,52 @@ export default function NandiFarmsFooter({
               height={135}
               loading="eager"
             />
-            <h2>It started at home.</h2>
-            <p>One cow, one buffalo, and a simple promise to our family.</p>
-            <Link className="story-link" href="/about">
-              Read our story &rarr;
-            </Link>
+            <p>Pure A2 dairy &amp; farm-fresh goodness<br />delivered before sunrise.</p>
           </div>
+          <nav className="footer-mobile-nav" aria-label="Footer links">
+            <div>
+              <h3>FARM SHOP</h3>
+              <Link href="/shop/milk">Milk &amp; Dairy</Link>
+              <Link href="/shop/vegetables">Vegetables</Link>
+              <Link href="/shop/eggs">Eggs &amp; Pantry</Link>
+            </div>
+            <div>
+              <h3>MILK PLANS</h3>
+              <Link href="/#plans">Cow Milk</Link>
+              <Link href="/#plans">Buffalo Milk</Link>
+              <Link href="/subscriptions">Manage Plan</Link>
+            </div>
+            <div>
+              <h3>SUPPORT</h3>
+              <Link href="/about">About Us</Link>
+              <Link href="/contact">Contact Us</Link>
+              <Link href="/checkout">Checkout</Link>
+            </div>
+          </nav>
+          <p className="footer-mobile-copyright">&copy; 2026 Nandi Farms &bull; Grown with care</p>
+          </div>
+
+        {/* Top Action Row (Desktop) */}
+        <div className="footer-top-action-row">
+          <Link href="/shop" className="footer-view-shop-link">
+            VIEW FARM SHOP &rarr;
+          </Link>
         </div>
 
-        {/* Brand Mascot Logo - Positioned Above Brand Column (Desktop) */}
-        <div className="footer-brand-logo-wrap">
-          <img
-            src="/images/footer/nandi-farms-calf-logo-v3.png"
-            alt="Nandi Farms"
-            className="footer-brand-logo-img"
-            width={140}
-            height={135}
-            loading="eager"
-          />
-        </div>
-
-        {/* Main 4-Column Horizontal Row (Starts beside 'It started at home.') */}
+        {/* Main 4-Column Horizontal Row */}
         <div className="footer-columns-row">
-          {/* Brand Column with Story (Desktop) */}
+          {/* Brand Column with Logo & Story (Desktop) */}
           <section className="footer-brand-section">
+            <div className="footer-brand-logo-wrap">
+              <img
+                src="/images/footer/nandi-farms-calf-logo-v3.png"
+                alt="Nandi Farms"
+                className="footer-brand-logo-img"
+                width={140}
+                height={135}
+                loading="eager"
+              />
+            </div>
             <h2>It started at home.</h2>
             <p>One cow, one buffalo, and a simple promise to our family.</p>
             <Link className="story-link" href="/about">

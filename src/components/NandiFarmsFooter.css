@@ -52,73 +52,140 @@
   z-index: 3;
   width: 100%;
   box-sizing: border-box;
-  padding: clamp(24px, 3vw, 36px) clamp(24px, 4vw, 56px) clamp(18px, 2.2vw, 26px) clamp(260px, 26vw, 360px);
+  padding: clamp(22px, 2.8vw, 34px) clamp(24px, 4vw, 52px) clamp(20px, 2.5vw, 32px) clamp(210px, 19vw, 270px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: clamp(18px, 2.4vw, 28px);
+  gap: clamp(18px, 2.2vw, 26px);
 }
 
-/* Top Brand Row: Logo + Tagline */
-.footer-top-brand-row {
+/* Top Action Row: VIEW FARM SHOP -> */
+.footer-top-action-row {
   display: flex;
-  align-items: center;
-  gap: clamp(16px, 2.2vw, 28px);
-  padding-bottom: clamp(16px, 2vw, 24px);
-  border-bottom: 1px solid rgba(90, 36, 25, 0.22);
+  justify-content: flex-end;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(101, 11, 11, 0.35);
+}
+
+.footer-view-shop-link {
+  font-family: var(--font-sans), Arial, sans-serif;
+  font-size: clamp(11px, 1.05vw, 13px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #650b0b;
+  text-decoration: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.footer-view-shop-link:hover {
+  opacity: 0.78;
+  transform: translateX(2px);
+}
+
+.footer-brand-logo-wrap {
+  margin-bottom: 12px;
 }
 
 .footer-brand-logo-img {
-  width: clamp(92px, 10vw, 130px);
+  width: clamp(112px, 12vw, 152px);
   height: auto;
   object-fit: contain;
   display: block;
-  flex-shrink: 0;
 }
 
-.footer-top-tagline {
-  margin: 0;
-  font-size: clamp(15px, 1.6vw, 20px);
-  line-height: 1.4;
-  color: #5a2419;
-  font-family: Georgia, serif;
-}
-
-/* 3-Column Links Row */
+/* 4-Column Horizontal Row */
 .footer-columns-row {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 1.35fr 1fr 1fr 1.15fr;
   align-items: start;
-  gap: clamp(16px, 2.5vw, 36px);
-  max-width: 720px;
+  gap: 0;
+  width: 100%;
+}
+
+.footer-brand-section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-right: clamp(16px, 2vw, 28px);
+  border-right: 1px solid rgba(139, 98, 69, 0.35);
+  padding-bottom: 10px;
+}
+
+.footer-brand-section h2 {
+  font-size: clamp(18px, 1.8vw, 23px);
+  font-style: italic;
+  font-weight: 700;
+  color: #650b0b;
+  margin: 0 0 8px 0;
+  line-height: 1.2;
+}
+
+.footer-brand-section p {
+  font-size: clamp(12.5px, 1.1vw, 14.5px);
+  color: #3c322d;
+  line-height: 1.45;
+  margin: 0 0 14px 0;
+  max-width: 225px;
+}
+
+.story-link {
+  font-size: clamp(12.5px, 1.15vw, 15px);
+  font-style: italic;
+  color: #650b0b;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: transform 0.2s ease;
+  display: inline-block;
+}
+
+.story-link:hover {
+  transform: translateX(3px);
 }
 
 .footer-nav-col {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: clamp(6px, 0.8vw, 10px);
+  padding: 0 clamp(14px, 1.8vw, 24px) 12px;
+  border-right: 1px solid rgba(139, 98, 69, 0.35);
+}
+
+.customer-care-col {
+  border-right: none;
+  padding-right: 0;
 }
 
 .footer-nav-col h3 {
-  font-family: var(--font-sans), Arial, sans-serif;
-  font-size: clamp(12px, 1.15vw, 14px);
-  font-weight: 800;
+  font-family: Georgia, serif;
+  font-size: clamp(13px, 1.2vw, 16px);
+  font-weight: 700;
   letter-spacing: 0.08em;
-  color: #1f4d2d;
-  margin: 0 0 4px 0;
+  color: #650b0b;
+  margin: 0 0 12px 0;
   text-transform: uppercase;
+}
+
+.footer-nav-col h3::after {
+  content: "";
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: #650b0b;
+  margin-top: 8px;
 }
 
 .footer-nav-link,
 .footer-link-btn {
   font-family: Georgia, serif;
-  font-size: clamp(14px, 1.45vw, 17px);
-  color: #4f2018;
+  font-size: clamp(13.5px, 1.25vw, 16px);
+  color: #3c322d;
   text-decoration: none;
   background: none;
   border: none;
-  padding: 2px 0;
+  border-bottom: 1px dotted rgba(101, 11, 11, 0.28);
+  padding: 8px 0;
+  width: 100%;
   text-align: left;
   cursor: pointer;
   transition: color 0.2s ease, opacity 0.2s ease;
@@ -127,22 +194,37 @@
 
 .footer-nav-link:hover,
 .footer-link-btn:hover {
-  color: #1f4d2d;
+  color: #650b0b;
   opacity: 0.85;
 }
 
 /* Bottom Copyright Line */
 .footer-bottom-bar {
-  padding-top: clamp(12px, 1.5vw, 18px);
-  border-top: 1px solid rgba(90, 36, 25, 0.22);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 0 clamp(24px, 4vw, 52px) 10px clamp(210px, 19vw, 270px);
+  padding-top: 12px;
+  border-top: 1px solid rgba(101, 11, 11, 0.35);
   font-family: Georgia, serif;
-  font-size: clamp(12px, 1.15vw, 14px);
+  font-size: clamp(11.5px, 1vw, 13.5px);
   color: #6b4639;
+}
+
+.footer-bottom-bar a {
+  color: #3c322d;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer-bottom-bar a:hover {
+  color: #650b0b;
 }
 
 .footer-customer-care-links {
   display: flex;
   flex-direction: column;
+  width: 100%;
 }
 
 .footer-bottom-folk-border {
@@ -261,6 +343,7 @@
     white-space: nowrap;
   }
 
+  .footer-top-action-row,
   .footer-brand-logo-wrap,
   .footer-columns-row,
   .footer-bottom-bar {

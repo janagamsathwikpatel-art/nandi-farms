@@ -8,13 +8,6 @@ interface Blade {
   opacity: number;
 }
 
-interface FlowerDot {
-  cx: number;
-  cy: number;
-  r: number;
-  fill: string;
-}
-
 const GREENS = ["#4E7D25", "#60952F", "#72AB3B", "#86BC4E", "#3F691D", "#9AC962"];
 
 function createPrng(initialSeed: number) {
@@ -57,10 +50,9 @@ function buildBladePath(bx: number, by: number, h: number, lean: number, w: numb
  * grazing buffalo (left), grazing cow (right), and animated flying butterflies.
  */
 export default function HeroMeadowLayer() {
-  const { backBlades, flowers, frontBlades } = useMemo(() => {
+  const { backBlades, frontBlades } = useMemo(() => {
     const rand = createPrng(7319);
     const back: Blade[] = [];
-    const flw: FlowerDot[] = [];
     const front: Blade[] = [];
 
     for (let x = 0; x <= 1440; x += 2.4) {
@@ -77,14 +69,6 @@ export default function HeroMeadowLayer() {
           d: buildBladePath(bx, baseY + 14, h, lean, w),
           fill: GREENS[Math.floor(rand() * GREENS.length)],
           opacity: +(0.84 + rand() * 0.16).toFixed(2),
-        });
-      }
-      if (rand() > 0.88) {
-        flw.push({
-          cx: +(x + (rand() - 0.5) * 6).toFixed(1),
-          cy: +(baseY - (isOuter ? 22 : 10) - rand() * 22).toFixed(1),
-          r: +(2.2 + rand() * 1.3).toFixed(1),
-          fill: rand() > 0.45 ? "#FFFDF5" : "#FCD34D",
         });
       }
     }
@@ -131,7 +115,7 @@ export default function HeroMeadowLayer() {
     addSideFront(0, 445);
     addSideFront(995, 1440);
 
-    return { backBlades: back, flowers: flw, frontBlades: front };
+    return { backBlades: back, frontBlades: front };
   }, []);
 
   return (
@@ -183,9 +167,6 @@ export default function HeroMeadowLayer() {
         {backBlades.map((b, idx) => (
           <path key={idx} d={b.d} fill={b.fill} opacity={b.opacity} />
         ))}
-        {flowers.map((f, idx) => (
-          <circle key={`fl-${idx}`} cx={f.cx} cy={f.cy} r={f.r} fill={f.fill} opacity={0.92} />
-        ))}
       </svg>
 
       {/* Left Grazing Buffalo */}
@@ -214,41 +195,15 @@ export default function HeroMeadowLayer() {
         ))}
       </svg>
 
-      {/* Animated Flying Butterflies */}
-      <Butterfly className="nf-butterfly nf-bf-a left-[10%] bottom-[28vh] w-8 sm:w-9" topColor="#F97316" sideColor="#FB923C" lowerColor="#FDBA74" stroke="#7C2D12" />
-      <Butterfly className="nf-butterfly nf-bf-c left-[3.5%] bottom-[22vh] w-6 sm:w-7" topColor="#F59E0B" sideColor="#FBBF24" lowerColor="#FDE68A" stroke="#78350F" />
-      <Butterfly className="nf-butterfly nf-bf-b right-[11%] bottom-[29vh] w-8 sm:w-9" topColor="#EA580C" sideColor="#F97316" lowerColor="#FED7AA" stroke="#7C2D12" />
-      <Butterfly className="nf-butterfly nf-bf-d right-[4%] bottom-[23vh] w-6 sm:w-7" topColor="#F59E0B" sideColor="#FBBF24" lowerColor="#FDE68A" stroke="#78350F" />
-      <Butterfly className="nf-butterfly nf-bf-c left-[24%] top-[18%] hidden w-8 md:block" topColor="#F59E0B" sideColor="#FBBF24" lowerColor="#FDE68A" stroke="#78350F" />
-      <Butterfly className="nf-butterfly nf-bf-d right-[22%] top-[21%] hidden w-9 md:block" topColor="#EA580C" sideColor="#FB923C" lowerColor="#FDBA74" stroke="#7C2D12" />
+      {/* Real butterflies: one lands on the bottle, three settle in the grass, two keep flying. */}
+      <div className="nf-real-butterflies" aria-hidden="true">
+        <span className="nf-real-bf nf-real-bf-bottle"><img src="/images/hero/butterflies/common-tiger.png" alt="" /></span>
+        <span className="nf-real-bf nf-real-bf-grass-a"><img src="/images/hero/butterflies/grass-yellow.png" alt="" /></span>
+        <span className="nf-real-bf nf-real-bf-grass-b"><img src="/images/hero/butterflies/common-tiger.png" alt="" /></span>
+        <span className="nf-real-bf nf-real-bf-grass-c"><img src="/images/hero/butterflies/grass-yellow.png" alt="" /></span>
+        <span className="nf-real-bf nf-real-bf-fly-a"><img src="/images/hero/butterflies/common-tiger.png" alt="" /></span>
+        <span className="nf-real-bf nf-real-bf-fly-b"><img src="/images/hero/butterflies/grass-yellow.png" alt="" /></span>
+      </div>
     </>
-  );
-}
-
-function Butterfly({
-  className,
-  topColor,
-  sideColor,
-  lowerColor,
-  stroke,
-}: {
-  className: string;
-  topColor: string;
-  sideColor: string;
-  lowerColor: string;
-  stroke: string;
-}) {
-  return (
-    <svg className={className} viewBox="0 0 64 56" aria-hidden="true">
-      <g className="nf-wing-l">
-        <path d="M32,28 C20,8 4,10 6,24 C8,34 22,34 32,28 Z" fill={topColor} stroke={stroke} strokeWidth="1.6" />
-        <path d="M32,29 C22,33 14,46 22,48 C28,49 31,38 32,29 Z" fill={lowerColor} stroke={stroke} strokeWidth="1.4" />
-      </g>
-      <g className="nf-wing-r">
-        <path d="M32,28 C44,8 60,10 58,24 C56,34 42,34 32,28 Z" fill={sideColor} stroke={stroke} strokeWidth="1.6" />
-        <path d="M32,29 C42,33 50,46 42,48 C36,49 33,38 32,29 Z" fill={lowerColor} stroke={stroke} strokeWidth="1.4" />
-      </g>
-      <ellipse cx="32" cy="30" rx="2.3" ry="10" fill="#291A12" />
-    </svg>
   );
 }
