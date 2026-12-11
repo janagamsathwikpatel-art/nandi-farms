@@ -1,0 +1,12 @@
+.nf-floating-produce{position:fixed;inset:0;z-index:35;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s}
+.nf-floating-produce.is-visible{opacity:1;visibility:visible}
+.nf-produce-side{position:absolute;top:90px;bottom:15px;width:calc((100vw - 1280px)/2 - 12px);max-width:128px;overflow:hidden}
+.nf-produce-left{left:8px}.nf-produce-right{right:8px}
+.nf-produce-track{display:flex;flex-direction:column;align-items:center;gap:44px;animation:nfProduceRise 22s linear infinite}
+.nf-produce-right .nf-produce-track{animation-duration:24s;animation-delay:-8s}
+.nf-produce-track img{width:clamp(42px,4vw,68px);height:clamp(42px,4vw,68px);object-fit:contain;filter:drop-shadow(0 8px 9px #3b412a30)}
+.nf-produce-left .nf-produce-track img:nth-child(2n){transform:rotate(-19deg)}
+.nf-produce-right .nf-produce-track img:nth-child(2n){transform:rotate(17deg)}
+@keyframes nfProduceRise{from{transform:translateY(0)}to{transform:translateY(calc(-50% - 22px))}}
+@media(max-width:1439px){.nf-floating-produce{display:none}}
+@media(prefers-reduced-motion:reduce){.nf-produce-track{animation:none}}

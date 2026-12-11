@@ -6,6 +6,7 @@ import { ChevronRight } from "lucide-react";
 import { PRODUCTS } from "@/data/products";
 import { Product } from "@/types";
 import { triggerCartFlyAnimation } from "@/lib/cartFlyAnimation";
+import { readBasket, writeBasket } from "@/lib/basket";
 
 interface SectionDef {
   id: string;
@@ -77,11 +78,6 @@ const STOREFRONT_SECTIONS: SectionDef[] = [
   },
 ];
 
-interface StoredCartItem {
-  product: Product;
-  quantity: number;
-}
-
 export default function HomeStorefrontSections() {
   const [quantities, setQuantities] = useState<Record<string, number>>({});
   const rowRefs = useRef<Record<string, HTMLUListElement | null>>({});
@@ -89,10 +85,7 @@ export default function HomeStorefrontSections() {
   useEffect(() => {
     const syncFromStorage = () => {
       try {
-        const saved: StoredCartItem[] = JSON.parse(
-          localStorage.getItem("nandi_cart_items") || "[]",
-        );
-        if (!Array.isArray(saved)) return;
+        const saved = readBasket();
         const map: Record<string, number> = {};
         for (const entry of saved) {
           if (entry?.product?.id) {
@@ -116,18 +109,14 @@ export default function HomeStorefrontSections() {
   const handleAddToCart = (product: Product, sourceEl: HTMLElement | null) => {
     triggerCartFlyAnimation(sourceEl, product.image);
     try {
-      const saved: StoredCartItem[] = JSON.parse(
-        localStorage.getItem("nandi_cart_items") || "[]",
-      );
-      const list = Array.isArray(saved) ? [...saved] : [];
+      const list = readBasket();
       const idx = list.findIndex((item) => item?.product?.id === product.id);
       if (idx >= 0) {
         list[idx] = { ...list[idx], quantity: (list[idx].quantity || 0) + 1 };
       } else {
         list.push({ product, quantity: 1 });
       }
-      localStorage.setItem("nandi_cart_items", JSON.stringify(list));
-      window.dispatchEvent(new Event("nandi_cart_updated"));
+      writeBasket(list);
     } catch {
       // ignore storage errors
     }
@@ -172,7 +161,7 @@ export default function HomeStorefrontSections() {
                   ref={(el) => {
                     rowRefs.current[section.id] = el;
                   }}
-                  className="flex gap-3 overflow-x-auto scroll-smooth pb-1 no-scrollbar"
+                  className="flex gap-3 lg:gap-4 overflow-x-auto scroll-smooth pb-1 no-scrollbar"
                 >
                   {items.map((product) => {
                     const mrp = Math.round(product.price * 1.25);
@@ -181,7 +170,7 @@ export default function HomeStorefrontSections() {
                     return (
                       <li
                         key={product.id}
-                        className="group w-[128px] sm:w-[192px] md:w-[212px] shrink-0 rounded-[16px] sm:rounded-[22px] p-[1.5px] bg-gradient-to-br from-[#2D6A4F]/35 via-[#D9A441]/30 to-[#52B788]/25 transition-all duration-300 hover:-translate-y-1.5 hover:from-[#40916C] hover:via-[#F4A261] hover:to-[#52B788] hover:shadow-[0_18px_34px_rgba(45,106,79,0.16),0_0_20px_rgba(82,183,136,0.22)]"
+                        className="group w-[128px] sm:w-[192px] lg:w-[calc((100%-64px)/5)] shrink-0 rounded-[16px] sm:rounded-[22px] p-[1.5px] bg-gradient-to-br from-[#2D6A4F]/35 via-[#D9A441]/30 to-[#52B788]/25 transition-all duration-300 hover:-translate-y-1.5 hover:from-[#40916C] hover:via-[#F4A261] hover:to-[#52B788] hover:shadow-[0_18px_34px_rgba(45,106,79,0.16),0_0_20px_rgba(82,183,136,0.22)]"
                       >
                         <div className="h-full rounded-[14.5px] sm:rounded-[20.5px] bg-white/92 backdrop-blur-md p-1.5 sm:p-3 flex flex-col justify-between">
                           <div>
