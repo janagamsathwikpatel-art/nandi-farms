@@ -316,7 +316,7 @@
 /* High-resolution, single-frame crate states keep the opening and empty slots sharp. */
 .dawn-subscriptions { margin-top: -36px; }
 .dawn-subscriptions__scene {
-  background: #fff2df url('/images/subscriptions/dawn-hd-open.png') left 35px / auto 100% no-repeat;
+  background: #fff2df url('/images/subscriptions/dawn-hd-open.png') left top / auto 100% no-repeat;
 }
 .dawn-subscriptions__scene::after { display: none; }
 .dawn-subscriptions__crate,
@@ -326,7 +326,7 @@
 .dawn-subscriptions__empty-slot,
 .dawn-subscriptions__opening-frames {
   background-size: auto 100%;
-  background-position: left 35px;
+  background-position: left top;
   background-repeat: no-repeat;
 }
 .dawn-subscriptions__crate { background-image: url('/images/subscriptions/dawn-hd-open.png'); }
