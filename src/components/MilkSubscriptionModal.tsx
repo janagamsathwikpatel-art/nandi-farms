@@ -6,9 +6,10 @@ import { X, CheckCircle2, Calendar, Clock, MapPin, Sparkles, ShieldCheck } from 
 interface MilkSubscriptionModalProps {
   isOpen: boolean;
   onClose: () => void;
+  selectedPlan?: { days: number; milk: "Cow Milk" | "Buffalo Milk"; size: "500 ml" | "1 L"; total: number; daily: number } | null;
 }
 
-export default function MilkSubscriptionModal({ isOpen, onClose }: MilkSubscriptionModalProps) {
+export default function MilkSubscriptionModal({ isOpen, onClose, selectedPlan }: MilkSubscriptionModalProps) {
   const [quantity, setQuantity] = useState<string>("1-litre");
   const [frequency, setFrequency] = useState<string>("daily");
   const [timeSlot, setTimeSlot] = useState<string>("6am-7am");
@@ -42,6 +43,7 @@ export default function MilkSubscriptionModal({ isOpen, onClose }: MilkSubscript
     "2-litre": { label: "2 Litres (2 × 1L Bottles)", price: 145, per: "day" },
     "3-litre": { label: "3 Litres (3 × 1L Bottles)", price: 215, per: "day" },
   };
+  const displayedPrice = selectedPlan ? { label: `${selectedPlan.size} ${selectedPlan.milk}`, price: selectedPlan.daily, per: "day" } : prices[quantity];
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-xs animate-fade-in">
@@ -54,7 +56,7 @@ export default function MilkSubscriptionModal({ isOpen, onClose }: MilkSubscript
               <span>Farm Fresh Milk Subscription</span>
             </div>
             <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#f5efe4]">
-              Pure A2 Desi Cow Milk
+              {selectedPlan ? `${selectedPlan.milk} · ${selectedPlan.days}-Day Plan` : "Pure A2 Desi Cow Milk"}
             </h3>
             <p className="text-xs text-emerald-100/80 mt-0.5">
               Chilled morning delivery in sanitized glass bottles before 7:00 AM
@@ -83,7 +85,7 @@ export default function MilkSubscriptionModal({ isOpen, onClose }: MilkSubscript
               </h4>
               <p className="text-sm text-[#4c5c4f] max-w-md mx-auto">
                 Thank you, <span className="font-bold text-[#003628]">{name || "Valued Customer"}</span>!
-                Your first chilled delivery of <span className="font-semibold">{prices[quantity].label}</span> will arrive on{" "}
+                Your first chilled delivery of <span className="font-semibold">{displayedPrice.label}</span> will arrive on{" "}
                 <span className="font-semibold text-[#003628]">{startDate}</span> between{" "}
                 <span className="font-semibold">{timeSlot === "6am-7am" ? "6:00 AM – 7:00 AM" : "7:00 AM – 8:00 AM"}</span>.
               </p>
@@ -95,7 +97,7 @@ export default function MilkSubscriptionModal({ isOpen, onClose }: MilkSubscript
                 </div>
                 <div className="flex justify-between text-[#38483b]">
                   <span className="text-[#6c7d6e]">Daily Total:</span>
-                  <span className="font-bold text-[#003628]">₹{prices[quantity].price} / day</span>
+                  <span className="font-bold text-[#003628]">₹{displayedPrice.price} / day</span>
                 </div>
                 <div className="flex justify-between text-[#38483b]">
                   <span className="text-[#6c7d6e]">Packaging:</span>
@@ -129,20 +131,20 @@ export default function MilkSubscriptionModal({ isOpen, onClose }: MilkSubscript
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
                     <span className="font-bold text-sm text-[#003628]">
-                      Nandi Farm Fresh Pure A2 Cow Milk
+                      {selectedPlan ? `${selectedPlan.size} ${selectedPlan.milk} · ${selectedPlan.days} mornings` : "Nandi Farm Fresh Pure A2 Cow Milk"}
                     </span>
                     <span className="font-extrabold text-sm text-[#b87a38]">
-                      ₹{prices[quantity].price} / {prices[quantity].per}
+                      ₹{displayedPrice.price} / {displayedPrice.per}
                     </span>
                   </div>
                   <p className="text-[11px] text-[#637466] mt-0.5">
-                    100% Gir cow whole milk, unadulterated, untouched by hand.
+                    {selectedPlan ? `Plan total ₹${selectedPlan.total.toLocaleString("en-IN")} · chilled morning delivery` : "100% Gir cow whole milk, unadulterated, untouched by hand."}
                   </p>
                 </div>
               </div>
 
               {/* Step 1: Select Quantity */}
-              <div>
+              {!selectedPlan && <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#003628] mb-2">
                   1. Select Quantity
                 </label>
@@ -172,10 +174,10 @@ export default function MilkSubscriptionModal({ isOpen, onClose }: MilkSubscript
                     </button>
                   ))}
                 </div>
-              </div>
+              </div>}
 
               {/* Step 2: Select Delivery Frequency */}
-              <div>
+              {!selectedPlan && <div>
                 <label className="block text-xs font-bold uppercase tracking-wider text-[#003628] mb-2">
                   2. Delivery Frequency
                 </label>
@@ -199,7 +201,7 @@ export default function MilkSubscriptionModal({ isOpen, onClose }: MilkSubscript
                     </button>
                   ))}
                 </div>
-              </div>
+              </div>}
 
               {/* Step 3: Preferred Delivery Time Slot */}
               <div className="grid grid-cols-2 gap-3">
@@ -284,7 +286,7 @@ export default function MilkSubscriptionModal({ isOpen, onClose }: MilkSubscript
                 type="submit"
                 className="w-full py-3 rounded-xl bg-[#003628] hover:bg-[#004e3a] text-white font-bold text-sm shadow-md transition-all active:scale-[0.99] cursor-pointer"
               >
-                Start Milk Subscription (₹{prices[quantity].price} / {prices[quantity].per})
+                {selectedPlan ? `Start ${selectedPlan.days}-Day Subscription · ₹${selectedPlan.total.toLocaleString("en-IN")}` : `Start Milk Subscription (₹${displayedPrice.price} / ${displayedPrice.per})`}
               </button>
             </form>
           )}
