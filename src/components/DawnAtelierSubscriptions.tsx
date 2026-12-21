@@ -28,7 +28,6 @@ export default function DawnAtelierSubscriptions({ onOpenModal }: Props) {
   const [isStarting, setIsStarting] = useState(false);
   const bottleRefs = useRef<Record<number, HTMLDivElement | null>>({});
   const planRefs = useRef<Record<number, HTMLButtonElement | null>>({});
-  const arrivalRef = useRef<HTMLDivElement | null>(null);
   const animationRef = useRef<Animation | null>(null);
   const flightElementRef = useRef<HTMLImageElement | null>(null);
   const flightIdRef = useRef(0);
@@ -42,7 +41,7 @@ export default function DawnAtelierSubscriptions({ onOpenModal }: Props) {
     setSelectedDays(days);
     const from = bottleRefs.current[days]?.getBoundingClientRect();
     const compact = window.innerWidth <= 760;
-    const to = (compact ? planRefs.current[days] : arrivalRef.current)?.getBoundingClientRect();
+    const to = planRefs.current[days]?.getBoundingClientRect();
     const flightId = ++flightIdRef.current;
     animationRef.current?.cancel();
     flightElementRef.current?.remove();
@@ -69,10 +68,11 @@ export default function DawnAtelierSubscriptions({ onOpenModal }: Props) {
     document.body.appendChild(image);
     flightElementRef.current = image;
 
-    const targetWidth = compact ? Math.min(46, to.width * 0.32) : Math.min(82, to.width);
+    const ratio = from.height / from.width;
+    const targetWidth = Math.min(compact ? 26 : 38, to.width * 0.26, (to.height * 0.78) / ratio);
     const targetHeight = targetWidth * (from.height / from.width);
-    const dx = (compact ? to.right - targetWidth - 10 : to.left) - from.left;
-    const dy = to.top + (to.height - targetHeight) / 2 - from.top;
+    const dx = to.right - targetWidth - 6 - from.left;
+    const dy = to.bottom - targetHeight - 5 - from.top;
     const scale = targetWidth / from.width;
     const motion = image.animate(
       [
@@ -131,9 +131,6 @@ export default function DawnAtelierSubscriptions({ onOpenModal }: Props) {
         </div>
 
         <div className="dawn-subscriptions__panel">
-          <div ref={arrivalRef} className="dawn-subscriptions__arrival" aria-hidden="true">
-            {arrivedDays !== null && <img src={BOTTLE_SRC} alt="" />}
-          </div>
           <div className="dawn-subscriptions__panel-top"><span>MAKE IT YOUR MORNING</span><span>01 / 03</span></div>
           <fieldset className="dawn-subscriptions__field">
             <legend>Milk type</legend>

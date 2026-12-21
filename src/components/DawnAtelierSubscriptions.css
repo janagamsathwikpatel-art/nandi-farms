@@ -313,3 +313,71 @@
   .dawn-subscriptions__scene { border-radius: 0; }
   .dawn-subscriptions__intro { padding-top: 82px; }
 }
+/* High-resolution, single-frame crate states keep the opening and empty slots sharp. */
+.dawn-subscriptions { margin-top: -36px; }
+.dawn-subscriptions__scene {
+  background: #fff2df url('/images/subscriptions/dawn-hd-open.png') left 35px / auto 100% no-repeat;
+}
+.dawn-subscriptions__scene::after { display: none; }
+.dawn-subscriptions__crate,
+.dawn-subscriptions__crate.has-away-7,
+.dawn-subscriptions__crate.has-away-15,
+.dawn-subscriptions__crate.has-away-30,
+.dawn-subscriptions__empty-slot,
+.dawn-subscriptions__opening-frames {
+  background-size: auto 100%;
+  background-position: left 35px;
+  background-repeat: no-repeat;
+}
+.dawn-subscriptions__crate { background-image: url('/images/subscriptions/dawn-hd-open.png'); }
+.dawn-subscriptions__crate.has-away-7,
+.dawn-subscriptions__crate.has-away-15,
+.dawn-subscriptions__crate.has-away-30 { background-image: url('/images/subscriptions/dawn-hd-empty.png'); }
+.dawn-subscriptions__empty-slot { background-image: url('/images/subscriptions/dawn-hd-open.png'); }
+.dawn-subscriptions__opening-frames {
+  background-image: url('/images/subscriptions/dawn-hd-closed.png');
+  animation: dawn-open-hd 3200ms steps(1, end) both;
+}
+@keyframes dawn-open-hd {
+  0%, 31% { background-image: url('/images/subscriptions/dawn-hd-closed.png'); visibility: visible; }
+  32%, 68% { background-image: url('/images/subscriptions/dawn-hd-half.png'); visibility: visible; }
+  69%, 99.9% { background-image: url('/images/subscriptions/dawn-hd-open.png'); visibility: visible; }
+  100% { background-image: url('/images/subscriptions/dawn-hd-open.png'); visibility: hidden; }
+}
+.dawn-subscriptions__bottle { top: 43%; width: clamp(75px, 8vw, 110px); height: clamp(170px, 20vw, 230px); }
+.dawn-subscriptions__bottle--7 { left: 24%; }
+.dawn-subscriptions__bottle--15 { left: 47%; }
+.dawn-subscriptions__bottle--30 { left: 73%; }
+.dawn-subscriptions__empty-slot--7 { mask-image: radial-gradient(ellipse 12% 18% at 28% 55%, black 72%, transparent 100%); }
+.dawn-subscriptions__empty-slot--15 { mask-image: radial-gradient(ellipse 12% 18% at 50% 55%, black 72%, transparent 100%); }
+.dawn-subscriptions__empty-slot--30 { mask-image: radial-gradient(ellipse 12% 18% at 73% 55%, black 72%, transparent 100%); }
+.dawn-subscriptions__plans button:has(.dawn-subscriptions__arrived) { padding-right: 33px; }
+.dawn-subscriptions__arrived {
+  display: block;
+  right: 4px;
+  bottom: 5px;
+  width: 29px;
+  height: 72px;
+  max-height: 78%;
+  opacity: 1;
+  animation: dawn-arrive-bottle .35s ease both;
+}
+@media (max-width: 760px) {
+  .dawn-subscriptions { margin-top: -12px; }
+  .dawn-subscriptions__scene { background: #fbf4e9; }
+  .dawn-subscriptions__crate,
+  .dawn-subscriptions__crate.has-away-7,
+  .dawn-subscriptions__crate.has-away-15,
+  .dawn-subscriptions__crate.has-away-30,
+  .dawn-subscriptions__empty-slot,
+  .dawn-subscriptions__opening-frames { background-position: left top; }
+  .dawn-subscriptions__bottle { top: 38%; width: 40px; height: 90px; }
+  .dawn-subscriptions__bottle--7 { left: 16%; }
+  .dawn-subscriptions__bottle--15 { left: 32%; }
+  .dawn-subscriptions__bottle--30 { left: 49%; }
+  .dawn-subscriptions__empty-slot--7 { mask-image: radial-gradient(ellipse 9% 18% at 22% 55%, black 72%, transparent 100%); }
+  .dawn-subscriptions__empty-slot--15 { mask-image: radial-gradient(ellipse 9% 18% at 38% 55%, black 72%, transparent 100%); }
+  .dawn-subscriptions__empty-slot--30 { mask-image: radial-gradient(ellipse 9% 18% at 54% 55%, black 72%, transparent 100%); }
+  .dawn-subscriptions__plans button:has(.dawn-subscriptions__arrived) { padding-right: 24px; }
+  .dawn-subscriptions__arrived { width: 23px; height: 58px; }
+}
