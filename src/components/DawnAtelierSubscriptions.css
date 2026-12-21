@@ -300,3 +300,15 @@
     background-image: url('/images/subscriptions/dawn-seated-empty-storyboard.png');
   }
 }
+/* Let the milk-drip header sit over the hero instead of leaving a spacer. */
+.dawn-subscriptions { padding: 0 0 42px; }
+.dawn-subscriptions__scene {
+  width: 100%;
+  max-width: none;
+  border-radius: 0;
+}
+@media (max-width: 760px) {
+  .dawn-subscriptions { padding: 0 0 30px; }
+  .dawn-subscriptions__scene { border-radius: 0; }
+  .dawn-subscriptions__intro { padding-top: 82px; }
+}
