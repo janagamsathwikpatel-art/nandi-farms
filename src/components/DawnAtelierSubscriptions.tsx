@@ -25,6 +25,7 @@ export default function DawnAtelierSubscriptions({ onOpenModal }: Props) {
   const [selectedDays, setSelectedDays] = useState<Duration>(7);
   const [arrivedDays, setArrivedDays] = useState<Duration | null>(null);
   const [flyingDays, setFlyingDays] = useState<Duration | null>(null);
+  const [isStarting, setIsStarting] = useState(false);
   const bottleRefs = useRef<Record<number, HTMLDivElement | null>>({});
   const planRefs = useRef<Record<number, HTMLButtonElement | null>>({});
   const arrivalRef = useRef<HTMLDivElement | null>(null);
@@ -37,7 +38,7 @@ export default function DawnAtelierSubscriptions({ onOpenModal }: Props) {
     flightElementRef.current?.remove();
   }, []);
 
-  const selectPlan = (days: Duration) => {
+  const selectPlan = (days: Duration, onComplete?: () => void) => {
     setSelectedDays(days);
     const from = bottleRefs.current[days]?.getBoundingClientRect();
     const compact = window.innerWidth <= 760;
@@ -50,6 +51,7 @@ export default function DawnAtelierSubscriptions({ onOpenModal }: Props) {
     if (!from || !to || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setFlyingDays(null);
       setArrivedDays(days);
+      onComplete?.();
       return;
     }
 
@@ -87,10 +89,20 @@ export default function DawnAtelierSubscriptions({ onOpenModal }: Props) {
       if (flightId === flightIdRef.current) {
         setFlyingDays(null);
         setArrivedDays(days);
+        onComplete?.();
       }
     };
     motion.onfinish = finish;
     motion.oncancel = () => image.remove();
+  };
+
+  const startSubscription = () => {
+    if (isStarting) return;
+    setIsStarting(true);
+    selectPlan(selectedDays, () => {
+      setIsStarting(false);
+      onOpenModal(selectedDays, milkType, packSize, PRICES[packSize][selectedDays].total, PRICES[packSize][selectedDays].daily);
+    });
   };
 
   return (
@@ -103,6 +115,7 @@ export default function DawnAtelierSubscriptions({ onOpenModal }: Props) {
         </div>
 
         <div className="dawn-subscriptions__crate" aria-hidden="true">
+          <div className="dawn-subscriptions__opening-lid" />
           {DURATIONS.map((days) => (
             <div
               key={days}
@@ -144,7 +157,7 @@ export default function DawnAtelierSubscriptions({ onOpenModal }: Props) {
                   ref={(node) => { planRefs.current[days] = node; }}
                   type="button"
                   aria-pressed={selectedDays === days}
-                  onClick={() => selectPlan(days)}
+                  onClick={() => { if (!isStarting) selectPlan(days); }}
                   className={selectedDays === days ? "is-selected" : ""}
                 >
                   <strong>{days}</strong><span>days</span>
@@ -155,8 +168,8 @@ export default function DawnAtelierSubscriptions({ onOpenModal }: Props) {
               ))}
             </div>
           </fieldset>
-          <button className="dawn-subscriptions__start" type="button" onClick={() => onOpenModal(selectedDays, milkType, packSize, PRICES[packSize][selectedDays].total, PRICES[packSize][selectedDays].daily)}>
-            Start subscription <span aria-hidden="true">→</span>
+          <button className="dawn-subscriptions__start" type="button" onClick={startSubscription} disabled={isStarting}>
+            {isStarting ? "Preparing your plan" : "Start subscription"} <span aria-hidden="true">→</span>
           </button>
           <p className="dawn-subscriptions__footnote">Fresh milk, delivered every morning. Pause or change anytime.</p>
         </div>
