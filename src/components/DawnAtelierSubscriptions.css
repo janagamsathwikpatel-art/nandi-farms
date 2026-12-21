@@ -140,3 +140,19 @@
 @media (max-width: 760px) {
   .dawn-subscriptions__scene { background: #fbf4e9; }
 }
+/* Show the complete bottle labels above the crate rim before the bases tuck behind it. */
+@media (min-width: 761px) {
+  .dawn-subscriptions__bottle {
+    top: 32%;
+    width: clamp(110px, 13vw, 165px);
+    height: clamp(215px, 25vw, 320px);
+    filter: drop-shadow(8px 12px 8px #3b281966);
+  }
+}
+@media (max-width: 760px) {
+  .dawn-subscriptions__bottle {
+    top: 27%;
+    width: clamp(68px, 19vw, 96px);
+    height: clamp(155px, 41vw, 220px);
+  }
+}
