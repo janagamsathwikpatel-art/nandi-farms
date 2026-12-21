@@ -193,7 +193,7 @@
 .dawn-subscriptions__opening-frames {
   background-image: url('/images/subscriptions/dawn-empty-opening-storyboard.png');
   background-size: 300% 100%;
-  animation: dawn-open-matched 3200ms linear both;
+  animation: dawn-open-matched 3200ms steps(1, end) both;
 }
 .dawn-subscriptions__crate::after {
   position: absolute;
@@ -213,10 +213,10 @@
 .dawn-subscriptions__bottle--30 { left: 68%; }
 .dawn-subscriptions__intro { left: 55%; width: 42%; }
 @keyframes dawn-open-matched {
-  0%, 30% { background-position: 0% center; visibility: visible; }
+  0%, 30% { background-position: 1% center; visibility: visible; }
   31%, 68% { background-position: 50% center; visibility: visible; }
-  69%, 99.9% { background-position: 100% center; visibility: visible; }
-  100% { background-position: 100% center; visibility: hidden; }
+  69%, 99.9% { background-position: 99% center; visibility: visible; }
+  100% { background-position: 99% center; visibility: hidden; }
 }
 @keyframes dawn-show-rim {
   0%, 99.9% { visibility: hidden; }
@@ -237,7 +237,7 @@
 .dawn-subscriptions__crate,
 .dawn-subscriptions__crate::after,
 .dawn-subscriptions__opening-frames {
-  background-size: 306% 104%;
+  background-size: 312% 106%;
 }
 .dawn-subscriptions__scene::before {
   background: linear-gradient(90deg, transparent 0 42%, #fff2df 53%, #fff3e1e8 100%);
@@ -259,6 +259,7 @@
 }
 .dawn-subscriptions__crate {
   background-image: url('/images/subscriptions/dawn-seated-bottles-storyboard.png');
+  background-position: 99% center;
 }
 .dawn-subscriptions__crate.has-away-7,
 .dawn-subscriptions__crate.has-away-15,
@@ -278,7 +279,7 @@
   z-index: 1;
   inset: 0;
   visibility: hidden;
-  background: url('/images/subscriptions/dawn-seated-bottles-storyboard.png') 100% center / 306% 104% no-repeat;
+  background: url('/images/subscriptions/dawn-seated-bottles-storyboard.png') 99% center / 312% 106% no-repeat;
   pointer-events: none;
 }
 .dawn-subscriptions__crate.has-away-7 .dawn-subscriptions__empty-slot--15,
