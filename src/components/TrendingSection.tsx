@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { PRODUCTS } from "@/data/products";
+import { ShoppingCart } from "lucide-react";
 import { Product } from "@/types";
 import { triggerCartFlyAnimation } from "@/lib/cartFlyAnimation";
 
@@ -11,37 +11,61 @@ interface StoredCartItem {
   quantity: number;
 }
 
-const TRENDING_NAMES = [
-  "Authentic Andhra Avakaya Mango Pickle",
-  "Fresh Whole Milk",
-  "Farm Fresh Malai Paneer",
-  "Authentic Nalla Karam Podi Pouch",
-  "Pure Desi Cow Ghee (Bilona)",
+const GALLERY_PRODUCTS: Product[] = [
+  {
+    id: "gallery-whole-milk",
+    name: "Whole Milk",
+    category: "Milk",
+    price: 82,
+    unit: "1 L",
+    image: "/images/trending/arch-1-milk-only.jpg",
+    farmer: "Nandi Farms",
+  },
+  {
+    id: "gallery-cow-ghee",
+    name: "Cow Ghee",
+    category: "Dairy",
+    price: 649,
+    unit: "500 g",
+    image: "/images/trending/arch-2-ghee-only.jpg",
+    farmer: "Nandi Farms",
+  },
+  {
+    id: "gallery-paneer",
+    name: "Paneer",
+    category: "Dairy",
+    price: 199,
+    unit: "200 g",
+    image: "/images/trending/arch-3-paneer-only.jpg",
+    farmer: "Nandi Farms",
+  },
+  {
+    id: "gallery-mango-pickle",
+    name: "Andhra Mango Pickle",
+    category: "Pickles",
+    price: 299,
+    unit: "250 g",
+    image: "/images/trending/arch-4-pickle-only.jpg",
+    farmer: "Nandi Farms",
+  },
+  {
+    id: "gallery-podi",
+    name: "Podi",
+    category: "Karam Podulu",
+    price: 149,
+    unit: "250 g",
+    image: "/images/trending/arch-5-podi-only.jpg",
+    farmer: "Nandi Farms",
+  },
 ];
 
 /**
- * Renders the centered TRENDING section directly above Shop by Category,
- * reusing the Model A card layout and syncing with localStorage cart state.
+ * Renders the TRENDING section directly above Shop by Category using the
+ * 5 arched pedestal photos with real code-rendered titles, prices, units,
+ * and interactive Add to cart buttons across desktop and mobile.
  */
 export default function TrendingSection() {
   const [quantities, setQuantities] = useState<Record<string, number>>({});
-
-  const trendingProducts = useMemo(() => {
-    const picked: Product[] = [];
-    for (const name of TRENDING_NAMES) {
-      const match = PRODUCTS.find((p) => p.name === name);
-      if (match) picked.push(match);
-    }
-    if (picked.length < 5) {
-      for (const p of PRODUCTS) {
-        if (!picked.some((item) => item.id === p.id)) {
-          picked.push(p);
-          if (picked.length === 5) break;
-        }
-      }
-    }
-    return picked;
-  }, []);
 
   useEffect(() => {
     const syncFromStorage = () => {
@@ -93,13 +117,13 @@ export default function TrendingSection() {
   return (
     <section
       aria-labelledby="trending-heading"
-      className="w-full bg-[#faf5ea] py-8 sm:py-10"
+      className="w-full bg-[#faf5ea] py-6 sm:py-9"
     >
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-7">
-        <div className="relative mb-6 flex items-center justify-center">
+      <div className="mx-auto max-w-[1280px] px-3 sm:px-7">
+        <div className="relative mb-5 flex items-center justify-center sm:mb-6">
           <h2
             id="trending-heading"
-            className="flex items-center gap-2 text-center text-[28px] font-extrabold tracking-[0.01em] text-[#161B26] sm:text-[42px]"
+            className="flex items-center gap-2 text-center text-[24px] font-extrabold tracking-[0.01em] text-[#161B26] sm:text-[42px]"
           >
             <span>TRENDING</span>
             <span aria-hidden="true">🔥🔥🔥</span>
@@ -112,64 +136,46 @@ export default function TrendingSection() {
           </Link>
         </div>
 
-        <ul className="mx-auto grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-5 lg:gap-[18px]">
-          {trendingProducts.map((product) => {
-            const mrp = Math.round(product.price * 1.25);
+        <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-5 lg:gap-4">
+          {GALLERY_PRODUCTS.map((product, idx) => {
             const qty = quantities[product.id] || 0;
-
+            const isLastCentered = idx === GALLERY_PRODUCTS.length - 1;
             return (
               <li
                 key={product.id}
-                className="group rounded-[16px] sm:rounded-[22px] bg-gradient-to-br from-[#2D6A4F]/35 via-[#D9A441]/30 to-[#52B788]/25 p-[1.5px] transition-all duration-300 hover:-translate-y-1.5 hover:from-[#40916C] hover:via-[#F4A261] hover:to-[#52B788] hover:shadow-[0_18px_34px_rgba(45,106,79,0.16),0_0_20px_rgba(82,183,136,0.22)]"
+                className={`group flex flex-col items-center rounded-2xl bg-[#FCF6EC] px-2 pt-2 pb-4 text-center shadow-[0_6px_18px_rgba(42,30,14,0.05)] transition-transform duration-200 hover:-translate-y-1 ${
+                  isLastCentered ? "col-span-2 mx-auto w-[54%] lg:col-span-1 lg:w-full" : ""
+                }`}
               >
-                <div className="flex h-full flex-col justify-between rounded-[14.5px] sm:rounded-[20.5px] bg-white/95 p-2 sm:p-3 backdrop-blur-md">
-                  <div>
-                    <div className="mb-1.5 sm:mb-2 flex items-center justify-between gap-1">
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#E9F5EE] px-1.5 sm:px-2 py-0.5 text-[8px] sm:text-[9.5px] font-bold text-[#1B4332]">
-                        <span className="h-1 w-1 sm:h-1.5 sm:w-1.5 rounded-full bg-[#2D6A4F]" />
-                        DAWN
-                      </span>
-                      <span className="rounded-full bg-[#FEF3C7] px-1.5 sm:px-2 py-0.5 text-[8px] sm:text-[9.5px] font-extrabold text-[#B45309]">
-                        20% OFF
-                      </span>
-                    </div>
-
-                    <div className="relative mb-1.5 sm:mb-2.5 flex h-[86px] w-full items-center justify-center overflow-hidden rounded-xl bg-[radial-gradient(circle_at_50%_62%,rgba(183,228,199,0.45),transparent_72%)] sm:h-[148px]">
-                      <img
-                        src={product.image}
-                        alt={product.name}
-                        className="h-full w-full object-contain p-0.5 sm:p-1 drop-shadow-[0_10px_14px_rgba(18,33,22,0.14)] transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-105"
-                      />
-                    </div>
-
-                    <h3 className="min-h-[1.95rem] sm:min-h-[2.3rem] line-clamp-2 text-[11.5px] font-bold leading-snug tracking-[-0.015em] text-[#111812] sm:text-[14.5px]">
-                      {product.name}
-                    </h3>
-
-                    <p className="mt-0.5 truncate text-[10px] sm:text-[11.5px] text-[#6B726C]">
-                      {product.unit || "1 pack"}
-                    </p>
-                  </div>
-
-                  <div className="mt-2 sm:mt-3 flex items-center justify-between gap-1 sm:gap-2">
-                    <div className="flex items-baseline gap-1 sm:gap-1.5 leading-tight">
-                      <span className="text-[13px] font-extrabold tracking-[-0.02em] text-[#111812] sm:text-[17px]">
-                        ₹{product.price}
-                      </span>
-                      <span className="text-[9.5px] sm:text-[11px] text-[#9CA3AF] line-through">
-                        ₹{mrp}
-                      </span>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={(e) => handleAddToCart(product, e.currentTarget)}
-                      className="cursor-pointer rounded-full bg-[#122116] px-2.5 py-1 text-[10px] font-bold whitespace-nowrap text-white transition-all duration-200 hover:bg-[#1B4332] active:scale-95 sm:px-4 sm:py-1.5 sm:text-[12px]"
-                    >
-                      {qty > 0 ? `+ Add (${qty})` : "+ Add"}
-                    </button>
-                  </div>
+                <div className="w-full overflow-hidden rounded-xl">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="block h-auto w-full object-cover select-none transition-transform duration-300 group-hover:scale-[1.03]"
+                    loading="lazy"
+                  />
                 </div>
+
+                <h3 className="mt-2.5 font-serif text-[15px] font-bold leading-snug text-[#461D13] sm:text-[18px]">
+                  {product.name}
+                </h3>
+
+                <p className="mt-0.5 text-[13px] font-bold text-[#2B1810] sm:text-[15px]">
+                  ₹{product.price}.00{" "}
+                  <span className="text-[11px] font-medium text-[#5A4A40] sm:text-[12.5px]">
+                    ({product.unit})
+                  </span>
+                </p>
+
+                <button
+                  type="button"
+                  onClick={(e) => handleAddToCart(product, e.currentTarget)}
+                  className="mt-2.5 inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#1F4E29] px-4 py-1.5 text-[12px] font-bold text-white shadow-sm transition hover:bg-[#163A1E] active:scale-95 sm:px-5 sm:py-2 sm:text-[13px]"
+                >
+                  <ShoppingCart className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{qty > 0 ? `Add to cart (${qty})` : "Add to cart"}</span>
+                </button>
               </li>
             );
           })}
