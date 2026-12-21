@@ -316,7 +316,7 @@
 /* High-resolution, single-frame crate states keep the opening and empty slots sharp. */
 .dawn-subscriptions { margin-top: -36px; }
 .dawn-subscriptions__scene {
-  background: #fff2df url('/images/subscriptions/dawn-hd-open.png') left top / auto 100% no-repeat;
+  background: #fff2df url('/images/subscriptions/dawn-hd-open-branded.png') left top / auto 100% no-repeat;
 }
 .dawn-subscriptions__scene::after { display: none; }
 .dawn-subscriptions__crate,
@@ -329,11 +329,11 @@
   background-position: left top;
   background-repeat: no-repeat;
 }
-.dawn-subscriptions__crate { background-image: url('/images/subscriptions/dawn-hd-open.png'); }
+.dawn-subscriptions__crate { background-image: url('/images/subscriptions/dawn-hd-open-branded.png'); }
 .dawn-subscriptions__crate.has-away-7,
 .dawn-subscriptions__crate.has-away-15,
 .dawn-subscriptions__crate.has-away-30 { background-image: url('/images/subscriptions/dawn-hd-empty.png'); }
-.dawn-subscriptions__empty-slot { background-image: url('/images/subscriptions/dawn-hd-open.png'); }
+.dawn-subscriptions__empty-slot { background-image: url('/images/subscriptions/dawn-hd-open-branded.png'); }
 .dawn-subscriptions__opening-frames {
   background-image: url('/images/subscriptions/dawn-hd-closed.png');
   animation: dawn-open-hd 3200ms steps(1, end) both;
@@ -341,8 +341,8 @@
 @keyframes dawn-open-hd {
   0%, 31% { background-image: url('/images/subscriptions/dawn-hd-closed.png'); visibility: visible; }
   32%, 68% { background-image: url('/images/subscriptions/dawn-hd-half.png'); visibility: visible; }
-  69%, 99.9% { background-image: url('/images/subscriptions/dawn-hd-open.png'); visibility: visible; }
-  100% { background-image: url('/images/subscriptions/dawn-hd-open.png'); visibility: hidden; }
+  69%, 99.9% { background-image: url('/images/subscriptions/dawn-hd-open-branded.png'); visibility: visible; }
+  100% { background-image: url('/images/subscriptions/dawn-hd-open-branded.png'); visibility: hidden; }
 }
 .dawn-subscriptions__bottle { top: 43%; width: clamp(75px, 8vw, 110px); height: clamp(170px, 20vw, 230px); }
 .dawn-subscriptions__bottle--7 { left: 24%; }

@@ -8,7 +8,7 @@ type MilkType = "Cow Milk" | "Buffalo Milk";
 type PackSize = "500 ml" | "1 L";
 type Duration = 7 | 15 | 30;
 
-const BOTTLE_SRC = "/images/subscriptions/dawn-real-bottle.png";
+const BOTTLE_SRC = "/images/subscriptions/dawn-branded-bottle.png";
 const DURATIONS: Duration[] = [7, 15, 30];
 const PRICES: Record<PackSize, Record<Duration, { total: number; daily: number }>> = {
   "500 ml": { 7: { total: 630, daily: 90 }, 15: { total: 1290, daily: 86 }, 30: { total: 2490, daily: 83 } },
