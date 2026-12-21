@@ -185,3 +185,71 @@
 .dawn-subscriptions__opening-frames {
   background-size: 306% 104%;
 }
+/* One photo sequence owns the crate through every opening stage. */
+.dawn-subscriptions__crate {
+  background: url('/images/subscriptions/dawn-empty-opening-storyboard.png') 100% center / 300% 100% no-repeat;
+}
+.dawn-subscriptions__scene::after { display: none; }
+.dawn-subscriptions__opening-frames {
+  background-image: url('/images/subscriptions/dawn-empty-opening-storyboard.png');
+  background-size: 300% 100%;
+  animation: dawn-open-matched 3200ms linear both;
+}
+.dawn-subscriptions__crate::after {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  background: url('/images/subscriptions/dawn-empty-opening-storyboard.png') 100% center / 300% 100% no-repeat;
+  clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+  pointer-events: none;
+  content: '';
+  animation: dawn-show-rim 3200ms steps(1,end) both;
+}
+.dawn-subscriptions__bottle--7:not(.is-away) { animation-delay: 3240ms; }
+.dawn-subscriptions__bottle--15:not(.is-away) { animation-delay: 3400ms; }
+.dawn-subscriptions__bottle--30:not(.is-away) { animation-delay: 3560ms; }
+.dawn-subscriptions__bottle--7 { left: 12%; }
+.dawn-subscriptions__bottle--15 { left: 40%; }
+.dawn-subscriptions__bottle--30 { left: 68%; }
+.dawn-subscriptions__intro { left: 55%; width: 42%; }
+@keyframes dawn-open-matched {
+  0%, 30% { background-position: 0% center; visibility: visible; }
+  31%, 68% { background-position: 50% center; visibility: visible; }
+  69%, 99.9% { background-position: 100% center; visibility: visible; }
+  100% { background-position: 100% center; visibility: hidden; }
+}
+@keyframes dawn-show-rim {
+  0%, 99.9% { visibility: hidden; }
+  100% { visibility: visible; }
+}
+@media (max-width: 760px) {
+  .dawn-subscriptions__intro { left: auto; width: 100%; }
+  .dawn-subscriptions__crate { background: url('/images/subscriptions/dawn-empty-opening-storyboard.png') 100% center / 300% 100% no-repeat; }
+  .dawn-subscriptions__crate::after { background: url('/images/subscriptions/dawn-empty-opening-storyboard.png') 100% center / 300% 100% no-repeat; }
+  .dawn-subscriptions__bottle--7 { left: 12%; }
+  .dawn-subscriptions__bottle--15 { left: 40%; }
+  .dawn-subscriptions__bottle--30 { left: 68%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dawn-subscriptions__opening-frames { display: none; }
+  .dawn-subscriptions__crate::after { animation: none; visibility: visible; }
+}
+.dawn-subscriptions__crate,
+.dawn-subscriptions__crate::after,
+.dawn-subscriptions__opening-frames {
+  background-size: 306% 104%;
+}
+.dawn-subscriptions__scene::before {
+  background: linear-gradient(90deg, transparent 0 42%, #fff2df 53%, #fff3e1e8 100%);
+}
+.dawn-subscriptions__crate::before {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 8%;
+  background: linear-gradient(90deg, transparent, #fff2df);
+  content: '';
+  pointer-events: none;
+}
