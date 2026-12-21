@@ -13,7 +13,7 @@ export default function SubscriptionsPage() {
   return (
     <div className="min-h-screen bg-[#faf5ea]">
       <NandiHeader />
-      <main className="pt-[88px] sm:pt-[100px]">
+      <main className="pt-[64px] sm:pt-[72px]">
         <SubscriptionsPageClient />
       </main>
       <HomeFooter />

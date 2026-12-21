@@ -102,7 +102,7 @@ export default function DawnAtelierSubscriptions({ onOpenModal }: Props) {
           <p>Choose your milk and plan. We’ll bring fresh mornings to your doorstep.</p>
         </div>
 
-        <div className="dawn-subscriptions__crate" aria-label="Choose one of three bottle plans">
+        <div className="dawn-subscriptions__crate" aria-hidden="true">
           {DURATIONS.map((days) => (
             <div
               key={days}
@@ -110,14 +110,13 @@ export default function DawnAtelierSubscriptions({ onOpenModal }: Props) {
               className={`dawn-subscriptions__bottle dawn-subscriptions__bottle--${days} ${arrivedDays === days || flyingDays === days ? "is-away" : ""}`}
             >
               <Image src={BOTTLE_SRC} alt="" fill sizes="(max-width: 700px) 64px, 110px" />
-              <span>{days}<small>DAYS</small></span>
             </div>
           ))}
         </div>
 
         <div className="dawn-subscriptions__panel">
           <div ref={arrivalRef} className="dawn-subscriptions__arrival" aria-hidden="true">
-            {arrivedDays !== null && <><img src={BOTTLE_SRC} alt="" /><span>{arrivedDays} DAYS</span></>}
+            {arrivedDays !== null && <img src={BOTTLE_SRC} alt="" />}
           </div>
           <div className="dawn-subscriptions__panel-top"><span>MAKE IT YOUR MORNING</span><span>01 / 03</span></div>
           <fieldset className="dawn-subscriptions__field">
