@@ -156,3 +156,32 @@
     height: clamp(155px, 41vw, 220px);
   }
 }
+/* Approved slower box reveal and smaller bottles seated in each compartment. */
+.dawn-subscriptions__opening-frames {
+  background-image: url('/images/subscriptions/dawn-opening-storyboard-v2.png');
+  animation: dawn-open-frames-slow 3000ms ease-in-out both;
+}
+.dawn-subscriptions__bottle--7:not(.is-away) { animation-delay: 2300ms; }
+.dawn-subscriptions__bottle--15:not(.is-away) { animation-delay: 2460ms; }
+.dawn-subscriptions__bottle--30:not(.is-away) { animation-delay: 2620ms; }
+@keyframes dawn-open-frames-slow {
+  0%, 29% { background-position: 0% center; opacity: 1; }
+  34%, 73% { background-position: 50% center; opacity: 1; }
+  80% { background-position: 50% center; opacity: 1; }
+  100% { background-position: 50% center; opacity: 0; }
+}
+@media (min-width: 761px) {
+  .dawn-subscriptions__bottle {
+    top: 29%;
+    width: clamp(85px, 10vw, 130px);
+  }
+}
+@media (max-width: 760px) {
+  .dawn-subscriptions__bottle {
+    top: 25%;
+    width: clamp(60px, 17vw, 88px);
+  }
+}
+.dawn-subscriptions__opening-frames {
+  background-size: 306% 104%;
+}
