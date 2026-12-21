@@ -114,8 +114,11 @@ export default function DawnAtelierSubscriptions({ onOpenModal }: Props) {
           <p>Choose your milk and plan. We’ll bring fresh mornings to your doorstep.</p>
         </div>
 
-        <div className="dawn-subscriptions__crate" aria-hidden="true">
+        <div className={`dawn-subscriptions__crate ${flyingDays !== null || arrivedDays !== null ? `has-away-${flyingDays ?? arrivedDays}` : ""}`} aria-hidden="true">
           <div className="dawn-subscriptions__opening-frames" />
+          <div className="dawn-subscriptions__empty-slot dawn-subscriptions__empty-slot--7" />
+          <div className="dawn-subscriptions__empty-slot dawn-subscriptions__empty-slot--15" />
+          <div className="dawn-subscriptions__empty-slot dawn-subscriptions__empty-slot--30" />
           {DURATIONS.map((days) => (
             <div
               key={days}

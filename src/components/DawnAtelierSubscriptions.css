@@ -253,3 +253,50 @@
   content: '';
   pointer-events: none;
 }
+/* The open frame is one photograph: straw, bottles, dividers and rim share a depth plane. */
+.dawn-subscriptions__scene {
+  background: linear-gradient(100deg, #f9dcad, #fff2df 57%, #fff7ec);
+}
+.dawn-subscriptions__crate {
+  background-image: url('/images/subscriptions/dawn-seated-bottles-storyboard.png');
+}
+.dawn-subscriptions__crate.has-away-7,
+.dawn-subscriptions__crate.has-away-15,
+.dawn-subscriptions__crate.has-away-30 {
+  background-image: url('/images/subscriptions/dawn-seated-empty-storyboard.png');
+}
+.dawn-subscriptions__opening-frames {
+  background-image: url('/images/subscriptions/dawn-seated-bottles-storyboard.png');
+}
+.dawn-subscriptions__crate::after { display: none; }
+.dawn-subscriptions__bottle:not(.is-away) {
+  animation: none;
+  opacity: 0;
+}
+.dawn-subscriptions__empty-slot {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  visibility: hidden;
+  background: url('/images/subscriptions/dawn-seated-bottles-storyboard.png') 100% center / 306% 104% no-repeat;
+  pointer-events: none;
+}
+.dawn-subscriptions__crate.has-away-7 .dawn-subscriptions__empty-slot--15,
+.dawn-subscriptions__crate.has-away-7 .dawn-subscriptions__empty-slot--30,
+.dawn-subscriptions__crate.has-away-15 .dawn-subscriptions__empty-slot--7,
+.dawn-subscriptions__crate.has-away-15 .dawn-subscriptions__empty-slot--30,
+.dawn-subscriptions__crate.has-away-30 .dawn-subscriptions__empty-slot--7,
+.dawn-subscriptions__crate.has-away-30 .dawn-subscriptions__empty-slot--15 { visibility: visible; }
+.dawn-subscriptions__empty-slot--7 { mask-image: radial-gradient(ellipse 12% 20% at 26% 55%, black 72%, transparent 100%); }
+.dawn-subscriptions__empty-slot--15 { mask-image: radial-gradient(ellipse 12% 20% at 48% 55%, black 72%, transparent 100%); }
+.dawn-subscriptions__empty-slot--30 { mask-image: radial-gradient(ellipse 12% 20% at 70% 55%, black 72%, transparent 100%); }
+@media (max-width: 760px) {
+  .dawn-subscriptions__crate {
+    background-image: url('/images/subscriptions/dawn-seated-bottles-storyboard.png');
+  }
+  .dawn-subscriptions__crate.has-away-7,
+  .dawn-subscriptions__crate.has-away-15,
+  .dawn-subscriptions__crate.has-away-30 {
+    background-image: url('/images/subscriptions/dawn-seated-empty-storyboard.png');
+  }
+}
