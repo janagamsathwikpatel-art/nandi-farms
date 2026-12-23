@@ -1,11 +1,12 @@
 export type MilkType = "Cow Milk" | "Buffalo Milk";
 export type MilkPlanDays = 7 | 15 | 30;
 
-// Listed subscription sale prices on eveggie.in, checked December 2026.
+// Cow daily bottle prices supplied by Nandi: 500 ml ₹55, 1 L ₹110.
+// Buffalo subscription totals are the listed plan prices previously supplied.
 const PLAN_PRICES: Record<MilkType, Record<number, Record<MilkPlanDays, number>>> = {
   "Cow Milk": {
-    0.5: { 7: 406, 15: 840, 30: 1620 },
-    1: { 7: 770, 15: 1620, 30: 3180 },
+    0.5: { 7: 385, 15: 825, 30: 1650 },
+    1: { 7: 770, 15: 1650, 30: 3300 },
   },
   "Buffalo Milk": {
     0.5: { 7: 364, 15: 765, 30: 1500 },
