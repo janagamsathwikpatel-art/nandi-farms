@@ -44,8 +44,6 @@ export default function ShopByCategoryRow() {
           eyebrow="Curated Farm Aisles"
           subtitle={shopCategories.subtitle}
           headingId="nf-cat-row-title"
-          seeAllHref={shopCategories.seeAll.href}
-          seeAllLabel={shopCategories.seeAll.label}
         />
 
         <div className="nf-cat-row-carousel">

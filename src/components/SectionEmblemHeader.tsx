@@ -1,5 +1,4 @@
 import React from "react";
-import Link from "next/link";
 
 interface SectionEmblemHeaderProps {
   title: string;
@@ -161,16 +160,6 @@ export default function SectionEmblemHeader({
         <p className="relative mt-1.5 text-[11px] font-semibold tracking-[0.18em] text-[#5B4938] uppercase sm:text-[12px]">
           {subtitle}
         </p>
-      )}
-
-      {seeAllHref && (
-        <Link
-          href={seeAllHref}
-          className="relative mt-1.5 inline-flex items-center gap-1 text-[13px] font-semibold text-[#1b7a3d] hover:underline"
-        >
-          <span>{seeAllLabel}</span>
-          <span aria-hidden="true">›</span>
-        </Link>
       )}
     </div>
   );
