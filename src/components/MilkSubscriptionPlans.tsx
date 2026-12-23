@@ -1,9 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { X } from "lucide-react";
 import { triggerCartFlyAnimation } from "@/lib/cartFlyAnimation";
+import { readBasket, writeBasket } from "@/lib/basket";
 import "./MilkSubscriptionPlans.css";
 
 interface SizeOption {
@@ -102,15 +104,36 @@ const PLAN_HOTSPOTS: PlanHotspot[] = [
 ];
 
 export default function MilkSubscriptionPlans() {
+  const router = useRouter();
   const [activePlanId, setActivePlanId] = useState<string | null>(null);
   const [selectedSizeIndex, setSelectedSizeIndex] = useState<number>(0);
   const [selectedMilkType, setSelectedMilkType] = useState<"Cow Milk" | "Buffalo Milk">("Buffalo Milk");
   const [selectedDuration, setSelectedDuration] = useState<7 | 15 | 30>(15);
-  const [selectedQuantity, setSelectedQuantity] = useState<"500 ml" | "1 L">("500 ml");
+  const [selectedQuantity, setSelectedQuantity] = useState<"500 ml" | "1 L" | "Custom amount">("Custom amount");
+  const [customLiters, setCustomLiters] = useState<number>(1.5);
   const [addedToast, setAddedToast] = useState<string | null>(null);
+  const [reviewOpen, setReviewOpen] = useState(false);
 
   const activePlan = activePlanId ? PLANS_BY_ID[activePlanId] : null;
   const activeSize = activePlan ? activePlan.sizes[selectedSizeIndex] ?? activePlan.sizes[0] : null;
+
+  const getPriceFor = (days: 7 | 15 | 30) => {
+    const planId =
+      days === 7 ? "sub-7-day-trial" : days === 30 ? "sub-30-day-month" : "sub-15-day-family";
+    const plan = PLANS_BY_ID[planId];
+    if (selectedQuantity === "500 ml") {
+      const total = plan.sizes[0].price;
+      return { total, daily: Math.round((total / days) * 100) / 100 };
+    }
+    const base1L = plan.sizes[1].price;
+    const multiplier = selectedQuantity === "Custom amount" ? customLiters : 1;
+    const total = Math.round(base1L * multiplier);
+    return { total, daily: Math.round((total / days) * 100) / 100 };
+  };
+
+  const selectedLabel =
+    selectedQuantity === "Custom amount" ? `${customLiters} L` : selectedQuantity;
+  const currentPrices = getPriceFor(selectedDuration);
 
   const openPlanModal = (planId: string, sizeIdx = 0) => {
     setActivePlanId(planId);
@@ -118,17 +141,52 @@ export default function MilkSubscriptionPlans() {
   };
 
   const handleReviewCurrentPlan = (milkOverride?: "Cow Milk" | "Buffalo Milk") => {
-    const milk = milkOverride ?? selectedMilkType;
     if (milkOverride) setSelectedMilkType(milkOverride);
+    setReviewOpen(true);
+    window.setTimeout(() => document.getElementById("milk-plan-review")?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 0);
+  };
+
+  const handleStartConfiguredPlan = (sourceEl?: HTMLElement | null) => {
+    triggerCartFlyAnimation(sourceEl ?? null, "/images/goldie/nandi-bottle-v2.png");
     const planId =
       selectedDuration === 7
         ? "sub-7-day-trial"
         : selectedDuration === 30
         ? "sub-30-day-month"
         : "sub-15-day-family";
-    const sizeIdx = selectedQuantity === "1 L" ? 1 : 0;
-    openPlanModal(planId, sizeIdx);
-    void milk;
+    const plan = PLANS_BY_ID[planId];
+    const milkPrefix = selectedMilkType.toLowerCase().replace(/\s+/g, "-");
+    const sizeSlug = selectedLabel.replace(/\s+/g, "").toLowerCase();
+    const cartItemId = `${milkPrefix}-${plan.id}-${sizeSlug}`;
+    const itemName = `${selectedMilkType} — ${plan.title} (${selectedLabel})`;
+
+    try {
+      const items = readBasket();
+      const idx = items.findIndex((it) => it.product.id === cartItemId);
+      if (idx >= 0) {
+        items[idx].quantity += 1;
+      } else {
+        items.push({
+          product: {
+            id: cartItemId,
+            name: itemName,
+            category: "Milk subscriptions",
+            farmer: "Nandi Farms",
+            price: currentPrices.total,
+            unit: selectedLabel,
+            image: "/images/goldie/nandi-bottle-v2.png",
+          },
+          quantity: 1,
+        });
+      }
+      writeBasket(items);
+    } catch {
+      // ignore storage errors
+    }
+
+    setAddedToast(`${itemName} added to basket!`);
+    setTimeout(() => setAddedToast(null), 2200);
+    router.push("/checkout");
   };
 
   const handleAddPlanToBasket = (sourceEl?: HTMLElement | null) => {
@@ -139,22 +197,25 @@ export default function MilkSubscriptionPlans() {
     const itemName = `${selectedMilkType} — ${activePlan.title} (${activeSize.size})`;
 
     try {
-      const existing = JSON.parse(localStorage.getItem("nandi_cart_items") || "[]");
-      const items = Array.isArray(existing) ? existing : [];
-      const idx = items.findIndex((it: { id?: string }) => it.id === cartItemId);
+      const items = readBasket();
+      const idx = items.findIndex((it) => it.product.id === cartItemId);
       if (idx >= 0) {
-        items[idx].quantity = (Number(items[idx].quantity) || 0) + 1;
+        items[idx].quantity += 1;
       } else {
         items.push({
-          id: cartItemId,
-          name: itemName,
-          price: activeSize.price,
+          product: {
+            id: cartItemId,
+            name: itemName,
+            category: "Milk subscriptions",
+            farmer: "Nandi Farms",
+            price: activeSize.price,
+            unit: activeSize.size,
+            image: "/images/goldie/nandi-bottle-v2.png",
+          },
           quantity: 1,
-          image: "/images/goldie/nandi-bottle-v2.png",
         });
       }
-      localStorage.setItem("nandi_cart_items", JSON.stringify(items));
-      window.dispatchEvent(new Event("nandi_cart_updated"));
+      writeBasket(items);
     } catch {
       // ignore storage errors
     }
@@ -173,7 +234,7 @@ export default function MilkSubscriptionPlans() {
       <div className="milk-subscriptions">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/images/milk-subscriptions-background.jpg"
+          src="/images/milk-subscriptions-background.jpg?v=2"
           alt="Nandi Farms milk subscription plans"
           className="subscription-background"
         />
@@ -188,6 +249,20 @@ export default function MilkSubscriptionPlans() {
         >
           Manage subscription
         </button>
+
+        {/* Full-card clickable overlays so clicking anywhere on Cow or Buffalo card moves the tick & updates plans */}
+        <button
+          type="button"
+          className="milk-card-hitbox cow-card-hitbox"
+          aria-label="Select Cow Milk"
+          onClick={() => setSelectedMilkType("Cow Milk")}
+        />
+        <button
+          type="button"
+          className="milk-card-hitbox buffalo-card-hitbox"
+          aria-label="Select Buffalo Milk"
+          onClick={() => setSelectedMilkType("Buffalo Milk")}
+        />
 
         {/* Cow Milk Card & Interactive Tick */}
         <button
@@ -236,87 +311,42 @@ export default function MilkSubscriptionPlans() {
         >
           View buffalo plans
         </button>
+      </div>
 
-        {/* Cow Bottle Branding */}
-        <div className="bottle-brand cow-brand">
-          <strong>Nandi</strong>
-          <small>– FARMS –</small>
+      <div className="nf-plan-configurator" aria-label="Milk Subscription Plan">
+        <div className="nf-plan-configurator__head">
+          <div>
+            <span className="nf-plan-eyebrow">{selectedMilkType.toUpperCase()} · DAILY PLAN</span>
+            <h2>{selectedMilkType} plans</h2>
+            <p>Pure farm-fresh morning delivery in sterilized glass.</p>
+          </div>
+          <div className="nf-plan-configurator__summary" aria-live="polite">
+            <strong>{selectedMilkType} · {selectedLabel} · {selectedDuration} days</strong>
+            <span>₹{currentPrices.total.toLocaleString("en-IN")} total · ₹{currentPrices.daily.toLocaleString("en-IN", { maximumFractionDigits: 2 })}/day</span>
+          </div>
         </div>
 
-        {/* Buffalo Bottle Branding */}
-        <div className="bottle-brand buffalo-brand">
-          <strong>Nandi</strong>
-          <small>– FARMS –</small>
+        <div className="nf-plan-configurator__controls">
+          <fieldset className="nf-plan-duration-tabs">
+            <legend>Duration</legend>
+            <div className="nf-plan-pill-row">
+              {([7, 15, 30] as const).map((days) => <button key={days} type="button" aria-pressed={selectedDuration === days} className={`nf-plan-pill ${selectedDuration === days ? "is-active" : ""}`} onClick={() => setSelectedDuration(days)}>{selectedDuration === days && <span aria-hidden="true" className="nf-plan-check">✓</span>}{days} days</button>)}
+            </div>
+          </fieldset>
+          <fieldset className="nf-plan-delivery-tabs">
+            <legend>Per delivery</legend>
+            <div className="nf-plan-pill-row">
+              {(["500 ml", "1 L", "Custom amount"] as const).map((opt) => <button key={opt} type="button" aria-pressed={selectedQuantity === opt} className={`nf-plan-pill ${selectedQuantity === opt ? "is-active" : ""}`} onClick={() => setSelectedQuantity(opt)}>{selectedQuantity === opt && <span aria-hidden="true" className="nf-plan-check">✓</span>}{opt}</button>)}
+            </div>
+          </fieldset>
+          {selectedQuantity === "Custom amount" && <div className="nf-plan-custom-row"><span>Choose the amount you need</span><div className="nf-plan-custom-stepper"><button type="button" aria-label="Decrease custom milk litres" disabled={customLiters <= 1.5} onClick={() => setCustomLiters((v) => Math.max(1.5, v - 0.5))}>−</button><strong aria-live="polite">{customLiters} L</strong><button type="button" aria-label="Increase custom milk litres" disabled={customLiters >= 10} onClick={() => setCustomLiters((v) => Math.min(10, v + 0.5))}>+</button></div></div>}
         </div>
 
-        {/* Subscription Configuration */}
-        <h2 className="plan-title">{selectedMilkType} plans</h2>
-
-        <span className="example-label">Example configuration</span>
-
-        <span className="plan-summary">
-          {selectedMilkType} · {selectedQuantity} · {selectedDuration} days
-        </span>
-
-        {/* Duration */}
-        <h3 className="duration-label">Duration</h3>
-
-        <button
-          type="button"
-          className={`duration-seven ${selectedDuration === 7 ? "is-active" : ""}`}
-          onClick={() => setSelectedDuration(7)}
-        >
-          {selectedDuration === 7 && <span className="pill-check" aria-hidden="true">✓</span>}
-          <span>7 days</span>
-        </button>
-
-        <button
-          type="button"
-          className={`duration-fifteen ${selectedDuration === 15 ? "is-active" : ""}`}
-          onClick={() => setSelectedDuration(15)}
-        >
-          {selectedDuration === 15 && <span className="pill-check" aria-hidden="true">✓</span>}
-          <span>15 days</span>
-        </button>
-
-        <button
-          type="button"
-          className={`duration-thirty ${selectedDuration === 30 ? "is-active" : ""}`}
-          onClick={() => setSelectedDuration(30)}
-        >
-          {selectedDuration === 30 && <span className="pill-check" aria-hidden="true">✓</span>}
-          <span>30 days</span>
-        </button>
-
-        {/* Quantity */}
-        <h3 className="delivery-label">Per delivery</h3>
-
-        <button
-          type="button"
-          className={`quantity-small ${selectedQuantity === "500 ml" ? "is-active" : ""}`}
-          onClick={() => setSelectedQuantity("500 ml")}
-        >
-          {selectedQuantity === "500 ml" && <span className="pill-check" aria-hidden="true">✓</span>}
-          <span>500 ml</span>
-        </button>
-
-        <button
-          type="button"
-          className={`quantity-large ${selectedQuantity === "1 L" ? "is-active" : ""}`}
-          onClick={() => setSelectedQuantity("1 L")}
-        >
-          {selectedQuantity === "1 L" && <span className="pill-check" aria-hidden="true">✓</span>}
-          <span>1 L</span>
-        </button>
-
-        {/* Review Plan */}
-        <button
-          type="button"
-          className="review-plan"
-          onClick={() => handleReviewCurrentPlan()}
-        >
-          Review plan
-        </button>
+        <div className="nf-plan-configurator__bottom">
+          <div className="nf-plan-prices"><h3>Choose your plan</h3><div className="nf-plan-duration-grid">{([7, 15, 30] as const).map((days) => { const price = getPriceFor(days); return <button key={days} type="button" aria-pressed={selectedDuration === days} className={selectedDuration === days ? "is-selected" : ""} onClick={() => setSelectedDuration(days)}><strong>{days} DAYS</strong><b>₹{price.total.toLocaleString("en-IN")}</b><small>₹{price.daily.toLocaleString("en-IN", { maximumFractionDigits: 2 })}/day</small></button>; })}</div>{selectedQuantity === "Custom amount" && <p className="nf-plan-scale-note">Prices for {customLiters} L, scaled from the current 1 L plans.</p>}</div>
+          <div className="nf-plan-actions"><button type="button" className="nf-plan-review-btn" onClick={() => handleReviewCurrentPlan()}>Review plan</button><button type="button" className="nf-plan-checkout-btn" onClick={(e) => handleStartConfiguredPlan(e.currentTarget)}>Checkout <span aria-hidden="true">→</span></button></div>
+        </div>
+        {reviewOpen && <div id="milk-plan-review" className="nf-plan-review" role="status"><div><span>YOUR SELECTED PLAN</span><strong>{selectedMilkType} · {selectedLabel} · {selectedDuration} days</strong><p>₹{currentPrices.total.toLocaleString("en-IN")} total · ₹{currentPrices.daily.toLocaleString("en-IN", { maximumFractionDigits: 2 })} per day</p></div><button type="button" onClick={(e) => handleStartConfiguredPlan(e.currentTarget)}>Continue to checkout →</button></div>}
       </div>
 
       {/* Subscription Plan Detail Modal with 250 ml / 500 ml / 1 Litre Box Options */}
