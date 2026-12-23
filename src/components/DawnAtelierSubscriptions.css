@@ -473,6 +473,7 @@
     padding: 0 0 30px;
   }
   .dawn-subscriptions__scene {
+    position: relative;
     display: flex;
     flex-direction: column;
     min-height: 0;
@@ -485,37 +486,57 @@
     display: none;
   }
   .dawn-subscriptions__intro {
-    position: relative;
-    top: auto;
+    position: absolute;
+    top: clamp(30px, 8.5vw, 44px);
     left: auto;
-    width: 100%;
-    padding: 16px 26px 12px;
-    text-align: center;
+    right: 14px;
+    width: 47%;
+    z-index: 6;
+    padding: 0;
+    text-align: left;
   }
   .dawn-subscriptions__eyebrow {
-    font-size: 9.5px;
-    letter-spacing: .14em;
+    display: block;
+    font-size: clamp(6.8px, 1.8vw, 9px);
+    letter-spacing: .1em;
+    line-height: 1.2;
   }
-  .dawn-subscriptions__intro h1 { font-size: clamp(32px, 6vw, 44px); margin-top: 8px; }
-  .dawn-subscriptions__intro p { margin: auto; }
+  .dawn-subscriptions__intro h1 {
+    margin: 4px 0 4px;
+    font-size: clamp(18px, 4.7vw, 28px);
+    line-height: 1.05;
+  }
+  .dawn-subscriptions__intro p {
+    margin: 0;
+    font-size: clamp(9.5px, 2.5vw, 12px);
+    line-height: 1.35;
+  }
   .dawn-subscriptions__crate {
+    order: 1;
     position: relative;
     inset: auto;
-    width: calc(100% - 24px);
-    margin: 0 12px;
-    height: clamp(210px, 56vw, 310px);
-    border-radius: 16px;
+    width: 100%;
+    margin: 0;
+    height: clamp(230px, 60vw, 310px);
+    border-radius: 0;
     overflow: hidden;
-    background: url('/images/subscriptions/dawn-real-empty-crate.png') 18% 52% / cover no-repeat;
+    background: url('/images/subscriptions/dawn-real-empty-crate.png') 6% 52% / cover no-repeat;
   }
   .dawn-subscriptions__crate::after {
-    display: none;
+    display: block;
+    position: absolute;
+    inset: 0;
+    clip-path: none;
+    background: linear-gradient(90deg, transparent 0%, rgba(251, 244, 233, 0.55) 48%, rgba(251, 244, 233, 0.92) 76%, rgba(251, 244, 233, 0.96) 100%);
+    pointer-events: none;
+    content: '';
   }
   .dawn-subscriptions__bottle { top: 38%; width: 40px; height: 90px; }
   .dawn-subscriptions__bottle--7 { left: 16%; }
   .dawn-subscriptions__bottle--15 { left: 32%; }
   .dawn-subscriptions__bottle--30 { left: 49%; }
   .dawn-subscriptions__panel {
+    order: 2;
     position: relative;
     top: auto;
     right: auto;
