@@ -23,6 +23,7 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "Nandi Farms | Grown with care. Rooted in nature.",
   description: "Experience organic farming, community living, and fresh-from-the-farm harvests delivered directly to your doorstep.",
+  manifest: "/manifest.webmanifest",
 };
 
 export default function RootLayout({

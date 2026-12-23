@@ -198,7 +198,85 @@
   opacity: 0.85;
 }
 
-/* Bottom Copyright Line */
+  /* App Store & Google Play Badges */
+  .footer-apps-block {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .footer-apps-block--desktop {
+    margin-top: 16px;
+  }
+
+  .footer-apps-eyebrow {
+    font-family: var(--font-sans), Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #1f4d2d;
+  }
+
+  .footer-apps-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .footer-app-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border-radius: 8px;
+    background: #183823;
+    border: 1px solid #c9aa82;
+    color: #faf4e8;
+    text-decoration: none;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    box-shadow: 0 2px 6px rgba(24, 56, 35, 0.14);
+  }
+
+  .footer-app-badge:hover {
+    background: #224c30;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 10px rgba(24, 56, 35, 0.22);
+  }
+
+  .footer-app-badge-icon {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    display: block;
+  }
+
+  .footer-app-badge-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.05;
+  }
+
+  .footer-app-badge-sub {
+    font-family: var(--font-sans), Arial, sans-serif;
+    font-size: 7.5px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgba(250, 244, 232, 0.82);
+  }
+
+  .footer-app-badge-main {
+    font-family: var(--font-sans), Arial, sans-serif;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #ffffff;
+  }
+
+  /* Bottom Copyright Line */
 .footer-bottom-bar {
   display: flex;
   justify-content: space-between;
@@ -335,9 +413,33 @@
     text-decoration: none;
   }
 
+  .footer-apps-block--mobile {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(90, 36, 25, 0.24);
+  }
+
+  .footer-apps-block--mobile .footer-app-badge {
+    padding: 5px 9px;
+    gap: 6px;
+  }
+
+  .footer-apps-block--mobile .footer-app-badge-icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .footer-apps-block--mobile .footer-app-badge-sub {
+    font-size: 7px;
+  }
+
+  .footer-apps-block--mobile .footer-app-badge-main {
+    font-size: 10.5px;
+  }
+
   .footer-mobile-copyright {
-    margin: 20px 0 0;
-    padding-top: 13px;
+    margin: 14px 0 0;
+    padding-top: 11px;
     border-top: 1px solid rgba(90, 36, 25, 0.24);
     font-size: clamp(10px, 2.6vw, 13px);
     white-space: nowrap;
@@ -349,4 +451,150 @@
   .footer-bottom-bar {
     display: none;
   }
+}
+
+/* Footer Info & App Download Modal */
+.nandi-footer-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(20, 14, 10, 0.55);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.nandi-footer-modal-dialog {
+  width: 100%;
+  max-width: 430px;
+  background: #faf4e8;
+  border: 2px solid #c9aa82;
+  border-radius: 16px;
+  box-shadow: 0 22px 48px rgba(24, 16, 10, 0.28);
+  color: #3c322d;
+  overflow: hidden;
+}
+
+.nandi-footer-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(139, 98, 69, 0.25);
+  background: #f5ebd8;
+}
+
+.nandi-footer-modal-head h3 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #650b0b;
+}
+
+.nandi-footer-modal-close {
+  border: none;
+  background: rgba(101, 11, 11, 0.08);
+  color: #650b0b;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nandi-footer-modal-close:hover {
+  background: rgba(101, 11, 11, 0.16);
+}
+
+.nandi-footer-modal-body {
+  padding: 18px;
+  font-family: var(--font-sans), Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.nandi-footer-modal-body p {
+  margin: 0;
+}
+
+.nandi-footer-app-modal-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.nandi-footer-app-modal-hero img {
+  width: 64px;
+  height: auto;
+  flex-shrink: 0;
+}
+
+.nandi-footer-app-modal-hero p {
+  font-size: 13.5px;
+  color: #4f2018;
+  line-height: 1.45;
+}
+
+.nandi-footer-app-modal-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.nandi-footer-app-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-family: var(--font-sans), Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+  box-sizing: border-box;
+}
+
+.nandi-footer-app-btn--primary {
+  background: #183823;
+  color: #ffffff;
+  border: 1px solid #183823;
+  box-shadow: 0 4px 12px rgba(24, 56, 35, 0.22);
+}
+
+.nandi-footer-app-btn--primary:hover {
+  background: #224c30;
+  transform: translateY(-1px);
+}
+
+.nandi-footer-app-btn--secondary {
+  background: #ffffff;
+  color: #183823;
+  border: 1.5px solid #183823;
+}
+
+.nandi-footer-app-btn--secondary:hover {
+  background: #f0ebe1;
+  transform: translateY(-1px);
+}
+
+.nandi-footer-app-install-guide {
+  margin-top: 14px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: rgba(24, 56, 35, 0.08);
+  border: 1px solid rgba(24, 56, 35, 0.2);
+  font-size: 12.5px;
+  color: #1f4d2d;
+  line-height: 1.45;
 }

@@ -1,0 +1,21 @@
+{
+  "name": "Nandi Farms",
+  "short_name": "Nandi Farms",
+  "description": "Pure A2 dairy & farm-fresh harvests delivered before sunrise.",
+  "start_url": "/shop",
+  "display": "standalone",
+  "background_color": "#faf4e8",
+  "theme_color": "#183823",
+  "icons": [
+    {
+      "src": "/images/footer/nandi-farms-calf-logo-v3.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/footer/nandi-farms-calf-logo-v3.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
