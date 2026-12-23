@@ -469,7 +469,7 @@
 /* Keep subscription content close to the two-row mobile header on phones and tablets. */
 @media (max-width: 900px) {
   .dawn-subscriptions {
-    margin-top: 0;
+    margin-top: -8px;
     padding: 0 0 30px;
   }
   .dawn-subscriptions__scene {
@@ -489,10 +489,14 @@
     top: auto;
     left: auto;
     width: 100%;
-    padding: 2px 16px 12px;
+    padding: 16px 26px 12px;
     text-align: center;
   }
-  .dawn-subscriptions__intro h1 { font-size: clamp(32px, 6vw, 44px); }
+  .dawn-subscriptions__eyebrow {
+    font-size: 9.5px;
+    letter-spacing: .14em;
+  }
+  .dawn-subscriptions__intro h1 { font-size: clamp(32px, 6vw, 44px); margin-top: 8px; }
   .dawn-subscriptions__intro p { margin: auto; }
   .dawn-subscriptions__crate {
     position: relative;
