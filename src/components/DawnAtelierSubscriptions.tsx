@@ -12,10 +12,6 @@ type Duration = 7 | 15 | 30;
 
 const BOTTLE_SRC = "/images/subscriptions/dawn-matching-cap-bottle.png";
 const DURATIONS: Duration[] = [7, 15, 30];
-const PRICES: Record<Exclude<PackSize, "Custom amount">, Record<Duration, { total: number; daily: number }>> = {
-  "500 ml": { 7: { total: 630, daily: 90 }, 15: { total: 1290, daily: 86 }, 30: { total: 2490, daily: 83 } },
-  "1 L": { 7: { total: 1190, daily: 170 }, 15: { total: 2450, daily: 163 }, 30: { total: 4750, daily: 158 } },
-};
 
 interface Props {
   onOpenModal: (days: Duration, milk: MilkType, size: string, total: number, daily: number) => void;
@@ -42,8 +38,8 @@ export default function DawnAtelierSubscriptions({ onOpenModal }: Props) {
     const litres = packSize === "500 ml" ? 0.5 : packSize === "1 L" ? 1 : customLitres;
     const listedTotal = getListedMilkPlanPrice(milkType, litres, days);
     if (listedTotal !== null) return { total: listedTotal, daily: listedTotal / days };
-    if (packSize !== "Custom amount") return PRICES[packSize][days];
-    const total = Math.round(PRICES["1 L"][days].total * customLitres);
+    const basePrice = getListedMilkPlanPrice(milkType, 1, days) ?? 0;
+    const total = Math.round(basePrice * customLitres);
     return { total, daily: total / days };
   };
   const selectedSize = packSize === "Custom amount" ? `${customLitres} L` : packSize;

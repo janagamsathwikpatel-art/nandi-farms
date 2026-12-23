@@ -131,7 +131,7 @@ export default function MilkSubscriptionPlans() {
       const total = plan.sizes[0].price;
       return { total, daily: Math.round((total / days) * 100) / 100 };
     }
-    const base1L = plan.sizes[1].price;
+    const base1L = getListedMilkPlanPrice(selectedMilkType, 1, days) ?? plan.sizes[1].price;
     const multiplier = selectedQuantity === "Custom amount" ? customLiters : 1;
     const total = Math.round(base1L * multiplier);
     return { total, daily: Math.round((total / days) * 100) / 100 };
