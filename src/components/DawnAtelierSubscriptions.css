@@ -469,8 +469,8 @@
 /* Keep subscription content close to the two-row mobile header on phones and tablets. */
 @media (max-width: 900px) {
   .dawn-subscriptions {
-    margin-top: -12px;
-    padding: 0 0 30px;
+    margin-top: 0;
+    padding: 10px 0 30px;
   }
   .dawn-subscriptions__scene {
     display: flex;
@@ -489,24 +489,23 @@
     top: auto;
     left: auto;
     width: 100%;
-    padding: 18px 20px 16px;
+    padding: 16px 20px 14px;
     text-align: center;
   }
-  .dawn-subscriptions__intro h1 { font-size: clamp(34px, 6vw, 46px); }
+  .dawn-subscriptions__intro h1 { font-size: clamp(32px, 6vw, 44px); }
   .dawn-subscriptions__intro p { margin: auto; }
   .dawn-subscriptions__crate {
     position: relative;
     inset: auto;
-    width: 100%;
-    height: clamp(290px, 58vw, 440px);
-    background: url('/images/subscriptions/dawn-real-empty-crate.png') 12% 53% / auto 115% no-repeat;
+    width: calc(100% - 24px);
+    margin: 0 12px;
+    height: clamp(210px, 56vw, 310px);
+    border-radius: 16px;
+    overflow: hidden;
+    background: url('/images/subscriptions/dawn-real-empty-crate.png') 18% 52% / cover no-repeat;
   }
   .dawn-subscriptions__crate::after {
-    position: absolute;
-    inset: 0;
-    background: url('/images/subscriptions/dawn-real-empty-crate.png') 12% 53% / auto 115% no-repeat;
-    clip-path: polygon(0 69%, 100% 69%, 100% 100%, 0 100%);
-    content: '';
+    display: none;
   }
   .dawn-subscriptions__bottle { top: 38%; width: 40px; height: 90px; }
   .dawn-subscriptions__bottle--7 { left: 16%; }
@@ -517,7 +516,7 @@
     top: auto;
     right: auto;
     width: calc(100% - 24px);
-    margin: -18px 12px 16px;
+    margin: -12px 12px 16px;
     padding: 20px;
   }
   .dawn-subscriptions__arrival { display: none; }

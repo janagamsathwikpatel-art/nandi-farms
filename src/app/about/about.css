@@ -1009,6 +1009,12 @@
 @media (max-width: 760px) {
     .about-editorial { gap: 0; padding-bottom: 36px; }
     .nandi-process-shell { padding-top: 0; }
+    .nandi-daily-process .process-background {
+      width: 100%;
+      aspect-ratio: 4 / 4.3;
+      object-fit: cover;
+      object-position: left center;
+    }
     .about-editorial .farm-story .story-title { top: 4.5%; line-height: 1.06; }
     .about-editorial .farm-story .story-subtitle { top: 33.8%; font-size: 2.5cqw; }
     .farm-story-shell, .then-now-shell { height: auto; }
