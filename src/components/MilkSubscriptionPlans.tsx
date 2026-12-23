@@ -112,7 +112,6 @@ export default function MilkSubscriptionPlans() {
   const [selectedQuantity, setSelectedQuantity] = useState<"500 ml" | "1 L" | "Custom amount">("Custom amount");
   const [customLiters, setCustomLiters] = useState<number>(1.5);
   const [addedToast, setAddedToast] = useState<string | null>(null);
-  const [reviewOpen, setReviewOpen] = useState(false);
 
   const activePlan = activePlanId ? PLANS_BY_ID[activePlanId] : null;
   const activeSize = activePlan ? activePlan.sizes[selectedSizeIndex] ?? activePlan.sizes[0] : null;
@@ -142,8 +141,7 @@ export default function MilkSubscriptionPlans() {
 
   const handleReviewCurrentPlan = (milkOverride?: "Cow Milk" | "Buffalo Milk") => {
     if (milkOverride) setSelectedMilkType(milkOverride);
-    setReviewOpen(true);
-    window.setTimeout(() => document.getElementById("milk-plan-review")?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 0);
+    window.setTimeout(() => document.getElementById("milk-plan-configurator")?.scrollIntoView({ behavior: "smooth", block: "center" }), 0);
   };
 
   const handleStartConfiguredPlan = (sourceEl?: HTMLElement | null) => {
@@ -313,12 +311,11 @@ export default function MilkSubscriptionPlans() {
         </button>
       </div>
 
-      <div className="nf-plan-configurator" aria-label="Milk Subscription Plan">
+      <div id="milk-plan-configurator" className="nf-plan-configurator" aria-label="Milk Subscription Plan">
         <div className="nf-plan-configurator__head">
           <div>
             <span className="nf-plan-eyebrow">{selectedMilkType.toUpperCase()} · DAILY PLAN</span>
             <h2>{selectedMilkType} plans</h2>
-            <p>Pure farm-fresh morning delivery in sterilized glass.</p>
           </div>
           <div className="nf-plan-configurator__summary" aria-live="polite">
             <strong>{selectedMilkType} · {selectedLabel} · {selectedDuration} days</strong>
@@ -339,14 +336,9 @@ export default function MilkSubscriptionPlans() {
               {(["500 ml", "1 L", "Custom amount"] as const).map((opt) => <button key={opt} type="button" aria-pressed={selectedQuantity === opt} className={`nf-plan-pill ${selectedQuantity === opt ? "is-active" : ""}`} onClick={() => setSelectedQuantity(opt)}>{selectedQuantity === opt && <span aria-hidden="true" className="nf-plan-check">✓</span>}{opt}</button>)}
             </div>
           </fieldset>
-          {selectedQuantity === "Custom amount" && <div className="nf-plan-custom-row"><span>Choose the amount you need</span><div className="nf-plan-custom-stepper"><button type="button" aria-label="Decrease custom milk litres" disabled={customLiters <= 1.5} onClick={() => setCustomLiters((v) => Math.max(1.5, v - 0.5))}>−</button><strong aria-live="polite">{customLiters} L</strong><button type="button" aria-label="Increase custom milk litres" disabled={customLiters >= 10} onClick={() => setCustomLiters((v) => Math.min(10, v + 0.5))}>+</button></div></div>}
+          {selectedQuantity === "Custom amount" && <div className="nf-plan-custom-row"><span>Custom quantity</span><div className="nf-plan-custom-stepper"><button type="button" aria-label="Decrease custom milk litres" disabled={customLiters <= 1.5} onClick={() => setCustomLiters((v) => Math.max(1.5, v - 0.5))}>−</button><strong aria-live="polite">{customLiters} L</strong><button type="button" aria-label="Increase custom milk litres" disabled={customLiters >= 10} onClick={() => setCustomLiters((v) => Math.min(10, v + 0.5))}>+</button></div></div>}
+          <button type="button" className="nf-plan-checkout-btn" onClick={(e) => handleStartConfiguredPlan(e.currentTarget)}>Checkout <span aria-hidden="true">→</span></button>
         </div>
-
-        <div className="nf-plan-configurator__bottom">
-          <div className="nf-plan-prices"><h3>Choose your plan</h3><div className="nf-plan-duration-grid">{([7, 15, 30] as const).map((days) => { const price = getPriceFor(days); return <button key={days} type="button" aria-pressed={selectedDuration === days} className={selectedDuration === days ? "is-selected" : ""} onClick={() => setSelectedDuration(days)}><strong>{days} DAYS</strong><b>₹{price.total.toLocaleString("en-IN")}</b><small>₹{price.daily.toLocaleString("en-IN", { maximumFractionDigits: 2 })}/day</small></button>; })}</div>{selectedQuantity === "Custom amount" && <p className="nf-plan-scale-note">Prices for {customLiters} L, scaled from the current 1 L plans.</p>}</div>
-          <div className="nf-plan-actions"><button type="button" className="nf-plan-review-btn" onClick={() => handleReviewCurrentPlan()}>Review plan</button><button type="button" className="nf-plan-checkout-btn" onClick={(e) => handleStartConfiguredPlan(e.currentTarget)}>Checkout <span aria-hidden="true">→</span></button></div>
-        </div>
-        {reviewOpen && <div id="milk-plan-review" className="nf-plan-review" role="status"><div><span>YOUR SELECTED PLAN</span><strong>{selectedMilkType} · {selectedLabel} · {selectedDuration} days</strong><p>₹{currentPrices.total.toLocaleString("en-IN")} total · ₹{currentPrices.daily.toLocaleString("en-IN", { maximumFractionDigits: 2 })} per day</p></div><button type="button" onClick={(e) => handleStartConfiguredPlan(e.currentTarget)}>Continue to checkout →</button></div>}
       </div>
 
       {/* Subscription Plan Detail Modal with 250 ml / 500 ml / 1 Litre Box Options */}
