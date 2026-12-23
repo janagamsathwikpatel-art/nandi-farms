@@ -178,30 +178,6 @@
 .nandi-daily-process .customer-brand strong { font-size: .6cqw; }
 .nandi-daily-process .customer-brand small { font-size: .19cqw; letter-spacing: 0; }
 
-@media (max-width: 760px) {
-  .nandi-daily-process .process-header,
-  .nandi-daily-process .daily-step { position: static; width: auto; }
-  .nandi-daily-process .process-header { padding: 25px 6% 18px; }
-  .nandi-daily-process .process-header .eyebrow { font-size: 10px; letter-spacing: .18em; }
-  .nandi-daily-process .process-header h1 { margin: 8px 0 0; font-size: clamp(30px, 8vw, 46px); letter-spacing: -.05em; white-space: normal; }
-  .nandi-daily-process .process-header p { margin-top: 9px; font-size: 14px; }
-  .nandi-daily-process .daily-step { margin: 0 6% 17px; padding-top: 9px; border-top: 1px solid rgba(121, 11, 19, .25); }
-  .nandi-daily-process .step-number { margin-bottom: 7px; font-size: 20px; }
-  .nandi-daily-process .step-number::after { display: none; }
-  .nandi-daily-process .daily-step h2 { margin: 0 0 5px; font-size: 19px; letter-spacing: -.03em; }
-  .nandi-daily-process .daily-step h2 br { display: none; }
-  .nandi-daily-process .daily-step p { font-size: 13px; line-height: 1.45; }
-  .nandi-daily-process .step-01 { display: block; color: #790b13; text-shadow: none; }
-  .nandi-daily-process .step-01 .step-number { border: 0; padding: 0; font-size: 20px; }
-  .nandi-daily-process .step-01 h2 { margin: 0 0 5px; font-size: 19px; white-space: normal; }
-  .nandi-daily-process .step-01 p { font-size: 13px; line-height: 1.45; }
-  .nandi-daily-process .daily-process-brand { display: block; }
-  .nandi-daily-process .bottle-brand { top: 41cqw; }
-  .nandi-daily-process .truck-brand { top: 33.2cqw; }
-  .nandi-daily-process .shirt-brand { top: 51.8cqw; }
-  .nandi-daily-process .customer-brand { top: 51cqw; }
-}
-
 .nandi-brand {
   position: absolute;
   top: 16.8%;
@@ -1009,12 +985,6 @@
 @media (max-width: 760px) {
     .about-editorial { gap: 0; padding-bottom: 36px; }
     .nandi-process-shell { padding-top: 0; }
-    .nandi-daily-process .process-background {
-      width: 100%;
-      aspect-ratio: 4 / 4.3;
-      object-fit: cover;
-      object-position: left center;
-    }
     .about-editorial .farm-story .story-title { top: 4.5%; line-height: 1.06; }
     .about-editorial .farm-story .story-subtitle { top: 33.8%; font-size: 2.5cqw; }
     .farm-story-shell, .then-now-shell { height: auto; }
