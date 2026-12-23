@@ -36,18 +36,6 @@ export default function SectionEmblemHeader({
         className="pointer-events-none absolute top-1/2 left-1/2 h-24 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(232,185,84,0.26)_0%,rgba(232,185,84,0.06)_55%,transparent_75%)] sm:w-96"
       />
 
-      {eyebrow && (
-        <span className="relative mb-1.5 inline-flex items-center gap-1.5 rounded-full border border-[#D4A43A]/45 bg-[#FFF9EB]/95 px-3 py-0.5 text-[10px] font-bold tracking-[0.2em] text-[#8A560B] uppercase shadow-[0_1px_4px_rgba(168,111,18,0.12)] sm:text-[11px]">
-          <span className="text-[#C89328]" aria-hidden="true">
-            ✦
-          </span>
-          <span>{eyebrow}</span>
-          <span className="text-[#C89328]" aria-hidden="true">
-            ✦
-          </span>
-        </span>
-      )}
-
       {/* Ornate crest + section title */}
       <div className="relative flex items-center justify-center gap-2.5 sm:gap-5">
         <svg

@@ -2,11 +2,12 @@
 
 import React, { useState } from "react";
 import { X, CheckCircle2, Calendar, Clock, MapPin, Sparkles, ShieldCheck } from "lucide-react";
+import MilkSubscriptionTerms from "./MilkSubscriptionTerms";
 
 interface MilkSubscriptionModalProps {
   isOpen: boolean;
   onClose: () => void;
-  selectedPlan?: { days: number; milk: "Cow Milk" | "Buffalo Milk"; size: "500 ml" | "1 L"; total: number; daily: number } | null;
+  selectedPlan?: { days: number; milk: "Cow Milk" | "Buffalo Milk"; size: string; total: number; daily: number } | null;
 }
 
 export default function MilkSubscriptionModal({ isOpen, onClose, selectedPlan }: MilkSubscriptionModalProps) {
@@ -81,13 +82,12 @@ export default function MilkSubscriptionModal({ isOpen, onClose, selectedPlan }:
                 <CheckCircle2 className="w-9 h-9" />
               </div>
               <h4 className="font-serif text-2xl font-bold text-[#003628]">
-                Subscription Activated!
+                Subscription details ready
               </h4>
               <p className="text-sm text-[#4c5c4f] max-w-md mx-auto">
                 Thank you, <span className="font-bold text-[#003628]">{name || "Valued Customer"}</span>!
-                Your first chilled delivery of <span className="font-semibold">{displayedPrice.label}</span> will arrive on{" "}
-                <span className="font-semibold text-[#003628]">{startDate}</span> between{" "}
-                <span className="font-semibold">{timeSlot === "6am-7am" ? "6:00 AM – 7:00 AM" : "7:00 AM – 8:00 AM"}</span>.
+                Your requested plan is <span className="font-semibold">{displayedPrice.label}</span>, starting{" "}
+                <span className="font-semibold text-[#003628]">{startDate}</span>. Nandi Farms must confirm the schedule and payment before the subscription begins.
               </p>
 
               <div className="bg-[#faf8f5] border border-[#e8e2d4] rounded-xl p-4 text-left max-w-md mx-auto text-xs space-y-2">
@@ -134,7 +134,7 @@ export default function MilkSubscriptionModal({ isOpen, onClose, selectedPlan }:
                       {selectedPlan ? `${selectedPlan.size} ${selectedPlan.milk} · ${selectedPlan.days} mornings` : "Nandi Farm Fresh Pure A2 Cow Milk"}
                     </span>
                     <span className="font-extrabold text-sm text-[#b87a38]">
-                      ₹{displayedPrice.price} / {displayedPrice.per}
+                      ₹{displayedPrice.price.toLocaleString("en-IN", { maximumFractionDigits: 2 })} / {displayedPrice.per}
                     </span>
                   </div>
                   <p className="text-[11px] text-[#637466] mt-0.5">
@@ -273,13 +273,19 @@ export default function MilkSubscriptionModal({ isOpen, onClose, selectedPlan }:
               <div className="flex items-center justify-between py-1 px-2 text-[10px] text-[#677769] bg-[#faf8f5] rounded-md">
                 <span className="flex items-center gap-1">
                   <ShieldCheck className="w-3 h-3 text-emerald-600" />
-                  <span>Pause or cancel anytime</span>
+                  <span>Changes confirmed by Nandi Farms</span>
                 </span>
                 <span>•</span>
                 <span>Glass bottle swap on arrival</span>
                 <span>•</span>
                 <span>No delivery charges</span>
               </div>
+
+              <MilkSubscriptionTerms />
+              <label className="flex items-start gap-2 text-xs text-[#38483b]">
+                <input type="checkbox" required className="mt-0.5" />
+                <span>I have read the milk subscription terms and conditions.</span>
+              </label>
 
               {/* Submit CTA */}
               <button

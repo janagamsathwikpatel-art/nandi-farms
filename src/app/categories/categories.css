@@ -31,9 +31,14 @@
   .category-page-header { min-height: 100px; }
   .category-page-logo img { width: 68px; height: 68px; }
   .category-page-header nav { gap: 18px; }
-  .category-page-content { margin-top: 35px; }
+  .category-page-content { margin-top: 95px; }
   .category-page-intro p { font-size: 10px; letter-spacing: .15em; }
-  .category-page-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 10px; padding-top: 32px; }
-  .category-page-card { font-size: 13px; gap: 8px; }
-  .category-page-card img { height: 90px; }
+  .category-page-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; padding-top: 28px; }
+  .category-page-card { font-size: 14px; gap: 8px; }
+  .category-page-card img { width: 140px; height: 120px; }
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+  .category-page-content { margin-top: 135px; }
+  .category-page-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }

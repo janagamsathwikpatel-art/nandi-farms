@@ -9,6 +9,8 @@ import {
   type HarvestCategory,
 } from "@/data/nandi-shop";
 import catalog from "@/data/nandi-shop-catalog.json";
+import { readBasket, writeBasket } from "@/lib/basket";
+import { triggerCartFlyAnimation } from "@/lib/cartFlyAnimation";
 
 type Product = {
   id: number;
@@ -59,23 +61,22 @@ export default function ShopCatalog({
   );
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-    try {
-      const saved = localStorage.getItem("nandi_cart_items");
-      if (saved) {
-        const parsed: { product: { id: string }; quantity: number }[] = JSON.parse(saved);
-        const map: { [id: number]: number } = {};
-        parsed.forEach((ci) => {
-          const numId = Number(ci.product.id);
-          if (!isNaN(numId)) {
-            map[numId] = ci.quantity;
-          }
-        });
-        setCart(map);
+    const syncCart = () => {
+      const map: Record<number, number> = {};
+      for (const item of readBasket()) {
+        const id = Number(item.product.id);
+        if (Number.isFinite(id)) map[id] = item.quantity;
       }
-    } catch {}
-    }, 0);
-    return () => window.clearTimeout(timer);
+      setCart(map);
+    };
+    const timer = window.setTimeout(syncCart, 0);
+    window.addEventListener("nandi_cart_updated", syncCart);
+    window.addEventListener("storage", syncCart);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("nandi_cart_updated", syncCart);
+      window.removeEventListener("storage", syncCart);
+    };
   }, []);
 
   const updateQty = (productId: number, delta: number) => {
@@ -93,19 +94,7 @@ export default function ShopCatalog({
     const targetProd = products.find((p) => p.id === productId);
     if (targetProd) {
       try {
-        const saved = localStorage.getItem("nandi_cart_items");
-        const existing: {
-          product: {
-            id: string;
-            name: string;
-            category: string;
-            farmer: string;
-            price: number;
-            unit: string;
-            image: string;
-          };
-          quantity: number;
-        }[] = saved ? JSON.parse(saved) : [];
+        const existing = readBasket();
         const idx = existing.findIndex((item) => String(item.product.id) === String(productId));
         const currentQty = idx >= 0 ? existing[idx].quantity : 0;
         const newQty = currentQty + delta;
@@ -127,8 +116,7 @@ export default function ShopCatalog({
             quantity: newQty,
           });
         }
-        localStorage.setItem("nandi_cart_items", JSON.stringify(existing));
-        window.dispatchEvent(new Event("nandi_cart_updated"));
+        writeBasket(existing);
       } catch {}
     }
   };
@@ -238,117 +226,111 @@ export default function ShopCatalog({
             </div>
           ) : (
             <>
-              <div className="shop-grid">
+              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
                 {matches.map((product) => {
-                  const discount =
+                  const mrp =
                     product.originalPrice && product.originalPrice > product.price
-                      ? Math.round(
-                          ((product.originalPrice - product.price) /
-                            product.originalPrice) *
-                            100,
-                        )
-                      : 0;
+                      ? product.originalPrice
+                      : Math.round(product.price * 1.25);
+                  const discount = Math.max(
+                    1,
+                    Math.round(((mrp - product.price) / mrp) * 100),
+                  );
                   const unit = getProductUnit(product.name, product.category || category?.key);
                   const qty = cart[product.id] || 0;
 
                   return (
-                    <article className="shop-card" key={product.id}>
-                      <div className="shop-card-link">
-                        <div className="shop-card-photo">
-                          {discount > 0 && (
-                            <div className="shop-discount-badge" aria-label={`${discount}% off`}>
-                              <span className="shop-discount-percent">{discount}%</span>
-                              <span className="shop-discount-text">OFF</span>
-                            </div>
-                          )}
-                          <Image
-                            src={product.image}
-                            width={320}
-                            height={240}
-                            alt={product.name}
-                            onError={(event) => {
-                              if (
-                                event.currentTarget.getAttribute("src") !==
-                                fallbackImage
-                              ) {
-                                event.currentTarget.src = fallbackImage;
-                              }
-                            }}
-                          />
-                        </div>
-                        <div className="shop-card-info">
-                          <div className="shop-delivery-time">
-                            <svg
-                              width="12"
-                              height="12"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2.5"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              aria-hidden="true"
-                            >
-                              <circle cx="12" cy="13" r="8" />
-                              <path d="M12 9v4l2 2" />
-                              <path d="M5 3 2 6" />
-                              <path d="m22 6-3-3" />
-                              <path d="M10 2h4" />
-                            </svg>
-                            <span>8 MINS</span>
+                    <li
+                      key={product.id}
+                      className="group min-w-0 rounded-[16px] sm:rounded-[22px] p-[1.5px] bg-gradient-to-br from-[#2D6A4F]/35 via-[#D9A441]/30 to-[#52B788]/25 transition-all duration-300 hover:-translate-y-1.5 hover:from-[#40916C] hover:via-[#F4A261] hover:to-[#52B788] hover:shadow-[0_18px_34px_rgba(45,106,79,0.16),0_0_20px_rgba(82,183,136,0.22)]"
+                    >
+                      <div className="flex h-full flex-col justify-between rounded-[14.5px] sm:rounded-[20.5px] bg-white/92 backdrop-blur-md p-2 sm:p-3">
+                        <div>
+                          <div className="mb-1 flex items-center justify-end gap-1 sm:mb-1.5">
+                            <span className="rounded-full bg-[#FEF3C7] px-1.5 py-0.5 text-[8px] font-extrabold text-[#B45309] sm:px-2 sm:text-[9.5px]">
+                              {discount}% OFF
+                            </span>
                           </div>
 
-                          <h3 className="shop-card-title">{product.name}</h3>
-                          <div className="shop-card-unit">{unit}</div>
+                          <div className="relative mb-1.5 flex h-[100px] w-full items-center justify-center overflow-hidden rounded-xl bg-[radial-gradient(circle_at_50%_62%,rgba(183,228,199,0.45),transparent_72%)] sm:mb-2 sm:h-[132px]">
+                            <Image
+                              src={product.image}
+                              width={240}
+                              height={180}
+                              alt={product.name}
+                              className="h-full w-auto max-w-full object-contain drop-shadow-[0_6px_12px_rgba(27,67,50,0.12)] transition-transform duration-300 group-hover:scale-105"
+                              onError={(event) => {
+                                if (
+                                  event.currentTarget.getAttribute("src") !==
+                                  fallbackImage
+                                ) {
+                                  event.currentTarget.src = fallbackImage;
+                                }
+                              }}
+                            />
+                          </div>
 
-                          <div className="shop-card-footer">
-                            <div className="shop-card-pricing">
-                              <span className="shop-current-price">
-                                {formatInr(product.price)}
-                              </span>
-                              {product.originalPrice !== null && product.originalPrice > product.price && (
-                                <del className="shop-original-price">
-                                  {formatInr(product.originalPrice)}
-                                </del>
-                              )}
-                            </div>
-                            {qty === 0 ? (
+                          <h3 className="line-clamp-2 min-h-[1.85rem] text-[11px] font-bold leading-snug tracking-[-0.015em] text-[#111812] sm:min-h-[2.3rem] sm:text-[13.5px]">
+                            {product.name}
+                          </h3>
+
+                          <p className="mt-0.5 truncate text-[9.5px] text-[#6B726C] sm:text-[11.5px]">
+                            {unit}
+                          </p>
+                        </div>
+
+                        <div className="mt-1.5 flex flex-col items-stretch gap-2 sm:mt-2.5">
+                          <div className="flex items-baseline gap-1 leading-tight sm:gap-1.5">
+                            <span className="text-[12px] font-extrabold tracking-[-0.02em] text-[#111812] sm:text-[15px]">
+                              {formatInr(product.price)}
+                            </span>
+                            <span className="text-[9px] text-[#9CA3AF] line-through sm:text-[11px]">
+                              {formatInr(mrp)}
+                            </span>
+                          </div>
+
+                          <div className="flex items-center justify-between gap-1">
+                            <div className="inline-flex items-center rounded-full border border-[#c9a75f] text-[#173a24]">
                               <button
                                 type="button"
-                                className="shop-add-btn"
-                                onClick={() => updateQty(product.id, 1)}
-                                aria-label={`Add ${product.name} to cart`}
+                                aria-label={`Decrease ${product.name} quantity`}
+                                onClick={() => updateQty(product.id, -1)}
+                                className="cursor-pointer px-2 py-0.5 font-bold"
                               >
-                                ADD
+                                −
                               </button>
-                            ) : (
-                              <div className="shop-qty-stepper">
-                                <button
-                                  type="button"
-                                  className="shop-qty-btn"
-                                  onClick={() => updateQty(product.id, -1)}
-                                  aria-label="Decrease quantity"
-                                >
-                                  −
-                                </button>
-                                <span className="shop-qty-count">{qty}</span>
-                                <button
-                                  type="button"
-                                  className="shop-qty-btn"
-                                  onClick={() => updateQty(product.id, 1)}
-                                  aria-label="Increase quantity"
-                                >
-                                  +
-                                </button>
-                              </div>
-                            )}
+                              <span className="min-w-5 text-center text-[10px] font-bold">
+                                {qty}
+                              </span>
+                              <button
+                                type="button"
+                                aria-label={`Increase ${product.name} quantity`}
+                                onClick={(e) => {
+                                  triggerCartFlyAnimation(e.currentTarget, product.image);
+                                  updateQty(product.id, 1);
+                                }}
+                                className="cursor-pointer px-2 py-0.5 font-bold"
+                              >
+                                +
+                              </button>
+                            </div>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                triggerCartFlyAnimation(e.currentTarget, product.image);
+                                updateQty(product.id, 1);
+                              }}
+                              className="cursor-pointer rounded-full bg-[#122116] px-2.5 py-1 text-[9.5px] font-bold text-white transition hover:bg-[#1B4332] active:scale-95 sm:text-[11.5px]"
+                            >
+                              Add to Cart
+                            </button>
                           </div>
                         </div>
                       </div>
-                    </article>
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
               <p className="shop-catalog-note">
                 Freshly harvested and sourced directly from Nandi Farms.
               </p>

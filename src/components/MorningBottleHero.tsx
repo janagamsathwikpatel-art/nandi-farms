@@ -79,7 +79,7 @@ export default function MorningBottleHero() {
                 <Search size={18} aria-hidden="true" />
                 <input aria-label="Search farm products" placeholder="Search" value={query} onChange={(event) => setQuery(event.target.value)} />
               </form>
-              <Link href="/checkout" aria-label="Account and orders"><User size={21} /></Link>
+              <Link href="/profile" aria-label="Customer profile"><User size={21} /></Link>
               <Link className="morning-basket" href="/checkout" aria-label="View basket"><ShoppingBasket size={22} /><span>{String(basketCount).padStart(2, "0")}</span></Link>
             </div>
           </header>

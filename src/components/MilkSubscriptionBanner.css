@@ -30,6 +30,7 @@
 }
 
 .milk-plans-card {
+  position: relative;
   background: white;
   border-radius: 18px;
   box-shadow: 0 12px 30px rgba(22, 70, 51, 0.08);
@@ -38,6 +39,21 @@
   width: 100%;
   border: 1px solid var(--border);
   box-sizing: border-box;
+}
+
+.milk-plans-crate-tag {
+  position: absolute;
+  bottom: 14px;
+  right: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(252, 248, 239, 0.94);
+  border: 1px solid #d6cbb8;
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  box-shadow: 0 4px 12px rgba(22, 70, 51, 0.12);
 }
 
 .milk-plans-plate-img {
@@ -69,10 +85,82 @@
 }
 
 .description {
-  margin: 10px 0 18px;
+  margin: 10px 0 16px;
   color: #557364;
   font-size: 16px;
   line-height: 1.4;
+}
+
+.milk-type-toggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  margin-bottom: 14px;
+  background: #f3ece0;
+  border: 1px solid #e5ddd0;
+  border-radius: 12px;
+}
+
+.milk-type-btn {
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.milk-type-btn.active {
+  background: var(--green);
+  color: #ffffff;
+  box-shadow: 0 4px 10px rgba(22, 70, 51, 0.16);
+}
+
+.pack-size-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.pack-size-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  color: #355245;
+}
+
+.pack-size-pills {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.pack-size-pill {
+  padding: 7px 18px;
+  border-radius: 999px;
+  border: 1px solid #d6cbb8;
+  background: #ffffff;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pack-size-pill.active {
+  background: var(--green);
+  border-color: var(--green);
+  color: #ffffff;
+}
+
+.pack-size-hint {
+  font-size: 13px;
+  color: #6b7268;
 }
 
 .plans {
@@ -156,8 +244,16 @@
   letter-spacing: 2px;
 }
 
-.start-button {
+.milk-plans-cta-row {
   margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.start-button {
+  margin-top: 0;
   padding: 14px 34px;
   border: 0;
   border-radius: 50px;
@@ -169,6 +265,11 @@
   display: inline-flex;
   align-items: center;
   transition: all 0.2s ease;
+}
+
+.alt-size-note {
+  font-size: 13px;
+  color: #6b7268;
 }
 
 .start-button:hover {
@@ -211,5 +312,7 @@
 
   .price { font-size: 26px; }
   .plan strong { font-size: 18px; }
+  .milk-type-btn { font-size: 13px; padding: 9px 8px; }
   .start-button { width: 100%; justify-content: center; }
+  .alt-size-note { width: 100%; text-align: center; }
 }

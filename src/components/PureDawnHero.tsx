@@ -246,7 +246,7 @@ export default function PureDawnHero() {
           </Link>
 
           <nav className="pd-nav" aria-label="Main navigation">
-            <Link href="/shop">Shop <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" /></Link>
+            <Link href="/shop">Products <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" /></Link>
             <Link href="/categories">Category</Link>
             <Link href="/subscriptions">Subscriptions</Link>
             <Link href="/about">Story</Link>
@@ -304,7 +304,7 @@ export default function PureDawnHero() {
               />
             </form>
             <nav className="pd-mobile-nav" aria-label="Mobile links">
-              <Link href="/shop" onClick={() => setMenuOpen(false)}>Shop</Link>
+              <Link href="/shop" onClick={() => setMenuOpen(false)}>Products</Link>
               <Link href="/categories" onClick={() => setMenuOpen(false)}>Category</Link>
               <Link href="/about" onClick={() => setMenuOpen(false)}>Story</Link>
               <Link href="/contact" onClick={() => setMenuOpen(false)}>Contact Us</Link>
@@ -360,25 +360,6 @@ export default function PureDawnHero() {
               ))}
             </div>
 
-            <div
-              ref={splashRef}
-              className="pointer-events-none absolute top-[57%] left-1/2 z-10 h-[48vh] w-[min(86vw,490px)]"
-              style={{
-                transform: `translate(-50%, -50%) scale(${1 + scrollProgress * 0.14})`,
-              }}
-            >
-              {/* Back arc of photorealistic 3D milk swirl wrapping behind the bottle */}
-              <div className="nf-swirl-orbit pointer-events-none absolute top-1/2 left-1/2 h-full w-full">
-                <Image
-                  src="/images/goldie/milk-swirl-back.png"
-                  alt=""
-                  fill
-                  priority
-                  className="object-contain drop-shadow-[0_14px_24px_rgba(68,46,0,0.12)]"
-                />
-              </div>
-            </div>
-
             <div className="nf-bottle-levitate relative z-20 mb-[4vh] flex h-[60vh] w-[min(65vw,310px)] items-center justify-center sm:h-[64vh] sm:w-[330px]">
               {MILK_VARIANTS.map((product, idx) => (
                 <div
@@ -397,24 +378,6 @@ export default function PureDawnHero() {
                   />
                 </div>
               ))}
-            </div>
-
-            {/* Front arc of photorealistic 3D milk swirl wrapping across the lower bottle */}
-            <div
-              className="pointer-events-none absolute top-[57%] left-1/2 z-[25] h-[48vh] w-[min(86vw,490px)]"
-              style={{
-                transform: `translate(-50%, -50%) scale(${1 + scrollProgress * 0.14})`,
-              }}
-            >
-              <div className="nf-swirl-orbit pointer-events-none absolute top-1/2 left-1/2 h-full w-full">
-                <Image
-                  src="/images/goldie/milk-swirl-front.png"
-                  alt="Swirling fresh milk ribbon around Nandi Farms bottle"
-                  fill
-                  priority
-                  className="object-contain drop-shadow-[0_18px_28px_rgba(68,46,0,0.16)]"
-                />
-              </div>
             </div>
           </div>
 
