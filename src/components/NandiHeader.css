@@ -45,7 +45,7 @@
   border: 0;
   background: transparent;
   cursor: pointer;
-  transform: translate(-7px, -6px);
+  transform: none;
 }
 
 .nf-header .nf-brand img {
@@ -61,7 +61,7 @@
   align-items: center;
   gap: clamp(20px, 2.8vw, 42px);
   min-width: 0;
-  transform: translateY(-17px);
+  transform: none;
 }
 
 .nf-header .nf-nav a,
@@ -89,7 +89,7 @@
   align-items: center;
   gap: 14px;
   color: #2d4225;
-  transform: translateY(-12px);
+  transform: none;
 }
 
 .nf-header .nf-search-box {
@@ -193,13 +193,13 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
+    gap: clamp(6px, 2vw, 14px);
     min-width: 0;
-    transform: translateY(-3px);
+    transform: translateY(-2px);
   }
   .nf-header .nf-nav a,
   .nandi-motion .site-header.nf-header .nf-nav a {
-    font-size: 8.5px;
+    font-size: clamp(8.5px, 2.3vw, 11px);
     font-weight: 700;
     white-space: nowrap;
     letter-spacing: -0.01em;
