@@ -6,7 +6,7 @@ import { X, CheckCircle2, Calendar, Clock, MapPin, Sparkles, ShieldCheck } from 
 interface MilkSubscriptionModalProps {
   isOpen: boolean;
   onClose: () => void;
-  selectedPlan?: { days: number; milk: "Cow Milk" | "Buffalo Milk"; size: "500 ml" | "1 L"; total: number; daily: number } | null;
+  selectedPlan?: { days: number; milk: "Cow Milk" | "Buffalo Milk"; size: string; total: number; daily: number } | null;
 }
 
 export default function MilkSubscriptionModal({ isOpen, onClose, selectedPlan }: MilkSubscriptionModalProps) {
@@ -134,7 +134,7 @@ export default function MilkSubscriptionModal({ isOpen, onClose, selectedPlan }:
                       {selectedPlan ? `${selectedPlan.size} ${selectedPlan.milk} · ${selectedPlan.days} mornings` : "Nandi Farm Fresh Pure A2 Cow Milk"}
                     </span>
                     <span className="font-extrabold text-sm text-[#b87a38]">
-                      ₹{displayedPrice.price} / {displayedPrice.per}
+                      ₹{displayedPrice.price.toLocaleString("en-IN", { maximumFractionDigits: 2 })} / {displayedPrice.per}
                     </span>
                   </div>
                   <p className="text-[11px] text-[#637466] mt-0.5">
