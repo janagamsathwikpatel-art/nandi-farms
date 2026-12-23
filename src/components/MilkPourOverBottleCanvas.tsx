@@ -5,15 +5,17 @@ import { useEffect, useRef } from "react";
 interface MilkPourOverBottleCanvasProps {
   className?: string;
   scrollProgress?: number;
+  layer?: "back" | "front" | "both";
 }
 
 /**
  * Renders a smooth 3D orbital milk fluid ribbon and droplets rotating across
- * the front of the central bottle, wrapping seamlessly behind its sides.
+ * the front and back of the central bottle, wrapping seamlessly around its sides.
  */
 export default function MilkPourOverBottleCanvas({
   className,
   scrollProgress = 0,
+  layer = "both",
 }: MilkPourOverBottleCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const scrollRef = useRef(scrollProgress);
@@ -33,7 +35,8 @@ export default function MilkPourOverBottleCanvas({
     let rafId = 0;
     const start = performance.now();
 
-    const drawFrontSwirl = (
+    const drawRibbonHalf = (
+      isFront: boolean,
       phase: number,
       centerY: number,
       rx: number,
@@ -41,44 +44,50 @@ export default function MilkPourOverBottleCanvas({
       tiltY: number,
       baseThickness: number,
     ) => {
-      const steps = 48;
-      // Draw front-facing arc: angle from 0.04*PI (right) to 0.96*PI (left)
-      // plus animated wave thickness that travels along the ribbon
+      const steps = 56;
       const upperPts: { x: number; y: number }[] = [];
       const lowerPts: { x: number; y: number }[] = [];
 
       for (let i = 0; i <= steps; i++) {
-        const u = i / steps; // 0..1 across front from left to right
-        const theta = Math.PI * (0.06 + 0.88 * u); // 0..PI is front half
-        const x = W / 2 - Math.cos(theta) * rx;
-        const arcSin = Math.sin(theta);
+        const u = i / steps;
+        const theta = isFront
+          ? Math.PI * (0.04 + 0.92 * u)
+          : Math.PI * (1.04 + 0.92 * u);
 
-        // Tilted orbital Y + traveling fluid wave
+        const x = W / 2 - Math.cos(theta) * rx;
+        const arcSin = Math.sin(theta); // positive in front, negative in back
+        const absSin = Math.abs(arcSin);
+
         const wave =
-          Math.sin(u * Math.PI * 3.5 - phase * 2.8) * 9 * arcSin +
-          Math.cos(u * Math.PI * 2 - phase * 1.9) * 5 * arcSin;
+          Math.sin(u * Math.PI * 3.5 - phase * 2.6) * (isFront ? 10 : 7) * absSin +
+          Math.cos(u * Math.PI * 2.2 - phase * 1.8) * 5 * absSin;
         const y = centerY + arcSin * ry + Math.cos(theta) * tiltY + wave;
 
-        // Taper smoothly to 0 at left/right wrap edges
-        const taper = Math.pow(arcSin, 0.75);
-        const ripple = 1 + 0.28 * Math.sin(u * Math.PI * 4 - phase * 3.2);
-        const halfThick = baseThickness * taper * ripple;
+        const taper = Math.pow(absSin, 0.72);
+        const ripple = 1 + 0.3 * Math.sin(u * Math.PI * 4 - phase * 3.0);
+        const halfThick = baseThickness * taper * ripple * (isFront ? 1 : 0.72);
 
         upperPts.push({ x, y: y - halfThick });
         lowerPts.push({ x, y: y + halfThick });
       }
 
       ctx.save();
-      ctx.shadowColor = "rgba(0, 0, 0, 0.28)";
-      ctx.shadowBlur = 14;
-      ctx.shadowOffsetY = 6;
+      ctx.shadowColor = isFront ? "rgba(68, 46, 0, 0.16)" : "rgba(68, 46, 0, 0.08)";
+      ctx.shadowBlur = isFront ? 16 : 10;
+      ctx.shadowOffsetY = isFront ? 7 : 3;
 
-      const grad = ctx.createLinearGradient(W / 2 - rx, centerY, W / 2 + rx, centerY + ry);
-      grad.addColorStop(0, "rgba(232, 224, 212, 0.85)");
-      grad.addColorStop(0.28, "#f8f4ec");
-      grad.addColorStop(0.5, "#ffffff");
-      grad.addColorStop(0.72, "#f5efe5");
-      grad.addColorStop(1, "rgba(232, 224, 212, 0.85)");
+      const grad = ctx.createLinearGradient(W / 2 - rx, centerY, W / 2 + rx, centerY + (isFront ? ry : -ry));
+      if (isFront) {
+        grad.addColorStop(0, "rgba(242, 234, 222, 0.9)");
+        grad.addColorStop(0.28, "#fffcf6");
+        grad.addColorStop(0.5, "#ffffff");
+        grad.addColorStop(0.75, "#f7f0e4");
+        grad.addColorStop(1, "rgba(242, 234, 222, 0.9)");
+      } else {
+        grad.addColorStop(0, "rgba(232, 223, 210, 0.75)");
+        grad.addColorStop(0.5, "rgba(247, 241, 232, 0.88)");
+        grad.addColorStop(1, "rgba(232, 223, 210, 0.75)");
+      }
 
       ctx.fillStyle = grad;
       ctx.beginPath();
@@ -92,42 +101,44 @@ export default function MilkPourOverBottleCanvas({
       ctx.closePath();
       ctx.fill();
 
-      // Glossy studio highlight along the crest of the front milk swirl
-      ctx.shadowColor = "transparent";
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.9)";
-      ctx.lineWidth = Math.max(2, baseThickness * 0.24);
-      ctx.lineCap = "round";
-      ctx.beginPath();
-      for (let i = 4; i < upperPts.length - 4; i++) {
-        const hx = upperPts[i].x;
-        const hy = upperPts[i].y + (lowerPts[i].y - upperPts[i].y) * 0.28;
-        if (i === 4) ctx.moveTo(hx, hy);
-        else ctx.lineTo(hx, hy);
+      if (isFront) {
+        ctx.shadowColor = "transparent";
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.95)";
+        ctx.lineWidth = Math.max(2.2, baseThickness * 0.24);
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        for (let i = 4; i < upperPts.length - 4; i++) {
+          const hx = upperPts[i].x;
+          const hy = upperPts[i].y + (lowerPts[i].y - upperPts[i].y) * 0.26;
+          if (i === 4) ctx.moveTo(hx, hy);
+          else ctx.lineTo(hx, hy);
+        }
+        ctx.stroke();
       }
-      ctx.stroke();
       ctx.restore();
     };
 
-    const drawFrontDroplets = (phase: number, centerY: number, rx: number, ry: number, tiltY: number) => {
-      const count = 9;
+    const drawDroplets = (isFront: boolean, phase: number, centerY: number, rx: number, ry: number, tiltY: number) => {
+      const count = 10;
       for (let i = 0; i < count; i++) {
-        // Each droplet orbits continuously from left -> front -> right
         const t = ((phase * 0.22 + i / count) % 1 + 1) % 1;
-        const theta = Math.PI * t;
+        const theta = Math.PI * 2 * t;
         const sinT = Math.sin(theta);
-        if (sinT < 0.08) continue;
+        if (isFront && sinT <= 0.08) continue;
+        if (!isFront && sinT >= -0.08) continue;
 
-        const x = W / 2 - Math.cos(theta) * (rx * (0.96 + (i % 3) * 0.08));
-        const yOffset = ((i % 2 === 0 ? -1 : 1) * (18 + (i % 4) * 9));
+        const absSin = Math.abs(sinT);
+        const x = W / 2 - Math.cos(theta) * (rx * (0.98 + (i % 3) * 0.09));
+        const yOffset = (i % 2 === 0 ? -1 : 1) * (18 + (i % 4) * 10);
         const y = centerY + sinT * ry + Math.cos(theta) * tiltY + yOffset;
-        const r = (3.2 + (i % 3) * 1.6) * Math.pow(sinT, 0.4);
+        const r = (3.6 + (i % 3) * 1.8) * Math.pow(absSin, 0.4) * (isFront ? 1 : 0.78);
 
         ctx.save();
-        ctx.globalAlpha = Math.min(1, sinT * 1.4);
+        ctx.globalAlpha = Math.min(1, absSin * 1.35) * (isFront ? 1 : 0.75);
         const dGrad = ctx.createRadialGradient(x - r * 0.3, y - r * 0.3, 0.4, x, y, r);
         dGrad.addColorStop(0, "#ffffff");
-        dGrad.addColorStop(0.7, "#f4ede2");
-        dGrad.addColorStop(1, "#ddd2c0");
+        dGrad.addColorStop(0.7, "#f6efe2");
+        dGrad.addColorStop(1, "#e0d4c2");
         ctx.fillStyle = dGrad;
         ctx.beginPath();
         ctx.arc(x, y, r, 0, Math.PI * 2);
@@ -138,23 +149,28 @@ export default function MilkPourOverBottleCanvas({
 
     const render = (now: number) => {
       const elapsed = (now - start) / 1000;
-      const phase = elapsed + scrollRef.current * 2.2;
+      const phase = elapsed + scrollRef.current * 2.4;
 
       ctx.clearRect(0, 0, W, H);
 
-      // Primary glossy milk ribbon rotating across the lower-front of the bottle (below logo)
-      drawFrontSwirl(phase, 525, 198, 52, -26, 15);
-      // Secondary thinner upper-shoulder front swirl
-      drawFrontSwirl(phase * 1.15 + 1.4, 340, 148, 34, 18, 8);
-      // Orbiting front milk droplets
-      drawFrontDroplets(phase, 515, 206, 56, -24);
+      if (layer === "back" || layer === "both") {
+        drawRibbonHalf(false, phase, 518, 215, 58, -28, 17);
+        drawRibbonHalf(false, phase * 1.15 + 1.4, 345, 160, 38, 20, 9);
+        drawDroplets(false, phase, 510, 224, 62, -26);
+      }
+
+      if (layer === "front" || layer === "both") {
+        drawRibbonHalf(true, phase, 518, 215, 58, -28, 17);
+        drawRibbonHalf(true, phase * 1.15 + 1.4, 345, 160, 38, 20, 9);
+        drawDroplets(true, phase, 510, 224, 62, -26);
+      }
 
       rafId = requestAnimationFrame(render);
     };
 
     rafId = requestAnimationFrame(render);
     return () => cancelAnimationFrame(rafId);
-  }, []);
+  }, [layer]);
 
   return (
     <canvas

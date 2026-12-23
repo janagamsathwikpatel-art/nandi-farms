@@ -176,10 +176,10 @@ export default function HeroMeadowLayer() {
         className="pointer-events-none absolute bottom-[6vh] left-[1%] z-[11] w-[33vw] min-w-[124px] max-w-[325px] select-none drop-shadow-[0_8px_12px_rgba(24,38,12,0.26)] md:bottom-[2vh] md:z-[8] md:w-[23vw] lg:left-[5.5%]"
       />
 
-      {/* Right Grazing Cow */}
+      {/* Right Grazing Indian White Cow */}
       <img
-        src="/images/hero/cow-grazing.png"
-        alt="Grazing cow on Nandi Farms pasture"
+        src="/images/hero/indian-white-cow-grazing.png"
+        alt="White Indian cow grazing on Nandi Farms pasture"
         className="pointer-events-none absolute right-[1%] bottom-[6vh] z-[11] w-[33vw] min-w-[124px] max-w-[330px] select-none drop-shadow-[0_8px_12px_rgba(24,38,12,0.26)] md:bottom-[2vh] md:z-[8] md:w-[23vw] lg:right-[5.5%]"
       />
 

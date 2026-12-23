@@ -10,6 +10,7 @@ import { ChevronDown, Menu, Minus, Plus, Search, ShoppingBag, ShoppingBasket, Us
 import MilkDripHeaderCanvas from "@/components/MilkDripHeaderCanvas";
 import HeroMeadowLayer from "@/components/HeroMeadowLayer";
 import { triggerCartFlyAnimation } from "@/lib/cartFlyAnimation";
+import { readBasket, writeBasket } from "@/lib/basket";
 import "./PureDawnHero.css";
 
 interface MilkVariant {
@@ -56,6 +57,7 @@ export default function PureDawnHero() {
   const textRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const [activeIndex, setActiveIndex] = useState(0);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [basketCount, setBasketCount] = useState(0);
   const [addedFeedback, setAddedFeedback] = useState(false);
@@ -138,44 +140,23 @@ export default function PureDawnHero() {
           scrub: 0.15,
           onUpdate: (self) => {
             setActiveIndex(self.progress < 0.23 ? 0 : 1);
+            setScrollProgress(self.progress);
           },
         },
       });
 
       tl.to(
-        splashRef.current,
+        bottleRefs.current[0],
         {
-          yPercent: -24,
-          scaleY: 1.08,
-          opacity: 0.72,
-          duration: 0.18,
+          yPercent: -12,
+          scale: 0.94,
+          rotation: -3,
+          opacity: 0,
+          duration: 0.17,
           ease: "power2.in",
         },
-        0.06,
+        0.05,
       )
-        .to(
-          splashRef.current,
-          {
-            yPercent: 0,
-            scaleY: 1.02,
-            opacity: 0.96,
-            duration: 0.22,
-            ease: "power2.out",
-          },
-          0.25,
-        )
-        .to(
-          bottleRefs.current[0],
-          {
-            yPercent: -12,
-            scale: 0.94,
-            rotation: -3,
-            opacity: 0,
-            duration: 0.17,
-            ease: "power2.in",
-          },
-          0.05,
-        )
         .to(
           textRefs.current[0],
           {
@@ -216,24 +197,25 @@ export default function PureDawnHero() {
   const handleAddToOrder = (sourceEl?: HTMLElement | null) => {
     triggerCartFlyAnimation(sourceEl ?? null, activeProduct.image);
     try {
-      const existing = JSON.parse(localStorage.getItem("nandi_cart_items") || "[]");
-      const items = Array.isArray(existing) ? existing : [];
-      const foundIdx = items.findIndex(
-        (it: { id?: string }) => it.id === activeProduct.id,
-      );
+      const items = readBasket();
+      const foundIdx = items.findIndex((it) => it.product.id === activeProduct.id);
       if (foundIdx >= 0) {
-        items[foundIdx].quantity = (Number(items[foundIdx].quantity) || 0) + quantity;
+        items[foundIdx].quantity += quantity;
       } else {
         items.push({
-          id: activeProduct.id,
-          name: activeProduct.name,
-          price: activeProduct.price,
+          product: {
+            id: activeProduct.id,
+            name: activeProduct.name,
+            category: "Milk & Dairy",
+            farmer: "Nandi Farms",
+            price: activeProduct.price,
+            unit: activeProduct.sizeLabel,
+            image: activeProduct.image,
+          },
           quantity,
-          image: activeProduct.image,
         });
       }
-      localStorage.setItem("nandi_cart_items", JSON.stringify(items));
-      window.dispatchEvent(new Event("nandi_cart_updated"));
+      writeBasket(items);
     } catch {
       // ignore storage errors in restricted browsing modes
     }
@@ -264,10 +246,10 @@ export default function PureDawnHero() {
           </Link>
 
           <nav className="pd-nav" aria-label="Main navigation">
-            <Link href="/shop">Shop <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" /></Link>
+            <Link href="/shop">Products <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" /></Link>
             <Link href="/categories">Category</Link>
             <Link href="/subscriptions">Subscriptions</Link>
-            <Link href="/about">About Us</Link>
+            <Link href="/about">Story</Link>
             <Link href="/contact">Contact Us</Link>
           </nav>
 
@@ -283,7 +265,7 @@ export default function PureDawnHero() {
               />
             </form>
 
-            <Link href="/checkout" className="pd-icon-btn" aria-label="Account and orders">
+            <Link href="/profile" className="pd-icon-btn" aria-label="Customer profile">
               <User size={17} strokeWidth={1.7} />
             </Link>
             <span className="pd-divider" aria-hidden="true" />
@@ -322,9 +304,9 @@ export default function PureDawnHero() {
               />
             </form>
             <nav className="pd-mobile-nav" aria-label="Mobile links">
-              <Link href="/shop" onClick={() => setMenuOpen(false)}>Shop</Link>
+              <Link href="/shop" onClick={() => setMenuOpen(false)}>Products</Link>
               <Link href="/categories" onClick={() => setMenuOpen(false)}>Category</Link>
-              <Link href="/about" onClick={() => setMenuOpen(false)}>About Us</Link>
+              <Link href="/about" onClick={() => setMenuOpen(false)}>Story</Link>
               <Link href="/contact" onClick={() => setMenuOpen(false)}>Contact Us</Link>
             </nav>
           </div>
@@ -334,7 +316,7 @@ export default function PureDawnHero() {
       {/* Scroll-Driven Warm Peach-Cream GoldieShowcase Hero */}
       <div ref={scrollContainerRef} className="relative h-[150vh] w-full">
         <div
-          className="sticky top-0 flex h-screen w-full flex-col items-center justify-end overflow-hidden pb-6 transition-all duration-700 sm:pb-8"
+          className="sticky top-0 flex h-screen w-full flex-col items-center justify-end overflow-hidden pt-16 pb-6 transition-all duration-700 sm:pb-8 md:pt-0"
           style={{ background: activeProduct.bgGradient }}
         >
           {/* Real Grass Curves, Standing Grass, Grazing Buffalo & Cow, and Flying Butterflies */}
@@ -378,27 +360,14 @@ export default function PureDawnHero() {
               ))}
             </div>
 
-            <div
-              ref={splashRef}
-              className="pointer-events-none absolute top-0 left-1/2 z-10 h-[106vh] w-[min(100vw,740px)] -translate-x-1/2 overflow-hidden"
-            >
-              <Image
-                src="/images/goldie/milk-splash-top.png"
-                alt="Fresh milk pouring continuously into splash around bottle"
-                fill
-                priority
-                className="object-fill drop-shadow-[0_18px_35px_rgba(255,255,255,0.45)]"
-              />
-            </div>
-
-            <div className="relative z-20 mb-[4vh] flex h-[60vh] w-[min(65vw,310px)] items-center justify-center sm:h-[64vh] sm:w-[330px]">
+            <div className="nf-bottle-levitate relative z-20 mb-[4vh] flex h-[60vh] w-[min(65vw,310px)] items-center justify-center sm:h-[64vh] sm:w-[330px]">
               {MILK_VARIANTS.map((product, idx) => (
                 <div
                   key={product.id}
                   ref={(el) => {
                     bottleRefs.current[idx] = el;
                   }}
-                  className="absolute inset-0 flex items-center justify-center"
+                  className="absolute inset-0 z-20 flex items-center justify-center"
                 >
                   <Image
                     src={product.image}

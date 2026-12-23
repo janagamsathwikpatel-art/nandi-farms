@@ -9,6 +9,7 @@ import {
   type HarvestCategory,
 } from "@/data/nandi-shop";
 import catalog from "@/data/nandi-shop-catalog.json";
+import { readBasket, writeBasket } from "@/lib/basket";
 
 type Product = {
   id: number;
@@ -59,23 +60,22 @@ export default function ShopCatalog({
   );
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-    try {
-      const saved = localStorage.getItem("nandi_cart_items");
-      if (saved) {
-        const parsed: { product: { id: string }; quantity: number }[] = JSON.parse(saved);
-        const map: { [id: number]: number } = {};
-        parsed.forEach((ci) => {
-          const numId = Number(ci.product.id);
-          if (!isNaN(numId)) {
-            map[numId] = ci.quantity;
-          }
-        });
-        setCart(map);
+    const syncCart = () => {
+      const map: Record<number, number> = {};
+      for (const item of readBasket()) {
+        const id = Number(item.product.id);
+        if (Number.isFinite(id)) map[id] = item.quantity;
       }
-    } catch {}
-    }, 0);
-    return () => window.clearTimeout(timer);
+      setCart(map);
+    };
+    const timer = window.setTimeout(syncCart, 0);
+    window.addEventListener("nandi_cart_updated", syncCart);
+    window.addEventListener("storage", syncCart);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("nandi_cart_updated", syncCart);
+      window.removeEventListener("storage", syncCart);
+    };
   }, []);
 
   const updateQty = (productId: number, delta: number) => {
@@ -93,19 +93,7 @@ export default function ShopCatalog({
     const targetProd = products.find((p) => p.id === productId);
     if (targetProd) {
       try {
-        const saved = localStorage.getItem("nandi_cart_items");
-        const existing: {
-          product: {
-            id: string;
-            name: string;
-            category: string;
-            farmer: string;
-            price: number;
-            unit: string;
-            image: string;
-          };
-          quantity: number;
-        }[] = saved ? JSON.parse(saved) : [];
+        const existing = readBasket();
         const idx = existing.findIndex((item) => String(item.product.id) === String(productId));
         const currentQty = idx >= 0 ? existing[idx].quantity : 0;
         const newQty = currentQty + delta;
@@ -127,8 +115,7 @@ export default function ShopCatalog({
             quantity: newQty,
           });
         }
-        localStorage.setItem("nandi_cart_items", JSON.stringify(existing));
-        window.dispatchEvent(new Event("nandi_cart_updated"));
+        writeBasket(existing);
       } catch {}
     }
   };

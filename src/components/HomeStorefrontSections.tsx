@@ -122,6 +122,21 @@ export default function HomeStorefrontSections() {
     }
   };
 
+  const setProductQuantity = (product: Product, nextQuantity: number) => {
+    try {
+      const list = readBasket();
+      const index = list.findIndex((item) => item.product.id === product.id);
+      if (nextQuantity <= 0) {
+        if (index >= 0) list.splice(index, 1);
+      } else if (index >= 0) {
+        list[index] = { ...list[index], quantity: nextQuantity };
+      } else {
+        list.push({ product, quantity: nextQuantity });
+      }
+      writeBasket(list);
+    } catch { /* ignore storage errors */ }
+  };
+
   const scrollRowRight = (sectionId: string) => {
     const el = rowRefs.current[sectionId];
     if (!el) return;
@@ -144,10 +159,11 @@ export default function HomeStorefrontSections() {
             className="w-full py-3.5 px-4 sm:px-6 lg:px-10 bg-white"
           >
             <div className="max-w-[1280px] mx-auto relative">
-              <div className="flex items-center justify-between mb-2.5">
-                <h2 className="text-[19px] sm:text-[22px] font-bold text-[#1c1c1c] tracking-tight">
+              <div className="relative mb-4 flex flex-col items-center justify-center text-center">
+                <h2 className="font-serif text-[clamp(25px,3.4vw,42px)] font-bold tracking-tight text-[#681b18]">
                   {section.title}
                 </h2>
+                <div aria-hidden="true" className="mt-1 flex items-center gap-3 text-[#c89b42]"><span className="h-px w-10 bg-[#c89b42] sm:w-20"/><span className="text-sm text-[#2e5d2b]">❧</span><span className="h-px w-10 bg-[#c89b42] sm:w-20"/></div>
                 <Link
                   href={section.href}
                   className="text-[14px] font-semibold text-[#1b7a3d] hover:underline"
@@ -161,30 +177,26 @@ export default function HomeStorefrontSections() {
                   ref={(el) => {
                     rowRefs.current[section.id] = el;
                   }}
-                  className="flex gap-3 lg:gap-4 overflow-x-auto scroll-smooth pb-1 no-scrollbar"
+                  className="grid grid-cols-2 gap-3 pb-1 sm:grid-cols-3 lg:grid-cols-5"
                 >
                   {items.map((product) => {
                     const mrp = Math.round(product.price * 1.25);
                     const qty = quantities[product.id] || 0;
 
                     return (
-                      <li
+                    <li
                         key={product.id}
-                        className="group w-[128px] sm:w-[192px] lg:w-[calc((100%-64px)/5)] shrink-0 rounded-[16px] sm:rounded-[22px] p-[1.5px] bg-gradient-to-br from-[#2D6A4F]/35 via-[#D9A441]/30 to-[#52B788]/25 transition-all duration-300 hover:-translate-y-1.5 hover:from-[#40916C] hover:via-[#F4A261] hover:to-[#52B788] hover:shadow-[0_18px_34px_rgba(45,106,79,0.16),0_0_20px_rgba(82,183,136,0.22)]"
+                        className="group min-w-0 rounded-[16px] sm:rounded-[22px] p-[1.5px] bg-gradient-to-br from-[#2D6A4F]/35 via-[#D9A441]/30 to-[#52B788]/25 transition-all duration-300 hover:-translate-y-1.5 hover:from-[#40916C] hover:via-[#F4A261] hover:to-[#52B788] hover:shadow-[0_18px_34px_rgba(45,106,79,0.16),0_0_20px_rgba(82,183,136,0.22)]"
                       >
                         <div className="h-full rounded-[14.5px] sm:rounded-[20.5px] bg-white/92 backdrop-blur-md p-1.5 sm:p-3 flex flex-col justify-between">
                           <div>
-                            <div className="flex items-center justify-between gap-1 mb-1 sm:mb-1.5">
-                              <span className="inline-flex items-center gap-1 rounded-full bg-[#E9F5EE] text-[#1B4332] text-[7.5px] sm:text-[9.5px] font-bold px-1.5 sm:px-2 py-0.5">
-                                <span className="w-1 h-1 sm:w-1.5 sm:h-1.5 rounded-full bg-[#2D6A4F]" />
-                                DAWN
-                              </span>
+                            <div className="flex items-center justify-end gap-1 mb-1 sm:mb-1.5">
                               <span className="rounded-full bg-[#FEF3C7] text-[#B45309] text-[7.5px] sm:text-[9.5px] font-extrabold px-1.5 sm:px-2 py-0.5">
                                 20% OFF
                               </span>
                             </div>
 
-                            <div className="relative h-[74px] sm:h-[128px] w-full rounded-xl flex items-center justify-center bg-[radial-gradient(circle_at_50%_62%,rgba(183,228,199,0.45),transparent_72%)] mb-1 sm:mb-2 overflow-visible">
+                            <div className="relative h-[96px] sm:h-[128px] w-full rounded-xl flex items-center justify-center bg-[radial-gradient(circle_at_50%_62%,rgba(183,228,199,0.45),transparent_72%)] mb-1 sm:mb-2 overflow-visible">
                               <img
                                 src={product.image}
                                 alt={product.name}
@@ -201,7 +213,7 @@ export default function HomeStorefrontSections() {
                             </p>
                           </div>
 
-                          <div className="mt-1.5 sm:mt-2.5 flex items-center justify-between gap-1 sm:gap-2">
+                          <div className="mt-1.5 sm:mt-2.5 flex flex-col items-stretch gap-2">
                             <div className="flex items-baseline gap-1 sm:gap-1.5 leading-tight">
                               <span className="text-[12px] sm:text-[15px] font-extrabold tracking-[-0.02em] text-[#111812]">
                                 ₹{product.price}
@@ -211,13 +223,14 @@ export default function HomeStorefrontSections() {
                               </span>
                             </div>
 
-                            <button
-                              type="button"
-                              onClick={(e) => handleAddToCart(product, e.currentTarget)}
-                              className="px-2 py-0.5 sm:px-3.5 sm:py-1.5 rounded-full bg-[#122116] text-white text-[9.5px] sm:text-[11.5px] font-bold transition-all duration-200 hover:bg-[#1B4332] sm:group-hover:px-4 active:scale-95 cursor-pointer"
-                            >
-                              {qty > 0 ? `+ Add (${qty})` : "+ Add"}
-                            </button>
+                            <div className="flex items-center justify-between gap-1">
+                              <div className="inline-flex items-center rounded-full border border-[#c9a75f] text-[#173a24]">
+                                <button type="button" aria-label={`Decrease ${product.name} quantity`} onClick={() => setProductQuantity(product, qty - 1)} className="px-2 py-0.5 font-bold">−</button>
+                                <span className="min-w-5 text-center text-[10px] font-bold">{qty}</span>
+                                <button type="button" aria-label={`Increase ${product.name} quantity`} onClick={(e) => { setProductQuantity(product, qty + 1); triggerCartFlyAnimation(e.currentTarget, product.image); }} className="px-2 py-0.5 font-bold">+</button>
+                              </div>
+                              <button type="button" onClick={(e) => handleAddToCart(product, e.currentTarget)} className="px-2 py-1 rounded-full bg-[#122116] text-white text-[9.5px] sm:text-[11.5px] font-bold hover:bg-[#1B4332] active:scale-95 cursor-pointer">Add to Cart</button>
+                            </div>
                           </div>
                         </div>
                       </li>

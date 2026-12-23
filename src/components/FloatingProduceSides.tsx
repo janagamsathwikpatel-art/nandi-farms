@@ -3,26 +3,8 @@
 import { useEffect, useState } from "react";
 import "./FloatingProduceSides.css";
 
-const leftProduce = [
-  "/nandi-motion/photos/tomato.png",
-  "/images/side-gutter-concepts/produce/mango.png",
-  "/nandi-motion/photos/carrot.png",
-  "/images/side-gutter-concepts/produce/strawberry.png",
-  "/nandi-motion/photos/pepper.png",
-  "/nandi-motion/photos/broccoli.png",
-];
-
-const rightProduce = [
-  "/images/side-gutter-concepts/produce/strawberry.png",
-  "/nandi-motion/photos/broccoli.png",
-  "/images/side-gutter-concepts/produce/mango.png",
-  "/nandi-motion/photos/tomato.png",
-  "/nandi-motion/photos/carrot.png",
-  "/nandi-motion/photos/pepper.png",
-];
-
-const leftLoop = [...leftProduce, ...leftProduce];
-const rightLoop = [...rightProduce, ...rightProduce];
+const orangeButterfly = "/images/hero/butterflies/common-tiger.png";
+const yellowButterfly = "/images/hero/butterflies/grass-yellow.png";
 
 export default function FloatingProduceSides() {
   const [visible, setVisible] = useState(false);
@@ -52,15 +34,13 @@ export default function FloatingProduceSides() {
 
   return (
     <div className={"nf-floating-produce" + (visible ? " is-visible" : "")} aria-hidden="true">
-      <div className="nf-produce-side nf-produce-left">
-        <div className="nf-produce-track">
-          {[...leftLoop, ...leftLoop].map((src, i) => <img key={i} src={src} alt="" />)}
-        </div>
+      <div className="nf-butterfly-side nf-butterfly-left">
+        <img className="nf-side-butterfly nf-side-butterfly-a" src={orangeButterfly} alt="" />
+        <img className="nf-side-butterfly nf-side-butterfly-b" src={yellowButterfly} alt="" />
       </div>
-      <div className="nf-produce-side nf-produce-right">
-        <div className="nf-produce-track">
-          {[...rightLoop, ...rightLoop].map((src, i) => <img key={i} src={src} alt="" />)}
-        </div>
+      <div className="nf-butterfly-side nf-butterfly-right">
+        <img className="nf-side-butterfly nf-side-butterfly-c" src={yellowButterfly} alt="" />
+        <img className="nf-side-butterfly nf-side-butterfly-d" src={orangeButterfly} alt="" />
       </div>
     </div>
   );

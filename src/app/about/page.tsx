@@ -16,92 +16,44 @@ export default function AboutPage() {
       <div className="about-header-shell"><NandiHeader /></div>
 
       <main className="about-editorial">
-        <div className="nandi-process-shell">
-          <section className="nandi-process" aria-label="Nandi Farms milk production process">
+        <div className="storybook-shell">
+          <section className="nandi-storybook nandi-storybook-left" aria-label="IVR Chowdary — Where the farm began">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/about-farm-process.jpg"
-              alt="Nandi Farms milk production process"
-              className="process-background"
+              src="/images/storybook-book-2.png"
+              alt="IVR Chowdary — Where the farm began"
+              className="storybook-background"
             />
 
-            {/* Nandi Farms Branding */}
-            <div className="nandi-brand">
-              <h1>Nandi</h1>
-              <span className="brand-farms">— FARMS —</span>
+            <div className="farm-origin">
+              <h2>Where the farm began</h2>
+              <p>
+                One cow and one buffalo supplied milk for the household. The family paid attention to what
+                the animals ate and how the milk was handled.
+              </p>
             </div>
 
-            <span className="trademark">TM</span>
+            <div className="director-name">IVR Chowdary</div>
+            <div className="director-role">Managing Director</div>
+          </section>
 
-            {/* Tagline */}
-            <p className="nandi-tagline">
-              Started for our family, grown for every family.
-            </p>
+          <section className="nandi-storybook nandi-storybook-right" aria-label="Immani Chaitanya — When neighbours began asking">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/storybook-book-1.png"
+              alt="Immani Chaitanya — When neighbours began asking"
+              className="storybook-background"
+            />
 
-            {/* Process Step 1 */}
-            <div className="process-step" style={{ "--x": "8.7%" } as React.CSSProperties}>
-              <span className="step-number">1</span>
-              <div className="step-text">
-                Clean &amp; Hygienic<br />
-                Sheds
-              </div>
-            </div>
+            <div className="ceo-name">Immani Chaitanya</div>
+            <div className="ceo-role">CEO</div>
 
-            {/* Process Step 2 */}
-            <div className="process-step" style={{ "--x": "25.2%" } as React.CSSProperties}>
-              <span className="step-number">2</span>
-              <div className="step-text">
-                Nutritious Green<br />
-                Fodder Feeding
-              </div>
-            </div>
-
-            {/* Process Step 3 */}
-            <div className="process-step" style={{ "--x": "41.8%" } as React.CSSProperties}>
-              <span className="step-number">3</span>
-              <div className="step-text">
-                Fresh Milk<br />
-                Collection
-              </div>
-            </div>
-
-            {/* Process Step 4 */}
-            <div className="process-step" style={{ "--x": "58.4%" } as React.CSSProperties}>
-              <span className="step-number">4</span>
-              <div className="step-text">
-                Pure &amp; Hygienic<br />
-                Milk Packaging
-              </div>
-            </div>
-
-            {/* Process Step 5 */}
-            <div className="process-step" style={{ "--x": "75.3%" } as React.CSSProperties}>
-              <span className="step-number">5</span>
-              <div className="step-text delivery-text">
-                Temperature-Controlled<br />
-                Cold Delivery to our store
-              </div>
-            </div>
-
-            {/* Process Step 6 */}
-            <div className="process-step" style={{ "--x": "91.9%" } as React.CSSProperties}>
-              <span className="step-number">6</span>
-              <div className="step-text">
-                Fresh Milk Delivered<br />
-                to Your Home
-              </div>
-            </div>
-
-            {/* Milk Packet Branding */}
-            <div className="mini-brand packet-brand">
-              <strong>Nandi</strong>
-              <small>FARMS</small>
-            </div>
-
-            {/* Delivery Truck Branding */}
-            <div className="mini-brand truck-brand">
-              <strong>Nandi</strong>
-              <small>FARMS</small>
+            <div className="neighbours-story">
+              <h2>When neighbours began asking</h2>
+              <p>
+                The milk the family produced at home became something neighbours wanted to share. That
+                family routine was the beginning of Nandi Farms.
+              </p>
             </div>
           </section>
         </div>
@@ -132,47 +84,62 @@ export default function AboutPage() {
           </section>
         </div>
 
-        <div className="storybook-shell">
-          <section className="nandi-storybook nandi-storybook-right" aria-label="Immani Chaitanya — When neighbours began asking">
+        <div className="nandi-process-shell">
+          <section className="nandi-process nandi-process-editorial nandi-daily-process" aria-labelledby="daily-process-heading">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/storybook-book-1.png"
-              alt="Immani Chaitanya — When neighbours began asking"
-              className="storybook-background"
+              src="/images/about-daily-process-clean.png"
+              alt="A cow being cared for, followed by feeding, milk collection, bottling, chilled delivery, and a doorstep handoff"
+              className="process-background"
+              width={1672}
+              height={941}
             />
-
-            <div className="ceo-name">Immani Chaitanya</div>
-            <div className="ceo-role">CEO</div>
-
-            <div className="neighbours-story">
-              <h2>When neighbours began asking</h2>
-              <p>
-                The milk the family produced at home became something neighbours wanted to share. That
-                family routine was the beginning of Nandi Farms.
-              </p>
-            </div>
-          </section>
-
-          <section className="nandi-storybook nandi-storybook-left" aria-label="IVR Chowdary — Where the farm began">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/images/storybook-book-2.png"
-              alt="IVR Chowdary — Where the farm began"
-              className="storybook-background"
-            />
-
-            <div className="farm-origin">
-              <h2>Where the farm began</h2>
-              <p>
-                One cow and one buffalo supplied milk for the household. The family paid attention to what
-                the animals ate and how the milk was handled.
-              </p>
+            <div className="process-header">
+              <span className="eyebrow">NANDI FARMS — DAILY PROCESS</span>
+              <h1 id="daily-process-heading">Every morning has a story</h1>
+              <p>A daily journey of care, purity and trust — from our happy cows to your home.</p>
             </div>
 
-            <div className="director-name">IVR Chowdary</div>
-            <div className="director-role">Managing Director</div>
+            <div className="daily-step step-01">
+              <span className="step-number">01</span>
+              <div className="step-content">
+                <h2>Care &amp; Grooming at Dawn</h2>
+                <p>Our day begins early with gentle care, grooming and a health check for every cow.</p>
+              </div>
+            </div>
+            <div className="daily-step step-02">
+              <span className="step-number">02</span>
+              <h2>Wholesome<br /> Nutrition</h2>
+              <p>A balanced, natural diet of fresh green fodder keeps our cows healthy and content.</p>
+            </div>
+            <div className="daily-step step-03">
+              <span className="step-number">03</span>
+              <h2>Hygienic<br /> Milk Collection</h2>
+              <p>Fresh milk is collected every morning using clean, food-grade equipment for utmost purity.</p>
+            </div>
+            <div className="daily-step step-04">
+              <span className="step-number">04</span>
+              <h2>Bottled<br /> with Care</h2>
+              <p>Pure, fresh milk is gently packed in clean, sealed bottles to lock in its natural goodness.</p>
+            </div>
+            <div className="daily-step step-05">
+              <span className="step-number">05</span>
+              <h2>Chilled &amp;<br /> On the Move</h2>
+              <p>Our refrigerated delivery fleet keeps the milk fresh, safe and at the right temperature, all the way to you.</p>
+            </div>
+            <div className="daily-step step-06">
+              <span className="step-number">06</span>
+              <h2>Fresh to<br /> Your Home</h2>
+              <p>Delivered with care, so you can enjoy farm-fresh purity and goodness every morning.</p>
+            </div>
+
+            <div className="daily-process-brand bottle-brand" aria-label="Nandi Farms"><strong>Nandi</strong><small>— FARMS —</small></div>
+            <div className="daily-process-brand truck-brand" aria-label="Nandi Farms"><strong>Nandi</strong><small>— FARMS —</small></div>
+            <div className="daily-process-brand shirt-brand" aria-label="Nandi Farms"><strong>Nandi</strong><small>— FARMS —</small></div>
+            <div className="daily-process-brand customer-brand" aria-label="Nandi Farms"><strong>Nandi</strong><small>FARMS</small></div>
           </section>
         </div>
+
       </main>
 
       <NandiFarmsFooter

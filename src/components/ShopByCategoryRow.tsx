@@ -39,8 +39,9 @@ export default function ShopByCategoryRow() {
     >
       <div className="nf-cat-row-inner">
         <div className="nf-cat-row-intro">
+          <div aria-hidden="true" className="nf-cat-row-ornament"><span>❧</span><i /> <b>{shopCategories.title}</b> <i /><span>❧</span></div>
           <div>
-            <h2 id="nf-cat-row-title">{shopCategories.title}</h2>
+            <h2 id="nf-cat-row-title" className="sr-only">{shopCategories.title}</h2>
             <p>{shopCategories.subtitle}</p>
           </div>
           <Link href={shopCategories.seeAll.href} className="nf-cat-row-see-all">

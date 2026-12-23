@@ -3,14 +3,11 @@
 .about-page { --about-ink: #233928; background: #faf6ed; color: var(--about-ink); }
 .about-page:has(.about-editorial) { background: #fcf2e2; color: #572b25; position: relative; }
 .about-page:has(.about-editorial) .about-header-shell {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  position: relative;
   z-index: 60;
-  background: transparent;
+  background: #fcf2e2;
 }
-.about-editorial { display: flex; flex-direction: column; gap: 48px; background: #fcf2e2; }
+.about-editorial { display: flex; flex-direction: column; gap: 0; background: #fcf2e2; }
 
 .nandi-process-shell {
   width: 100%;
@@ -35,6 +32,174 @@
   display: block;
   width: 100%;
   height: auto;
+}
+
+.nandi-process-editorial {
+  background: #f8eddb;
+  color: #5b201d;
+}
+
+/* Coded copy sits over the unchanged daily process photograph. */
+.nandi-daily-process {
+  background: #fae8cd;
+  font-family: 'Lora', Georgia, serif;
+  color: #790b13;
+}
+
+.nandi-daily-process .process-header {
+  position: absolute;
+  top: 1.7%;
+  left: 37.7%;
+  width: 61%;
+}
+.nandi-daily-process .process-header .eyebrow {
+  display: block;
+  font-size: .95cqw;
+  font-weight: 700;
+  letter-spacing: .23cqw;
+  line-height: 1.2;
+}
+.nandi-daily-process .process-header h1 {
+  margin: 1.05cqw 0 0;
+  font-size: 4.65cqw;
+  font-weight: 700;
+  letter-spacing: -.19cqw;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+.nandi-daily-process .process-header p {
+  margin: .35cqw 0 0;
+  font-size: 1.3cqw;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+.nandi-daily-process .daily-step {
+  position: absolute;
+  width: 8.2%;
+  color: #790b13;
+}
+.nandi-daily-process .step-number {
+  display: block;
+  position: relative;
+  top: auto;
+  left: auto;
+  transform: none;
+  width: fit-content;
+  margin-bottom: .75cqw;
+  color: inherit;
+  font-family: inherit;
+  font-size: 2.5cqw;
+  font-weight: 700;
+  line-height: 1;
+}
+.nandi-daily-process .step-number::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -.35cqw;
+  width: 2.5cqw;
+  height: .065cqw;
+  background: currentColor;
+}
+.nandi-daily-process .daily-step h2 {
+  margin: 0 0 .5cqw;
+  font-size: 1.3cqw;
+  font-weight: 700;
+  letter-spacing: -.045cqw;
+  line-height: 1.08;
+}
+.nandi-daily-process .daily-step p {
+  margin: 0;
+  font-size: .95cqw;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.1;
+}
+.nandi-daily-process .step-01 {
+  top: 85.5%;
+  left: 3%;
+  width: 31%;
+  display: flex;
+  align-items: flex-start;
+  gap: 1.4cqw;
+  color: #fff0d3;
+  text-shadow: 0 1px 5px rgba(45, 22, 7, .7);
+}
+.nandi-daily-process .step-01 .step-number {
+  flex-shrink: 0;
+  padding-right: 1.2cqw;
+  border-right: 1px solid #fff0d3;
+  font-size: 3.5cqw;
+}
+.nandi-daily-process .step-01 .step-number::after { display: none; }
+.nandi-daily-process .step-01 h2 {
+  margin: .25cqw 0 .35cqw;
+  font-size: 1.9cqw;
+  white-space: nowrap;
+}
+.nandi-daily-process .step-01 p { font-size: 1.12cqw; line-height: 1.25; }
+.nandi-daily-process .step-02 { top: 20.2%; left: 59.1%; width: 8.2%; }
+.nandi-daily-process .step-03 { top: 20.2%; left: 91%; width: 8.3%; }
+.nandi-daily-process .step-04 { top: 45.8%; left: 49.2%; width: 7.2%; }
+.nandi-daily-process .step-05 { top: 48.5%; left: 91.1%; width: 8.2%; }
+.nandi-daily-process .step-06 { top: 74.3%; left: 91.1%; width: 8.2%; }
+
+.nandi-daily-process .daily-process-brand {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: #85091a;
+  line-height: 1;
+}
+.nandi-daily-process .daily-process-brand strong {
+  display: block;
+  font-family: 'Lobster', cursive;
+  font-size: 1.65cqw;
+  font-weight: 400;
+}
+.nandi-daily-process .daily-process-brand small {
+  display: block;
+  margin-top: .12cqw;
+  font-family: Arial, sans-serif;
+  font-size: .48cqw;
+  font-weight: 700;
+  letter-spacing: .09cqw;
+}
+.nandi-daily-process .bottle-brand { top: 72.9%; left: 42.3%; }
+.nandi-daily-process .bottle-brand strong { font-size: 1.3cqw; }
+.nandi-daily-process .bottle-brand small { font-size: .38cqw; }
+.nandi-daily-process .truck-brand { top: 59%; left: 80.4%; }
+.nandi-daily-process .truck-brand strong { font-size: 2.1cqw; }
+.nandi-daily-process .shirt-brand { top: 92%; left: 59.4%; }
+.nandi-daily-process .shirt-brand strong { font-size: 1.85cqw; }
+.nandi-daily-process .customer-brand { top: 90.5%; left: 72.6%; }
+.nandi-daily-process .customer-brand strong { font-size: .6cqw; }
+.nandi-daily-process .customer-brand small { font-size: .19cqw; letter-spacing: 0; }
+
+@media (max-width: 760px) {
+  .nandi-daily-process .process-header,
+  .nandi-daily-process .daily-step { position: static; width: auto; }
+  .nandi-daily-process .process-header { padding: 25px 6% 18px; }
+  .nandi-daily-process .process-header .eyebrow { font-size: 10px; letter-spacing: .18em; }
+  .nandi-daily-process .process-header h1 { margin: 8px 0 0; font-size: clamp(30px, 8vw, 46px); letter-spacing: -.05em; white-space: normal; }
+  .nandi-daily-process .process-header p { margin-top: 9px; font-size: 14px; }
+  .nandi-daily-process .daily-step { margin: 0 6% 17px; padding-top: 9px; border-top: 1px solid rgba(121, 11, 19, .25); }
+  .nandi-daily-process .step-number { margin-bottom: 7px; font-size: 20px; }
+  .nandi-daily-process .step-number::after { display: none; }
+  .nandi-daily-process .daily-step h2 { margin: 0 0 5px; font-size: 19px; letter-spacing: -.03em; }
+  .nandi-daily-process .daily-step h2 br { display: none; }
+  .nandi-daily-process .daily-step p { font-size: 13px; line-height: 1.45; }
+  .nandi-daily-process .step-01 { display: block; color: #790b13; text-shadow: none; }
+  .nandi-daily-process .step-01 .step-number { border: 0; padding: 0; font-size: 20px; }
+  .nandi-daily-process .step-01 h2 { margin: 0 0 5px; font-size: 19px; white-space: normal; }
+  .nandi-daily-process .step-01 p { font-size: 13px; line-height: 1.45; }
+  .nandi-daily-process .daily-process-brand { display: block; }
+  .nandi-daily-process .bottle-brand { top: 41cqw; }
+  .nandi-daily-process .truck-brand { top: 33.2cqw; }
+  .nandi-daily-process .shirt-brand { top: 51.8cqw; }
+  .nandi-daily-process .customer-brand { top: 51cqw; }
 }
 
 .nandi-brand {
@@ -166,6 +331,7 @@
   height: clamp(480px, 42vw, 580px);
   background: #fcf2e2;
   padding-top: 0;
+  margin-top: 28px;
   display: flex;
   justify-content: center;
   overflow: hidden;
@@ -841,8 +1007,8 @@
 }
 
 @media (max-width: 760px) {
-    .about-editorial { gap: 28px; padding-bottom: 36px; }
-    .nandi-process-shell { padding-top: 38px; }
+    .about-editorial { gap: 0; padding-bottom: 36px; }
+    .nandi-process-shell { padding-top: 0; }
     .about-editorial .farm-story .story-title { top: 4.5%; line-height: 1.06; }
     .about-editorial .farm-story .story-subtitle { top: 33.8%; font-size: 2.5cqw; }
     .farm-story-shell, .then-now-shell { height: auto; }
@@ -937,12 +1103,9 @@
 
 @media (max-width: 900px) {
   .about-page:has(.about-editorial) .about-header-shell {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
+    position: relative;
     height: auto;
-    background: transparent;
+    background: #fcf2e2;
   }
 }
 .about-founder-grid { grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); align-items: start; gap: clamp(32px, 6vw, 100px); max-width: 1440px; margin: auto; }
