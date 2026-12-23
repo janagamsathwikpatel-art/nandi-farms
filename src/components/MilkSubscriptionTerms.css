@@ -1,0 +1,5 @@
+.milk-plan-terms { color: #4f4035; font-size: 13px; line-height: 1.5; }
+.milk-plan-terms summary { cursor: pointer; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.milk-plan-terms ul { margin: 10px 0 0; padding-left: 20px; }
+.milk-plan-terms li + li { margin-top: 5px; }
+.milk-plan-terms:focus-within { outline-offset: 3px; }

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, ChevronDown, Clock3 } from "lucide-react";
 import NandiHeader from "@/components/NandiHeader";
+import MilkSubscriptionTerms from "@/components/MilkSubscriptionTerms";
 import { nandiFarmFonts } from "@/components/nandiFarmFonts";
 import type { CartItem } from "@/types";
 import "./checkout.css";
@@ -38,6 +39,7 @@ export default function CheckoutPage() {
 
   const total = items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
   const count = items.reduce((sum, item) => sum + item.quantity, 0);
+  const hasMilkSubscription = items.some((item) => item.product.category === "Milk subscriptions");
 
   return (
     <main className={`checkout-page ${nandiFarmFonts}`}>
@@ -72,6 +74,7 @@ export default function CheckoutPage() {
               <span className="checkout-price">₹{(product.price * quantity).toLocaleString("en-IN")}</span>
             </li>)}</ul>
             <div className="checkout-total"><span>Total</span><span>₹{total.toLocaleString("en-IN")}</span></div>
+            {hasMilkSubscription && <div className="checkout-subscription-terms"><MilkSubscriptionTerms /><label><input type="checkbox" required /> I have read the milk subscription terms and conditions.</label></div>}
             <button className="checkout-submit" type="submit">Place order <ArrowRight aria-hidden="true" /></button>
             {submitted && <p className="checkout-notice" role="status">Your details are ready. Online ordering is not connected yet, so no order has been placed.</p>}
           </> : <div className="checkout-empty"><p>Your basket is empty.</p><Link href="/shop">Explore the farm shop <ArrowRight size={18} /></Link></div>}

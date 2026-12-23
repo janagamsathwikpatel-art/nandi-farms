@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { getListedMilkPlanPrice } from "@/lib/milkSubscriptionPricing";
+import MilkSubscriptionTerms from "./MilkSubscriptionTerms";
 import "./DawnAtelierSubscriptions.css";
 
 type MilkType = "Cow Milk" | "Buffalo Milk";
@@ -37,6 +39,9 @@ export default function DawnAtelierSubscriptions({ onOpenModal }: Props) {
   const flightIdRef = useRef(0);
 
   const getPrice = (days: Duration) => {
+    const litres = packSize === "500 ml" ? 0.5 : packSize === "1 L" ? 1 : customLitres;
+    const listedTotal = getListedMilkPlanPrice(milkType, litres, days);
+    if (listedTotal !== null) return { total: listedTotal, daily: listedTotal / days };
     if (packSize !== "Custom amount") return PRICES[packSize][days];
     const total = Math.round(PRICES["1 L"][days].total * customLitres);
     return { total, daily: total / days };
@@ -196,12 +201,13 @@ export default function DawnAtelierSubscriptions({ onOpenModal }: Props) {
                 </button>
               ))}
             </div>
-            {packSize === "Custom amount" && <p className="dawn-subscriptions__rate-note">Prices for {customLitres} L, calculated from the current 1 L plans.</p>}
+            {packSize === "Custom amount" && <p className="dawn-subscriptions__rate-note">{milkType === "Buffalo Milk" && (customLitres === 1.5 || customLitres === 2) ? `Listed plan prices for ${customLitres} L.` : `Prices for ${customLitres} L, calculated from the current 1 L plans.`}</p>}
           </fieldset>
           <button className="dawn-subscriptions__start" type="button" onClick={startSubscription} disabled={isStarting || isOpening}>
             {isOpening ? "Opening your crate…" : isStarting ? "Preparing your plan" : "Start subscription"} <span aria-hidden="true">→</span>
           </button>
-          <p className="dawn-subscriptions__footnote">Fresh milk, delivered every morning. Pause or change anytime.</p>
+          <p className="dawn-subscriptions__footnote">Fresh milk on your chosen plan. Delivery details are confirmed before the first order.</p>
+          <MilkSubscriptionTerms className="dawn-subscriptions__terms" />
         </div>
       </div>
     </section>

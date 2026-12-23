@@ -6,6 +6,8 @@ import Image from "next/image";
 import { X } from "lucide-react";
 import { triggerCartFlyAnimation } from "@/lib/cartFlyAnimation";
 import { readBasket, writeBasket } from "@/lib/basket";
+import { getListedMilkPlanPrice } from "@/lib/milkSubscriptionPricing";
+import MilkSubscriptionTerms from "./MilkSubscriptionTerms";
 import "./MilkSubscriptionPlans.css";
 
 interface SizeOption {
@@ -120,6 +122,11 @@ export default function MilkSubscriptionPlans() {
     const planId =
       days === 7 ? "sub-7-day-trial" : days === 30 ? "sub-30-day-month" : "sub-15-day-family";
     const plan = PLANS_BY_ID[planId];
+    const litres = selectedQuantity === "500 ml" ? 0.5 : selectedQuantity === "1 L" ? 1 : customLiters;
+    const listedTotal = getListedMilkPlanPrice(selectedMilkType, litres, days);
+    if (listedTotal !== null) {
+      return { total: listedTotal, daily: Math.round((listedTotal / days) * 100) / 100 };
+    }
     if (selectedQuantity === "500 ml") {
       const total = plan.sizes[0].price;
       return { total, daily: Math.round((total / days) * 100) / 100 };
@@ -339,6 +346,7 @@ export default function MilkSubscriptionPlans() {
           {selectedQuantity === "Custom amount" && <div className="nf-plan-custom-row"><span>Custom quantity</span><div className="nf-plan-custom-stepper"><button type="button" aria-label="Decrease custom milk litres" disabled={customLiters <= 1.5} onClick={() => setCustomLiters((v) => Math.max(1.5, v - 0.5))}>−</button><strong aria-live="polite">{customLiters} L</strong><button type="button" aria-label="Increase custom milk litres" disabled={customLiters >= 10} onClick={() => setCustomLiters((v) => Math.min(10, v + 0.5))}>+</button></div></div>}
           <button type="button" className="nf-plan-checkout-btn" onClick={(e) => handleStartConfiguredPlan(e.currentTarget)}>Checkout <span aria-hidden="true">→</span></button>
         </div>
+        <MilkSubscriptionTerms className="nf-plan-configurator__terms" />
       </div>
 
       {/* Subscription Plan Detail Modal with 250 ml / 500 ml / 1 Litre Box Options */}

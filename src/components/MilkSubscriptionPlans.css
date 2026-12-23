@@ -611,6 +611,7 @@
 .nf-plan-configurator__summary strong { font-size: clamp(17px, 1.65vw, 23px); line-height: 1.25; }
 .nf-plan-configurator__summary span { font-size: clamp(14px, 1.3vw, 17px); font-style: italic; color: #655944; }
 .nf-plan-configurator__controls { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.55fr) 170px 170px; align-items: end; gap: 15px; }
+.nf-plan-configurator__terms { margin-top: 16px; }
 .nf-plan-configurator fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
 .nf-plan-configurator legend { padding: 0 0 8px; font: 700 16px/1.2 'Lora', Georgia, serif; }
 .nf-plan-delivery-tabs { border-left: 1px solid #d2a655 !important; padding-left: 15px !important; }

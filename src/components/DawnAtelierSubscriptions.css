@@ -39,6 +39,7 @@
 .dawn-subscriptions__start:hover { transform: translateY(-2px); background: #7a3b31; box-shadow: 0 13px 23px #5f32233d; }
 .dawn-subscriptions__start span { font-size: 22px; line-height: 1; }
 .dawn-subscriptions__footnote { margin: 12px 0 0; color: #786a5e; font-size: 11px; text-align: center; }
+.dawn-subscriptions__terms { margin-top: 14px; text-align: left; }
 .dawn-subscriptions button:focus-visible { outline: 3px solid #754927; outline-offset: 3px; }
 .dawn-flight-bottle { position: fixed; z-index: 9999; object-fit: contain; transform-origin: top left; pointer-events: none; filter: drop-shadow(0 15px 10px #4d2f3866) drop-shadow(0 0 9px #ffd799); }
 @keyframes dawn-arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: .32; transform: translateY(0); } }
