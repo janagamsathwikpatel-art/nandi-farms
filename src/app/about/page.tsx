@@ -17,6 +17,26 @@ export default function AboutPage() {
 
       <main className="about-editorial">
         <div className="storybook-shell">
+          {/* Heritage Blossoming Tree Branch & Bird Etching (Top-Right) */}
+          <div className="storybook-branch-stage" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/about/blossom-branch-etching.png"
+              alt=""
+              className="storybook-branch-img"
+            />
+          </div>
+
+          {/* Matching Sepia Bird & Leaf Branch Etching (Bottom-Left) */}
+          <div className="storybook-bird-branch-stage" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/about/bird-branch-sepia.png"
+              alt=""
+              className="storybook-bird-branch-img"
+            />
+          </div>
+
           <section className="nandi-storybook nandi-storybook-left" aria-label="IVR Chowdary — Where the farm began">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
