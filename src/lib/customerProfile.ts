@@ -29,6 +29,15 @@ export function saveCustomerProfile(profile: CustomerProfile) {
   window.dispatchEvent(new Event("nandi_profile_updated"));
 }
 
+export function clearCustomerProfile() {
+  localStorage.removeItem(STORAGE_KEY);
+  window.dispatchEvent(new Event("nandi_profile_updated"));
+}
+
+export function hasSavedAccount(profile: CustomerProfile) {
+  return Boolean(profile.name.trim() && (profile.phone.trim() || profile.email.trim()));
+}
+
 export function hasDeliveryDetails(profile: CustomerProfile) {
   return Boolean(profile.name.trim() && profile.phone.trim() && profile.address.trim());
 }
