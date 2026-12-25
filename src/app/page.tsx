@@ -5,6 +5,7 @@ import MilkSubscriptionPlans from "@/components/MilkSubscriptionPlans";
 import TrendingSection from "@/components/TrendingSection";
 import ShopByCategoryRow from "@/components/ShopByCategoryRow";
 import HomeStorefrontSections from "@/components/HomeStorefrontSections";
+import CustomerReviewsSection from "@/components/CustomerReviewsSection";
 import HomeFooter from "@/components/nandi-motion/HomeFooter";
 import FloatingProduceSides from "@/components/FloatingProduceSides";
 
@@ -25,6 +26,7 @@ export default function Home() {
         <TrendingSection />
         <ShopByCategoryRow />
         <HomeStorefrontSections />
+        <CustomerReviewsSection />
       </main>
       <HomeFooter />
     </div>
