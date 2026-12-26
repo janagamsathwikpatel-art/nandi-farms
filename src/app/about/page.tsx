@@ -37,11 +37,11 @@ export default function AboutPage() {
             />
           </div>
 
-          <section className="nandi-storybook nandi-storybook-left" aria-label="IVR Chowdary — Where the farm began">
+          <section className="nandi-storybook nandi-storybook-left" aria-label="Immani Chaitanya — Where the farm began">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/storybook-book-2.png"
-              alt="IVR Chowdary — Where the farm began"
+              alt="Immani Chaitanya — Where the farm began"
               className="storybook-background"
             />
 
@@ -53,20 +53,20 @@ export default function AboutPage() {
               </p>
             </div>
 
-            <div className="director-name">IVR Chowdary</div>
-            <div className="director-role">Managing Director</div>
+            <div className="director-name">Immani Chaitanya</div>
+            <div className="director-role">CEO</div>
           </section>
 
-          <section className="nandi-storybook nandi-storybook-right" aria-label="Immani Chaitanya — When neighbours began asking">
+          <section className="nandi-storybook nandi-storybook-right" aria-label="IVR Chowdary — When neighbours began asking">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/storybook-book-1.png"
-              alt="Immani Chaitanya — When neighbours began asking"
+              alt="IVR Chowdary — When neighbours began asking"
               className="storybook-background"
             />
 
-            <div className="ceo-name">Immani Chaitanya</div>
-            <div className="ceo-role">CEO</div>
+            <div className="ceo-name">IVR Chowdary</div>
+            <div className="ceo-role">Managing Director</div>
 
             <div className="neighbours-story">
               <h2>When neighbours began asking</h2>
