@@ -65,16 +65,28 @@ const STOREFRONT_SECTIONS: SectionDef[] = [
     href: "/rice",
   },
   {
-    id: "oils-tea-coffee",
-    title: "Oils, Tea & Coffee",
-    categories: ["Oils", "Tea & Coffee Powder"],
+    id: "oils",
+    title: "Oils",
+    categories: ["Oils"],
+    href: "/shop",
+  },
+  {
+    id: "tea-coffee",
+    title: "Tea & Coffee",
+    categories: ["Tea & Coffee Powder"],
     href: "/tea-coffee",
   },
   {
-    id: "pooja-personal-care",
-    title: "Pooja & Personal Care",
-    categories: ["Pooja Needs", "Personal Care"],
+    id: "pooja-needs",
+    title: "Pooja Needs",
+    categories: ["Pooja Needs"],
     href: "/pooja-needs",
+  },
+  {
+    id: "personal-care",
+    title: "Personal Care",
+    categories: ["Personal Care"],
+    href: "/personal-care",
   },
 ];
 
