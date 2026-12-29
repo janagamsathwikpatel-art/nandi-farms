@@ -972,6 +972,9 @@
     position: sticky;
     top: 0;
   }
+  .pd-milk-drip-canvas {
+    height: 90px;
+  }
   .pd-wavy-bar {
     grid-template-columns: 40px minmax(0, 1fr);
     grid-template-areas:
