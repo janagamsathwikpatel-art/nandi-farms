@@ -54,6 +54,7 @@ export default function NandiHeader({ onBasketClick, onHomeClick, count, story =
 
         <nav className="nf-nav" aria-label="Main navigation">
           <Link href="/shop" aria-current={pathname === "/shop" || pathname?.startsWith("/shop/") ? "page" : undefined}>Products <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" /></Link>
+          <Link href="/categories" aria-current={pathname === "/categories" ? "page" : undefined}>Category</Link>
           <Link href="/subscriptions" aria-current={pathname === "/subscriptions" ? "page" : undefined}>Subscriptions</Link>
           <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined}>Story</Link>
           <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>Contact Us</Link>
@@ -121,6 +122,8 @@ export default function NandiHeader({ onBasketClick, onHomeClick, count, story =
           </form>
           <nav className="nf-mobile-nav" aria-label="Mobile links">
             <Link href="/shop" onClick={() => setMenuOpen(false)}>Products</Link>
+            <Link href="/categories" onClick={() => setMenuOpen(false)}>Category</Link>
+            <Link href="/subscriptions" onClick={() => setMenuOpen(false)}>Subscriptions</Link>
             <Link href="/about" onClick={() => setMenuOpen(false)}>Story</Link>
             <Link href="/contact" onClick={() => setMenuOpen(false)}>Contact Us</Link>
           </nav>

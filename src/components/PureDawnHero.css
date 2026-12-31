@@ -976,38 +976,36 @@
     height: 90px;
   }
   .pd-wavy-bar {
-    grid-template-columns: 40px minmax(0, 1fr);
-    grid-template-areas:
-      "brand actions"
-      "nav nav";
-    column-gap: 8px;
-    row-gap: 1px;
-    min-height: 76px;
-    padding: 6px 12px 10px;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    grid-template-areas: none;
+    column-gap: clamp(4px, 1.2vw, 10px);
+    row-gap: 0;
+    min-height: 60px;
+    padding: 6px 8px;
   }
-  .pd-brand, .pd-brand img { width: 40px; height: 40px; }
-  .pd-brand { grid-area: brand; }
+  .pd-brand, .pd-brand img { width: 34px; height: 34px; }
+  .pd-brand { grid-area: auto; }
   .pd-nav {
-    grid-area: nav;
+    grid-area: auto;
     justify-self: stretch;
     display: flex;
     justify-content: flex-start;
-    gap: clamp(16px, 5vw, 24px);
+    gap: clamp(5px, 1.8vw, 8px);
     width: 100%;
     min-width: 0;
     overflow-x: auto;
     overflow-y: hidden;
-    padding: 1px 2px 3px;
+    padding: 1px 1px 2px;
     scrollbar-width: none;
     transform: none;
   }
   .pd-nav::-webkit-scrollbar { display: none; }
   .pd-nav a {
     flex: 0 0 auto;
-    font-size: 11px;
+    font-size: clamp(8px, 2.3vw, 10px);
     line-height: 1.2;
   }
-  .pd-actions { grid-area: actions; justify-self: end; gap: 7px; }
+  .pd-actions { grid-area: auto; justify-self: end; gap: 5px; }
   .pd-search-box { width: 30px; height: 30px; }
   .pd-icon-btn { width: 30px; height: 30px; }
   .pd-divider { display: none; }

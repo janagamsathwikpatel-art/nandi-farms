@@ -290,35 +290,33 @@
 @media (max-width: 900px) {
   .nf-header .nf-wavy-bar,
   .nandi-motion .site-header.nf-header .nf-wavy-bar {
-    grid-template-columns: 40px minmax(0, 1fr);
-    grid-template-areas:
-      "brand actions"
-      "nav nav";
-    column-gap: 8px;
+    grid-template-columns: 34px minmax(0, 1fr) auto;
+    grid-template-areas: none;
+    column-gap: clamp(4px, 1.2vw, 10px);
     row-gap: 0;
-    min-height: 78px;
-    padding: 6px 12px 10px;
+    min-height: 60px;
+    padding: 6px 8px;
   }
 
   .nf-header .nf-brand,
   .nandi-motion .site-header.nf-header .nf-brand {
-    grid-area: brand;
-    width: 40px;
-    height: 40px;
+    grid-area: auto;
+    width: 34px;
+    height: 34px;
     transform: none;
   }
 
   .nf-header .nf-nav,
   .nandi-motion .site-header.nf-header .nf-nav {
-    grid-area: nav;
+    grid-area: auto;
     justify-self: stretch;
     justify-content: flex-start;
-    gap: clamp(16px, 5vw, 24px);
+    gap: clamp(5px, 1.8vw, 8px);
     width: 100%;
     min-width: 0;
     overflow-x: auto;
     overflow-y: hidden;
-    padding: 0 2px 3px;
+    padding: 0 1px 2px;
     scrollbar-width: none;
     transform: none;
   }
@@ -327,14 +325,14 @@
   .nf-header .nf-nav a,
   .nandi-motion .site-header.nf-header .nf-nav a {
     flex: 0 0 auto;
-    font-size: 11px;
+    font-size: clamp(8px, 2.3vw, 10px);
     line-height: 1.2;
   }
 
   .nf-header .nf-actions {
-    grid-area: actions;
+    grid-area: auto;
     justify-self: end;
-    gap: 7px;
+    gap: 5px;
   }
 
   .nf-header > div:first-child canvas {
