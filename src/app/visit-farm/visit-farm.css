@@ -436,17 +436,26 @@
     font-size: 18px;
   }
 
+  .vf-hero-card {
+    max-width: 310px;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 22px;
+    padding: 3px;
+  }
+
   .vf-hero-media {
-    aspect-ratio: 16 / 8.8;
+    aspect-ratio: 16 / 7.2;
   }
 
   .vf-pillars-grid {
     grid-template-columns: 1fr;
-    gap: 20px;
+    gap: 16px;
+    margin-bottom: 26px;
   }
 
   .vf-pillar-col {
-    padding: 0 0 18px;
+    padding: 0 0 14px;
     border-right: none;
     border-bottom: 1px solid rgba(200, 164, 93, 0.45);
   }
@@ -458,41 +467,58 @@
 
   .vf-pillar-head {
     min-height: auto;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
+  }
+
+  .vf-pillar-card {
+    width: 100%;
+    max-width: 280px;
+    margin: 0 auto;
+    padding: 3px;
+  }
+
+  .vf-pillar-media {
+    aspect-ratio: 16 / 7.8;
+  }
+
+  .vf-chapters-stack {
+    gap: 10px;
   }
 
   .vf-row-2,
-  .vf-row-3 {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
-  .vf-row-2 .vf-chapter-media,
-  .vf-row-3 .vf-chapter-media {
-    aspect-ratio: 16 / 9;
-  }
-
+  .vf-row-3,
   .vf-row-5 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
   }
 
+  .vf-row-2 .vf-chapter-media,
+  .vf-row-3 .vf-chapter-media,
   .vf-row-5 .vf-chapter-media {
-    aspect-ratio: 4 / 3.4;
+    aspect-ratio: 4 / 3.2;
   }
 
+  .vf-row-3 .vf-chapter-card:last-child,
   .vf-row-5 .vf-chapter-card:last-child {
     grid-column: span 2;
+    width: 100%;
+    max-width: calc(50% - 5px);
+    margin: 0 auto;
   }
 
   .vf-row-5 .vf-chapter-card:last-child .vf-chapter-media {
-    aspect-ratio: 16 / 8.5;
+    aspect-ratio: 4 / 3.2;
+  }
+
+  .vf-chapter-card {
+    padding: 3px;
+    border-radius: 10px;
   }
 
   .vf-chapter-pill {
-    font-size: 11px;
-    padding: 6px 26px 7px 10px;
-    gap: 5px;
+    font-size: 9.5px;
+    padding: 5px 18px 5px 8px;
+    gap: 4px;
   }
 
   .vf-card-caption,
