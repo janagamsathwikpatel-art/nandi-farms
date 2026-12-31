@@ -1,0 +1,53 @@
+import React from "react";
+
+interface SectionEmblemHeaderProps {
+  title: string;
+  eyebrow?: string;
+  subtitle?: string;
+  headingId?: string;
+  uppercase?: boolean;
+  seeAllHref?: string;
+  seeAllLabel?: string;
+  className?: string;
+}
+
+/**
+ * Quiet Heritage minimal section heading:
+ * small uppercase taupe "NANDI FARMS" eyebrow, crisp maroon serif title,
+ * and a fine gold diamond hairline divider.
+ */
+export default function SectionEmblemHeader({
+  title,
+  headingId,
+  uppercase = false,
+  className = "mb-6 sm:mb-8",
+}: SectionEmblemHeaderProps) {
+  return (
+    <div
+      className={`relative flex flex-col items-center justify-center text-center ${className}`}
+    >
+      <p className="mb-1.5 text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.28em] text-[#7D6C5A]">
+        NANDI FARMS
+      </p>
+
+      <h2
+        id={headingId}
+        className={`font-serif font-medium text-[#681b18] text-[28px] sm:text-[34px] md:text-[38px] leading-[1.15] tracking-[-0.01em] ${
+          uppercase ? "uppercase" : ""
+        }`}
+      >
+        {title}
+      </h2>
+
+      {/* Minimalist gold hairline divider with central diamond */}
+      <div
+        className="mt-3 flex items-center justify-center gap-3.5"
+        aria-hidden="true"
+      >
+        <span className="block h-[1px] w-11 sm:w-14 bg-[#C8A45D]/70" />
+        <span className="block h-1.5 w-1.5 rotate-45 bg-[#B58E43]" />
+        <span className="block h-[1px] w-11 sm:w-14 bg-[#C8A45D]/70" />
+      </div>
+    </div>
+  );
+}

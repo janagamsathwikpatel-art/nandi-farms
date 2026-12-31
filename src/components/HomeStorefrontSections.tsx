@@ -1,12 +1,12 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { PRODUCTS } from "@/data/products";
 import { Product } from "@/types";
 import { triggerCartFlyAnimation } from "@/lib/cartFlyAnimation";
 import { readBasket, writeBasket } from "@/lib/basket";
+import SectionEmblemHeader from "@/components/SectionEmblemHeader";
 
 interface SectionDef {
   id: string;
@@ -65,16 +65,28 @@ const STOREFRONT_SECTIONS: SectionDef[] = [
     href: "/rice",
   },
   {
-    id: "oils-tea-coffee",
-    title: "Oils, Tea & Coffee",
-    categories: ["Oils", "Tea & Coffee Powder"],
+    id: "oils",
+    title: "Oils",
+    categories: ["Oils"],
+    href: "/shop",
+  },
+  {
+    id: "tea-coffee",
+    title: "Tea & Coffee",
+    categories: ["Tea & Coffee Powder"],
     href: "/tea-coffee",
   },
   {
-    id: "pooja-personal-care",
-    title: "Pooja & Personal Care",
-    categories: ["Pooja Needs", "Personal Care"],
+    id: "pooja-needs",
+    title: "Pooja Needs",
+    categories: ["Pooja Needs"],
     href: "/pooja-needs",
+  },
+  {
+    id: "personal-care",
+    title: "Personal Care",
+    categories: ["Personal Care"],
+    href: "/personal-care",
   },
 ];
 
@@ -159,18 +171,13 @@ export default function HomeStorefrontSections() {
             className="w-full py-3.5 px-4 sm:px-6 lg:px-10 bg-white"
           >
             <div className="max-w-[1280px] mx-auto relative">
-              <div className="relative mb-3 flex flex-col items-center justify-center text-center">
-                <h2 className="font-serif text-[clamp(25px,3.4vw,42px)] font-bold tracking-tight text-[#681b18]">
-                  {section.title}
-                </h2>
-                <div aria-hidden="true" className="mt-1 flex items-center gap-3 text-[#c89b42]"><span className="h-px w-10 bg-[#c89b42] sm:w-20"/><span className="text-sm text-[#2e5d2b]">❧</span><span className="h-px w-10 bg-[#c89b42] sm:w-20"/></div>
-                <Link
-                  href={section.href}
-                  className="text-[14px] font-semibold text-[#1b7a3d] hover:underline"
-                >
-                  see all
-                </Link>
-              </div>
+              <SectionEmblemHeader
+                title={section.title}
+                eyebrow="Farm Fresh · Nandi Heritage"
+                seeAllHref={section.href}
+                seeAllLabel="See All"
+                className="mb-4 sm:mb-5"
+              />
 
               <div className="relative">
                 <ul
@@ -190,13 +197,13 @@ export default function HomeStorefrontSections() {
                       >
                         <div className="h-full rounded-[14.5px] sm:rounded-[20.5px] bg-white/92 backdrop-blur-md p-1.5 sm:p-3 flex flex-col justify-between">
                           <div>
-                            <div className="flex items-center justify-end gap-1 mb-0.5 sm:mb-1.5">
+                            <div className="flex items-center justify-end gap-1 mb-1 sm:mb-1.5">
                               <span className="rounded-full bg-[#FEF3C7] text-[#B45309] text-[7.5px] sm:text-[9.5px] font-extrabold px-1.5 sm:px-2 py-0.5">
                                 20% OFF
                               </span>
                             </div>
 
-                            <div className="relative h-[84px] sm:h-[128px] w-full rounded-xl flex items-center justify-center bg-[radial-gradient(circle_at_50%_62%,rgba(183,228,199,0.45),transparent_72%)] mb-0.5 sm:mb-2 overflow-visible">
+                            <div className="relative h-[96px] sm:h-[128px] w-full rounded-xl flex items-center justify-center bg-[radial-gradient(circle_at_50%_62%,rgba(183,228,199,0.45),transparent_72%)] mb-1 sm:mb-2 overflow-visible">
                               <img
                                 src={product.image}
                                 alt={product.name}
@@ -213,7 +220,7 @@ export default function HomeStorefrontSections() {
                             </p>
                           </div>
 
-                          <div className="mt-1 sm:mt-2.5 flex flex-col items-stretch gap-1.5 sm:gap-2">
+                          <div className="mt-1.5 sm:mt-2.5 flex flex-col items-stretch gap-2">
                             <div className="flex items-baseline gap-1 sm:gap-1.5 leading-tight">
                               <span className="text-[12px] sm:text-[15px] font-extrabold tracking-[-0.02em] text-[#111812]">
                                 ₹{product.price}

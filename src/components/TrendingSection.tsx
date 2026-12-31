@@ -5,7 +5,7 @@ import { ShoppingCart } from "lucide-react";
 import { Product } from "@/types";
 import { PRODUCTS } from "@/data/products";
 import { triggerCartFlyAnimation } from "@/lib/cartFlyAnimation";
-import "./TrendingMobileCompact.css";
+import SectionEmblemHeader from "@/components/SectionEmblemHeader";
 
 interface StoredCartItem {
   product: Product;
@@ -136,66 +136,17 @@ export default function TrendingSection() {
       className="w-full bg-transparent py-5 sm:py-7"
     >
       <div className="mx-auto w-full max-w-[1720px] px-3 sm:px-5 lg:px-6">
-        {/* Redesigned Royal Heritage TRENDING Emblem Header */}
-        <div className="relative mb-5 flex flex-col items-center justify-center text-center sm:mb-6">
-          {/* Soft golden sunburst halo */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-1/2 h-24 w-72 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(232,185,84,0.28)_0%,rgba(232,185,84,0.06)_55%,transparent_75%)] sm:w-96"
-          />
+        <SectionEmblemHeader
+          title="TRENDING"
+          eyebrow="Farmer's Choice · Fresh Daily"
+          uppercase
+          className="mb-4 sm:mb-8"
+        />
 
-          {/* Micro-eyebrow badge */}
-          <span className="relative mb-1.5 inline-flex items-center gap-1.5 rounded-full border border-[#D4A43A]/45 bg-[#FFF9EB]/90 px-3 py-0.5 text-[10px] font-bold tracking-[0.22em] text-[#8A560B] uppercase shadow-[0_1px_4px_rgba(168,111,18,0.12)] sm:text-[11px]">
-            <span className="text-[#C89328]" aria-hidden="true">✦</span>
-            <span>Farmer&apos;s Choice · Fresh Daily</span>
-            <span className="text-[#C89328]" aria-hidden="true">✦</span>
-          </span>
-
-          {/* Ornate crest + TRENDING title */}
-          <div className="relative flex items-center justify-center gap-2.5 sm:gap-5">
-            {/* Left golden scroll & botanical crest */}
-            <svg width="64" height="28" viewBox="0 0 64 28" fill="none" aria-hidden="true" className="h-5 w-11 text-[#B88322] sm:h-7 sm:w-16">
-              <path d="M60 14H22" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-              <path d="M22 14C17 14 14 9 9 9C5 9 3 12 4 15C5 18 9 19 12 17C14 15.5 13.5 12.5 11 12.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-              <path d="M36 14C32 9 27 7 23 8C25 12 30 14 36 14Z" fill="#2E5D2B" opacity="0.88" />
-              <path d="M48 14C44 19 39 21 35 20C37 16 42 14 48 14Z" fill="#2E5D2B" opacity="0.88" />
-              <circle cx="59" cy="14" r="2.2" fill="#D4A028" />
-            </svg>
-
-            <h2 className="font-serif text-[clamp(30px,4.2vw,54px)] font-extrabold leading-none tracking-[0.09em] text-[#681b18] drop-shadow-[0_2px_0_rgba(255,248,230,0.9)]">
-              TRENDING
-            </h2>
-
-            {/* Right golden scroll & botanical crest (mirrored) */}
-            <svg width="64" height="28" viewBox="0 0 64 28" fill="none" aria-hidden="true" className="h-5 w-11 -scale-x-100 text-[#B88322] sm:h-7 sm:w-16">
-              <path d="M60 14H22" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-              <path d="M22 14C17 14 14 9 9 9C5 9 3 12 4 15C5 18 9 19 12 17C14 15.5 13.5 12.5 11 12.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-              <path d="M36 14C32 9 27 7 23 8C25 12 30 14 36 14Z" fill="#2E5D2B" opacity="0.88" />
-              <path d="M48 14C44 19 39 21 35 20C37 16 42 14 48 14Z" fill="#2E5D2B" opacity="0.88" />
-              <circle cx="59" cy="14" r="2.2" fill="#D4A028" />
-            </svg>
-          </div>
-
-          {/* Sculpted lotus & diamond filigree divider */}
-          <div className="mt-1.5 flex items-center justify-center gap-2.5 text-[#C89B42]">
-            <span className="h-[1.5px] w-16 bg-gradient-to-r from-transparent to-[#C89B42] sm:w-32" />
-            <span className="h-1.5 w-1.5 rotate-45 bg-[#C89B42]" aria-hidden="true" />
-            <svg width="28" height="18" viewBox="0 0 26 18" fill="none" aria-hidden="true">
-              <path d="M13 2C11 6 11 11 13 15C15 11 15 6 13 2Z" stroke="currentColor" strokeWidth="1.3" fill="#FFF7E2" />
-              <path d="M13 15C9 13 7 9 8 5C10 7 12 11 13 15Z" stroke="currentColor" strokeWidth="1.3" fill="#FFF7E2" />
-              <path d="M13 15C17 13 19 9 18 5C16 7 14 11 13 15Z" stroke="currentColor" strokeWidth="1.3" fill="#FFF7E2" />
-              <path d="M13 15C7 15 4 12 3 9C7 9 10 12 13 15Z" stroke="currentColor" strokeWidth="1.3" fill="#FFF7E2" />
-              <path d="M13 15C19 15 22 12 23 9C19 9 16 12 13 15Z" stroke="currentColor" strokeWidth="1.3" fill="#FFF7E2" />
-            </svg>
-            <span className="h-1.5 w-1.5 rotate-45 bg-[#C89B42]" aria-hidden="true" />
-            <span className="h-[1.5px] w-16 bg-gradient-to-l from-transparent to-[#C89B42] sm:w-32" />
-          </div>
-        </div>
-
-        {/* Uniform 8 arched window cards: 2x4 on mobile, 4x2 on tablet, 8x1 full-width on desktop */}
+        {/* Uniform 8 arched window cards: 2x4 compact on mobile, 4x2 on tablet, 8x1 full-width on desktop */}
         <ul
           aria-label="Trending products"
-          className="trending-mobile-compact-grid grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-4 lg:grid-cols-8 lg:gap-x-2.5 lg:gap-y-4"
+          className="mx-auto grid max-w-[290px] grid-cols-2 gap-x-3 gap-y-3 sm:max-w-none sm:grid-cols-4 sm:gap-x-3 sm:gap-y-5 lg:grid-cols-8 lg:gap-x-2.5 lg:gap-y-4"
         >
           {items.map((product) => {
             const qty = quantities[product.id] || 0;
@@ -203,10 +154,10 @@ export default function TrendingSection() {
             return (
               <li
                 key={product.id}
-                className="trending-mobile-compact-item group flex min-w-0 flex-col items-center text-center"
+                className="group flex min-w-0 flex-col items-center text-center"
               >
                 {/* Carved Golden Arch Window */}
-                <div className="relative w-full aspect-[3/4.35] rounded-t-full rounded-b-[12px] bg-gradient-to-b from-[#F4E1B8] via-[#E3C17D] to-[#CFA355] p-[4px] shadow-[0_8px_20px_rgba(68,42,16,0.12)] transition-transform duration-300 group-hover:-translate-y-1 sm:p-[5px]">
+                <div className="relative mx-auto w-full max-w-[118px] aspect-[3/3.65] sm:max-w-none sm:aspect-[3/4.35] rounded-t-full rounded-b-[10px] sm:rounded-b-[12px] bg-gradient-to-b from-[#F4E1B8] via-[#E3C17D] to-[#CFA355] p-[3px] shadow-[0_6px_16px_rgba(68,42,16,0.12)] transition-transform duration-300 group-hover:-translate-y-1 sm:p-[5px]">
                   <div className="h-full w-full rounded-t-full rounded-b-[9px] bg-gradient-to-b from-[#FFE6A3] via-[#C6963B] to-[#DEB86B] p-[2px]">
                     <div className="relative h-full w-full overflow-hidden rounded-t-full rounded-b-[7px] bg-gradient-to-b from-[#DFCAA7] via-[#EFE0C5] to-[#E5CFA9] shadow-[inset_0_10px_20px_rgba(88,52,16,0.22)]">
                       {hasFullNicheImage ? (
@@ -246,17 +197,17 @@ export default function TrendingSection() {
                   </div>
                 </div>
 
-                <h3 className="mt-2 flex min-h-[2.5em] items-center justify-center px-1 font-serif text-[clamp(14px,1.15vw,18px)] font-bold leading-[1.18] text-[#681b18]">
+                <h3 className="mt-1 sm:mt-2 flex min-h-[2.3em] sm:min-h-[2.5em] items-center justify-center px-0.5 sm:px-1 font-serif text-[11px] sm:text-[clamp(14px,1.15vw,18px)] font-bold leading-[1.15] text-[#681b18]">
                   {product.displayName}
                 </h3>
-                <p className="mt-0.5 font-serif text-[clamp(18px,1.55vw,25px)] font-bold leading-tight text-[#681b18]">
+                <p className="mt-0.5 font-serif text-[14px] sm:text-[clamp(18px,1.55vw,25px)] font-bold leading-tight text-[#681b18]">
                   ₹{product.price}
                 </p>
                 <button
                   aria-label={`Add ${product.name} to cart`}
                   type="button"
                   onClick={(e) => handleAddToCart(product, e.currentTarget)}
-                  className="mt-1.5 inline-flex w-[88%] cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#1f4e29] px-2.5 py-2 text-[clamp(12px,1vw,15px)] font-bold text-white shadow-sm transition hover:bg-[#163a1e] active:scale-95"
+                  className="mt-1 sm:mt-1.5 inline-flex w-[88%] cursor-pointer items-center justify-center gap-1 sm:gap-1.5 rounded-full bg-[#1f4e29] px-2 py-1 sm:px-2.5 sm:py-2 text-[10.5px] sm:text-[clamp(12px,1vw,15px)] font-bold text-white shadow-sm transition hover:bg-[#163a1e] active:scale-95"
                 >
                   <ShoppingCart className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>{qty > 0 ? `Add (${qty})` : "+ Add"}</span>

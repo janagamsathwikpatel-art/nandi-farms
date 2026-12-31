@@ -6,6 +6,7 @@ import TrendingSection from "@/components/TrendingSection";
 import { CustomerReviews } from "@/components/CustomerReviews";
 import SeasonalFruitOffers from "@/components/SeasonalFruitOffers";
 import HomeStorefrontSections from "@/components/HomeStorefrontSections";
+import CustomerReviewsSection from "@/components/CustomerReviewsSection";
 import HomeFooter from "@/components/nandi-motion/HomeFooter";
 import FloatingProduceSides from "@/components/FloatingProduceSides";
 
@@ -24,8 +25,8 @@ export default function Home() {
         <PureDawnHero />
         <MilkSubscriptionPlans />
         <TrendingSection />
-        <CustomerReviews />
-        <SeasonalFruitOffers />
+        <CustomerReviewsSection />
+        <ShopByCategoryRow />
         <HomeStorefrontSections />
       </main>
       <HomeFooter />

@@ -150,7 +150,11 @@ export default function DawnAtelierSubscriptions({ onOpenModal }: Props) {
         </div>
 
         <div className="dawn-subscriptions__panel">
-          <div className="dawn-subscriptions__panel-top"><span>MAKE IT YOUR MORNING</span><span>01 / 03</span></div>
+          <div className="dawn-subscriptions__panel-top">
+            <span>MAKE IT YOUR MORNING</span>
+            <span className="dawn-subscriptions__panel-rule" aria-hidden="true" />
+            <span>01 / 03</span>
+          </div>
           <fieldset className="dawn-subscriptions__field">
             <legend>Which milk would you like?</legend>
             <div className="dawn-subscriptions__milk-choices">

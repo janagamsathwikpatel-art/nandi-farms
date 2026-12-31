@@ -17,7 +17,26 @@ export default function AboutPage() {
 
       <main className="about-editorial">
         <div className="storybook-shell">
-          <p className="storybook-tagline">Started for Family. Grown for Every Family.</p>
+          {/* Heritage Blossoming Tree Branch & Bird Etching (Top-Right) */}
+          <div className="storybook-branch-stage" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/about/blossom-branch-etching.png"
+              alt=""
+              className="storybook-branch-img"
+            />
+          </div>
+
+          {/* Matching Sepia Bird & Leaf Branch Etching (Bottom-Left) */}
+          <div className="storybook-bird-branch-stage" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/about/bird-branch-sepia.png"
+              alt=""
+              className="storybook-bird-branch-img"
+            />
+          </div>
+
           <section className="nandi-storybook nandi-storybook-left" aria-label="Immani Chaitanya — Where the farm began">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -27,9 +46,10 @@ export default function AboutPage() {
             />
 
             <div className="farm-origin">
-              <h2>Where the Farm Began</h2>
+              <h2>Where the farm began</h2>
               <p>
-                It all began with one cow and one buffalo, lovingly raised to provide pure, fresh milk for our own family. We cared deeply about what they ate, how they were nurtured, and every step of the milk-handling process. What started as a simple effort to bring the purest milk to our home became the beginning of something much bigger.
+                One cow and one buffalo supplied milk for the household. The family paid attention to what
+                the animals ate and how the milk was handled.
               </p>
             </div>
 
@@ -49,9 +69,10 @@ export default function AboutPage() {
             <div className="ceo-role">Managing Director</div>
 
             <div className="neighbours-story">
-              <h2>When Neighbours Began Asking</h2>
+              <h2>When neighbours began asking</h2>
               <p>
-                What began as a small family tradition soon caught the attention of our neighbours. Tasting the freshness and experiencing the goodness of our milk, they too wished to bring the same purity into their homes. Their trust and growing requests inspired us to take the next step, turning a simple family routine into the beginning of Nandi Farms.
+                The milk the family produced at home became something neighbours wanted to share. That
+                family routine was the beginning of Nandi Farms.
               </p>
             </div>
           </section>

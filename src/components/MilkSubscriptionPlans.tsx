@@ -326,12 +326,12 @@ export default function MilkSubscriptionPlans() {
           </div>
           <div className="nf-plan-configurator__summary" aria-live="polite">
             <strong>{selectedMilkType} · {selectedLabel} · {selectedDuration} days</strong>
-            <div className="nf-plan-configurator__price-row">
-              <span className="nf-plan-configurator__total-price">₹{currentPrices.total.toLocaleString("en-IN")}</span>
-              <span className="nf-plan-configurator__price-details">
-                <span className="nf-plan-configurator__total-label">Total</span>
-                <span className="nf-plan-configurator__daily-price">₹{currentPrices.daily.toLocaleString("en-IN", { maximumFractionDigits: 2 })}/day</span>
-              </span>
+            <div className="nf-plan-price-hero">
+              <span className="nf-plan-price-amount">₹{currentPrices.total.toLocaleString("en-IN")}</span>
+              <div className="nf-plan-price-meta">
+                <span className="nf-plan-price-label">TOTAL</span>
+                <span className="nf-plan-daily-badge">₹{currentPrices.daily.toLocaleString("en-IN", { maximumFractionDigits: 2 })}/day</span>
+              </div>
             </div>
           </div>
         </div>

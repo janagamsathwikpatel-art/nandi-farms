@@ -6,6 +6,7 @@ import { PRODUCTS } from "@/data/products";
 import type { Product } from "@/types";
 import { readBasket, writeBasket } from "@/lib/basket";
 import { triggerCartFlyAnimation } from "@/lib/cartFlyAnimation";
+import SectionEmblemHeader from "@/components/SectionEmblemHeader";
 
 export default function SeasonalFruitOffers() {
   const fruits = PRODUCTS.filter((product) => product.category === "Fruits").slice(0, 4);
@@ -39,10 +40,11 @@ export default function SeasonalFruitOffers() {
   return (
     <section aria-labelledby="seasonal-fruit-heading" className="w-full bg-[#faf5ea] px-4 py-10 sm:px-6 lg:px-10">
       <div className="mx-auto max-w-[1280px]">
-        <header className="mb-6 text-center">
-          <h2 id="seasonal-fruit-heading" className="font-serif text-[clamp(27px,3.5vw,44px)] font-bold text-[#681b18]">Special Fruits Offer</h2>
-          <div aria-hidden="true" className="mt-2 flex items-center justify-center gap-3 text-[#2e5d2b]"><span>❧</span><i className="h-px w-16 bg-[#c89b42]"/><span className="text-[#c89b42]">♧</span><i className="h-px w-16 bg-[#c89b42]"/><span>❧</span></div>
-        </header>
+        <SectionEmblemHeader
+          title="Special Fruits Offer"
+          eyebrow="Orchard Fresh · Limited Harvest"
+          headingId="seasonal-fruit-heading"
+        />
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
           {fruits.map((product) => {
             const qty = quantities[product.id] || 0;

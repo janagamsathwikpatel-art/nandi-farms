@@ -178,30 +178,6 @@
 .nandi-daily-process .customer-brand strong { font-size: .6cqw; }
 .nandi-daily-process .customer-brand small { font-size: .19cqw; letter-spacing: 0; }
 
-@media (max-width: 760px) {
-  .nandi-daily-process .process-header,
-  .nandi-daily-process .daily-step { position: static; width: auto; }
-  .nandi-daily-process .process-header { padding: 25px 6% 18px; }
-  .nandi-daily-process .process-header .eyebrow { font-size: 10px; letter-spacing: .18em; }
-  .nandi-daily-process .process-header h1 { margin: 8px 0 0; font-size: clamp(30px, 8vw, 46px); letter-spacing: -.05em; white-space: normal; }
-  .nandi-daily-process .process-header p { margin-top: 9px; font-size: 14px; }
-  .nandi-daily-process .daily-step { margin: 0 6% 17px; padding-top: 9px; border-top: 1px solid rgba(121, 11, 19, .25); }
-  .nandi-daily-process .step-number { margin-bottom: 7px; font-size: 20px; }
-  .nandi-daily-process .step-number::after { display: none; }
-  .nandi-daily-process .daily-step h2 { margin: 0 0 5px; font-size: 19px; letter-spacing: -.03em; }
-  .nandi-daily-process .daily-step h2 br { display: none; }
-  .nandi-daily-process .daily-step p { font-size: 13px; line-height: 1.45; }
-  .nandi-daily-process .step-01 { display: block; color: #790b13; text-shadow: none; }
-  .nandi-daily-process .step-01 .step-number { border: 0; padding: 0; font-size: 20px; }
-  .nandi-daily-process .step-01 h2 { margin: 0 0 5px; font-size: 19px; white-space: normal; }
-  .nandi-daily-process .step-01 p { font-size: 13px; line-height: 1.45; }
-  .nandi-daily-process .daily-process-brand { display: block; }
-  .nandi-daily-process .bottle-brand { top: 41cqw; }
-  .nandi-daily-process .truck-brand { top: 33.2cqw; }
-  .nandi-daily-process .shirt-brand { top: 51.8cqw; }
-  .nandi-daily-process .customer-brand { top: 51cqw; }
-}
-
 .nandi-brand {
   position: absolute;
   top: 16.8%;
@@ -459,13 +435,102 @@
 
 /* Nandi Storybook Section */
 .storybook-shell {
+  position: relative;
   width: 100%;
-  background: #fcf2e2;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(255, 250, 240, 0.6) 0%, rgba(247, 234, 211, 0.92) 100%),
+    #fcf2e2;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 28px;
-  padding: 0 32px;
+  padding: 0 32px 28px;
+  overflow: hidden;
+}
+
+.storybook-shell::before,
+.storybook-shell::after {
+  content: "";
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  width: 7px;
+  pointer-events: none;
+  border-left: 1px solid rgba(176, 128, 62, 0.38);
+  border-right: 1px solid rgba(176, 128, 62, 0.16);
+}
+
+.storybook-shell::before {
+  left: 24px;
+}
+
+.storybook-shell::after {
+  right: 24px;
+  border-left: 1px solid rgba(176, 128, 62, 0.16);
+  border-right: 1px solid rgba(176, 128, 62, 0.38);
+}
+
+.storybook-branch-stage {
+  position: absolute;
+  top: 72px;
+  right: 0;
+  width: clamp(235px, 21vw, 315px);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.storybook-branch-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transform: scaleX(-1);
+  opacity: 0.9;
+}
+
+.storybook-bird-branch-stage {
+  position: absolute;
+  bottom: 92px;
+  left: 0;
+  width: clamp(235px, 20.5vw, 295px);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.storybook-bird-branch-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  opacity: 0.92;
+}
+
+@media (max-width: 1180px) {
+  .nandi-storybook {
+    z-index: 3;
+  }
+
+  .storybook-shell {
+    padding: 56px 12px 54px;
+    gap: 22px;
+  }
+
+  .storybook-branch-stage {
+    top: 0;
+    right: 0;
+    width: clamp(96px, 24vw, 156px);
+    z-index: 1;
+  }
+
+  .storybook-bird-branch-stage {
+    bottom: 6px;
+    left: 0;
+    width: clamp(118px, 30vw, 185px);
+    z-index: 2;
+  }
+
+  .storybook-shell::before,
+  .storybook-shell::after {
+    display: none;
+  }
 }
 
 .storybook-tagline {
@@ -505,7 +570,7 @@
 
 .ceo-name {
   position: absolute;
-  top: 79.5%;
+  top: 82.0%;
   left: 6%;
   width: 36%;
   text-align: center;
@@ -517,7 +582,7 @@
 
 .ceo-role {
   position: absolute;
-  top: 91.5%;
+  top: 91.8%;
   left: 6%;
   width: 36%;
   text-align: center;
@@ -564,19 +629,19 @@
 
 .director-name {
   position: absolute;
-  top: 77.9%;
+  top: 79.5%;
   left: 58%;
   width: 34%;
   text-align: center;
   font-family: 'Lora', serif;
-  font-size: 3cqw;
+  font-size: 2.9cqw;
   font-weight: 700;
   line-height: 1.2;
 }
 
 .director-role {
   position: absolute;
-  top: 90.8%;
+  top: 89.8%;
   left: 58%;
   width: 34%;
   text-align: center;
@@ -586,9 +651,7 @@
 }
 
 @media (max-width: 760px) {
-  .storybook-shell { padding: 0 12px; gap: 20px; }
-  .storybook-tagline { margin: 6px 0 0; padding: 0 12px; font-size: 18px; }
-  .neighbours-story p, .farm-origin p { font-size: 1.25cqw; }
+  .storybook-shell { padding: 0 12px 58px; gap: 20px; }
   .nandi-storybook-right, .nandi-storybook-left { margin-left: 0; margin-right: 0; }
 }
 
@@ -776,6 +839,7 @@
 }
 .about-page:has(.about-editorial) .nf-header { color: #caa789; }
 .about-page:has(.about-editorial) .nf-header .nf-nav a,
+.about-page:has(.about-editorial) .nf-header .nf-nav .nf-nav-story-btn,
 .about-page:has(.about-editorial) .nf-header .nf-actions,
 .about-page:has(.about-editorial) .nf-header .nf-icon-btn,
 .about-page:has(.about-editorial) .nf-header .nf-basket { color: #1f2b21; }

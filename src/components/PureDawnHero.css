@@ -739,12 +739,12 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: clamp(6px, 2vw, 14px);
     min-width: 0;
-    transform: none;
+    transform: translateY(-2px);
   }
   .pd-nav a {
-    font-size: 8.5px;
+    font-size: clamp(8.5px, 2.3vw, 11px);
     font-weight: 700;
     white-space: nowrap;
     letter-spacing: -0.01em;
@@ -973,61 +973,3 @@
   will-change: transform;
 }
 @media(prefers-reduced-motion:reduce){.nf-real-bf,.nf-real-bf img,.nf-bottle-levitate,.nf-swirl-orbit{animation:none!important}}
-
-@media (max-width: 900px) {
-  .pd-story-menu[open] .pd-story-menu-options {
-    position: fixed;
-    top: 62px;
-    left: 50%;
-    z-index: 100;
-    transform: translateX(-50%);
-  }
-
-  .pd-wavy-header {
-    position: sticky;
-    top: 0;
-  }
-  .pd-milk-drip-canvas {
-    height: 90px;
-  }
-  .pd-wavy-bar {
-    display: flex;
-    align-items: center;
-    gap: clamp(4px, 1.2vw, 8px);
-    min-height: 60px;
-    padding: 6px 8px;
-  }
-  .pd-brand, .pd-brand img { width: 34px; height: 34px; }
-  .pd-brand { grid-area: auto; transform: translate(-4px, -6px); }
-  .pd-nav {
-    position: absolute;
-    left: 42px;
-    right: 103px;
-    grid-area: auto;
-    flex: none;
-    justify-self: auto;
-    display: flex;
-    justify-content: center;
-    gap: clamp(11px, 3.2vw, 16px);
-    width: auto;
-    min-width: 0;
-    overflow: visible;
-    padding: 1px 1px 2px;
-    scrollbar-width: none;
-    margin-top: -11px;
-  }
-  .pd-nav::-webkit-scrollbar { display: none; }
-  .pd-nav a, .pd-nav .pd-story-menu summary {
-    flex: 0 0 auto;
-    font-size: clamp(7px, 2.1vw, 9px);
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    line-height: 1.2;
-  }
-  .pd-actions { grid-area: auto; flex: 0 0 auto; margin-left: auto; position: relative; z-index: 3; justify-self: end; gap: 5px; transform: translateY(-8px); }
-  .pd-search-box { width: 30px; height: 30px; }
-  .pd-icon-btn { width: 30px; height: 30px; }
-  .pd-divider { display: none; }
-  .pd-basket-btn { min-width: 34px; gap: 2px; font-size: 12px; }
-  .pd-menu-toggle { display: none; }
-}

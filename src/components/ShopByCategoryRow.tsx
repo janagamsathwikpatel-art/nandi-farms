@@ -4,6 +4,7 @@ import { useRef, useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { shopCategories } from "@/data/shopCategories";
+import SectionEmblemHeader from "@/components/SectionEmblemHeader";
 import "./ShopByCategoryRow.css";
 
 export default function ShopByCategoryRow() {
@@ -38,16 +39,12 @@ export default function ShopByCategoryRow() {
       aria-labelledby="nf-cat-row-title"
     >
       <div className="nf-cat-row-inner">
-        <div className="nf-cat-row-intro">
-          <div aria-hidden="true" className="nf-cat-row-ornament"><span>❧</span><i /> <b>{shopCategories.title}</b> <i /><span>❧</span></div>
-          <div>
-            <h2 id="nf-cat-row-title" className="sr-only">{shopCategories.title}</h2>
-            <p>{shopCategories.subtitle}</p>
-          </div>
-          <Link href={shopCategories.seeAll.href} className="nf-cat-row-see-all">
-            {shopCategories.seeAll.label} <span aria-hidden="true">›</span>
-          </Link>
-        </div>
+        <SectionEmblemHeader
+          title={shopCategories.title}
+          eyebrow="Curated Farm Aisles"
+          subtitle={shopCategories.subtitle}
+          headingId="nf-cat-row-title"
+        />
 
         <div className="nf-cat-row-carousel">
           <button
