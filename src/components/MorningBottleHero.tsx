@@ -71,7 +71,7 @@ export default function MorningBottleHero() {
               <Image src="/nandi-motion/nandi-logo.png" alt="Nandi Farms" width={72} height={72} priority />
             </Link>
             <nav className="morning-nav" aria-label="Main navigation">
-              <Link href="/shop">Shop</Link><Link href="/categories">Category</Link>
+              <Link href="/shop">Shop</Link>
               <Link href="/about">About Us</Link><Link href="/contact">Contact Us</Link>
             </nav>
             <div className="morning-actions">

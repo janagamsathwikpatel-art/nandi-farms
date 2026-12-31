@@ -6,8 +6,8 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ChevronDown, Menu, Minus, Plus, Search, ShoppingBag, ShoppingBasket, User, X } from "lucide-react";
-import MilkDripHeaderCanvas from "@/components/MilkDripHeaderCanvas";
+import { Minus, Plus, ShoppingBag } from "lucide-react";
+import NandiHeader from "@/components/NandiHeader";
 import HeroMeadowLayer from "@/components/HeroMeadowLayer";
 import { triggerCartFlyAnimation } from "@/lib/cartFlyAnimation";
 import { readBasket, writeBasket } from "@/lib/basket";
@@ -231,87 +231,10 @@ export default function PureDawnHero() {
 
   return (
     <section className="relative w-full" aria-label="Nandi Farms fresh milk showcase">
-      {/* Borderless Fresh-Milk Drip Header */}
-      <header className="pd-wavy-header is-cream fixed top-0 right-0 left-0 z-50">
-        <MilkDripHeaderCanvas />
-        <div className="pd-wavy-bar">
-          <Link href="/" className="pd-brand" aria-label="Nandi Farms home">
-            <Image
-              src="/nandi-motion/nandi-logo.png"
-              alt="Nandi Farms"
-              width={68}
-              height={68}
-              priority
-            />
-          </Link>
-
-          <nav className="pd-nav" aria-label="Main navigation">
-            <Link href="/shop">Products <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" /></Link>
-            <Link href="/categories">Category</Link>
-            <Link href="/subscriptions">Subscriptions</Link>
-            <Link href="/about">Story</Link>
-            <Link href="/contact">Contact Us</Link>
-          </nav>
-
-          <div className="pd-actions">
-            <form className="pd-search-box" onSubmit={handleSearchSubmit} role="search">
-              <Search size={14} strokeWidth={1.8} aria-hidden="true" />
-              <input
-                type="search"
-                placeholder="Search"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                aria-label="Search farm products"
-              />
-            </form>
-
-            <Link href="/profile" className="pd-icon-btn" aria-label="Customer profile">
-              <User size={17} strokeWidth={1.7} />
-            </Link>
-            <span className="pd-divider" aria-hidden="true" />
-            <Link href="/checkout" className="pd-basket-btn" aria-label="View basket">
-              <ShoppingBasket size={17} strokeWidth={1.7} aria-hidden="true" />
-              <span>{basketLabel}</span>
-            </Link>
-            <button
-              type="button"
-              className="pd-menu-toggle"
-              onClick={() => setMenuOpen((prev) => !prev)}
-              aria-label={menuOpen ? "Close menu" : "Open menu"}
-              aria-expanded={menuOpen}
-            >
-              {menuOpen ? <X size={18} strokeWidth={2} /> : <Menu size={18} strokeWidth={2} />}
-            </button>
-          </div>
-        </div>
-        {menuOpen && (
-          <div className="pd-mobile-drawer" role="dialog" aria-label="Mobile navigation">
-            <form
-              className="pd-mobile-search"
-              onSubmit={(e) => {
-                setMenuOpen(false);
-                handleSearchSubmit(e);
-              }}
-              role="search"
-            >
-              <Search size={14} strokeWidth={1.8} aria-hidden="true" />
-              <input
-                type="search"
-                placeholder="Search farm products..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                aria-label="Search farm products"
-              />
-            </form>
-            <nav className="pd-mobile-nav" aria-label="Mobile links">
-              <Link href="/shop" onClick={() => setMenuOpen(false)}>Products</Link>
-              <Link href="/categories" onClick={() => setMenuOpen(false)}>Category</Link>
-              <Link href="/about" onClick={() => setMenuOpen(false)}>Story</Link>
-              <Link href="/contact" onClick={() => setMenuOpen(false)}>Contact Us</Link>
-            </nav>
-          </div>
-        )}
-      </header>
+      {/* Shared Fresh-Milk Drip Header (Consistent Across Every Page) */}
+      <div className="fixed top-0 right-0 left-0 z-50">
+        <NandiHeader />
+      </div>
 
       {/* Scroll-Driven Warm Peach-Cream GoldieShowcase Hero */}
       <div ref={scrollContainerRef} className="relative h-[150vh] w-full">

@@ -831,6 +831,7 @@
 }
 .about-page:has(.about-editorial) .nf-header { color: #caa789; }
 .about-page:has(.about-editorial) .nf-header .nf-nav a,
+.about-page:has(.about-editorial) .nf-header .nf-nav .nf-nav-story-btn,
 .about-page:has(.about-editorial) .nf-header .nf-actions,
 .about-page:has(.about-editorial) .nf-header .nf-icon-btn,
 .about-page:has(.about-editorial) .nf-header .nf-basket { color: #1f2b21; }
