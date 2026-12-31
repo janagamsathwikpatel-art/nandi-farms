@@ -247,7 +247,6 @@ export default function PureDawnHero() {
 
           <nav className="pd-nav" aria-label="Main navigation">
             <Link href="/shop">Products <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" /></Link>
-            <Link href="/categories">Category</Link>
             <Link href="/subscriptions">Subscriptions</Link>
             <Link href="/about">Story</Link>
             <Link href="/contact">Contact Us</Link>
@@ -305,7 +304,6 @@ export default function PureDawnHero() {
             </form>
             <nav className="pd-mobile-nav" aria-label="Mobile links">
               <Link href="/shop" onClick={() => setMenuOpen(false)}>Products</Link>
-              <Link href="/categories" onClick={() => setMenuOpen(false)}>Category</Link>
               <Link href="/about" onClick={() => setMenuOpen(false)}>Story</Link>
               <Link href="/contact" onClick={() => setMenuOpen(false)}>Contact Us</Link>
             </nav>
