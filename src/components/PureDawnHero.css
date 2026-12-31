@@ -139,6 +139,13 @@
   white-space: nowrap;
   transition: opacity 0.2s ease;
 }
+.pd-story-menu { position: relative; display: inline-flex; flex: 0 0 auto; }
+.pd-story-menu summary { list-style: none; cursor: pointer; color: #2d4225; font: 500 14px var(--font-sans), sans-serif; letter-spacing: .01em; white-space: nowrap; padding: 8px 0; }
+.pd-story-menu summary::-webkit-details-marker { display: none; }
+.pd-story-menu-options { display: none; }
+.pd-story-menu[open] .pd-story-menu-options { position: absolute; top: calc(100% + 8px); left: 50%; z-index: 70; display: flex; flex-direction: column; gap: 4px; width: 190px; padding: 8px; transform: translateX(-50%); border: 1px solid rgba(65,75,47,.16); border-radius: 12px; background: rgba(255,250,238,.98); box-shadow: 0 12px 28px rgba(55,47,31,.14); }
+.pd-story-menu-options a { padding: 9px 10px; border-radius: 7px; color: #2d4225; font-size: 13px; text-decoration: none; }
+.pd-story-menu-options a:hover { background: rgba(45,66,37,.08); }
 
 .pd-nav a:hover {
   opacity: 0.68;
@@ -968,6 +975,14 @@
 @media(prefers-reduced-motion:reduce){.nf-real-bf,.nf-real-bf img,.nf-bottle-levitate,.nf-swirl-orbit{animation:none!important}}
 
 @media (max-width: 900px) {
+  .pd-story-menu[open] .pd-story-menu-options {
+    position: fixed;
+    top: 62px;
+    left: 50%;
+    z-index: 100;
+    transform: translateX(-50%);
+  }
+
   .pd-wavy-header {
     position: sticky;
     top: 0;
@@ -976,36 +991,40 @@
     height: 90px;
   }
   .pd-wavy-bar {
-    grid-template-columns: 34px minmax(0, 1fr) auto;
-    grid-template-areas: none;
-    column-gap: clamp(4px, 1.2vw, 10px);
-    row-gap: 0;
+    display: flex;
+    align-items: center;
+    gap: clamp(4px, 1.2vw, 8px);
     min-height: 60px;
     padding: 6px 8px;
   }
   .pd-brand, .pd-brand img { width: 34px; height: 34px; }
-  .pd-brand { grid-area: auto; }
+  .pd-brand { grid-area: auto; transform: translate(-4px, -6px); }
   .pd-nav {
+    position: absolute;
+    left: 42px;
+    right: 103px;
     grid-area: auto;
-    justify-self: stretch;
+    flex: none;
+    justify-self: auto;
     display: flex;
-    justify-content: flex-start;
-    gap: clamp(5px, 1.8vw, 8px);
-    width: 100%;
+    justify-content: center;
+    gap: clamp(11px, 3.2vw, 16px);
+    width: auto;
     min-width: 0;
-    overflow-x: auto;
-    overflow-y: hidden;
+    overflow: visible;
     padding: 1px 1px 2px;
     scrollbar-width: none;
-    transform: none;
+    margin-top: -11px;
   }
   .pd-nav::-webkit-scrollbar { display: none; }
-  .pd-nav a {
+  .pd-nav a, .pd-nav .pd-story-menu summary {
     flex: 0 0 auto;
-    font-size: clamp(8px, 2.3vw, 10px);
+    font-size: clamp(7px, 2.1vw, 9px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
     line-height: 1.2;
   }
-  .pd-actions { grid-area: auto; justify-self: end; gap: 5px; }
+  .pd-actions { grid-area: auto; flex: 0 0 auto; margin-left: auto; position: relative; z-index: 3; justify-self: end; gap: 5px; transform: translateY(-8px); }
   .pd-search-box { width: 30px; height: 30px; }
   .pd-icon-btn { width: 30px; height: 30px; }
   .pd-divider { display: none; }

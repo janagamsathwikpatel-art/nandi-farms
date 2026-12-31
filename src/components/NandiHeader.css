@@ -249,7 +249,15 @@
   }
   .nf-header .nf-nav .nf-story-trigger { flex: 0 0 auto; font-size: 11px; line-height: 1.2; }
   .nf-header .nf-nav .nf-story-trigger svg { display: none; }
-  .nf-story-menu { top: 92px; right: 12px; left: auto; width: min(310px, calc(100vw - 24px)); }
+  .nf-story-menu {
+    position: fixed;
+    top: 62px;
+    right: auto;
+    left: 50%;
+    z-index: 100;
+    width: min(310px, calc(100vw - 24px));
+    transform: translateX(-50%);
+  }
   .nf-header .nf-nav a svg,
   .nandi-motion .site-header.nf-header .nf-nav a svg {
     display: none;
@@ -336,10 +344,9 @@
 @media (max-width: 900px) {
   .nf-header .nf-wavy-bar,
   .nandi-motion .site-header.nf-header .nf-wavy-bar {
-    grid-template-columns: 34px minmax(0, 1fr) auto;
-    grid-template-areas: none;
-    column-gap: clamp(4px, 1.2vw, 10px);
-    row-gap: 0;
+    display: flex;
+    align-items: center;
+    gap: clamp(4px, 1.2vw, 8px);
     min-height: 60px;
     padding: 6px 8px;
   }
@@ -349,36 +356,46 @@
     grid-area: auto;
     width: 34px;
     height: 34px;
-    transform: none;
+    transform: translate(-4px, -6px);
   }
 
   .nf-header .nf-nav,
   .nandi-motion .site-header.nf-header .nf-nav {
+    position: absolute;
+    left: 42px;
+    right: 103px;
     grid-area: auto;
-    justify-self: stretch;
-    justify-content: flex-start;
-    gap: clamp(5px, 1.8vw, 8px);
-    width: 100%;
+    flex: none;
+    justify-self: auto;
+    justify-content: center;
+    gap: clamp(11px, 3.2vw, 16px);
+    width: auto;
     min-width: 0;
-    overflow-x: auto;
-    overflow-y: hidden;
+    overflow: visible;
     padding: 0 1px 2px;
     scrollbar-width: none;
-    transform: none;
+    margin-top: -11px;
   }
 
   .nf-header .nf-nav::-webkit-scrollbar { display: none; }
   .nf-header .nf-nav a,
   .nandi-motion .site-header.nf-header .nf-nav a {
     flex: 0 0 auto;
-    font-size: clamp(8px, 2.3vw, 10px);
+    font-size: clamp(7px, 2.1vw, 9px);
+    font-weight: 700;
+    letter-spacing: -0.01em;
     line-height: 1.2;
   }
 
   .nf-header .nf-actions {
     grid-area: auto;
+    flex: 0 0 auto;
+    margin-left: auto;
+    position: relative;
+    z-index: 3;
     justify-self: end;
     gap: 5px;
+    transform: translateY(-8px);
   }
 
   .nf-header > div:first-child canvas {

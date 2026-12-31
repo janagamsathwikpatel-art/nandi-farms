@@ -3,6 +3,7 @@ import PageLoader from "@/components/PageLoader";
 import PureDawnHero from "@/components/PureDawnHero";
 import MilkSubscriptionPlans from "@/components/MilkSubscriptionPlans";
 import TrendingSection from "@/components/TrendingSection";
+import { CustomerReviews } from "@/components/CustomerReviews";
 import SeasonalFruitOffers from "@/components/SeasonalFruitOffers";
 import HomeStorefrontSections from "@/components/HomeStorefrontSections";
 import HomeFooter from "@/components/nandi-motion/HomeFooter";
@@ -23,6 +24,7 @@ export default function Home() {
         <PureDawnHero />
         <MilkSubscriptionPlans />
         <TrendingSection />
+        <CustomerReviews />
         <SeasonalFruitOffers />
         <HomeStorefrontSections />
       </main>

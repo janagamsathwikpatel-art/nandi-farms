@@ -1,133 +1,115 @@
-'use client';
+"use client";
 
-import React, { useState } from 'react';
-import { Star, ChevronLeft, ChevronRight } from 'lucide-react';
+import { useState } from "react";
+import { ChevronLeft, ChevronRight, Star } from "lucide-react";
 
-export interface TestimonialItem {
+interface TestimonialItem {
   id: string;
   author: string;
   content: string;
   rating: number;
 }
 
-export const TESTIMONIALS_DATA: TestimonialItem[] = [
+const TESTIMONIALS: TestimonialItem[] = [
   {
-    id: 'test-1',
-    author: 'ANBAJAGANE R.',
-    content: 'Taste at optimum level ! I loved the taste ! It was neither too sweet nor flavourless ! Delightful blend of organic bilona ghee & coconut ! Every bite counted many nutritions !',
+    id: "test-1",
+    author: "ANBAJAGANE R.",
+    content: "Taste at optimum level ! I loved the taste ! It was neither too sweet nor flavourless ! Delightful blend of organic bilona ghee & coconut ! Every bite counted many nutritions !",
     rating: 5,
   },
   {
-    id: 'test-2',
-    author: 'ANANYA',
-    content: 'Yummy! Love the organic bilona cow ghee. You get authentic grainy texture and rich golden aroma. Truly pure & delicious. Made our daily cooking so healthy.',
+    id: "test-2",
+    author: "ANANYA",
+    content: "Yummy! Love the organic bilona cow ghee. You get authentic grainy texture and rich golden aroma. Truly pure & delicious. Made our daily cooking so healthy.",
     rating: 5,
   },
   {
-    id: 'test-3',
-    author: 'SHRADHA RAJENDRRA.',
-    content: 'Hello, I like your products. Cold pressed oils, bilona ghee, A2 milk etc.. I like it.. I enjoy your Original Organic Food.. awesome taste.. totally healthy food..',
+    id: "test-3",
+    author: "SHRADHA RAJENDRRA.",
+    content: "Hello, I like your products. Cold pressed oils, bilona ghee, A2 milk etc.. I like it.. I enjoy your Original Organic Food.. awesome taste.. totally healthy food..",
     rating: 5,
   },
   {
-    id: 'test-4',
-    author: 'YUKTI S.',
-    content: 'It is always wonderful ordering from Nandi Farms. They have a wonderful collection of organic oils, A2 ghee, and fresh produce. Kudos team for keeping stock always fresh.',
+    id: "test-4",
+    author: "YUKTI S.",
+    content: "It is always wonderful ordering from Nandi Farms. They have a wonderful collection of organic oils, A2 ghee, and fresh produce. Kudos team for keeping stock always fresh.",
     rating: 5,
   },
   {
-    id: 'test-5',
-    author: 'PRIYA SHARMA',
-    content: 'The cold wood pressed mustard oil is exceptionally authentic. Unprocessed, zero chemicals, and doorstep express delivery within 2 hours in Hyderabad!',
+    id: "test-5",
+    author: "PRIYA SHARMA",
+    content: "The cold wood pressed mustard oil is exceptionally authentic. Unprocessed, zero chemicals, and doorstep express delivery within 2 hours in Hyderabad!",
     rating: 5,
   },
 ];
 
-export const CustomerReviews: React.FC = () => {
-  const [startIndex, setStartIndex] = useState<number>(0);
-
-  const handleNext = () => {
-    setStartIndex((prev) => (prev + 1) % TESTIMONIALS_DATA.length);
-  };
-
-  const handlePrev = () => {
-    setStartIndex((prev) => (prev - 1 + TESTIMONIALS_DATA.length) % TESTIMONIALS_DATA.length);
-  };
-
-  // Get 4 visible items wrapped around
-  const visibleItems = Array.from({ length: 4 }).map((_, i) => {
-    const idx = (startIndex + i) % TESTIMONIALS_DATA.length;
-    return TESTIMONIALS_DATA[idx];
-  });
+export function CustomerReviews() {
+  const [startIndex, setStartIndex] = useState(0);
+  const visibleItems = Array.from({ length: 3 }, (_, index) =>
+    TESTIMONIALS[(startIndex + index) % TESTIMONIALS.length],
+  );
 
   return (
-    <section className="w-full max-w-none bg-transparent pt-2 sm:pt-4 pb-8 sm:pb-12 px-4 sm:px-8 lg:px-12 my-0 relative">
-      <div className="max-w-7xl mx-auto">
-        
-        {/* Centered Section Header with Side Dividers (Matching Reference Screenshot) */}
-        <div className="flex items-center justify-center mb-6 sm:mb-8">
-          <div className="flex-1 max-w-[180px] sm:max-w-xs h-[1.5px] bg-[#9e8b74]/60"></div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#5c4a38] tracking-tight font-serif px-4 sm:px-8 whitespace-nowrap">
-            Customer Reviews
-          </h2>
-          <div className="flex-1 max-w-[180px] sm:max-w-xs h-[1.5px] bg-[#9e8b74]/60"></div>
-        </div>
-
-        {/* Testimonials Carousel Container */}
-        <div className="relative group/carousel">
-          {/* Navigation Left Arrow Button */}
-          <button
-            type="button"
-            onClick={handlePrev}
-            className="absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 backdrop-blur-xs border border-gray-400/60 shadow-md flex items-center justify-center text-gray-800 hover:bg-[#5c4a38] hover:text-white transition-all cursor-pointer hover:scale-110 active:scale-95"
-            aria-label="Previous Testimonials"
-          >
-            <ChevronLeft className="w-5 h-5 stroke-[2.5]" />
-          </button>
-
-          {/* 4-Column Rectangular Testimonial Cards Grid (Matching Reference Screenshot) */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 items-stretch">
-            {visibleItems.map((item) => (
-              <div
-                key={item.id}
-                className="bg-[#f7f3e8] border border-gray-700/70 rounded-xl p-5 sm:p-6 flex flex-col justify-between hover:shadow-xl transition-all duration-300 min-h-[220px] sm:min-h-[240px]"
-              >
-                <div>
-                  {/* 5 Gold Stars at Top Left */}
-                  <div className="flex text-amber-500 space-x-1 mb-4">
-                    {[...Array(item.rating)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                    ))}
-                  </div>
-
-                  {/* Review Text Body */}
-                  <p className="text-xs sm:text-sm text-gray-700 font-medium leading-relaxed font-sans">
-                    {item.content}
-                  </p>
-                </div>
-
-                {/* Bold Uppercase Author Name at Bottom Left */}
-                <div className="pt-4 mt-4 border-t border-gray-300/40">
-                  <h4 className="text-xs font-black text-gray-950 uppercase tracking-wider font-sans">
-                    {item.author}
-                  </h4>
-                </div>
-              </div>
-            ))}
+    <section
+      className="border-y border-[#dfd2bb] bg-[#f8f3e8] px-4 py-10 sm:px-8 sm:py-14 lg:px-12"
+      aria-labelledby="customer-reviews-title"
+    >
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-6 flex items-end justify-between gap-4 sm:mb-8">
+          <div>
+            <p className="mb-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-[#8a6b45] sm:text-[11px]">
+              Notes from our customers
+            </p>
+            <h2
+              id="customer-reviews-title"
+              className="font-serif text-[clamp(27px,3.4vw,42px)] font-semibold leading-tight tracking-[-0.025em] text-[#57221e]"
+            >
+              Customer Reviews
+            </h2>
           </div>
-
-          {/* Navigation Right Arrow Button */}
-          <button
-            type="button"
-            onClick={handleNext}
-            className="absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 backdrop-blur-xs border border-gray-400/60 shadow-md flex items-center justify-center text-gray-800 hover:bg-[#5c4a38] hover:text-white transition-all cursor-pointer hover:scale-110 active:scale-95"
-            aria-label="Next Testimonials"
-          >
-            <ChevronRight className="w-5 h-5 stroke-[2.5]" />
-          </button>
+          <div className="flex shrink-0 gap-2 pb-1">
+            <button
+              type="button"
+              onClick={() => setStartIndex((index) => (index - 1 + TESTIMONIALS.length) % TESTIMONIALS.length)}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#cbbd9f] bg-[#fffdf8] text-[#263d2d] transition hover:bg-[#263d2d] hover:text-white"
+              aria-label="Previous customer reviews"
+            >
+              <ChevronLeft size={18} />
+            </button>
+            <button
+              type="button"
+              onClick={() => setStartIndex((index) => (index + 1) % TESTIMONIALS.length)}
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#cbbd9f] bg-[#fffdf8] text-[#263d2d] transition hover:bg-[#263d2d] hover:text-white"
+              aria-label="Next customer reviews"
+            >
+              <ChevronRight size={18} />
+            </button>
+          </div>
         </div>
 
+        <div className="grid grid-cols-1 gap-3.5 md:grid-cols-2 md:gap-4 xl:grid-cols-3">
+          {visibleItems.map((item, index) => (
+            <article
+              key={`${item.id}-${startIndex}`}
+              className={`${index === 0 ? "flex" : index === 1 ? "hidden md:flex" : "hidden xl:flex"} min-h-[190px] flex-col justify-between rounded-2xl border border-[#e5dac6] bg-[#fffdf8] p-5 shadow-[0_5px_20px_rgba(62,47,25,0.045)] sm:min-h-[205px] sm:p-6`}
+            >
+              <div>
+                <div className="mb-3 flex gap-0.5" aria-label={`${item.rating} out of 5 stars`}>
+                  {Array.from({ length: item.rating }, (_, starIndex) => (
+                    <Star key={starIndex} className="h-3.5 w-3.5 fill-[#c59643] text-[#c59643]" aria-hidden="true" />
+                  ))}
+                </div>
+                <p className="font-serif text-[15px] leading-[1.55] text-[#423b31] sm:text-[16px]">
+                  “{item.content}”
+                </p>
+              </div>
+              <p className="mt-4 border-t border-[#e8dfd1] pt-3 text-[10px] font-bold tracking-[0.12em] text-[#52614c]">
+                {item.author}
+              </p>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );
-};
+}
