@@ -10,7 +10,7 @@ export default function ShopLayout({ children }: { children: ReactNode }) {
     <div className={`shop-page ${nandiFarmFonts}`}>
       <NandiHeader />
       <div className="shop-back-row">
-        <Link className="shop-go-back" href="/categories">
+        <Link className="shop-go-back" href="/">
           Go Back
         </Link>
       </div>
