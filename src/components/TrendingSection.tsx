@@ -140,12 +140,13 @@ export default function TrendingSection() {
           title="TRENDING"
           eyebrow="Farmer's Choice · Fresh Daily"
           uppercase
+          className="mb-4 sm:mb-8"
         />
 
-        {/* Uniform 8 arched window cards: 2x4 on mobile, 4x2 on tablet, 8x1 full-width on desktop */}
+        {/* Uniform 8 arched window cards: 2x4 compact on mobile, 4x2 on tablet, 8x1 full-width on desktop */}
         <ul
           aria-label="Trending products"
-          className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-4 lg:grid-cols-8 lg:gap-x-2.5 lg:gap-y-4"
+          className="mx-auto grid max-w-[290px] grid-cols-2 gap-x-3 gap-y-3 sm:max-w-none sm:grid-cols-4 sm:gap-x-3 sm:gap-y-5 lg:grid-cols-8 lg:gap-x-2.5 lg:gap-y-4"
         >
           {items.map((product) => {
             const qty = quantities[product.id] || 0;
@@ -156,7 +157,7 @@ export default function TrendingSection() {
                 className="group flex min-w-0 flex-col items-center text-center"
               >
                 {/* Carved Golden Arch Window */}
-                <div className="relative w-full aspect-[3/4.35] rounded-t-full rounded-b-[12px] bg-gradient-to-b from-[#F4E1B8] via-[#E3C17D] to-[#CFA355] p-[4px] shadow-[0_8px_20px_rgba(68,42,16,0.12)] transition-transform duration-300 group-hover:-translate-y-1 sm:p-[5px]">
+                <div className="relative mx-auto w-full max-w-[118px] aspect-[3/3.65] sm:max-w-none sm:aspect-[3/4.35] rounded-t-full rounded-b-[10px] sm:rounded-b-[12px] bg-gradient-to-b from-[#F4E1B8] via-[#E3C17D] to-[#CFA355] p-[3px] shadow-[0_6px_16px_rgba(68,42,16,0.12)] transition-transform duration-300 group-hover:-translate-y-1 sm:p-[5px]">
                   <div className="h-full w-full rounded-t-full rounded-b-[9px] bg-gradient-to-b from-[#FFE6A3] via-[#C6963B] to-[#DEB86B] p-[2px]">
                     <div className="relative h-full w-full overflow-hidden rounded-t-full rounded-b-[7px] bg-gradient-to-b from-[#DFCAA7] via-[#EFE0C5] to-[#E5CFA9] shadow-[inset_0_10px_20px_rgba(88,52,16,0.22)]">
                       {hasFullNicheImage ? (
@@ -196,17 +197,17 @@ export default function TrendingSection() {
                   </div>
                 </div>
 
-                <h3 className="mt-2 flex min-h-[2.5em] items-center justify-center px-1 font-serif text-[clamp(14px,1.15vw,18px)] font-bold leading-[1.18] text-[#681b18]">
+                <h3 className="mt-1 sm:mt-2 flex min-h-[2.3em] sm:min-h-[2.5em] items-center justify-center px-0.5 sm:px-1 font-serif text-[11px] sm:text-[clamp(14px,1.15vw,18px)] font-bold leading-[1.15] text-[#681b18]">
                   {product.displayName}
                 </h3>
-                <p className="mt-0.5 font-serif text-[clamp(18px,1.55vw,25px)] font-bold leading-tight text-[#681b18]">
+                <p className="mt-0.5 font-serif text-[14px] sm:text-[clamp(18px,1.55vw,25px)] font-bold leading-tight text-[#681b18]">
                   ₹{product.price}
                 </p>
                 <button
                   aria-label={`Add ${product.name} to cart`}
                   type="button"
                   onClick={(e) => handleAddToCart(product, e.currentTarget)}
-                  className="mt-1.5 inline-flex w-[88%] cursor-pointer items-center justify-center gap-1.5 rounded-full bg-[#1f4e29] px-2.5 py-2 text-[clamp(12px,1vw,15px)] font-bold text-white shadow-sm transition hover:bg-[#163a1e] active:scale-95"
+                  className="mt-1 sm:mt-1.5 inline-flex w-[88%] cursor-pointer items-center justify-center gap-1 sm:gap-1.5 rounded-full bg-[#1f4e29] px-2 py-1 sm:px-2.5 sm:py-2 text-[10.5px] sm:text-[clamp(12px,1vw,15px)] font-bold text-white shadow-sm transition hover:bg-[#163a1e] active:scale-95"
                 >
                   <ShoppingCart className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>{qty > 0 ? `Add (${qty})` : "+ Add"}</span>
