@@ -76,7 +76,6 @@ export default function NandiHeader({ onBasketClick, onHomeClick, count, story =
 
         <nav className="nf-nav" aria-label="Main navigation">
           <Link href="/shop" aria-current={pathname === "/shop" || pathname?.startsWith("/shop/") ? "page" : undefined}>Products <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" /></Link>
-          <Link href="/categories" aria-current={pathname === "/categories" ? "page" : undefined}>Category</Link>
           <Link href="/subscriptions" aria-current={pathname === "/subscriptions" ? "page" : undefined}>Subscriptions</Link>
           <button ref={storyButtonRef} type="button" className="nf-story-trigger" aria-expanded={storyMenuOpen} aria-controls="nf-story-menu" aria-current={pathname === "/about" || pathname === "/visit-farm" ? "page" : undefined} onClick={() => setStoryMenuOpen((open) => !open)}>Story <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" /></button>
           <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>Contact Us</Link>
@@ -149,7 +148,6 @@ export default function NandiHeader({ onBasketClick, onHomeClick, count, story =
           </form>
           <nav className="nf-mobile-nav" aria-label="Mobile links">
             <Link href="/shop" onClick={() => setMenuOpen(false)}>Products</Link>
-            <Link href="/categories" onClick={() => setMenuOpen(false)}>Category</Link>
             <Link href="/subscriptions" onClick={() => setMenuOpen(false)}>Subscriptions</Link>
             <Link href="/about" onClick={() => setMenuOpen(false)}>Our Story</Link>
             <Link href="/visit-farm" onClick={() => setMenuOpen(false)}>Visit the Farm</Link>

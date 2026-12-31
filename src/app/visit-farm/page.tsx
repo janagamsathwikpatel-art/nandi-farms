@@ -1,85 +1,71 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import NandiHeader from "@/components/NandiHeader";
 import NandiFarmsFooter from "@/components/NandiFarmsFooter";
 import ContactModal from "@/components/ContactModal";
 import MilkSubscriptionModal from "@/components/MilkSubscriptionModal";
 import "./visit-farm.css";
 
-const farmPhotos = [
-  { src: "/images/visit-farm/orchard-rows.jpg", alt: "Rows of young trees on the farm", label: "The orchard", kind: "wide" },
-  { src: "/images/visit-farm/papaya-tree.jpg", alt: "A papaya tree in the orchard", label: "Among the trees", kind: "" },
-  { src: "/images/visit-farm/mango-blossom.jpg", alt: "Flowering branches on the farm", label: "A growing season", kind: "" },
-  { src: "/images/visit-farm/papaya-fruit.jpg", alt: "Papayas growing on the tree", label: "Fruit on the tree", kind: "" },
-  { src: "/images/visit-farm/garden-beds.jpg", alt: "Vegetable beds on the farm", label: "Across the fields", kind: "wide" },
-  { src: "/images/visit-farm/cabbage-field.jpg", alt: "Cabbages growing in the field", label: "In the garden", kind: "" },
-  { src: "/images/visit-farm/tomato-plant.jpg", alt: "Tomatoes growing on a plant", label: "Small details", kind: "" },
-  { src: "/images/visit-farm/spring-onions.jpg", alt: "Rows of spring onions", label: "Rooted in the soil", kind: "" },
-  { src: "/images/visit-farm/leafy-crops.jpg", alt: "Fresh leafy crops in the field", label: "Growing greens", kind: "" },
-  { src: "/images/visit-farm/mango-leaves.jpg", alt: "Leaves on a farm tree", label: "Under the canopy", kind: "" },
-  { src: "/images/visit-farm/young-fruit.jpg", alt: "Young fruit growing on a branch", label: "The next harvest", kind: "" },
+const chapters = [
+  { number: "1", title: "Explore the land", description: "Walk through thriving orchards, vegetables and seasonal crops.", image: "/images/visit-farm/papaya-tree.jpg", alt: "Papaya growing on the farm", caption: "Papaya — a tropical favourite growing naturally on the farm." },
+  { number: "2", title: "Meet the animals", description: "Get to know our farm animals and the care they receive each day.", image: "/images/visit-farm/concept-cow-feeding.png", alt: "Illustration of a cow being fed", caption: "Every animal receives thoughtful care each day." },
+  { number: "3", title: "See the care", description: "Discover how soil, water, plants and animals work together in harmony.", image: "/images/visit-farm/cabbage-field.jpg", alt: "Cabbage growing on the farm", caption: "Cabbage — fresh, nutritious and grown with care." },
+];
+
+const moments = [
+  { title: "The Orchard", caption: "Young orchard trees thriving in rich, living soil.", image: "/images/visit-farm/orchard-rows.jpg", alt: "Rows of young orchard trees" },
+  { title: "Mango in Bloom", caption: "Mango in bloom — the promise of nature’s next harvest.", image: "/images/visit-farm/mango-blossom.jpg", alt: "Mango blossoms" },
+  { title: "Mango Fruits", caption: "Growing strong, healthy mangoes.", image: "/images/visit-farm/young-fruit.jpg", alt: "Young fruit growing on a tree" },
+  { title: "Farm Animal Care", caption: "Gentle grooming and daily care for healthy, happy animals.", image: "/images/visit-farm/concept-cow-grooming.png", alt: "Illustration of a cow receiving gentle grooming" },
+  { title: "Feeding Time", caption: "Wholesome, nutrient-rich feed that keeps our animals strong.", image: "/images/visit-farm/concept-buffalo-feeding.png", alt: "Illustration of a buffalo being fed" },
+  { title: "Water & Comfort", caption: "Clean water and a calm, comfortable environment.", image: "/images/visit-farm/concept-buffalo-water.png", alt: "Illustration of a buffalo drinking water" },
+  { title: "Our Farm Animals", caption: "A healthy farm family, nurtured with care.", image: "/images/laxmi-first-cow.jpg", alt: "Cow from the Nandi Farms story" },
+  { title: "Growing Together", caption: "Vegetables growing in a balanced farm ecosystem.", image: "/images/visit-farm/garden-beds.jpg", alt: "Vegetable beds on the farm" },
+  { title: "Farm Fields", caption: "Tomato — a vibrant crop from our fields.", image: "/images/visit-farm/tomato-plant.jpg", alt: "Tomatoes growing on the farm" },
+  { title: "Life on the Farm", caption: "Our farm animals — part of a healthy, natural cycle.", image: "/images/visit-farm/farm-goat.jpg", alt: "Goat at the farm" },
 ];
 
 export default function VisitFarmPage() {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isSubModalOpen, setIsSubModalOpen] = useState(false);
-
   return <div className="visit-farm-page">
     <NandiHeader />
-    <main>
-      <section className="visit-farm-hero" aria-labelledby="visit-farm-title">
-        <img src="/images/visit-farm/orchard-rows.jpg" alt="Rows of trees at the farm" width="1600" height="1066" />
-        <div className="visit-farm-hero__content">
-          <span className="visit-farm-eyebrow">NANDI FARMS · A PHOTO JOURNEY</span>
-          <h1 id="visit-farm-title">A Day at<br /><em>Nandi Farms</em></h1>
-          <p>Come closer to the land, the animals and the everyday moments behind our story.</p>
-          <a href="#farm-journey" className="visit-farm-hero__link">Explore the farm <span aria-hidden="true">↓</span></a>
-        </div>
+    <main className="visit-farm-main">
+      <header className="visit-farm-heading">
+        <p className="visit-farm-brand">Nandi Farms</p>
+        <p className="visit-farm-kicker">Visit the Farm</p>
+        <h1>A Day at Nandi Farms</h1>
+        <p className="visit-farm-subtitle">Come closer to the care behind every morning</p>
+        <span className="visit-farm-flourish" aria-hidden="true">❧</span>
+      </header>
+      <figure className="visit-farm-lead">
+        <img src="/images/visit-farm/orchard-rows.jpg" alt="Young trees and crops growing in the farm orchard" width="1600" height="1066" />
+        <figcaption>Our orchard — young trees, healthy crops and a continuously growing farm ecosystem.</figcaption>
+      </figure>
+      <section className="visit-farm-chapters" aria-label="Explore the farm">
+        {chapters.map((chapter) => <article className="visit-farm-chapter" key={chapter.number}>
+          <span className="visit-farm-chapter__number">{chapter.number}</span>
+          <h2>{chapter.title}</h2>
+          <p>{chapter.description}</p>
+          <figure><img src={chapter.image} alt={chapter.alt} width="900" height="650" loading="lazy" /><figcaption>{chapter.caption}</figcaption></figure>
+        </article>)}
       </section>
-
-      <section id="farm-journey" className="visit-farm-intro" aria-labelledby="visit-farm-intro-title">
-        <span className="visit-farm-eyebrow">01 · ROOTED IN THE LAND</span>
-        <h2 id="visit-farm-intro-title">Every field has a story.</h2>
-        <p>Take a look around the trees, garden beds and growing crops in photographs from the farm.</p>
-      </section>
-
-      <section className="visit-farm-feature" aria-label="Life around the orchard">
-        <figure className="visit-farm-feature__main">
-          <img src="/images/visit-farm/orchard-rows.jpg" alt="View down the farm orchard rows" width="1600" height="1066" loading="lazy" />
-          <figcaption><span>THE ORCHARD</span><strong>A walk between the trees</strong></figcaption>
-        </figure>
-        <div className="visit-farm-feature__side">
-          <figure><img src="/images/visit-farm/papaya-tree.jpg" alt="Papaya tree in the orchard" width="1600" height="1066" loading="lazy" /><figcaption>Among the trees</figcaption></figure>
-          <figure><img src="/images/visit-farm/papaya-fruit.jpg" alt="Papayas growing on a tree" width="1600" height="1066" loading="lazy" /><figcaption>Fruit on the branch</figcaption></figure>
-        </div>
-      </section>
-
-      <section className="visit-farm-animals" aria-labelledby="visit-farm-animals-title">
-        <div className="visit-farm-animals__heading"><span className="visit-farm-eyebrow">02 · LIFE ON THE FARM</span><h2 id="visit-farm-animals-title">Meet the animals.</h2><p>Our family story began with one cow and one buffalo. The animals remain at the heart of how we tell it.</p></div>
-        <div className="visit-farm-animals__photos">
-          <figure><img src="/images/laxmi-first-cow.jpg" alt="Cow pictured in the Nandi Farms story" width="900" height="680" loading="lazy" /><figcaption>The cow at the beginning of our story</figcaption></figure>
-          <figure><img src="/images/visit-farm/farm-goat.jpg" alt="A goat beneath a tree on the farm" width="1600" height="1066" loading="lazy" /><figcaption>Another moment from the farm</figcaption></figure>
-          <figure><img src="/images/journey/farm_milking.jpg" alt="Farm milk collection scene" width="1024" height="577" loading="lazy" /><figcaption>Milk, from the farm onward</figcaption></figure>
-        </div>
-      </section>
-
       <section className="visit-farm-gallery" aria-labelledby="visit-farm-gallery-title">
-        <div className="visit-farm-gallery__heading"><span className="visit-farm-eyebrow">03 · THE FARM IN PICTURES</span><h2 id="visit-farm-gallery-title">Look a little closer.</h2><p>Scenes from the orchard and fields, captured as they grow and change.</p></div>
+        <div className="visit-farm-gallery__heading">
+          <span className="visit-farm-flourish" aria-hidden="true">❧</span>
+          <h2 id="visit-farm-gallery-title">The Farm Experience in Pictures</h2>
+          <p>Moments from our living, growing farm — trees, crops, animals and the everyday care that keeps it all thriving.</p>
+        </div>
         <div className="visit-farm-gallery__grid">
-          {farmPhotos.map((photo, index) => <figure className={photo.kind === "wide" ? "visit-farm-gallery__wide" : ""} key={photo.src}>
-            <img src={photo.src} alt={photo.alt} width="1600" height="1066" loading="lazy" />
-            <figcaption><span>{String(index + 1).padStart(2, "0")}</span>{photo.label}</figcaption>
+          {moments.map((moment, index) => <figure className={`visit-farm-moment visit-farm-moment--${index + 1}`} key={moment.title}>
+            <span className="visit-farm-moment__label">Ch. {index + 1} &nbsp; {moment.title}</span>
+            <img src={moment.image} alt={moment.alt} width="900" height="650" loading="lazy" />
+            <figcaption>{moment.caption}</figcaption>
           </figure>)}
         </div>
       </section>
-
-      <section className="visit-farm-closing" aria-label="Our promise">
-        <span className="visit-farm-eyebrow">THE NANDI FARMS STORY</span>
-        <p>Started for Family.<br /><em>Grown for Every Family.</em></p>
-        <Link href="/about">Read our story <span aria-hidden="true">→</span></Link>
-      </section>
+      <p className="visit-farm-tagline">Started for Family. Grown for Every Family.</p>
     </main>
     <NandiFarmsFooter onOpenContact={() => setIsContactOpen(true)} onOpenSubscription={() => setIsSubModalOpen(true)} />
     <ContactModal isOpen={isContactOpen} onClose={() => setIsContactOpen(false)} />
