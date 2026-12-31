@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { MessageCircle, Phone } from "lucide-react";
 import "./NandiFarmsFooter.css";
 
 const APP_STORE_URL = "https://apps.apple.com";
@@ -308,7 +307,6 @@ export default function NandiFarmsFooter({
             </div>
           </section>
         </div>
-        <div className="footer-desktop-contact"><FooterContactLinks /></div>
       </div>
 
       {/* Subtle Bottom Copyright Bar */}
