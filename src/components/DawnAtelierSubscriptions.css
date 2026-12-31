@@ -589,10 +589,10 @@
 /* Editorial subscription panel refinement matching reference layout */
 @media (min-width: 901px) {
   .dawn-subscriptions__scene {
-    min-height: 980px;
+    min-height: 1000px;
   }
   .dawn-subscriptions__panel {
-    top: 25%;
+    top: 24%;
   }
 }
 
@@ -643,12 +643,13 @@
 }
 
 .dawn-subscriptions__size-choices button {
-  min-height: 40px;
+  min-height: 54px;
+  padding: 8px 12px;
   border: 1px solid #dfd2bf;
-  border-radius: 10px;
+  border-radius: 11px;
   background: #fffdf9;
   color: #3c1c18;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
@@ -696,8 +697,9 @@
     font-size: 17px;
   }
   .dawn-subscriptions__size-choices button {
-    min-height: 38px;
-    font-size: 12.5px;
+    min-height: 50px;
+    padding: 6px 8px;
+    font-size: 14px;
   }
   .dawn-subscriptions__plans button {
     min-height: 98px;
