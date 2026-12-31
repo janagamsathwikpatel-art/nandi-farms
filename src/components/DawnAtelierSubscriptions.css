@@ -585,3 +585,121 @@
   .dawn-subscriptions__arrival { display: none; }
   .dawn-subscriptions__arrived { display: block; }
 }
+
+/* Editorial subscription panel refinement matching reference layout */
+@media (min-width: 901px) {
+  .dawn-subscriptions__scene {
+    min-height: 980px;
+  }
+  .dawn-subscriptions__panel {
+    top: 25%;
+  }
+}
+
+.dawn-subscriptions__panel {
+  border: 1px solid rgba(203, 180, 145, 0.72);
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(252, 248, 239, 0.96) 0%, rgba(249, 241, 226, 0.95) 100%);
+  box-shadow: 0 20px 48px rgba(87, 53, 32, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.dawn-subscriptions__panel-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  color: #5b3a2e;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.dawn-subscriptions__panel-rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(181, 132, 61, 0.65), rgba(181, 132, 61, 0.25));
+}
+
+.dawn-subscriptions__field legend {
+  margin-bottom: 10px;
+  color: #3c1c18;
+  font-family: var(--font-playfair), Georgia, serif;
+  font-size: clamp(18px, 1.55vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.dawn-subscriptions__milk-choices button {
+  border: 1px solid #dfd2bf;
+  border-radius: 12px;
+  background: #fffdf9;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.dawn-subscriptions__milk-choices button[aria-pressed='true'] {
+  border: 1.5px solid #b5843d;
+  background: #fdf2dc;
+  box-shadow: inset 0 0 0 1px rgba(227, 188, 123, 0.45);
+}
+
+.dawn-subscriptions__size-choices button {
+  min-height: 40px;
+  border: 1px solid #dfd2bf;
+  border-radius: 10px;
+  background: #fffdf9;
+  color: #3c1c18;
+  font-size: 14px;
+  font-weight: 700;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.dawn-subscriptions__size-choices button[aria-pressed='true'] {
+  border: 1.5px solid #b5843d;
+  background: #fdf2dc;
+  box-shadow: inset 0 0 0 1px rgba(227, 188, 123, 0.45);
+}
+
+.dawn-subscriptions__plans button {
+  min-height: 106px;
+  border: 1px solid #dfd2bf;
+  border-radius: 12px;
+  background: #fffdf9;
+  color: #3c1c18;
+}
+
+.dawn-subscriptions__plans button.is-selected {
+  border: 1.5px solid #b5843d;
+  background: #fdf2dc;
+  box-shadow: 0 8px 20px rgba(177, 123, 50, 0.2), inset 0 0 0 1px rgba(233, 191, 117, 0.55);
+}
+
+.dawn-subscriptions__start {
+  min-height: 48px;
+  border-radius: 999px;
+  background: #632724;
+  font-size: 15.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.dawn-subscriptions__start:hover {
+  background: #77312d;
+}
+
+.dawn-subscriptions__footnote {
+  color: #5c483d;
+  font-size: 11.5px;
+}
+
+@media (max-width: 760px) {
+  .dawn-subscriptions__field legend {
+    font-size: 17px;
+  }
+  .dawn-subscriptions__size-choices button {
+    min-height: 38px;
+    font-size: 12.5px;
+  }
+  .dawn-subscriptions__plans button {
+    min-height: 98px;
+  }
+}

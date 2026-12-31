@@ -134,7 +134,24 @@ export default function VisitFarmPage() {
         <NandiHeader />
       </div>
 
-      <main className="vf-main">
+      <div className="vf-canvas">
+        {/* Top-left & Top-right Sepia Botanical Ornaments */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/visit-farm/corner-mango-left.png"
+          alt=""
+          aria-hidden="true"
+          className="vf-corner-ornament vf-corner-left"
+        />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/visit-farm/corner-blossom-right.png"
+          alt=""
+          aria-hidden="true"
+          className="vf-corner-ornament vf-corner-right"
+        />
+
+        <main className="vf-main">
         {/* Top Hero Heading */}
         <header className="vf-hero-head">
           <p className="vf-brand-kicker">Nandi Farms</p>
@@ -257,6 +274,17 @@ export default function VisitFarmPage() {
           </h2>
         </section>
       </main>
+
+        {/* Bottom Sepia Farm Trees Horizon */}
+        <div className="vf-bottom-horizon-wrap" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/visit-farm/bottom-farm-horizon.png"
+            alt=""
+            className="vf-bottom-horizon-img"
+          />
+        </div>
+      </div>
 
       <NandiFarmsFooter />
     </div>

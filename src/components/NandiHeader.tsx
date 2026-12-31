@@ -95,16 +95,9 @@ export default function NandiHeader({ onBasketClick, onHomeClick, count, story =
                   <Link href="/about" role="menuitem" onClick={() => setStoryMenuOpen(false)}>
                     Our Story
                   </Link>
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={() => {
-                      setStoryMenuOpen(false);
-                      setVisitOpen(true);
-                    }}
-                  >
+                  <Link href="/visit-farm" role="menuitem" onClick={() => setStoryMenuOpen(false)}>
                     Visit the Farm
-                  </button>
+                  </Link>
                 </div>
               )}
             </div>
@@ -176,16 +169,9 @@ export default function NandiHeader({ onBasketClick, onHomeClick, count, story =
               <Link href="/shop" onClick={() => setMenuOpen(false)}>Products</Link>
               <Link href="/subscriptions" onClick={() => setMenuOpen(false)}>Subscriptions</Link>
               <Link href="/about" onClick={() => setMenuOpen(false)}>Our Story</Link>
-              <button
-                type="button"
-                className="nf-mobile-visit-btn"
-                onClick={() => {
-                  setMenuOpen(false);
-                  setVisitOpen(true);
-                }}
-              >
+              <Link href="/visit-farm" onClick={() => setMenuOpen(false)}>
                 Visit the Farm
-              </button>
+              </Link>
               <Link href="/contact" onClick={() => setMenuOpen(false)}>Contact Us</Link>
             </nav>
           </div>

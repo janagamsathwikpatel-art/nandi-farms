@@ -6,6 +6,9 @@ import "./NandiFarmsFooter.css";
 
 const APP_STORE_URL = "https://apps.apple.com";
 const GOOGLE_PLAY_URL = "https://play.google.com/store/apps/details?id=com.kivraservices.nandifarms";
+const INSTAGRAM_URL = "https://www.instagram.com/ydaily_natural?utm_source=qr&igsh=MTd1MWlpanR2N3BreQ==";
+const WHATSAPP_CHANNEL_URL = "https://whatsapp.com/channel/0029VaCxOXK6hENlgi8UWQ1m";
+const CONTACT_NUMBERS = ["9949777844", "9133533733"];
 
 interface NandiFarmsFooterProps {
   onOpenContact?: () => void;
@@ -28,6 +31,49 @@ export default function NandiFarmsFooter({
     e.preventDefault();
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  const renderSocialLinks = (wrapperClass: string) => (
+    <div className={wrapperClass}>
+      <a
+        href={INSTAGRAM_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="footer-social-pill footer-social-pill--instagram"
+        aria-label="Follow Nandi Farms on Instagram"
+      >
+        <svg
+          className="footer-social-icon footer-social-icon--instagram"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <rect x="4.5" y="4.5" width="15" height="15" rx="4.5" fill="none" stroke="#ffffff" strokeWidth="1.9" />
+          <circle cx="12" cy="12" r="3.4" fill="none" stroke="#ffffff" strokeWidth="1.9" />
+          <circle cx="16.5" cy="7.5" r="1.15" fill="#ffffff" />
+        </svg>
+        <span>Instagram</span>
+      </a>
+      <a
+        href={WHATSAPP_CHANNEL_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="footer-social-pill footer-social-pill--whatsapp"
+        aria-label="Join Nandi Farms WhatsApp Channel"
+      >
+        <svg
+          className="footer-social-icon"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="10.5" fill="#25D366" />
+          <path
+            d="M16.95 14.32c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.15-.42-2.19-1.35-.81-.72-1.36-1.61-1.52-1.88-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.01-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.27s.97 2.63 1.11 2.81c.14.18 1.91 2.92 4.63 4.09.65.28 1.15.45 1.55.57.65.21 1.24.18 1.71.11.52-.08 1.6-.65 1.83-1.29.23-.63.23-1.18.16-1.29-.07-.11-.25-.18-.52-.32z"
+            fill="#ffffff"
+          />
+        </svg>
+        <span>WhatsApp Channel</span>
+      </a>
+    </div>
+  );
 
   const renderAppBadges = (wrapperClass: string) => (
     <div className={wrapperClass}>
@@ -128,6 +174,19 @@ export default function NandiFarmsFooter({
               <Link href="/checkout">Checkout</Link>
             </div>
           </nav>
+          <div className="footer-mobile-connect">
+            <div className="footer-mobile-phones">
+              <span className="footer-connect-label">CALL US</span>
+              <div className="footer-phone-list">
+                {CONTACT_NUMBERS.map((num) => (
+                  <a key={num} href={`tel:+91${num}`} className="footer-phone-link">
+                    {num}
+                  </a>
+                ))}
+              </div>
+            </div>
+            {renderSocialLinks("footer-social-row footer-social-row--mobile")}
+          </div>
           {renderAppBadges("footer-apps-block footer-apps-block--mobile")}
           <p className="footer-mobile-copyright">&copy; 2026 Nandi Farms &bull; Grown with care</p>
           </div>
@@ -205,6 +264,22 @@ export default function NandiFarmsFooter({
               <Link href="/contact" className="footer-nav-link">
                 Contact Us
               </Link>
+              <div className="footer-contact-numbers">
+                {CONTACT_NUMBERS.map((num) => (
+                  <a
+                    key={num}
+                    href={`tel:+91${num}`}
+                    className="footer-contact-phone"
+                    aria-label={`Call Nandi Farms at ${num}`}
+                  >
+                    <svg className="footer-phone-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z" />
+                    </svg>
+                    <span>{num}</span>
+                  </a>
+                ))}
+              </div>
+              {renderSocialLinks("footer-social-row footer-social-row--desktop")}
               <button
                 type="button"
                 className="footer-link-btn"
