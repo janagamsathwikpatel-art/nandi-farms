@@ -468,6 +468,14 @@
   padding: 0 32px;
 }
 
+.storybook-tagline {
+  margin: 2px 0 -2px;
+  color: #800b13;
+  font: 600 clamp(18px, 2vw, 27px)/1.25 'Lora', Georgia, serif;
+  letter-spacing: .015em;
+  text-align: center;
+}
+
 .nandi-storybook {
   position: relative;
   width: min(100%, 960px);
@@ -547,11 +555,11 @@
 .neighbours-story p,
 .farm-origin p {
   font-family: 'DM Sans', sans-serif;
-  font-size: 1.95cqw;
+  font-size: 1.25cqw;
   font-weight: 400;
-  line-height: 1.28;
+  line-height: 1.24;
   color: #241810;
-  margin: 1.7cqw 0 0;
+  margin: 1.3cqw 0 0;
 }
 
 .director-name {
@@ -579,6 +587,8 @@
 
 @media (max-width: 760px) {
   .storybook-shell { padding: 0 12px; gap: 20px; }
+  .storybook-tagline { margin: 6px 0 0; padding: 0 12px; font-size: 18px; }
+  .neighbours-story p, .farm-origin p { font-size: 1.25cqw; }
   .nandi-storybook-right, .nandi-storybook-left { margin-left: 0; margin-right: 0; }
 }
 

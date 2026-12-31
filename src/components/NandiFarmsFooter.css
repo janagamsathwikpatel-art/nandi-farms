@@ -249,6 +249,64 @@
   display: none;
 }
 
+.footer-contact-links {
+  border-top: 1px solid rgba(101, 11, 11, 0.28);
+  padding-top: 16px;
+  font-family: var(--font-sans), Arial, sans-serif;
+}
+
+.footer-contact-heading {
+  display: block;
+  margin-bottom: 11px;
+  color: #1f4d2d;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+
+.footer-contact-items {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px clamp(16px, 2.3vw, 32px);
+}
+
+.footer-contact-items a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #5a2419;
+  font-size: clamp(13px, 1.05vw, 16px);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.footer-contact-items a:hover,
+.footer-contact-items a:focus-visible {
+  color: #1f4d2d;
+  text-decoration: underline;
+}
+
+.footer-social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  color: white;
+}
+
+.footer-social-icon--instagram {
+  background: linear-gradient(135deg, #7552cb, #e83f83 55%, #f5a646);
+}
+
+.footer-social-icon--whatsapp {
+  border-radius: 50%;
+  background: #27865a;
+}
+
 @media (max-width: 820px) {
   .nandi-footer-container {
     min-height: 370px;
@@ -343,7 +401,20 @@
     white-space: nowrap;
   }
 
+  .footer-mobile-layout .footer-contact-links {
+    margin-top: 20px;
+  }
+
+  .footer-contact-items {
+    gap: 12px 18px;
+  }
+
+  .footer-contact-items a {
+    font-size: clamp(12px, 2.8vw, 14px);
+  }
+
   .footer-top-action-row,
+  .footer-desktop-contact,
   .footer-brand-logo-wrap,
   .footer-columns-row,
   .footer-bottom-bar {

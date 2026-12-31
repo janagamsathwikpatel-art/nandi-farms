@@ -1,0 +1,11 @@
+@media (max-width: 639px) {
+  ul.trending-mobile-compact-grid {
+    row-gap: 12px;
+  }
+
+  li.trending-mobile-compact-item {
+    height: 215px;
+    transform: scale(.6);
+    transform-origin: top center;
+  }
+}

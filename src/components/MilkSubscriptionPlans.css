@@ -642,3 +642,47 @@
   .nf-plan-custom-row { max-width: none; }
   .nf-plan-checkout-btn { width: 100%; }
 }
+
+/* Live price typography and larger selection labels from the approved preview. */
+.nf-plan-configurator__price-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-top: 5px;
+}
+.nf-plan-configurator__summary .nf-plan-configurator__total-price {
+  color: #06491f;
+  font: 900 clamp(42px, 5.2vw, 68px)/.98 Arial, Helvetica, sans-serif;
+  font-style: normal;
+  letter-spacing: -.055em;
+  font-variant-numeric: tabular-nums;
+}
+.nf-plan-configurator__price-details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+.nf-plan-configurator__summary .nf-plan-configurator__total-label {
+  color: #173b23;
+  font: 800 14px/1 Arial, Helvetica, sans-serif;
+  font-style: normal;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.nf-plan-configurator__summary .nf-plan-configurator__daily-price {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: #9a6844;
+  color: #fff;
+  font: 700 15px/1.1 Arial, Helvetica, sans-serif;
+  font-style: normal;
+  white-space: nowrap;
+}
+.nf-plan-pill { font-size: 14px; }
+.nf-plan-check { width: 17px; height: 17px; font-size: 11px; }
+@media (max-width: 700px) {
+  .nf-plan-configurator__summary .nf-plan-configurator__total-price { font-size: clamp(40px, 11vw, 58px); }
+  .nf-plan-pill { font-size: clamp(12px, 3.2vw, 14px); }
+}

@@ -17,42 +17,41 @@ export default function AboutPage() {
 
       <main className="about-editorial">
         <div className="storybook-shell">
-          <section className="nandi-storybook nandi-storybook-left" aria-label="IVR Chowdary — Where the farm began">
+          <p className="storybook-tagline">Started for Family. Grown for Every Family.</p>
+          <section className="nandi-storybook nandi-storybook-left" aria-label="Immani Chaitanya — Where the farm began">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/storybook-book-2.png"
-              alt="IVR Chowdary — Where the farm began"
+              alt="Immani Chaitanya — Where the farm began"
               className="storybook-background"
             />
 
             <div className="farm-origin">
-              <h2>Where the farm began</h2>
+              <h2>Where the Farm Began</h2>
               <p>
-                One cow and one buffalo supplied milk for the household. The family paid attention to what
-                the animals ate and how the milk was handled.
+                It all began with one cow and one buffalo, lovingly raised to provide pure, fresh milk for our own family. We cared deeply about what they ate, how they were nurtured, and every step of the milk-handling process. What started as a simple effort to bring the purest milk to our home became the beginning of something much bigger.
               </p>
             </div>
 
-            <div className="director-name">IVR Chowdary</div>
-            <div className="director-role">Managing Director</div>
+            <div className="director-name">Immani Chaitanya</div>
+            <div className="director-role">CEO</div>
           </section>
 
-          <section className="nandi-storybook nandi-storybook-right" aria-label="Immani Chaitanya — When neighbours began asking">
+          <section className="nandi-storybook nandi-storybook-right" aria-label="IVR Chowdary — When neighbours began asking">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/storybook-book-1.png"
-              alt="Immani Chaitanya — When neighbours began asking"
+              alt="IVR Chowdary — When neighbours began asking"
               className="storybook-background"
             />
 
-            <div className="ceo-name">Immani Chaitanya</div>
-            <div className="ceo-role">CEO</div>
+            <div className="ceo-name">IVR Chowdary</div>
+            <div className="ceo-role">Managing Director</div>
 
             <div className="neighbours-story">
-              <h2>When neighbours began asking</h2>
+              <h2>When Neighbours Began Asking</h2>
               <p>
-                The milk the family produced at home became something neighbours wanted to share. That
-                family routine was the beginning of Nandi Farms.
+                What began as a small family tradition soon caught the attention of our neighbours. Tasting the freshness and experiencing the goodness of our milk, they too wished to bring the same purity into their homes. Their trust and growing requests inspired us to take the next step, turning a simple family routine into the beginning of Nandi Farms.
               </p>
             </div>
           </section>

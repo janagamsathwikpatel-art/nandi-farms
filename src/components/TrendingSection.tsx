@@ -5,6 +5,7 @@ import { ShoppingCart } from "lucide-react";
 import { Product } from "@/types";
 import { PRODUCTS } from "@/data/products";
 import { triggerCartFlyAnimation } from "@/lib/cartFlyAnimation";
+import "./TrendingMobileCompact.css";
 
 interface StoredCartItem {
   product: Product;
@@ -194,7 +195,7 @@ export default function TrendingSection() {
         {/* Uniform 8 arched window cards: 2x4 on mobile, 4x2 on tablet, 8x1 full-width on desktop */}
         <ul
           aria-label="Trending products"
-          className="grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-4 lg:grid-cols-8 lg:gap-x-2.5 lg:gap-y-4"
+          className="trending-mobile-compact-grid grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-4 lg:grid-cols-8 lg:gap-x-2.5 lg:gap-y-4"
         >
           {items.map((product) => {
             const qty = quantities[product.id] || 0;
@@ -202,7 +203,7 @@ export default function TrendingSection() {
             return (
               <li
                 key={product.id}
-                className="group flex min-w-0 flex-col items-center text-center"
+                className="trending-mobile-compact-item group flex min-w-0 flex-col items-center text-center"
               >
                 {/* Carved Golden Arch Window */}
                 <div className="relative w-full aspect-[3/4.35] rounded-t-full rounded-b-[12px] bg-gradient-to-b from-[#F4E1B8] via-[#E3C17D] to-[#CFA355] p-[4px] shadow-[0_8px_20px_rgba(68,42,16,0.12)] transition-transform duration-300 group-hover:-translate-y-1 sm:p-[5px]">

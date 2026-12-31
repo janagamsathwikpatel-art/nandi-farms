@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronDown, Menu, Search, User, ShoppingBasket, X } from "lucide-react";
+import { BookOpen, ChevronDown, Leaf, Menu, Search, User, ShoppingBasket, X } from "lucide-react";
 import MilkDripHeaderCanvas from "@/components/MilkDripHeaderCanvas";
 import "./NandiHeader.css";
 
@@ -16,6 +16,28 @@ export default function NandiHeader({ onBasketClick, onHomeClick, count, story =
   const [savedCount, setSavedCount] = useState(0);
   const [searchQuery, setSearchQuery] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [storyMenuOpen, setStoryMenuOpen] = useState(false);
+  const storyButtonRef = useRef<HTMLButtonElement>(null);
+  const storyMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const closeOnOutsideClick = (event: PointerEvent) => {
+      const target = event.target as Node;
+      if (!storyButtonRef.current?.contains(target) && !storyMenuRef.current?.contains(target)) setStoryMenuOpen(false);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setStoryMenuOpen(false);
+        storyButtonRef.current?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", closeOnOutsideClick);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOnOutsideClick);
+      document.removeEventListener("keydown", closeOnEscape);
+    };
+  }, []);
 
   useEffect(() => {
     const refresh = () => {
@@ -56,7 +78,7 @@ export default function NandiHeader({ onBasketClick, onHomeClick, count, story =
           <Link href="/shop" aria-current={pathname === "/shop" || pathname?.startsWith("/shop/") ? "page" : undefined}>Products <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" /></Link>
           <Link href="/categories" aria-current={pathname === "/categories" ? "page" : undefined}>Category</Link>
           <Link href="/subscriptions" aria-current={pathname === "/subscriptions" ? "page" : undefined}>Subscriptions</Link>
-          <Link href="/about" aria-current={pathname === "/about" ? "page" : undefined}>Story</Link>
+          <button ref={storyButtonRef} type="button" className="nf-story-trigger" aria-expanded={storyMenuOpen} aria-controls="nf-story-menu" aria-current={pathname === "/about" || pathname === "/visit-farm" ? "page" : undefined} onClick={() => setStoryMenuOpen((open) => !open)}>Story <ChevronDown size={14} strokeWidth={1.8} aria-hidden="true" /></button>
           <Link href="/contact" aria-current={pathname === "/contact" ? "page" : undefined}>Contact Us</Link>
         </nav>
 
@@ -101,6 +123,11 @@ export default function NandiHeader({ onBasketClick, onHomeClick, count, story =
         </div>
       </div>
 
+      {storyMenuOpen && <div ref={storyMenuRef} id="nf-story-menu" className="nf-story-menu" aria-label="Story pages">
+        <Link href="/about" onClick={() => setStoryMenuOpen(false)}><BookOpen size={23} aria-hidden="true" /><span><strong>Our Story</strong><small>How Nandi Farms began</small></span></Link>
+        <Link href="/visit-farm" onClick={() => setStoryMenuOpen(false)}><Leaf size={23} aria-hidden="true" /><span><strong>Visit the Farm</strong><small>Explore the land and animals</small></span></Link>
+      </div>}
+
       {menuOpen && (
         <div className="nf-mobile-drawer" role="dialog" aria-label="Mobile navigation">
           <form
@@ -124,7 +151,8 @@ export default function NandiHeader({ onBasketClick, onHomeClick, count, story =
             <Link href="/shop" onClick={() => setMenuOpen(false)}>Products</Link>
             <Link href="/categories" onClick={() => setMenuOpen(false)}>Category</Link>
             <Link href="/subscriptions" onClick={() => setMenuOpen(false)}>Subscriptions</Link>
-            <Link href="/about" onClick={() => setMenuOpen(false)}>Story</Link>
+            <Link href="/about" onClick={() => setMenuOpen(false)}>Our Story</Link>
+            <Link href="/visit-farm" onClick={() => setMenuOpen(false)}>Visit the Farm</Link>
             <Link href="/contact" onClick={() => setMenuOpen(false)}>Contact Us</Link>
           </nav>
         </div>

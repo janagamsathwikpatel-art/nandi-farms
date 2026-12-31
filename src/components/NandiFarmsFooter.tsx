@@ -2,7 +2,32 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { MessageCircle, Phone } from "lucide-react";
 import "./NandiFarmsFooter.css";
+
+function FooterContactLinks() {
+  return (
+    <div className="footer-contact-links" aria-label="Contact Nandi Farms">
+      <span className="footer-contact-heading">GET IN TOUCH</span>
+      <div className="footer-contact-items">
+        <a href="tel:+919949777844" aria-label="Call Nandi Farms at 9949777844">
+          <Phone aria-hidden="true" size={19} /> 9949777844
+        </a>
+        <a href="tel:+919133533733" aria-label="Call Nandi Farms at 9133533733">
+          <Phone aria-hidden="true" size={19} /> 9133533733
+        </a>
+        <a href="https://www.instagram.com/ydaily_natural?utm_source=qr&igsh=MTd1MWlpanR2N3BreQ==" target="_blank" rel="noopener noreferrer" aria-label="Open Y Daily Natural on Instagram">
+          <span className="footer-social-icon footer-social-icon--instagram"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" /></svg></span>
+          Instagram
+        </a>
+        <a href="https://whatsapp.com/channel/0029VaCxOXK6hENlgi8UWQ1m" target="_blank" rel="noopener noreferrer" aria-label="Open Nandi Farms WhatsApp channel">
+          <span className="footer-social-icon footer-social-icon--whatsapp"><MessageCircle aria-hidden="true" size={20} /></span>
+          WhatsApp Channel
+        </a>
+      </div>
+    </div>
+  );
+}
 
 interface NandiFarmsFooterProps {
   onOpenContact?: () => void;
@@ -77,6 +102,7 @@ export default function NandiFarmsFooter({
               <Link href="/checkout">Checkout</Link>
             </div>
           </nav>
+          <FooterContactLinks />
           <p className="footer-mobile-copyright">&copy; 2026 Nandi Farms &bull; Grown with care</p>
           </div>
 
@@ -179,6 +205,7 @@ export default function NandiFarmsFooter({
             </div>
           </section>
         </div>
+        <div className="footer-desktop-contact"><FooterContactLinks /></div>
       </div>
 
       {/* Subtle Bottom Copyright Bar */}
