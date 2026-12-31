@@ -24,9 +24,9 @@ export default function Home() {
         <PureDawnHero />
         <MilkSubscriptionPlans />
         <TrendingSection />
+        <CustomerReviewsSection />
         <ShopByCategoryRow />
         <HomeStorefrontSections />
-        <CustomerReviewsSection />
       </main>
       <HomeFooter />
     </div>
