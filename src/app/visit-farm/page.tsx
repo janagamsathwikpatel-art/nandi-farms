@@ -83,7 +83,7 @@ const ROW_TWO_CHAPTERS = [
   {
     ch: "Ch. 4",
     title: "Farm Animal Care",
-    image: "/images/visit-farm/ch4-grooming.jpg",
+    image: "/images/visit-farm/concept-cow-care.png",
     caption: "Gentle grooming and daily care for healthy, happy animals.",
   },
   {
